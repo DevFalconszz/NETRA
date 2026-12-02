@@ -1,3 +1,12 @@
+> [!IMPORTANT]
+> **🧭 Central de navegação — NETRA**
+>
+> | Visão do projeto | Produto | Planejamento | Padrões |
+> |:--|:--|:--|:--|
+> | [🏠 Início](README.md) | [🏗️ Arquitetura](docs/PROJECT.md) | [🗺️ Roadmap](ROADMAP.md) | [🛡️ Segurança](SECURITY.md) |
+> | [🌐 Pitch / Pages](https://devfalconszz.github.io/netra/) | [📡 Modelo da rede](docs/network-site-template/README.md) | [🧠 Agentes IA](AGENTS.md) | [🎨 Identidade](docs/branding/IDENTITY.md) |
+> | [📚 Índice docs](docs/README.md) | [⚙️ Core](server/README.md) | [📝 Changelog](CHANGELOG.md) | [🤝 Contribuir](CONTRIBUTING.md) |
+
 <div align="center">
 
 [![NETRA — Banner](assets/netra-banner.svg)](https://devfalconszz.github.io/netra/)
@@ -14,15 +23,6 @@
 **[🌐 Landing page (GitHub Pages)](https://devfalconszz.github.io/netra/)** · **[📖 Documentação](docs/README.md)** · **[🗺️ Roadmap](ROADMAP.md)** · **[🧠 AI Agents](AGENTS.md)**
 
 </div>
-
-> [!IMPORTANT]
-> **🧭 Central de navegação — NETRA**
->
-> | Visão do projeto | Produto | Planejamento | Padrões |
-> |:--|:--|:--|:--|
-> | [🏠 Início](README.md) | [🏗️ Arquitetura](docs/PROJECT.md) | [🗺️ Roadmap](ROADMAP.md) | [🛡️ Segurança](SECURITY.md) |
-> | [🌐 Pitch / Pages](https://devfalconszz.github.io/netra/) | [📡 Modelo da rede](docs/network-site-template/README.md) | [🧠 Agentes IA](AGENTS.md) | [🎨 Identidade](docs/branding/IDENTITY.md) |
-> | [📚 Índice docs](docs/README.md) | [⚙️ Core](server/README.md) | [📝 Changelog](CHANGELOG.md) | [🤝 Contribuir](CONTRIBUTING.md) |
 
 <p align="center"><img src="assets/netra-logo.svg" alt="NETRA, símbolo e logotipo" width="420"></p>
 
@@ -67,6 +67,8 @@ flowchart LR
 | **Mapa de rede** | Template reutilizável com valores `DEFAULT` | [Abrir →](docs/network-site-template/README.md) |
 | **Topo física/lógica** | Diagramas Mermaid e fluxo da internet | [Abrir →](docs/network-site-template/TOPOLOGY.md) |
 | **Pitch interativo** | Landing page responsiva para apresentação do conceito | [Abrir →](docs/index.html) |
+| **Roteiro do pitch** | Apresentação de 2 minutos e critérios de validação | [Abrir →](docs/PITCH.md) |
+| **Tarefas e etapas** | Issues abertas do projeto | [Abrir →](https://github.com/DevFalconszz/netra/issues) |
 | **Agentes de IA** | Normas para colaboradores e agentes de programação | [Abrir →](AGENTS.md) |
 | **Segurança** | Princípios e restrições de operação | [Abrir →](SECURITY.md) |
 

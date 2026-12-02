@@ -1,4 +1,5 @@
-name: Deploy NETRA Pages
+name: NETRA — Publish GitHub Pages
+
 on:
   push:
     branches: [main]
@@ -13,7 +14,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: "pages"
   cancel-in-progress: true
 
 jobs:
@@ -25,14 +26,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate static site
+        run: |
+          test -f docs/index.html
+          test -f docs/styles.css
+          test -f docs/app.js
+          test -f docs/assets/favicon.svg
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload static site
+      - name: Upload static website
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-      - name: Deploy
+      - name: Deploy to Pages
         id: deployment
         uses: actions/deploy-pages@v4

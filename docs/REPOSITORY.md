@@ -1,32 +1,47 @@
 > [!NOTE]
 > **NETRA · Navegação**  
-> [Visão](https://github.com/DevFalconszz/netra/blob/main/README.md) · [Documentação](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) · [Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) · [Rede local](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) · [Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) · [Pitch](https://github.com/DevFalconszz/netra/blob/main/docs/PITCH.md) · [Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md)
+> [Visão](../README.md) · [Documentação](README.md) · [Pitch](PITCH.md) · [Marca](branding/IDENTITY.md) · [Roadmap](../ROADMAP.md)
 
-# Apresentação e metadados do repositório
-O GitHub não permite CSS/JS personalizados dentro do README. O projeto utiliza SVGs, badges, tabelas e Mermaid para uma aparência rica, enquanto os efeitos animados ficam na landing page.
+# Identidade e organização do repositório
 
-## Metadados sugeridos para a seção About
+## GitHub About — configuração sugerida
 
-**Description:**
-`NETRA — Mobile-first, self-hosted network observability, documentation and secure operations platform (concept).`
+**Descrição:**
 
-**Website:** `https://devfalconszz.github.io/netra/` (apenas após habilitar e validar GitHub Pages).
+```text
+NETRA — Mobile-first network observability, infrastructure mapping and secure operations platform (concept).
+```
 
-**Topics (tags) sugeridos:**
+**Website:** `https://devfalconszz.github.io/netra/` — adicionar somente após confirmar que o Pages está publicado.
 
-`netra`, `network-monitoring`, `network-observability`, `network-documentation`, `android`, `fastapi`, `infrastructure`, `telemetry`, `self-hosted`, `network-management`
+**Topics reais do GitHub** (separados por espaços; máximo de 20):
 
-**Como configurar:** no painel **About** à direita do repositório, clique na engrenagem → edite descrição, website e topics → Save changes.
+```text
+netra network-monitoring network-observability network-documentation infrastructure-monitoring network-management self-hosted android fastapi telemetry network-topology
+```
 
-## Imagem de compartilhamento
+**Onde aplicar:** repositório → caixa **About** → ícone de engrenagem → Description, Website e Topics → Save changes. Os *topics* são metadados do GitHub; escrever hashtags ou badges no README **não configura** os tópicos de verdade.
 
-Arte vetorial em [assets/netra-banner.svg](../assets/netra-banner.svg) e [docs/assets/cover.svg](assets/cover.svg). Para **Social preview** no GitHub, exporte a arte para PNG/JPG e envie em Settings → General → Social preview, se a opção estiver disponível.
+## Social preview
 
-## Publicação
+- Logo: [assets/netra-logo.svg](../assets/netra-logo.svg)
+- Banner: [assets/netra-banner.svg](../assets/netra-banner.svg)
+- Imagem social em SVG: [docs/assets/cover.svg](assets/cover.svg)
 
-Leia [PAGES.md](PAGES.md). Criar os arquivos não ativa o GitHub Pages automaticamente.
+Para configurar imagem de preview, exporte `cover.svg` em PNG/JPG e selecione em **Settings → General → Social preview**, quando disponível.
 
-## Política de apresentação
-- Nunca incluir IPs públicos, configurações internas reais ou credenciais no projeto público.
-- Não apresentar métricas de clientes, builds ou disponibilidade não verificadas.
-- Atualizar README, pitch e site à medida que funcionalidades forem implementadas e testadas.
+## Padronização
+
+- Documentos Markdown usam **um** bloco de navegação curto no início.
+- O README concentra a visão geral; [docs/README.md](README.md) faz o índice detalhado.
+- A pasta `docs/network-site-template` contém modelos genéricos com `DEFAULT`.
+- CSS e animações são exclusivos da landing page; GitHub não executa CSS/JS customizados no README.
+- Não trate recursos planejados como funcionais.
+
+## GitHub Pages
+
+Existe automação em [deploy-pages.yml](../.github/workflows/deploy-pages.yml). Para ativar, selecione **Settings → Pages → Source: GitHub Actions**, e depois acione o workflow. Ver [PAGES.md](PAGES.md).
+
+## Limitações da integração
+
+A conexão atual permite editar arquivos e criar issues, mas **não possui operação para editar diretamente About/Topics ou habilitar Pages em Settings**. Essas duas configurações administrativas precisam de uma ação no painel GitHub.

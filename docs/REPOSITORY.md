@@ -10,10 +10,6 @@
 <!-- NETRA:NAV:END -->
 
 # Apresentação e metadados do repositório
-
-> [!TIP]
-> **🧭 Navegação:** [🏠 Início](../README.md) · [🌐 Página](index.html) · [📖 Docs](README.md) · [📣 Pitch](PITCH.md) · [🎨 Marca](branding/IDENTITY.md)
-
 O GitHub não permite CSS/JS personalizados dentro do README. O projeto utiliza SVGs, badges, tabelas e Mermaid para uma aparência rica, enquanto os efeitos animados ficam na landing page.
 
 ## Metadados sugeridos para a seção About

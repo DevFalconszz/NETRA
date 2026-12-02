@@ -1,27 +1,36 @@
 > [!NOTE]
 > **NETRA · Navegação**  
-> [Visão](https://github.com/DevFalconszz/netra/blob/main/README.md) · [Documentação](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) · [Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) · [Rede local](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) · [Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) · [Pitch](https://github.com/DevFalconszz/netra/blob/main/docs/PITCH.md) · [Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md)
+> [Visão](../README.md) · [Documentação](README.md) · [Pitch](PITCH.md) · [Arquitetura](PROJECT.md) · [Segurança](../SECURITY.md)
 
-# Publicação do site NETRA no GitHub Pages
+# Publicação do NETRA no GitHub Pages
 
-O site está em `docs/index.html`, com `docs/styles.css`, `docs/app.js` e recursos de `docs/assets/`.
+## O que já existe
+- Site estático em `docs/index.html` com `styles.css`, `app.js` e `docs/assets`.
+- Workflow de deploy em [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml).
+- Layout responsivo, arte de marca e página 404.
 
-## Habilitar
-1. No repositório, vá em **Settings → Pages**.
-2. Em **Build and deployment**, escolha **Deploy from a branch**.
-3. Escolha a branch **main** e a pasta **/docs**.
-4. Clique em **Save**.
-5. Acompanhe o deployment em Actions/Pages e verifique a URL exibida na própria configuração.
+## Habilitação inicial — uma única vez
 
-URL esperada **após ativação**: https://devfalconszz.github.io/netra/
+1. Abra [**Settings → Pages**](https://github.com/DevFalconszz/netra/settings/pages).
+2. Em **Build and deployment → Source**, selecione **GitHub Actions** (não `Deploy from a branch`).
+3. Salve, se aparecer o botão.
+4. Vá até [**Actions → NETRA — Publish GitHub Pages**](https://github.com/DevFalconszz/netra/actions/workflows/deploy-pages.yml).
+5. Clique em **Run workflow**, escolha `main` e confirme.
+6. Veja o status do job `deploy` e o URL exibido após conclusão.
 
-## Desenvolvimento e testes locais
-Abra `docs/index.html` em navegador moderno. Para servir localmente, use um servidor HTTP estático apontando para `docs/`. Não há dependências de pacotes nem scripts externos.
+**URL esperada (não confundir com deploy confirmado):** https://devfalconszz.github.io/netra/
 
-## Checklist de qualidade
-- Página responsiva; navegação mobile; foco acessível; respeito a movimento reduzido.
-- Sem formulários que coletam dados e sem métricas inventadas.
-- Links do GitHub devem apontar para documentos existentes.
-- `docs/.nojekyll` evita transformação Jekyll de arquivos estáticos.
+> [!IMPORTANT]
+> A integração de arquivos do GitHub não oferece acesso ao ajuste **Settings → Pages**. Portanto, a publicação efetiva não pode ser afirmada antes de conferir o sucesso do workflow e abrir o endereço.
 
-**Atenção:** adicionar o arquivo HTML ao repositório não configura automaticamente a publicação do GitHub Pages. O status do deployment precisa ser confirmado nas configurações.
+## Por que GitHub Actions?
+O site não tem etapa de build; o workflow testa os arquivos básicos, envia `docs/` como artefato e publica a versão a cada atualização do diretório na branch `main`.
+
+## Se a URL continuar indisponível
+- Verifique se **Source = GitHub Actions** em Settings → Pages.
+- Verifique se Actions está habilitado e permitido no repositório.
+- Consulte logs do workflow para encontrar falhas de Pages ou permissão.
+- Confirme que o job `deploy` terminou com sucesso.
+- Verifique o endereço mostrado no painel Pages, em vez de assumir o URL.
+
+Não adicione senhas nem dados reais de redes ao site público.

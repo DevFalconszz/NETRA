@@ -18,7 +18,7 @@ Um símbolo de **N** em rede, com trajetória conectada e pontos de observação
 | Símbolo | Avatar, favicon, ícone | [netra-mark.svg](../../assets/netra-mark.svg) |
 | Banner | Hero e cabeçalho visual | [netra-banner.svg](../../assets/netra-banner.svg) |
 | Arte de arquitetura | Explicação técnica conceitual | [netra-architecture.svg](../../assets/netra-architecture.svg) |
-| Social cover | Compartilhamento da landing page | [cover.svg](../assets/cover.svg) |
+| Social cover | Compartilhamento da landing page | [cover.svg](../assets/cover.svg) · [cover.png](../assets/cover.png) |
 
 ## Tokens principais
 | Token | Cor | Uso |

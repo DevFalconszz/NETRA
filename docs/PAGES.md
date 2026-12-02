@@ -4,33 +4,103 @@
 
 # Publicação do NETRA no GitHub Pages
 
-## O que já existe
-- Site estático em `docs/index.html` com `styles.css`, `app.js` e `docs/assets`.
-- Workflow de deploy em [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml).
-- Layout responsivo, arte de marca e página 404.
+## Estado atual
 
-## Habilitação inicial — uma única vez
+| Item | Valor |
+|:--|:--|
+| Site publicado | https://devfalconszz.github.io/netra/ |
+| Origem do build | **GitHub Actions** (`build_type: workflow`) |
+| Workflow | [deploy-pages.yml](../.github/workflows/deploy-pages.yml) |
+| Diretório publicado | `docs/` |
+| Build necessário | Não — HTML, CSS e JS estáticos |
+| Gatilho | push em `main` que altere `docs/**` ou o próprio workflow, além de execução manual |
 
-1. Abra [**Settings → Pages**](https://github.com/DevFalconszz/netra/settings/pages).
-2. Em **Build and deployment → Source**, selecione **GitHub Actions** (não `Deploy from a branch`).
-3. Salve, se aparecer o botão.
-4. Vá até [**Actions → NETRA — Publish GitHub Pages**](https://github.com/DevFalconszz/netra/actions/workflows/deploy-pages.yml).
-5. Clique em **Run workflow**, escolha `main` e confirme.
-6. Veja o status do job `deploy` e o URL exibido após conclusão.
+O Pages foi habilitado via API com `build_type: workflow`. A primeira execução do workflow antigo falhava em **Configure Pages** com `Get Pages site failed ... Not Found`, porque o site ainda não existia nas configurações do repositório. O workflow agora usa `enablement: true`, então ele consegue habilitar o Pages sozinho na primeira execução.
 
-**URL esperada (não confundir com deploy confirmado):** https://devfalconszz.github.io/netra/
+## Como o deploy funciona
 
-> [!IMPORTANT]
-> A integração de arquivos do GitHub não oferece acesso ao ajuste **Settings → Pages**. Portanto, a publicação efetiva não pode ser afirmada antes de conferir o sucesso do workflow e abrir o endereço.
+```text
+push em docs/** (main)
+        │
+        ▼
+┌─────────────────────┐
+│ job: build          │
+│ checkout            │
+│ valida arquivos     │
+│ configure-pages     │  ← enablement: true
+│ upload-pages-artifact│
+└─────────┬───────────┘
+          ▼
+┌─────────────────────┐
+│ job: deploy         │
+│ environment:        │
+│   github-pages      │
+│ deploy-pages        │
+└─────────────────────┘
+```
 
-## Por que GitHub Actions?
-O site não tem etapa de build; o workflow testa os arquivos básicos, envia `docs/` como artefato e publica a versão a cada atualização do diretório na branch `main`.
+O artefato publicado é o conteúdo de `docs/`, incluindo `.nojekyll`. Não há Jekyll, npm ou etapa de compilação.
 
-## Se a URL continuar indisponível
-- Verifique se **Source = GitHub Actions** em Settings → Pages.
-- Verifique se Actions está habilitado e permitido no repositório.
-- Consulte logs do workflow para encontrar falhas de Pages ou permissão.
-- Confirme que o job `deploy` terminou com sucesso.
-- Verifique o endereço mostrado no painel Pages, em vez de assumir o URL.
+## Verificar a publicação
 
-Não adicione senhas nem dados reais de redes ao site público.
+1. Abra [Actions → NETRA — Publish GitHub Pages](https://github.com/DevFalconszz/netra/actions/workflows/deploy-pages.yml).
+2. Confirme que os jobs **Build static site** e **Deploy to GitHub Pages** terminaram em verde.
+3. Abra o URL exibido no job `deploy` — ele é a fonte da verdade, não um endereço presumido.
+4. Teste a página inicial, o CSS, o JavaScript, o favicon e uma rota inexistente (deve cair no `404.html`).
+5. Em [Settings → Pages](https://github.com/DevFalconszz/netra/settings/pages), confirme **Source: GitHub Actions**.
+
+### Checklist rápido
+
+- [ ] `https://devfalconszz.github.io/netra/` responde 200.
+- [ ] `styles.css`, `app.js` e `assets/favicon.svg` carregam sem 404.
+- [ ] O menu mobile abre e fecha.
+- [ ] `https://devfalconszz.github.io/netra/rota-inexistente` mostra a página 404.
+- [ ] O workflow não tem execuções vermelhas recentes.
+
+## Diagnóstico de falhas
+
+| Sintoma | Causa provável | Correção |
+|:--|:--|:--|
+| `Get Pages site failed ... Not Found` em **Configure Pages** | Pages não habilitado no repositório | Manter `enablement: true` no `configure-pages@v5` ou habilitar em Settings → Pages → Source: GitHub Actions. |
+| `Deploy to Pages` falha com `environment` | Ambiente `github-pages` sem permissão ou proteção | Conferir Settings → Environments → `github-pages`; remover regras que bloqueiem a branch `main`. |
+| Site abre, mas sem estilo | Caminho relativo errado ou arquivo não enviado | Confirmar que `docs/styles.css` existe e que o artefato aponta para `docs`. |
+| 404 em todas as rotas | Publicação a partir da branch errada ou artefato vazio | Conferir o log de `upload-pages-artifact` e o diretório `path: docs`. |
+| Alteração não aparece | Push não tocou `docs/**` ou cache do navegador | Rodar `workflow_dispatch` manualmente e recarregar sem cache. |
+| Página mostra conteúdo antigo | Deploy anterior ainda em propagação | Aguardar alguns minutos e conferir o commit no rodapé do job. |
+| Workflow não dispara | Actions desabilitado ou paths não correspondem | Verificar Settings → Actions → General e o filtro `paths` do workflow. |
+
+## Execução manual
+
+No painel: **Actions → NETRA — Publish GitHub Pages → Run workflow → branch `main`**.
+
+Via CLI, com [GitHub CLI](https://cli.github.com/):
+
+```bash
+gh workflow run deploy-pages.yml --ref main
+gh run list --workflow=deploy-pages.yml
+gh run watch
+```
+
+Via API:
+
+```bash
+curl -X POST \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/DevFalconszz/netra/actions/workflows/deploy-pages.yml/dispatches \
+  -d '{"ref":"main"}'
+```
+
+## Por que GitHub Actions (e não “Deploy from a branch”)?
+
+- O histórico de deploy fica registrado em Actions.
+- É possível validar os arquivos antes de publicar.
+- O ambiente `github-pages` concentra URL e regras de proteção.
+- O mesmo fluxo funciona para futuras páginas geradas (documentação, relatórios).
+
+## Segurança
+
+- O site é público: não inclua senhas, tokens, IPs públicos reais, MACs, números de série ou topologias de clientes.
+- O workflow usa permissões mínimas: `contents: read`, `pages: write`, `id-token: write`.
+- Nenhum segredo é necessário para publicar este site estático.
+- Conteúdo real de instalações deve ficar em repositório privado, nunca em `docs/`.

@@ -32,8 +32,9 @@ Buscar feedback técnico sobre problemas de observabilidade e documentação, va
 | Elemento | Estado real |
 |---|---|
 | README e documentação | Publicados |
-| Identidade SVG e página estática | Código-fonte publicado |
-| GitHub Pages no domínio público | Depende de habilitar a publicação e verificar o deploy |
+| Identidade SVG e página estática | Publicadas |
+| GitHub Pages no domínio público | ✅ Ativo em https://devfalconszz.github.io/netra/ |
+| Metadados do repositório (About/topics) | ✅ Configurados |
 | Core, Android, adaptadores, automações | Ainda não implementados |
 | Clientes, receita, métricas e disponibilidade | Não alegados; sem dados verificados |
 

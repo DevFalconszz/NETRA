@@ -4,31 +4,65 @@
 
 # Identidade e organização do repositório
 
-## GitHub About — configuração sugerida
+Este documento registra a **personalização aplicada** ao repositório no GitHub e como mantê-la.
 
-**Descrição:**
+## About — configuração atual
+
+| Campo | Valor aplicado |
+|:--|:--|
+| **Description** | `NETRA — Mobile-first, self-hosted network observability, documentation and secure operations platform. Concept in progress.` |
+| **Website** | https://devfalconszz.github.io/netra/ |
+| **Topics** | 16 tópicos (lista abaixo) |
+| **Social preview** | Ainda manual — use `docs/assets/cover.png` |
+
+### Topics reais
 
 ```text
-NETRA — Mobile-first network observability, infrastructure mapping and secure operations platform (concept).
+netra network-monitoring network-observability network-documentation
+infrastructure-monitoring network-management self-hosted android kotlin
+fastapi python telemetry network-topology homelab devops observability
 ```
 
-**Website:** `https://devfalconszz.github.io/netra/` — adicionar somente após confirmar que o Pages está publicado.
+> [!IMPORTANT]
+> Topics são metadados do GitHub. Escrever hashtags ou badges no README **não configura** os tópicos de verdade. A lista acima foi aplicada via API em 2 de dezembro de 2026.
 
-**Topics reais do GitHub** (separados por espaços; máximo de 20):
+### Como alterar
 
-```text
-netra network-monitoring network-observability network-documentation infrastructure-monitoring network-management self-hosted android fastapi telemetry network-topology
+No painel: **repositório → About (engrenagem) → Description / Website / Topics → Save changes**.
+
+Via GitHub CLI:
+
+```bash
+gh repo edit DevFalconszz/netra \
+  --description "NETRA — Mobile-first, self-hosted network observability, documentation and secure operations platform. Concept in progress." \
+  --homepage "https://devfalconszz.github.io/netra/" \
+  --add-topic netra,network-monitoring,network-observability
 ```
 
-**Onde aplicar:** repositório → caixa **About** → ícone de engrenagem → Description, Website e Topics → Save changes. Os *topics* são metadados do GitHub; escrever hashtags ou badges no README **não configura** os tópicos de verdade.
+Via API:
+
+```bash
+curl -X PATCH \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/DevFalconszz/netra \
+  -d '{"description":"...","homepage":"https://devfalconszz.github.io/netra/"}'
+
+curl -X PUT \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/DevFalconszz/netra/topics \
+  -d '{"names":["netra","network-monitoring","network-observability"]}'
+```
 
 ## Social preview
 
-- Logo: [assets/netra-logo.svg](../assets/netra-logo.svg)
-- Banner: [assets/netra-banner.svg](../assets/netra-banner.svg)
-- Imagem social em SVG: [docs/assets/cover.svg](assets/cover.svg)
+- Arte pronta para upload: [docs/assets/cover.png](assets/cover.png) — 1200 × 630 px.
+- Vetor original: [docs/assets/cover.svg](assets/cover.svg).
+- Logo horizontal: [assets/netra-logo.svg](../assets/netra-logo.svg).
+- Banner: [assets/netra-banner.svg](../assets/netra-banner.svg).
 
-Para configurar imagem de preview, exporte `cover.svg` em PNG/JPG e selecione em **Settings → General → Social preview**, quando disponível.
+**Passo manual:** exporte ou use o PNG acima em **Settings → General → Social preview → Edit → Upload an image**. A API do GitHub não expõe esse ajuste; ele precisa ser feito pelo painel.
 
 ## Padronização
 
@@ -40,8 +74,17 @@ Para configurar imagem de preview, exporte `cover.svg` em PNG/JPG e selecione em
 
 ## GitHub Pages
 
-Existe automação em [deploy-pages.yml](../.github/workflows/deploy-pages.yml). Para ativar, selecione **Settings → Pages → Source: GitHub Actions**, e depois acione o workflow. Ver [PAGES.md](PAGES.md).
+O Pages está **habilitado** com origem em **GitHub Actions** (`build_type: workflow`). O deploy é automático a cada push em `main` que altere `docs/**`.
 
-## Limitações da integração
+- Workflow: [deploy-pages.yml](../.github/workflows/deploy-pages.yml)
+- URL: https://devfalconszz.github.io/netra/
+- Diagnóstico: [PAGES.md](PAGES.md)
 
-A conexão atual permite editar arquivos e criar issues, mas **não possui operação para editar diretamente About/Topics ou habilitar Pages em Settings**. Essas duas configurações administrativas precisam de uma ação no painel GitHub.
+## Limitações da API
+
+| Recurso | API | Observação |
+|:--|:--|:--|
+| Description, homepage, topics | ✅ | `PATCH /repos/{owner}/{repo}` e `PUT /repos/{owner}/{repo}/topics` |
+| Habilitar Pages | ✅ | `POST /repos/{owner}/{repo}/pages` com `build_type: workflow` |
+| Social preview | ❌ | Apenas pelo painel em Settings → General |
+| Upload de imagem de preview | ❌ | Manual, pelo painel |

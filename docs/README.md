@@ -7,30 +7,82 @@
 ![Arquitetura conceitual NETRA](../assets/netra-architecture.svg)
 
 > [!IMPORTANT]
-> O NETRA está em fase de **fundação documental**. O projeto não possui aplicativo funcional ou integrações reais verificadas.
+> O NETRA está em fase de **fundação documental**. O projeto não possui aplicativo funcional ou integrações reais verificadas. O site está publicado, mas descreve um conceito.
 
-## Acesso rápido
+## Comece por aqui
 
-| 🧭 Estratégia e produto | ⚙️ Engenharia e segurança | 🎨 Pitch e apresentação |
-|:---|:---|:---|
-| [Visão do projeto](PROJECT.md) | [Agentes de IA](../AGENTS.md) | [Landing page](index.html) |
-| [Roadmap](../ROADMAP.md) | [Segurança](../SECURITY.md) | [Roteiro de pitch](PITCH.md) |
-| [Modelo de rede local](network-site-template/README.md) | [Contribuição](../CONTRIBUTING.md) | [Identidade](branding/IDENTITY.md) |
-| [Mapa de topologia](network-site-template/TOPOLOGY.md) | [Histórico](../CHANGELOG.md) | [Metadados do GitHub](REPOSITORY.md) |
+| Se você é... | Leia nesta ordem |
+|:--|:--|
+| **Curioso / visitante** | [README](../README.md) → [Pitch](PITCH.md) → [Website](https://devfalconszz.github.io/netra/) |
+| **Engenheiro de redes** | [Modelo de rede local](network-site-template/README.md) → [Topologia](network-site-template/TOPOLOGY.md) → [WAN/LAN](network-site-template/WAN-LAN.md) |
+| **Desenvolvedor** | [Projeto técnico](PROJECT.md) → [Contratos](../contracts/README.md) → [AGENTS](../AGENTS.md) → [Contribuição](../CONTRIBUTING.md) |
+| **Segurança** | [SECURITY](../SECURITY.md) → [Projeto técnico](PROJECT.md) → [Roadmap](../ROADMAP.md) |
+| **Mantenedor do site** | [PAGES](PAGES.md) → [REPOSITORY](REPOSITORY.md) → [Identidade](branding/IDENTITY.md) |
+
+## Mapa completo
+
+### 🧭 Estratégia e produto
+
+| Documento | Para quê |
+|:--|:--|
+| [Visão do projeto](PROJECT.md) | Objetivo, arquitetura, MVP e decisões em aberto. |
+| [Roadmap](../ROADMAP.md) | Fases, entregas e critérios de saída. |
+| [Pitch](PITCH.md) | Roteiro de apresentação e comparação de estado. |
+| [Identidade visual](branding/IDENTITY.md) | Marca, tokens de cor e regras de uso. |
+
+### ⚙️ Engenharia e segurança
+
+| Documento | Para quê |
+|:--|:--|
+| [Agentes de IA](../AGENTS.md) | Regras para desenvolvimento assistido. |
+| [Segurança](../SECURITY.md) | Limites, dados proibidos e disclosure. |
+| [Contribuição](../CONTRIBUTING.md) | Como propor mudanças. |
+| [ADRs](adr/README.md) | Decisões de arquitetura registradas. |
+| [Histórico](../CHANGELOG.md) | O que mudou e quando. |
+| [Contratos](../contracts/README.md) | Schemas e interfaces planejadas. |
+
+### 🌐 Website e metadados
+
+| Documento | Para quê |
+|:--|:--|
+| [Landing page](index.html) | Site estático publicado no GitHub Pages. |
+| [Publicação](PAGES.md) | Como o deploy funciona e como diagnosticar. |
+| [Metadados do GitHub](REPOSITORY.md) | About, topics, homepage e social preview. |
+| [Sitemap](sitemap.xml) · [Robots](robots.txt) | Indexação do site. |
 
 ## Mapa da rede local: arquivos
 
 | Arquivo | O que registra |
-|---|---|
-| [SITE.md](network-site-template/SITE.md) | Identificação, escopo e validação |
-| [TOPOLOGY.md](network-site-template/TOPOLOGY.md) | Rede física e lógica em Mermaid |
-| [WAN-LAN.md](network-site-template/WAN-LAN.md) | WAN, gateways, VLANs, DNS e DHCP |
-| [INVENTORY.csv](network-site-template/INVENTORY.csv) | Dispositivos e inventário |
-| [LINKS.csv](network-site-template/LINKS.csv) | Conexões entre interfaces |
-| [SERVICES.md](network-site-template/SERVICES.md) | Serviços e dependências |
-| [DIAGNOSTICS.md](network-site-template/DIAGNOSTICS.md) | Roteiro de triagem e incidentes |
+|:--|:--|
+| [SITE.md](network-site-template/SITE.md) | Identificação, escopo e validação. |
+| [TOPOLOGY.md](network-site-template/TOPOLOGY.md) | Rede física e lógica em Mermaid. |
+| [WAN-LAN.md](network-site-template/WAN-LAN.md) | WAN, gateways, VLANs, DNS e DHCP. |
+| [INVENTORY.csv](network-site-template/INVENTORY.csv) | Dispositivos e inventário. |
+| [LINKS.csv](network-site-template/LINKS.csv) | Conexões entre interfaces. |
+| [SERVICES.md](network-site-template/SERVICES.md) | Serviços e dependências. |
+| [DIAGNOSTICS.md](network-site-template/DIAGNOSTICS.md) | Roteiro de triagem e incidentes. |
 
 **Importante:** os arquivos do modelo contêm valores `DEFAULT`; informações reais de um local devem ser documentadas em ambiente privado.
 
+## Rode o site localmente
+
+```bash
+# na raiz do repositório
+python3 -m http.server 8080 --directory docs
+```
+
+Abra `http://localhost:8080`. Não há dependências, build ou banco de dados.
+
+## Convenções de escrita
+
+- Um único bloco de navegação curto no topo de cada documento.
+- Estados sempre explícitos: **planejado**, **implementado** ou **validado**.
+- Exemplos usam `DEFAULT`, faixas reservadas e nomes fictícios.
+- Nenhum segredo, IP público real, MAC real ou topologia de cliente no repositório.
+- Links relativos dentro de `docs/`; links absolutos apenas para o site publicado.
+
 ## Publicar a landing page
-Veja [PAGES.md](PAGES.md) para habilitar a apresentação em GitHub Pages.
+
+O deploy é automático a cada alteração em `docs/` na branch `main`. Veja [PAGES.md](PAGES.md) para o fluxo completo e a lista de verificação.
+
+**URL publicada:** https://devfalconszz.github.io/netra/

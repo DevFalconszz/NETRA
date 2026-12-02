@@ -4,14 +4,68 @@
 
 # Segurança NETRA
 
-Projeto documental, **não pronto para produção**.
+> [!WARNING]
+> Projeto documental, **não pronto para produção**. Não há backend, autenticação ou gateway implementados. Não use este repositório para operar redes reais.
 
-- Administre apenas equipamentos próprios ou explicitamente autorizados.
-- Não exponha consoles administrativos de pfSense, UniFi ou equipamentos diretamente à internet.
-- Requeira TLS, autenticação forte, autorização granular e auditoria para acesso remoto.
-- Ações sensíveis precisam de confirmação, limites, timeout, revisão e recuperação.
-- Não versione senhas, chaves, tokens, IPs públicos, topologias reais, números de série ou MACs de produção.
-- A documentação preenchida de cada local deve ficar em repositório privado e restrito.
-- Use credenciais de privilégio mínimo e dados sintéticos para testes.
+## Escopo
 
-Falhas de segurança não devem ser divulgadas com detalhes exploráveis em issues públicas. Canal formal de disclosure ainda não definido.
+O NETRA lida com metadados de infraestrutura: ativos, portas, VLANs, serviços, métricas e eventos. Mesmo sem acesso de escrita, esses dados podem revelar a estrutura de uma rede e facilitar ataques.
+
+## Princípios
+
+1. **Autorização explícita.** Administre apenas equipamentos próprios ou com permissão formal.
+2. **Privilégio mínimo.** Credenciais de leitura sempre que possível; nada de contas administrativas amplas por conveniência.
+3. **Sem exposição direta.** Consoles de pfSense, UniFi ou similares não devem ficar acessíveis pela internet.
+4. **Somente leitura primeiro.** O MVP não altera configuração de equipamentos.
+5. **Aprovação humana.** Ações sensíveis exigem confirmação, limites, timeout, auditoria e rollback.
+6. **Dados sintéticos.** Testes e demonstrações usam mocks, nunca redes de terceiros.
+
+## Nunca versione
+
+- Senhas, chaves, tokens ou cookies de sessão.
+- IPs públicos reais, MACs, números de série ou hostnames internos.
+- Topologias, diagramas ou inventários de clientes.
+- Capturas de tela com dados de produção.
+- Configurações completas de firewall ou controladores.
+
+Documentação preenchida de um local deve ficar em **repositório privado e restrito**.
+
+## Modelo de ameaças (resumo)
+
+| Ativo | Ameaça | Controle pretendido |
+|:--|:--|:--|
+| Credenciais de equipamentos | Vazamento e reutilização | Cofre de segredos, rotação, escopo mínimo. |
+| API do Core | Acesso não autorizado | TLS, autenticação forte, autorização granular. |
+| Gateway | Exposição à internet | Superfície mínima, rate limit, auditoria. |
+| Dados de inventário | Reconhecimento por terceiros | Criptografia, acesso restrito, retenção definida. |
+| Automação | Ação destrutiva | Aprovação, pré-condições, cooldown, rollback. |
+| Logs | Vazamento de contexto | Redação de segredos e retenção limitada. |
+
+## Reportar uma vulnerabilidade
+
+- Prefira o canal privado do GitHub: **Security → Advisories → Report a vulnerability**, quando disponível.
+- Se o canal privado não estiver habilitado, abra uma issue **sem detalhes exploráveis** pedindo contato.
+- Inclua versão/commit, impacto, passos de reprodução e sugestão de correção.
+- Não publique exploits, credenciais ou dados de terceiros em issues públicas.
+- Um SLA formal de resposta ainda não existe; o projeto é mantido de forma independente.
+
+## Checklist antes de publicar qualquer ambiente
+
+- [ ] TLS válido e HSTS considerado.
+- [ ] Autenticação forte e sessões com expiração.
+- [ ] Autorização por recurso, não apenas por login.
+- [ ] Rate limit e proteção contra força bruta.
+- [ ] Logs sem segredos e com retenção definida.
+- [ ] Backup e procedimento de recuperação testados.
+- [ ] Revisão de dependências e atualizações.
+- [ ] Nenhum console administrativo exposto publicamente.
+
+## Estado atual
+
+| Controle | Estado |
+|:--|:--|
+| Site estático público | ✅ Publicado, sem dados sensíveis. |
+| Backend / autenticação | ⏳ Não implementado. |
+| Gateway / túnel | ⏳ Não implementado. |
+| Auditoria / automação | ⛔ Fora do MVP. |
+| Política formal de disclosure | ⏳ Em definição. |

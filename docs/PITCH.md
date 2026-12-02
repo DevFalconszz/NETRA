@@ -1,3 +1,14 @@
+<!-- NETRA:NAV:START -->
+> [!TIP]
+> **🧭 NETRA · Central de navegação**
+>
+> | Visão geral | Projeto | Planejamento | Diretrizes |
+> |:---|:---|:---|:---|
+> | [🏠 Início](https://github.com/DevFalconszz/netra/blob/main/README.md) | [🏗️ Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) | [🗺️ Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) | [🛡️ Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md) |
+> | [🌐 Pitch](https://devfalconszz.github.io/netra/) | [🧭 Modelo de rede](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) | [🧠 Agentes IA](https://github.com/DevFalconszz/netra/blob/main/AGENTS.md) | [🎨 Identidade](https://github.com/DevFalconszz/netra/blob/main/docs/branding/IDENTITY.md) |
+> | [📚 Docs](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) | [📣 Pitch escrito](https://github.com/DevFalconszz/netra/blob/main/docs/PITCH.md) | [📄 Histórico](https://github.com/DevFalconszz/netra/blob/main/CHANGELOG.md) | [⚙️ Repo](https://github.com/DevFalconszz/netra/blob/main/docs/REPOSITORY.md) |
+<!-- NETRA:NAV:END -->
+
 # NETRA — Apresentação e roteiro de pitch
 
 > [!TIP]

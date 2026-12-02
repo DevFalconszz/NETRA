@@ -8,12 +8,12 @@
 
 *Your infrastructure. One control point.*
 
-[![Website](https://img.shields.io/badge/website-online-06b6d4?style=flat-square&logo=githubpages&logoColor=white)](https://devfalconszz.github.io/netra/)
+[![Website](https://img.shields.io/badge/website-online-00C896?style=flat-square&logo=githubpages&logoColor=white)](https://devfalconszz.github.io/netra/)
 [![Pages](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/deploy-pages.yml?label=deploy&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/deploy-pages.yml)
-[![Estado](https://img.shields.io/badge/estado-conceito-8b5cf6?style=flat-square)](ROADMAP.md)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.1.1--dev-2563eb?style=flat-square)](CHANGELOG.md)
-[![Arquitetura](https://img.shields.io/badge/arquitetura-mobile--first-06b6d4?style=flat-square)](docs/PROJECT.md)
-[![Licença](https://img.shields.io/badge/licen%C3%A7a-a%20definir-64748b?style=flat-square)](#licença)
+[![Estado](https://img.shields.io/badge/estado-conceito-F6A623?style=flat-square)](ROADMAP.md)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.2.0--dev-00A87E?style=flat-square)](CHANGELOG.md)
+[![Arquitetura](https://img.shields.io/badge/arquitetura-mobile--first-45E0A1?style=flat-square)](docs/PROJECT.md)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-a%20definir-263B35?style=flat-square)](#licença)
 
 </div>
 

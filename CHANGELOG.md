@@ -6,6 +6,22 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O projeto ainda não segue versionamento semântico estrito.
 
+## 0.2.0-dev — Nova identidade visual (2026-12-02)
+
+### Alterado
+
+- Paleta oficial substituída por preto profundo (`#080F0D`), verde-escuro (`#11221D`), verde esmeralda (`#00C896`), verde terminal (`#45E0A1`), cinza metálico (`#263B35`), branco frio (`#E8F4EF`) e laranja de alerta (`#F6A623`).
+- Todos os SVGs da marca recoloridos: símbolo, logo, banner, arquitetura, favicon e capa social.
+- Landing page, componentes, badges, página 404 e documentação de identidade alinhados à nova paleta.
+- Botão primário com texto escuro sobre gradiente verde para manter contraste legível.
+- Versão do conceito elevada para `0.2.0-dev`.
+
+### Adicionado
+
+- Tokens semânticos `--emerald`, `--terminal` e `--alert` no CSS.
+- Tabela oficial da paleta em [docs/branding/IDENTITY.md](docs/branding/IDENTITY.md).
+- Laranja de alerta aplicado a estados de atenção, como o badge “futuro” na landing page.
+
 ## 0.1.1-dev — Publicação e metadados (2026-12-02)
 
 ### Adicionado

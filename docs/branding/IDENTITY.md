@@ -2,33 +2,55 @@
 > [!TIP]
 > **🧭 NETRA · Central de navegação**
 >
-> | Explorar | Documentar | Planejar | Padrões |
+> | Visão geral | Projeto | Planejamento | Diretrizes |
 > |:---|:---|:---|:---|
-> | [🏠 Início](https://github.com/DevFalconszz/netra/blob/main/README.md) | [🌐 Pitch](https://devfalconszz.github.io/netra/) | [📚 Docs](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) | [🏗️ Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) |
-> | [🧭 Rede local](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) | [🗺️ Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) | [🧠 Agentes](https://github.com/DevFalconszz/netra/blob/main/AGENTS.md) | [🛡️ Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md) |
-> | [🎨 Marca](https://github.com/DevFalconszz/netra/blob/main/docs/branding/IDENTITY.md) | [🤝 Contribuir](https://github.com/DevFalconszz/netra/blob/main/CONTRIBUTING.md) | [📄 Histórico](https://github.com/DevFalconszz/netra/blob/main/CHANGELOG.md) | [🚀 Publicar Pages](https://github.com/DevFalconszz/netra/blob/main/docs/PAGES.md) |
+> | [🏠 Início](https://github.com/DevFalconszz/netra/blob/main/README.md) | [🏗️ Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) | [🗺️ Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) | [🛡️ Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md) |
+> | [🌐 Pitch](https://devfalconszz.github.io/netra/) | [🧭 Modelo de rede](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) | [🧠 Agentes IA](https://github.com/DevFalconszz/netra/blob/main/AGENTS.md) | [🎨 Identidade](https://github.com/DevFalconszz/netra/blob/main/docs/branding/IDENTITY.md) |
+> | [📚 Docs](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) | [📣 Pitch escrito](https://github.com/DevFalconszz/netra/blob/main/docs/PITCH.md) | [📄 Histórico](https://github.com/DevFalconszz/netra/blob/main/CHANGELOG.md) | [⚙️ Repo](https://github.com/DevFalconszz/netra/blob/main/docs/REPOSITORY.md) |
 <!-- NETRA:NAV:END -->
 
-<!-- NETRA:NAV:START -->
-> [!TIP]
-> **🧭 NETRA · Central de navegação** — [Retornar ao índice](https://github.com/DevFalconszz/netra/blob/main/docs/README.md)
->
-> | Explorar | Documentar | Planejar | Padrões |
-> |:---|:---|:---|:---|
-> | [🏠 Início](https://github.com/DevFalconszz/netra/blob/main/README.md) | [🌐 Pitch](https://devfalconszz.github.io/netra/) | [📚 Docs](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) | [🏗️ Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) |
-> | [🧭 Rede local](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) | [🗺️ Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) | [🧠 Agentes](https://github.com/DevFalconszz/netra/blob/main/AGENTS.md) | [🛡️ Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md) |
-> | [🎨 Marca](https://github.com/DevFalconszz/netra/blob/main/docs/branding/IDENTITY.md) | [🤝 Contribuir](https://github.com/DevFalconszz/netra/blob/main/CONTRIBUTING.md) | [📄 Histórico](https://github.com/DevFalconszz/netra/blob/main/CHANGELOG.md) | [🚀 Publicar Pages](https://github.com/DevFalconszz/netra/blob/main/docs/PAGES.md) |
-<!-- NETRA:NAV:END -->
+# 🎨 NETRA · Identidade visual
 
-# Identidade visual NETRA (proposta)
+![NETRA banner](../../assets/netra-banner.svg)
 
-**NETRA** — Network Engineering, Telemetry, Recovery & Automation.
+> **Your infrastructure. One control point.**
 
-**Slogan:** Your infrastructure. One control point.
+## Conceito da marca
+Um símbolo de **N** em rede, com trajetória conectada e pontos de observação. O azul reforça clareza, o ciano transmite telemetria e o violeta dá personalidade à apresentação.
 
-- Azul principal: `#2563EB`
-- Ciano: `#06B6D4`
-- Fundo escuro: `#0B0F19`
-- Tipografia: Roboto / sans-serif de sistema.
+## Arquivos de marca
+| Arquivo | Finalidade | Abrir |
+|---|---|---|
+| Marca horizontal | Cabeçalhos, apresentações, README | [netra-logo.svg](../../assets/netra-logo.svg) |
+| Símbolo | Avatar, favicon, ícone | [netra-mark.svg](../../assets/netra-mark.svg) |
+| Banner | Hero e cabeçalho visual | [netra-banner.svg](../../assets/netra-banner.svg) |
+| Arte de arquitetura | Explicação técnica conceitual | [netra-architecture.svg](../../assets/netra-architecture.svg) |
+| Social cover | Compartilhamento da landing page | [cover.svg](../assets/cover.svg) |
 
-Usar bom contraste, textos claros, alvos de toque acessíveis e sinalização de estado não dependente apenas de cores. Nome e marca ainda precisam de verificação de disponibilidade.
+## Tokens principais
+| Token | Cor | Uso |
+|---|---|---|
+| `--bg` | `#0B0F19` | Fundo |
+| `--surface` | `#10172A` | Cards |
+| `--blue` | `#2563EB` | Ação e identidade |
+| `--cyan` | `#06B6D4` | Dados, conectividade |
+| `--violet` | `#A855F7` | Realces e gradientes |
+| `--text` | `#ECF3FF` | Texto principal |
+| `--muted` | `#94A4BF` | Texto secundário |
+
+**Tipografia:** sans-serif de sistema; Inter ou Roboto quando disponível, sem obrigatoriedade de download.
+
+## Linguagem e uso
+- Tom técnico, claro, objetivo e confiável.
+- Status de roadmap sempre expresso como **planejado** ou **validado**, nunca como funcional sem prova.
+- Animações suaves apenas no website, respeitando `prefers-reduced-motion`.
+- Contraste adequado e ícones com rótulos; não depender somente da cor para indicar status.
+- Preservar margem ao redor da logomarca, sem deformações.
+
+## Aplicações
+- [Site de apresentação](../index.html)
+- [README do repositório](../../README.md)
+- [Roteiro de pitch](../PITCH.md)
+- [Metadados e topics](../REPOSITORY.md)
+
+**Aviso:** o nome, domínio, marcas e sinais distintivos ainda não passaram por verificação formal de disponibilidade.

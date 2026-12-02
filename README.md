@@ -1,117 +1,107 @@
-> [!IMPORTANT]
-> **🧭 Central de navegação — NETRA**
->
-> | Visão do projeto | Produto | Planejamento | Padrões |
-> |:--|:--|:--|:--|
-> | [🏠 Início](README.md) | [🏗️ Arquitetura](docs/PROJECT.md) | [🗺️ Roadmap](ROADMAP.md) | [🛡️ Segurança](SECURITY.md) |
-> | [🌐 Pitch / Pages](https://devfalconszz.github.io/netra/) | [📡 Modelo da rede](docs/network-site-template/README.md) | [🧠 Agentes IA](AGENTS.md) | [🎨 Identidade](docs/branding/IDENTITY.md) |
-> | [📚 Índice docs](docs/README.md) | [⚙️ Core](server/README.md) | [📝 Changelog](CHANGELOG.md) | [🤝 Contribuir](CONTRIBUTING.md) |
-
 <div align="center">
 
-[![NETRA — Banner](assets/netra-banner.svg)](https://devfalconszz.github.io/netra/)
+![NETRA — Identidade](assets/netra-banner.svg)
 
 # NETRA
-### Network Engineering, Telemetry, Recovery & Automation
-**Your infrastructure. One control point.**
+**Network Engineering, Telemetry, Recovery & Automation**
 
-[![Status: Foundation](https://img.shields.io/badge/status-foundation-7c3aed?style=for-the-badge)](ROADMAP.md)
-[![Version: 0.1.0-dev](https://img.shields.io/badge/version-0.1.0--dev-2563eb?style=for-the-badge)](CHANGELOG.md)
-[![Android: Planned](https://img.shields.io/badge/Android-planned-06b6d4?style=for-the-badge)](apps/mobile/README.md)
-[![Core: Planned](https://img.shields.io/badge/FastAPI-planned-0d9488?style=for-the-badge)](server/README.md)
+*Your infrastructure. One control point.*
 
-**[🌐 Landing page (GitHub Pages)](https://devfalconszz.github.io/netra/)** · **[📖 Documentação](docs/README.md)** · **[🗺️ Roadmap](ROADMAP.md)** · **[🧠 AI Agents](AGENTS.md)**
+[![Projeto: conceito](https://img.shields.io/badge/estado-conceito-8b5cf6?style=flat-square)](ROADMAP.md)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.1.0--dev-2563eb?style=flat-square)](CHANGELOG.md)
+[![Arquitetura](https://img.shields.io/badge/arquitetura-mobile--first-06b6d4?style=flat-square)](docs/PROJECT.md)
+[![MVP](https://img.shields.io/badge/MVP-somente%20leitura-16a34a?style=flat-square)](ROADMAP.md)
 
 </div>
 
-<p align="center"><img src="assets/netra-logo.svg" alt="NETRA, símbolo e logotipo" width="420"></p>
+> [!NOTE]
+> **NETRA · Navegação principal**  
+> [🏠 Visão geral](README.md) · [📚 Documentação](docs/README.md) · [🏗️ Arquitetura](docs/PROJECT.md) · [🧭 Redes locais](docs/network-site-template/README.md) · [🗺️ Roadmap](ROADMAP.md) · [🎯 Pitch](docs/PITCH.md) · [🛡️ Segurança](SECURITY.md) · [🌐 Website (código)](docs/index.html)
 
-## ✨ O que é o NETRA?
+## Uma plataforma para entender redes de ponta a ponta
 
-O **NETRA** é uma visão de plataforma **mobile-first, modular e auto-hospedada** para centralizar a observabilidade de infraestrutura de redes sob administração autorizada. A proposta reúne contexto técnico, telemetria, inventário, alertas e documentação em um único ponto de controle.
+NETRA é uma proposta de plataforma **mobile-first, modular e auto-hospedada** para observabilidade, inventário e documentação de infraestruturas sob administração autorizada. O objetivo é transformar informações dispersas em uma visão técnica consistente — sem depender de abrir vários consoles para entender o estado da rede.
 
-A primeira entrega de software será **somente leitura**, com backend e Android alimentados por dados simulados. Controle remoto e automação sensível são objetivos posteriores e dependem de projeto de segurança, permissões específicas e testes.
+> **Estado real:** a identidade, a documentação e a landing page estática estão no GitHub. O backend, o aplicativo Android e as integrações operacionais ainda **não foram implementados**.
 
-## 🧩 Pilares do projeto
+### Visão do produto
 
-| 📊 Observabilidade | 🗂️ Inventário e redes | 📱 Mobile-first |
-|:--|:--|:--|
-| Indicadores de saúde, telemetria, alertas e incidentes **planejados**. | Ativos, conexões, serviços, VLANs e topologia em documentos versionáveis. | App Android leve, com backend centralizando processamento e integração. |
+| Pilar | O que se pretende entregar |
+|:--|:--|
+| **Observabilidade** | Saúde dos equipamentos, métricas, histórico e alertas. |
+| **Contexto da rede** | Topologia física/lógica, VLANs, portas, serviços e dependências. |
+| **Acesso móvel** | Dashboard Android leve conectado a um backend seguro. |
+| **Integrações** | Adaptadores independentes para fornecedores autorizados. |
+| **Automação responsável** | Operações futuras com aprovação, limites e auditoria. |
 
-| 🔌 Integrações | 🔒 Segurança | 🤖 Automação |
-|:--|:--|:--|
-| Adaptadores independentes para pfSense, UniFi e fornecedores autorizados. | Gateway autenticado, privilégios mínimos, TLS, revisão e auditoria. | Operações supervisionadas **futuras**, nunca execução arbitrária. |
+## Como a arquitetura se conecta
 
-## 🏗️ Arquitetura proposta
-
-```mermaid
-flowchart LR
-    M["📱 NETRA Mobile<br/>Android · Kotlin"] -->|"HTTPS + identidade"| G["🛡️ Gateway"]
-    G --> C["⬡ NETRA Core<br/>FastAPI"]
-    C --> S["📊 Sentinel"]
-    C --> D["🗂️ Inventário / Auditoria"]
-    C --> A["🔌 Adaptadores"]
-    A -.-> F["pfSense / UniFi<br/>autorizados"]
-    C -.-> R["🤖 Recuperação<br/>supervisionada futura"]
-    classDef primary fill:#1e3a8a,stroke:#06b6d4,color:#fff;
-    classDef secondary fill:#172036,stroke:#64748b,color:#f8fafc;
-    class M,G,C primary;
-    class S,D,A,F,R secondary;
-```
-
-## 🧭 Documentação conectada
-
-| Documento | Finalidade | Acesso |
-|---|---|---|
-| **Visão técnica** | Escopo, módulos, decisões em aberto e arquitetura | [Abrir →](docs/PROJECT.md) |
-| **Mapa de rede** | Template reutilizável com valores `DEFAULT` | [Abrir →](docs/network-site-template/README.md) |
-| **Topo física/lógica** | Diagramas Mermaid e fluxo da internet | [Abrir →](docs/network-site-template/TOPOLOGY.md) |
-| **Pitch interativo** | Landing page responsiva para apresentação do conceito | [Abrir →](docs/index.html) |
-| **Roteiro do pitch** | Apresentação de 2 minutos e critérios de validação | [Abrir →](docs/PITCH.md) |
-| **Tarefas e etapas** | Issues abertas do projeto | [Abrir →](https://github.com/DevFalconszz/netra/issues) |
-| **Agentes de IA** | Normas para colaboradores e agentes de programação | [Abrir →](AGENTS.md) |
-| **Segurança** | Princípios e restrições de operação | [Abrir →](SECURITY.md) |
-
-## 📍 Onde estamos
+![Diagrama conceitual NETRA](assets/netra-architecture.svg)
 
 ```text
-[●] Fundação e documentação
-[ ] Protótipo Core + API (somente leitura)
-[ ] Aplicativo Android com dados sintéticos
-[ ] Telemetria e adaptadores verificados
-[ ] Gateway seguro / autorização robusta
-[ ] Operações supervisionadas
+    Android / Kotlin
+           │
+    Gateway HTTPS autenticado
+           │
+   NETRA Core / FastAPI
+       ├── Sentinel: telemetria e alertas
+       ├── Inventário e documentação
+       ├── Adaptadores: pfSense / UniFi / outros
+       └── Automação supervisionada (futura)
 ```
 
-> [!NOTE]
-> **Transparência:** ainda não há produto executável, métricas comprovadas ou integrações ativas. O repositório contém documentação e site de apresentação do conceito. O GitHub Pages precisa estar habilitado em `Settings → Pages → Deploy from a branch → main → /docs` para o domínio começar a funcionar. [Instruções de publicação](docs/PAGES.md).
+**A primeira entrega será somente leitura e usará dados sintéticos.** A administração remota real depende de autenticação, autorização, auditoria e revisão de segurança.
 
-<details>
-<summary><strong>📂 Explorar os componentes e diretórios</strong></summary>
+## Acesse por objetivo
 
-| Área | Descrição |
-|---|---|
-| [apps/mobile](apps/mobile/README.md) | Aplicativo Android |
-| [apps/console](apps/console/README.md) | Console web opcional |
-| [server](server/README.md) | NETRA Core |
-| [modules](modules/README.md) | Adaptadores por fornecedor |
-| [contracts](contracts/README.md) | Contratos da API |
-| [hardware](hardware/README.md) | Hardware opcional |
-| [infrastructure](infrastructure/README.md) | Infraestrutura e deploy |
-| [tests](tests/README.md) | Estratégia de testes |
-| [scripts](scripts/README.md) | Scripts de desenvolvimento |
-| [assets](assets/README.md) | Marca e artes vetoriais |
+| Quero... | Começar aqui |
+|:--|:--|
+| **Apresentar o NETRA em um pitch** | [Roteiro de pitch](docs/PITCH.md) · [Página estática no código](docs/index.html) |
+| **Entender o projeto e a arquitetura** | [Projeto técnico](docs/PROJECT.md) · [Roadmap](ROADMAP.md) |
+| **Mapear uma instalação de rede** | [Modelo de documentação com DEFAULT](docs/network-site-template/README.md) |
+| **Ver o caminho da internet na instalação** | [Topologia e explicação](docs/network-site-template/TOPOLOGY.md) · [WAN/LAN](docs/network-site-template/WAN-LAN.md) |
+| **Contribuir ou usar IA no desenvolvimento** | [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) |
+| **Conhecer identidade, segurança e decisões** | [Identidade](docs/branding/IDENTITY.md) · [Segurança](SECURITY.md) · [Changelog](CHANGELOG.md) |
 
-</details>
+### Componentes planejados
 
-## 🔐 Segurança e documentação de redes
+| Área | Papel | Diretório |
+|:--|:--|:--|
+| **Mobile** | Interface Android | [apps/mobile](apps/mobile/README.md) |
+| **Core** | API, autenticação, inventário | [server](server/README.md) |
+| **Sentinel / Modules** | Métricas, alertas e adaptadores | [modules](modules/README.md) |
+| **Contracts** | Schemas e contratos tipados | [contracts](contracts/README.md) |
+| **Console / Hardware** | Extensões opcionais | [apps/console](apps/console/README.md) · [hardware](hardware/README.md) |
+| **Infraestrutura e testes** | Deploy, validação e ferramentas | [infrastructure](infrastructure/README.md) · [tests](tests/README.md) |
 
-O template `docs/network-site-template` é **fictício** e deve permanecer assim neste repositório público. Para criar o dossiê de um local real, faça uma cópia em ambiente privado, com acesso restrito. Não publique credenciais, IPs WAN de produção, dados pessoais, MACs, números de série ou topologias internas sensíveis.
+## Roadmap
 
-## 🤝 Participação
+- **Fase 0 — Fundação documental:** ✅ especificações, marca, modelos e website em código.
+- **Fase 1 — Protótipo:** ⏳ FastAPI, contratos e Android com dados simulados.
+- **Fase 2 — Observabilidade:** planejada, com integrações autorizadas.
+- **Fase 3 — Gateway seguro:** planejada, após validação de segurança.
+- **Fase 4 — Operações supervisionadas:** etapa futura.
 
-O NETRA está em planejamento. Leia [CONTRIBUTING.md](CONTRIBUTING.md) e [AGENTS.md](AGENTS.md) antes de propor alterações. A licença ainda não foi definida; repositório público **não significa** licença open source automaticamente.
+Acompanhe as tarefas em [Issues](https://github.com/DevFalconszz/netra/issues).
+
+## Website e apresentação
+
+A landing page responsiva está em **[docs/index.html](docs/index.html)**. O projeto inclui um workflow de deploy em [GitHub Actions](.github/workflows/deploy-pages.yml), mas a **publicação efetiva do endereço precisa ser verificada nas configurações do GitHub Pages**.
+
+- **Endereço previsto:** https://devfalconszz.github.io/netra/
+- **[Orientações de publicação e verificação](docs/PAGES.md)**
+
+## Privacidade e participação
+
+Este repositório é **público**. O modelo `docs/network-site-template/` contém apenas valores `DEFAULT` e exemplos reservados para documentação. Inventários, topologias e configurações reais devem ficar em armazenamento **privado com acesso restrito**. Não publique credenciais, IPs de produção ou dados pessoais.
+
+A licença ainda não foi definida; repositório público não significa automaticamente licença open source.
+
+<div align="center">
 
 ---
 
-<div align="center"><sub>NETRA · Observe. Understand. Control responsibly. · Fundação documental — 2026</sub></div>
+**NETRA** · Visibilidade. Contexto. Operação responsável.  
+[Documentação](docs/README.md) · [Pitch](docs/PITCH.md) · [Roadmap](ROADMAP.md) · [Segurança](SECURITY.md)
+
+</div>

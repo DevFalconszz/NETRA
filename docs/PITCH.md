@@ -10,10 +10,6 @@
 <!-- NETRA:NAV:END -->
 
 # NETRA — Apresentação e roteiro de pitch
-
-> [!TIP]
-> **🧭 Navegação:** [🏠 Início](../README.md) · [🌐 Landing page](index.html) · [🏗️ Arquitetura](PROJECT.md) · [🗺️ Roadmap](../ROADMAP.md) · [🧭 Modelo de rede](network-site-template/README.md) · [🎨 Marca](branding/IDENTITY.md)
-
 ![Arquitetura conceitual NETRA](../assets/netra-architecture.svg)
 
 ## One-liner

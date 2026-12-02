@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://devfalconszz.github.io/netra/sitemap.xml

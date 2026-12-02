@@ -18,26 +18,50 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    name: Build static site
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Validate static site
         run: |
-          test -f docs/index.html
-          test -f docs/styles.css
-          test -f docs/app.js
-          test -f docs/assets/favicon.svg
+          set -euo pipefail
+          for file in \
+            docs/index.html \
+            docs/styles.css \
+            docs/app.js \
+            docs/404.html \
+            docs/assets/favicon.svg \
+            docs/assets/cover.svg; do
+            test -s "$file" || { echo "::error file=$file::Arquivo ausente ou vazio"; exit 1; }
+          done
+          grep -q "NETRA" docs/index.html
+          echo "Site estático validado: $(find docs -type f | wc -l) arquivos."
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # Habilita o Pages automaticamente na primeira execução, sem
+          # precisar alternar o Source manualmente em Settings → Pages.
+          enablement: true
+
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to Pages
         id: deployment
         uses: actions/deploy-pages@v4

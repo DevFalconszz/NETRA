@@ -1,0 +1,40 @@
+name: "💡 Proposta de funcionalidade"
+description: "Sugira melhorias e novos módulos do NETRA."
+title: "[feature]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: "Antes de enviar, leia o roadmap e as diretrizes de segurança. Não informe endereços, credenciais nem dados internos de uma rede real."
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema que queremos resolver
+      description: Qual necessidade foi identificada?
+      placeholder: Descreva o problema sem dados sensíveis
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Solução proposta
+      description: Descreva comportamento esperado e alternativas
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - NETRA Core
+        - NETRA Mobile
+        - Sentinel / observabilidade
+        - Network documentation
+        - Integrações
+        - Segurança
+        - Design / website
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceitação e testes
+      description: Como verificar a entrega?

@@ -66,7 +66,7 @@ O caminho do conceito até uma versão operável está documentado em dois níve
 | Landing page estática | ✅ Publicada | [devfalconszz.github.io/netra](https://devfalconszz.github.io/netra/) |
 | Deploy contínuo (GitHub Pages) | ✅ Ativo | [workflow](.github/workflows/deploy-pages.yml) |
 | Modelo de documentação de redes | ✅ Disponível | [network-site-template](docs/network-site-template/README.md) |
-| NETRA Core / FastAPI | 🟡 Esqueleto em implementação | [server/](server/README.md) · saúde + OpenAPI |
+| NETRA Core / FastAPI | 🟡 Esqueleto em implementação | [server/](server/README.md) · saúde + OpenAPI + schema SQLite |
 | Aplicativo Android | ⏳ Planejado | [apps/mobile/](apps/mobile/README.md) |
 | Adaptadores pfSense / UniFi | ⏳ Planejado | [modules/](modules/README.md) |
 | Automação supervisionada | ⛔ Fora do MVP | [ROADMAP.md](ROADMAP.md) |

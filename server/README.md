@@ -4,20 +4,21 @@
 
 # ⬡ NETRA Core
 
-Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem apenas saúde e documentação OpenAPI. Inventário, métricas, incidentes, autenticação e persistência são planejados (M2).
+Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, documentação OpenAPI e o schema SQLite versionado. Inventário, métricas, incidentes e autenticação são planejados (M2).
 
 > [!IMPORTANT]
-> Nada aqui atende tráfego real. `GET /health/ready` responde **503** de propósito enquanto o banco não existe (`CORE-05`). Isso é honestidade de estado, não bug.
+> Nada aqui atende tráfego real. `GET /health/ready` só responde **200** depois de aplicar as migrações. Sem banco, responde **503** de propósito.
 
 ## O que já funciona
 
 | Recurso | Rota | Tarefa | Estado |
 |:--|:--|:--|:--|
 | Liveness | `GET /api/v1/health` | `CORE-04` | ✅ 200 |
-| Readiness | `GET /api/v1/health/ready` | `CORE-04` | ✅ 503 até o banco existir |
+| Readiness | `GET /api/v1/health/ready` | `CORE-04` | ✅ 200 após migração; 503 sem banco |
 | OpenAPI | `GET /api/v1/openapi.json` | `CORE-01` | ✅ 200 |
 | Swagger UI | `GET /api/v1/docs` | `CORE-01` | ✅ 200 |
 | Config por ambiente | `NETRA_*` + `.env` | `CORE-02` | ✅ |
+| Banco + migrações | SQLAlchemy 2.x + Alembic | `CORE-05` | ✅ 10 tabelas versionadas |
 
 O restante do contrato em [contracts/openapi.yaml](../contracts/openapi.yaml) ainda **não está implementado**.
 
@@ -38,10 +39,11 @@ python3 -m venv .venv
 ```bash
 cd server
 cp .env.example .env        # opcional; defaults já são seguros
+../.venv/bin/alembic upgrade head
 ../.venv/bin/uvicorn app.main:app --reload --port 8000
 ```
 
-Depois acesse:
+O banco padrão é `server/data/netra.db` (ignorado pelo Git). Depois acesse:
 
 - `http://127.0.0.1:8000/api/v1/health`
 - `http://127.0.0.1:8000/api/v1/docs`
@@ -53,7 +55,24 @@ cd server
 ../.venv/bin/pytest
 ```
 
-Cobertura atual: liveness, readiness honesto, OpenAPI, docs e leitura de configuração por ambiente.
+Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs e configuração por ambiente.
+
+## Banco e migrações
+
+| Comando | Uso |
+|:--|:--|
+| `alembic upgrade head` | Aplica o schema e habilita readiness 200. |
+| `alembic current` | Mostra a revisão aplicada. |
+| `alembic downgrade base` | Remove o schema (ambiente local). |
+| `alembic revision --autogenerate -m "..."` | Gera nova migração a partir dos modelos. |
+
+O schema inicial (`migrations/versions/0001_*.py`) cria `site`, `asset`, `interface`, `service`, `metric_sample`, `incident`, `incident_event`, `user`, `session` e `audit_event`, com os índices de [DATA-MODEL.md](../docs/architecture/DATA-MODEL.md).
+
+Regras:
+
+- Migração é a fonte de verdade do schema; não use `create_all` em produção.
+- Toda alteração de modelo entra com migração e teste.
+- O arquivo SQLite fica em `server/data/` e é ignorado pelo Git.
 
 ## Configuração
 
@@ -74,13 +93,17 @@ Segredos reais nunca entram no repositório (`SEC-03`). O `.env` é ignorado pel
 server/
 ├── app/
 │   ├── main.py          # app FastAPI, docs e OpenAPI
+│   ├── db.py            # engine, sessão e Base
+│   ├── models.py        # 10 tabelas do modelo canônico
 │   ├── api/
 │   │   ├── health.py    # /health e /health/ready
 │   │   └── models.py    # modelos de resposta
 │   └── core/
 │       └── config.py    # Settings (NETRA_*)
+├── migrations/          # Alembic: env.py + versions/0001
 ├── tests/
 │   └── test_health.py
+├── alembic.ini
 ├── pyproject.toml
 └── .env.example
 ```
@@ -89,9 +112,9 @@ server/
 
 | Tarefa | Objetivo |
 |:--|:--|
-| `CORE-05` | Banco SQLite + Alembic; readiness passa a 200 |
 | `CORE-03` | Logging estruturado com trace id |
 | `CORE-06` | Modelos e repositórios read-only |
+| `CON-08` | Fixtures sintéticas versionadas |
 | `CON-09` | Contract tests comparando `openapi.yaml` com a implementação |
 
 > O contrato está em **OpenAPI 3.0.3**, mas o FastAPI gera **3.1.0**. Alinhar isso é parte de `CON-09`; não é considerado resolvido ainda.

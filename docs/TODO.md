@@ -26,13 +26,13 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
 | 1 | `CORE-03` | Logging estruturado | Base de observabilidade e auditoria. |
-| 2 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
-| 3 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
-| 4 | `CON-08` | Fixtures sintéticas | Dataset reproduzível para Core e testes. |
-| 5 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
-| 6 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
-| 7 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
-| 8 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
+| 2 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
+| 3 | `CON-08` | Fixtures sintéticas | Dataset reproduzível para Core e testes. |
+| 4 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
+| 5 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
+| 6 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
+| 7 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
+| 8 | `CORE-07` | Seed de dados sintéticos | Popula o schema já migrado. |
 | 9 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
 | 10 | `ARCH-07` | ADR de versionamento de API | Fecha a divergência OpenAPI 3.0.3 × 3.1.0. |
 
@@ -142,7 +142,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-02` | ✅ | Configuração por ambiente | P0 | `CORE-01` | `.env` e defaults seguros |
 | `CORE-03` | ⬜ | Logging estruturado | P1 | `CORE-01` | JSON, níveis e trace id |
 | `CORE-04` | ✅ | Health/readiness | P0 | `CORE-01` | Liveness e readiness separados |
-| `CORE-05` | ⬜ | Banco e migrações | P0 | `ARCH-04` | Schema criado e versionado |
+| `CORE-05` | ✅ | Banco e migrações | P0 | `ARCH-04` | Schema criado e versionado |
 | `CORE-06` | ⬜ | Modelos e repositórios | P0 | `CORE-05`, `CON-02` | CRUD read-only testado |
 | `CORE-07` | ⬜ | Seed de dados sintéticos | P0 | `CON-08` | Comando único popula dataset |
 | `CORE-08` | ⬜ | API de inventário | P0 | `CORE-06` | Lista e detalhe de ativos |
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: schema SQLite versionado com SQLAlchemy 2.x e Alembic; readiness passa a 200 após migração. |
 | 2026-12-07 | M1: estratégia de eventos/telemetria com polling, séries, retenção e regras. |
 | 2026-12-07 | M1: esqueleto do Core com health, readiness honesto, config por ambiente e testes. |
 | 2026-12-07 | M1: contrato OpenAPI v0 e schemas de ativos, métricas, incidentes e erros publicados. |

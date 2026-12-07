@@ -51,7 +51,7 @@
 | [ADRs](adr/README.md) | Decisões de arquitetura registradas. |
 | [Histórico](../CHANGELOG.md) | O que mudou e quando. |
 | [Contratos](../contracts/README.md) | Schemas e interfaces planejadas. |
-| [NETRA Core](../server/README.md) | Esqueleto executável do backend: saúde, OpenAPI e configuração. |
+| [NETRA Core](../server/README.md) | Esqueleto executável do backend: saúde, OpenAPI, configuração e schema SQLite versionado. |
 
 ### 🌐 Website e metadados
 

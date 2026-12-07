@@ -28,12 +28,14 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - [Índice de definição de produto](docs/product/README.md).
 - Esqueleto executável do [NETRA Core](server/README.md) em FastAPI: `GET /api/v1/health`, `GET /api/v1/health/ready`, OpenAPI e Swagger UI.
 - [Estratégia de eventos e telemetria](docs/architecture/TELEMETRY.md): polling, séries, agregação, retenção, incidentes e regras de alerta.
+- Schema SQLite versionado com SQLAlchemy 2.x e Alembic: 10 tabelas do modelo canônico e migration inicial.
+- Readiness agora verifica banco e migrações, retornando `200` apenas com schema aplicado.
 - Configuração tipada por ambiente (`NETRA_*`) com defaults seguros e `.env.example`.
 - Testes do Core (liveness, readiness honesto, OpenAPI, docs, configuração).
 
 ### Alterado
 
-- [Backlog](docs/TODO.md): `PROD-01` a `PROD-07`, `PROD-10`, `ARCH-01` a `ARCH-06`, `ARCH-08` a `ARCH-10`, `CON-01` a `CON-05`, `CORE-01`, `CORE-02`, `CORE-04`, `SEC-01`, `SEC-02` e `SEC-04` concluídos; próximos 10 atualizados.
+- [Backlog](docs/TODO.md): `PROD-01` a `PROD-07`, `PROD-10`, `ARCH-01` a `ARCH-06`, `ARCH-08` a `ARCH-10`, `CON-01` a `CON-05`, `CORE-01`, `CORE-02`, `CORE-04`, `CORE-05`, `SEC-01`, `SEC-02` e `SEC-04` concluídos; próximos 10 atualizados.
 - [README](README.md) e [site](docs/index.html) passaram a mostrar o Core como **esqueleto em implementação**, não como produto pronto.
 - [SECURITY](SECURITY.md) passou a apontar para o threat model e a classificação de dados.
 - [Índice de documentação](docs/README.md) e [PROJECT](docs/PROJECT.md) passaram a apontar para a definição de produto.
@@ -42,8 +44,8 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 ### Notas
 
 - Personas são hipóteses até a execução de `PROD-08`.
-- Nenhuma funcionalidade de produto foi implementada; o Core é apenas o esqueleto de saúde e contrato.
-- `GET /health/ready` responde `503` de propósito até o banco existir (`CORE-05`).
+- Nenhuma funcionalidade de produto foi implementada; o Core é apenas o esqueleto de saúde, contrato e schema.
+- `GET /health/ready` responde `503` de propósito até as migrações serem aplicadas (`CORE-05`).
 
 ## 0.3.0-dev — Planejamento executável (2026-12-07)
 

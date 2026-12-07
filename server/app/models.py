@@ -293,6 +293,16 @@ class ConsumedRefreshToken(Base):
     consumed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
 
 
+class AuthRateBucket(Base):
+    """Contador por identidade pseudonimizada e janela de tempo."""
+
+    __tablename__ = "auth_rate_bucket"
+
+    bucket_key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    window_start: Mapped[int] = mapped_column(Integer, primary_key=True)
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
 class AuditEvent(Base):
     __tablename__ = "audit_event"
 

@@ -109,7 +109,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SEC-04` | ✅ | Design de AuthN/AuthZ | P0 | `ARCH-03` | Papéis, escopos e fluxos |
 | `SEC-05` | ⬜ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração, refresh e logout |
 | `SEC-06` | ⬜ | TLS e headers de segurança | P1 | `GATE-02` | HSTS, CSP e TLS válido |
-| `SEC-07` | ⬜ | Rate limit e brute force | P1 | `GATE-03` | Limites por IP e usuário |
+| `SEC-07` | 🟡 | Rate limit e brute force | P1 | `GATE-03` | Contadores SQLite testados; integração HTTP, proxy confiável e proteção completa pendentes |
 | `SEC-08` | ⬜ | Auditoria e logs sem PII | P1 | `CORE-13` | Eventos consultáveis e redigidos |
 | `SEC-09` | ⬜ | Privacidade e LGPD | P1 | `SEC-02` | Base legal, retenção e exclusão |
 | `SEC-10` | ⬜ | Checklist de hardening | P1 | `SEC-06` | Host, container e app revisados |
@@ -367,6 +367,7 @@ O catálogo interno é apenas metadado estático; nenhuma das funcionalidades ab
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `SEC-07`: limitador SQLite interno testado, ainda sem integração HTTP. |
 | 2026-12-07 | `CORE-11`: sessões internas, rotação e detecção de reuso; login HTTP ainda pendente. |
 | 2026-12-07 | `CORE-11`: primitivas internas de senha Argon2id e tokens opacos; autenticação HTTP continua pendente. |
 | 2026-12-07 | `SEC-03`: política de segredos; `CORE-07`: seed recusa banco preenchido sem apagar dados. |

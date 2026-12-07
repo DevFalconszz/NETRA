@@ -10,6 +10,7 @@
 
 [![Website](https://img.shields.io/badge/website-online-00C896?style=flat-square&logo=githubpages&logoColor=white)](https://devfalconszz.github.io/netra/)
 [![Pages](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/deploy-pages.yml?label=deploy&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/deploy-pages.yml)
+[![Testes](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/contracts.yml?label=testes&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/contracts.yml)
 [![Estado](https://img.shields.io/badge/estado-conceito-F6A623?style=flat-square)](ROADMAP.md)
 [![Versão](https://img.shields.io/badge/vers%C3%A3o-0.4.0--dev-00A87E?style=flat-square)](CHANGELOG.md)
 [![Arquitetura](https://img.shields.io/badge/arquitetura-mobile--first-45E0A1?style=flat-square)](docs/PROJECT.md)
@@ -65,6 +66,7 @@ O caminho do conceito até uma versão operável está documentado em dois níve
 | Plano e backlog | ✅ Publicados | [PLAN](docs/PLAN.md) · [TODO](docs/TODO.md) |
 | Landing page estática | ✅ Publicada | [devfalconszz.github.io/netra](https://devfalconszz.github.io/netra/) |
 | Deploy contínuo (GitHub Pages) | ✅ Ativo | [workflow](.github/workflows/deploy-pages.yml) |
+| CI de contrato e testes | ✅ Ativo | [workflow](.github/workflows/contracts.yml) |
 | Modelo de documentação de redes | ✅ Disponível | [network-site-template](docs/network-site-template/README.md) |
 | NETRA Core / FastAPI | 🟡 Esqueleto em implementação | [server/](server/README.md) · saúde + OpenAPI + schema SQLite |
 | Aplicativo Android | ⏳ Planejado | [apps/mobile/](apps/mobile/README.md) |

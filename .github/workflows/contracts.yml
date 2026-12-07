@@ -1,0 +1,52 @@
+name: NETRA — Contracts & Core tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - "contracts/**"
+      - "scripts/**"
+      - ".github/workflows/contracts.yml"
+  pull_request:
+    paths:
+      - "server/**"
+      - "contracts/**"
+      - "scripts/**"
+      - ".github/workflows/contracts.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "contracts-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Contrato + fixtures + Core
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Core and dev tools
+        run: pip install -e './server[dev]'
+
+      - name: Validate synthetic fixtures
+        run: python contracts/fixtures/validate.py
+
+      - name: Validate OpenAPI, examples and implementation parity
+        run: python scripts/check_contracts.py
+
+      - name: Run Core tests
+        working-directory: server
+        run: pytest

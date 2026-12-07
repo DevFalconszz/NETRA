@@ -32,6 +32,8 @@ app = FastAPI(
     redoc_url=None,
     openapi_url=f"{settings.api_prefix}/openapi.json",
 )
+# O contrato versionado é OpenAPI 3.0.3; alinhamos o gerador a ele (CON-09).
+app.openapi_version = "3.0.3"
 
 app.include_router(health_router, prefix=settings.api_prefix)
 

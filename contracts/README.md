@@ -183,7 +183,13 @@ Fixtures sintéticas:
 python3 contracts/fixtures/validate.py
 ```
 
-Quando `CON-09` existir, o CI valida refs, schemas e exemplos automaticamente. Até lá, a validação é manual.
+Contrato + exemplos + fixtures + paridade com a implementação:
+
+```bash
+.venv/bin/python scripts/check_contracts.py
+```
+
+O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) roda essas validações e os testes do Core a cada push que toque `server/`, `contracts/` ou `scripts/`. O contrato é validado como OpenAPI 3.0.3 e o gerador do FastAPI está fixado nessa versão (`CON-09`).
 
 ## Compatibilidade
 
@@ -202,7 +208,6 @@ Política completa em `CON-07` e ADR de versionamento (`ARCH-07`).
 
 | Item | Tarefa |
 |:--|:--|
-| Contract tests no CI | `CON-09` |
 | Convenção de filtros/ordenação | `CON-06` |
 | Cliente/SDK gerado | `CON-11` |
 | Implementação real | `CORE-01` em diante |

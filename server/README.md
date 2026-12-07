@@ -132,8 +132,9 @@ server/
 | Tarefa | Objetivo |
 |:--|:--|
 | `CORE-06` | Modelos e repositórios read-only |
+| `CORE-07` | Seed com as fixtures sintéticas |
+| `CORE-08` | API de inventário (lista e detalhe) |
 | `CORE-14` | Validação e envelope de erros padronizado |
-| `CON-08` | Fixtures sintéticas versionadas |
-| `CON-09` | Contract tests comparando `openapi.yaml` com a implementação |
 
-> O contrato está em **OpenAPI 3.0.3**, mas o FastAPI gera **3.1.0**. Alinhar isso é parte de `CON-09`; não é considerado resolvido ainda.
+> [!NOTE]
+> O gerador OpenAPI do FastAPI está fixado em **3.0.3** para bater com o contrato. `scripts/check_contracts.py` verifica versão, rotas, status e schemas no CI (`CON-09`).

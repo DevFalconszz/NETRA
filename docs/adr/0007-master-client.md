@@ -19,7 +19,7 @@ O MVP permanece single-node, somente leitura e com dados sintéticos. Linux e Wi
 
 Seleção de Core, validação TLS e autenticação são etapas distintas. Cada Core mantém suas contas, permissões, sessões e dados. Perfis de múltiplos Cores no app não compartilham credenciais automaticamente. Descoberta e QR são opcionais e não estabelecem confiança por si só. O mecanismo de identidade da instalação, certificados locais, mudança de certificado e recuperação de confiança devem ser especificados e testados antes da implementação; não aceitar silenciosamente certificado inválido.
 
-O primeiro administrador será criado por assistente local protegido, sem senha padrão, com operação atômica e irrepetível; desabilitar após conclusão. Interface, mecanismo de prova de acesso local, tratamento de concorrência e recuperação de instalação interrompida dependem de design e testes, sem expor provisionamento publicamente. [ADR 0003](0003-autenticacao-sessao-opaca.md) continua vigente para sessões opacas e refresh rotativo; não há autenticação HTTP funcional ainda.
+O primeiro administrador será criado por assistente local protegido, sem senha padrão, com operação atômica e irrepetível; desabilitar após conclusão. Interface, mecanismo de prova de acesso local, tratamento de concorrência e recuperação de instalação interrompida dependem de design e testes, sem expor provisionamento publicamente. [ADR 0003](0003-autenticacao-sessao-opaca.md) continua vigente para sessões opacas e refresh rotativo; endpoints HTTP são experimentais e não há provisionamento de usuário.
 
 ## Consequências e alternativas
 

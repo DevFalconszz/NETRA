@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: |
     Contrato v0 da API do NETRA Core Master. Estado: **proposto e parcialmente implementado**;
-    somente os endpoints de saúde estão disponíveis. Autenticação e dados permanecem planejados.
+    saúde e endpoints de autenticação experimentais estão disponíveis; APIs de dados permanecem planejadas.
 
     Princípios:
     - Somente leitura de equipamentos no MVP; nenhuma rota altera configuração de rede.
@@ -128,6 +128,8 @@ paths:
                 refresh_expires_in: 2592000
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
         '429':
           $ref: '#/components/responses/TooManyRequests'
   /auth/refresh:
@@ -154,6 +156,8 @@ paths:
                 $ref: '#/components/schemas/TokenPair'
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
         '429':
           $ref: '#/components/responses/TooManyRequests'
   /auth/logout:
@@ -167,6 +171,8 @@ paths:
           description: Sessão revogada.
         '401':
           $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
   /assets:
     get:
       tags: [Assets]

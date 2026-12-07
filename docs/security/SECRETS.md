@@ -1,6 +1,6 @@
 # NETRA · Política de segredos (`SEC-03`)
 
-**Estado:** política definida; cofre, rotação automática, autenticação e controles de produção ainda não estão implementados. O Core atual é experimental e não deve ser exposto a redes reais.
+**Estado:** política definida; cofre, rotação automática de segredos de equipamentos e controles de produção ainda não estão implementados. A autenticação HTTP é experimental. O Core não deve ser exposto a redes reais.
 
 ## Classificação e proibições
 

@@ -1,7 +1,7 @@
 """Aplicação FastAPI do NETRA Core.
 
 Estado atual: esqueleto do MVP. Saúde, schema versionado e logging estruturado
-estão implementados; inventário, métricas, incidentes e autenticação são planejados.
+estão implementados; autenticação HTTP é experimental e o inventário, métricas e incidentes são planejados.
 """
 
 import re
@@ -21,6 +21,7 @@ from app.api.errors import (
     validation_exception_handler,
 )
 from app.api.health import router as health_router
+from app.api.auth import router as auth_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging, get_logger, trace_id_var
 
@@ -46,6 +47,7 @@ app = FastAPI(
 app.openapi_version = "3.0.3"
 
 app.include_router(health_router, prefix=settings.api_prefix)
+app.include_router(auth_router, prefix=settings.api_prefix)
 app.add_exception_handler(ApiError, api_error_handler)
 app.add_exception_handler(StarletteHTTPException, http_exception_handler)
 app.add_exception_handler(RequestValidationError, validation_exception_handler)

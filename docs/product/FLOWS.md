@@ -53,7 +53,7 @@ flowchart TD
 - Após 3 falhas, o servidor aplica atraso progressivo (`SEC-07`).
 - Sem rede, o login mostra erro e permite tentar novamente; não abre sessão falsa.
 - Logout limpa token local e tenta revogar no servidor; se falhar, avisa e mantém o usuário fora.
-- Access token opaco de 15 minutos e refresh rotativo de 30 dias conforme [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md); renovação falha leva ao login. Endpoints ainda não implementados.
+- Access token opaco de 15 minutos e refresh rotativo de 30 dias conforme [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md); renovação falha leva ao login. Endpoints do Core são experimentais; app e provisionamento ainda não implementados.
 
 ## Fluxo 2 — Dashboard
 

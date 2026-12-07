@@ -49,7 +49,7 @@ ARCH / CON / SEC / CORE / MOB
 | Dados | Sintéticos | Nenhuma rede real no repositório ou nos testes. |
 | Plataforma móvel | Android/Kotlin | Sem iOS no MVP. |
 | Banco do MVP | SQLite | PostgreSQL é decisão separada (`ARCH-04`). |
-| Autenticação | Sessões opacas, [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md) | Implementação parcial; login HTTP pendente. |
+| Autenticação | Sessões opacas, [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md) | Endpoints experimentais; provisionamento seguro e autorização pendentes. |
 
 ## Decisões em aberto
 

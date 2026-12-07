@@ -8,7 +8,7 @@ O **Core Master** é o servidor principal planejado de cada instalação NETRA: 
 
 O primeiro uso terá um assistente local protegido, sem senha padrão, que criará o primeiro admin de forma atômica e ficará inacessível após a conclusão. Identidade da instalação, TLS, vinculação e recuperação de confiança estão planejados em [ADR 0007](../docs/adr/0007-master-client.md) e `SETUP-01..04`; não há assistente implementado.
 
-Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, documentação OpenAPI e o schema SQLite versionado. Inventário, métricas, incidentes e autenticação são planejados (M2).
+Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite e endpoints experimentais de autenticação. APIs de inventário, métricas e incidentes são planejadas (M2).
 
 > [!IMPORTANT]
 > Nada aqui atende tráfego real. `GET /health/ready` só responde **200** depois de aplicar as migrações. Sem banco, responde **503** de propósito.
@@ -148,9 +148,9 @@ Toda falha usa o mesmo envelope, inclusive 404 de rota inexistente e 500 inesper
 
 ## Autenticação em construção
 
-`app/core/credentials.py` contém primitivas internas testadas: Argon2id com salt aleatório (64 MiB, 3 iterações, paralelismo 4) e tokens opacos de 32 bytes com hash SHA-256. `app/core/sessions.py` contém criação, validação, revogação e rotação com detecção de reuso; a migração `0002` guarda hashes consumidos. Isso **não implementa login HTTP nem protege rotas**. Provisionamento de usuário, endpoints, rate limit, auditoria e autorização continuam pendentes em `CORE-11`, `CORE-12` e `SEC-07`. Os usuários das fixtures não possuem senhas válidas. A retenção e limpeza dos hashes consumidos ainda precisam de política e implementação.
+`app/core/credentials.py` contém primitivas internas testadas: Argon2id com salt aleatório (64 MiB, 3 iterações, paralelismo 4) e tokens opacos de 32 bytes com hash SHA-256. `app/core/sessions.py` contém criação, validação, revogação e rotação com detecção de reuso; a migração `0002` guarda hashes consumidos. Os endpoints HTTP de login, refresh e logout são **experimentais**; ainda não protegem rotas de dados. Provisionamento de usuário, auditoria, autorização e proteção de proxy continuam pendentes em `CORE-11`, `CORE-12` e `SEC-07`. Os usuários das fixtures não possuem senhas válidas. A retenção e limpeza dos hashes consumidos ainda precisam de política e implementação.
 
-O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no SQLite (`0003`), com janela fixa de cinco minutos: até 30 tentativas por origem e 10 por usuário no login; refresh tem limite de 30 por origem. Ele ainda **não está conectado a endpoints**; a política de proxy confiável, tratamento HTTP, auditoria e testes integrados permanecem pendentes. Contadores usam hashes pseudonimizados, não anônimos; janelas antigas são removidas na próxima tentativa. O backend ainda não está pronto para exposição pública.
+O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no SQLite (`0003`), com janela fixa de cinco minutos: até 30 tentativas por origem e 10 por usuário no login; refresh tem limite de 30 por origem. Está conectado aos endpoints experimentais e usa o endereço de conexão direta, sem confiar em cabeçalhos de proxy. A política de proxy confiável e auditoria permanecem pendentes. Contadores usam hashes pseudonimizados, não anônimos; janelas antigas são removidas na próxima tentativa. O backend ainda não está pronto para exposição pública.
 
 ## Configuração
 

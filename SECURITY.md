@@ -5,7 +5,7 @@
 # Segurança NETRA
 
 > [!WARNING]
-> Projeto experimental, **não pronto para produção**. Existe um esqueleto de backend, mas autenticação e gateway não estão implementados. Não use este repositório para operar redes reais.
+> Projeto experimental, **não pronto para produção**. Existe um esqueleto de backend e autenticação HTTP experimental, mas faltam provisionamento seguro, autorização, auditoria e gateway. Não use este repositório para operar redes reais.
 
 ## Escopo
 
@@ -71,7 +71,7 @@ O detalhamento STRIDE, ativos, fronteiras e riscos residuais está em [docs/secu
 | Controle | Estado |
 |:--|:--|
 | Site estático público | ✅ Publicado, sem dados sensíveis. |
-| Backend / autenticação | 🟡 Esqueleto local implementado; autenticação pendente. |
+| Backend / autenticação | 🟡 Endpoints experimentais; provisionamento, auditoria e autorização pendentes. |
 | Gateway / túnel | ⏳ Não implementado. |
 | Auditoria / automação | ⛔ Fora do MVP. |
 | Política formal de disclosure | ⏳ Em definição. |

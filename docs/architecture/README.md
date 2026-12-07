@@ -137,7 +137,7 @@ sequenceDiagram
    Android → HTTPS autenticado → Core Master
 ```
 
-Diagrama de destino, não um comando de instalação. O servidor atual é apenas desenvolvimento em localhost; não possui TLS nem autenticação HTTP. O gateway remoto segue o [ADR 0006](../adr/0006-gateway-acesso-remoto.md). Suporte, serviço automático e recuperação em Linux e Windows exigem validação; não é necessário instalar o Core no firewall nem uma placa por equipamento.
+Diagrama de destino, não um comando de instalação. O servidor atual é apenas desenvolvimento em localhost; não possui TLS e sua autenticação HTTP é experimental. O gateway remoto segue o [ADR 0006](../adr/0006-gateway-acesso-remoto.md). Suporte, serviço automático e recuperação em Linux e Windows exigem validação; não é necessário instalar o Core no firewall nem uma placa por equipamento.
 
 | Decisão | MVP | Pós-MVP |
 |:--|:--|:--|

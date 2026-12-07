@@ -109,7 +109,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SEC-04` | ✅ | Design de AuthN/AuthZ | P0 | `ARCH-03` | Papéis, escopos e fluxos |
 | `SEC-05` | ⬜ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração, refresh e logout |
 | `SEC-06` | ⬜ | TLS e headers de segurança | P1 | `GATE-02` | HSTS, CSP e TLS válido |
-| `SEC-07` | 🟡 | Rate limit e brute force | P1 | `GATE-03` | Contadores SQLite testados; integração HTTP, proxy confiável e proteção completa pendentes |
+| `SEC-07` | 🟡 | Rate limit e brute force | P1 | `GATE-03` | Contadores integrados ao login/refresh; proxy confiável e proteção completa pendentes |
 | `SEC-08` | ⬜ | Auditoria e logs sem PII | P1 | `CORE-13` | Eventos consultáveis e redigidos |
 | `SEC-09` | ⬜ | Privacidade e LGPD | P1 | `SEC-02` | Base legal, retenção e exclusão |
 | `SEC-10` | ⬜ | Checklist de hardening | P1 | `SEC-06` | Host, container e app revisados |
@@ -148,7 +148,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-08` | ⬜ | API de inventário | P0 | `CORE-06` | Lista e detalhe de ativos |
 | `CORE-09` | ⬜ | API de métricas | P0 | `CORE-06`, `CON-03` | Série por ativo e janela |
 | `CORE-10` | ⬜ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista, detalhe e estado |
-| `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Primitivas e sessões internas testadas; endpoints, provisionamento, rate limit e auditoria pendentes |
+| `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Endpoints experimentais e testes HTTP; provisionamento, auditoria e revisão de segurança pendentes |
 | `CORE-12` | ⬜ | Autorização | P1 | `CORE-11`, `SEC-04` | Escopos por rota |
 | `CORE-13` | ⬜ | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Evento por acesso sensível |
 | `CORE-14` | ✅ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `CORE-11`: endpoints experimentais de login, refresh e logout; provisionamento e auditoria pendentes. |
 | 2026-12-07 | `SEC-07`: limitador SQLite interno testado, ainda sem integração HTTP. |
 | 2026-12-07 | `CORE-11`: sessões internas, rotação e detecção de reuso; login HTTP ainda pendente. |
 | 2026-12-07 | `CORE-11`: primitivas internas de senha Argon2id e tokens opacos; autenticação HTTP continua pendente. |

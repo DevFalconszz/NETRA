@@ -7,7 +7,7 @@
 Dataset determinístico para Core, app e testes. **Nenhum dado real**: nomes, MACs, IPs e incidentes são fictícios.
 
 > [!IMPORTANT]
-> Estado: **fixtures publicadas**, ainda não consumidas pelo Core (`CORE-07`). Elas seguem o contrato v0 e o modelo de dados.
+> Estado: **consumidas pelo seed do Core** (`CORE-07`). Elas seguem o contrato v0 e o modelo de dados.
 
 ## Arquivos
 
@@ -20,6 +20,7 @@ Dataset determinístico para Core, app e testes. **Nenhum dado real**: nomes, MA
 | `services.json` | Serviços e estados. |
 | `metric-samples.json` | Amostras curtas, em UTC. |
 | `incidents.json` | Incidentes com linha do tempo aninhada. |
+| `users.json` | Operadores fictícios; hashes **não** são credenciais válidas. |
 
 ## Cenários
 

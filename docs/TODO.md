@@ -26,15 +26,15 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
 | 1 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
-| 2 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
+| 2 | `CORE-06` | Modelos e repositórios | CRUD read-only testado sobre o seed. |
 | 3 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
 | 4 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
-| 5 | `CORE-07` | Seed de dados sintéticos | Popula o schema com as fixtures. |
-| 6 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
-| 7 | `ARCH-07` | ADR de versionamento de API | Formaliza a política de compatibilidade. |
-| 8 | `CORE-14` | Validação e erros | Padroniza 4xx/5xx sobre o envelope. |
-| 9 | `CORE-08` | API de inventário | Primeira leitura real sobre o seed. |
-| 10 | `CORE-09` | API de métricas | Série por ativo e janela. |
+| 5 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
+| 6 | `ARCH-07` | ADR de versionamento de API | Formaliza a política de compatibilidade. |
+| 7 | `CORE-14` | Validação e erros | Padroniza 4xx/5xx sobre o envelope. |
+| 8 | `CORE-08` | API de inventário | Primeira leitura real sobre o seed. |
+| 9 | `CORE-09` | API de métricas | Série por ativo e janela. |
+| 10 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
 
 ## Marcos
 
@@ -144,7 +144,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-04` | ✅ | Health/readiness | P0 | `CORE-01` | Liveness e readiness separados |
 | `CORE-05` | ✅ | Banco e migrações | P0 | `ARCH-04` | Schema criado e versionado |
 | `CORE-06` | ⬜ | Modelos e repositórios | P0 | `CORE-05`, `CON-02` | CRUD read-only testado |
-| `CORE-07` | ⬜ | Seed de dados sintéticos | P0 | `CON-08` | Comando único popula dataset |
+| `CORE-07` | ✅ | Seed de dados sintéticos | P0 | `CON-08` | Comando único popula dataset |
 | `CORE-08` | ⬜ | API de inventário | P0 | `CORE-06` | Lista e detalhe de ativos |
 | `CORE-09` | ⬜ | API de métricas | P0 | `CORE-06`, `CON-03` | Série por ativo e janela |
 | `CORE-10` | ⬜ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista, detalhe e estado |
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: seed idempotente carrega as fixtures sintéticas no SQLite. |
 | 2026-12-07 | M1: contract tests no CI validam OpenAPI 3.0.3, exemplos, fixtures e paridade com o Core. |
 | 2026-12-07 | M1: fixtures sintéticas com quatro cenários e validador sem dependências. |
 | 2026-12-07 | M1: logging JSON com trace id por requisição, sem query string ou credencial. |

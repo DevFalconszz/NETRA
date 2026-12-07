@@ -61,12 +61,14 @@ def main() -> int:
     services = load("services.json")
     metrics = load("metric-samples.json")
     incidents = load("incidents.json")
+    users = load("users.json")
 
     check(manifest.get("synthetic") is True, "manifest.synthetic deve ser true", errors)
 
     site_ids = {site["id"] for site in sites}
     asset_ids = {asset["id"] for asset in assets}
     incident_ids = {incident["id"] for incident in incidents}
+    user_ids = {user["id"] for user in users}
 
     for collection_name, collection in (
         ("sites", sites),
@@ -75,6 +77,7 @@ def main() -> int:
         ("services", services),
         ("metric-samples", metrics),
         ("incidents", incidents),
+        ("users", users),
     ):
         ids = [item["id"] for item in collection]
         check(len(ids) == len(set(ids)), f"{collection_name}: IDs duplicados", errors)
@@ -127,7 +130,15 @@ def main() -> int:
         for event in incident.get("events", []):
             check(event["incident_id"] == incident["id"], f"evento {event['id']}: incidente divergente", errors)
             check(event["incident_id"] in incident_ids, f"evento {event['id']}: incidente inexistente", errors)
+            if event.get("actor_id"):
+                check(event["actor_id"] in user_ids, f"evento {event['id']}: ator inexistente", errors)
             check(is_utc_timestamp(event["created_at"]), f"evento {event['id']}: created_at inválido", errors)
+
+    usernames = [user["username"] for user in users]
+    check(len(usernames) == len(set(usernames)), "users: usernames duplicados", errors)
+    for user in users:
+        check(user["role"] in {"admin", "viewer"}, f"user {user['id']}: role inválida", errors)
+        check(is_utc_timestamp(user["created_at"]), f"user {user['id']}: created_at inválido", errors)
 
     for scenario, expected in manifest.get("scenarios", {}).items():
         for asset_id in expected:
@@ -153,7 +164,8 @@ def main() -> int:
         f"{len(interfaces)} interfaces,",
         f"{len(services)} serviços,",
         f"{len(metrics)} amostras,",
-        f"{len(incidents)} incidentes.",
+        f"{len(incidents)} incidentes,",
+        f"{len(users)} usuários.",
     )
     return 0
 

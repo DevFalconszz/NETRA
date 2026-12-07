@@ -20,6 +20,7 @@ Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem s
 | Config por ambiente | `NETRA_*` + `.env` | `CORE-02` | ✅ |
 | Banco + migrações | SQLAlchemy 2.x + Alembic | `CORE-05` | ✅ 10 tabelas versionadas |
 | Logging estruturado | JSON + `trace_id` | `CORE-03` | ✅ |
+| Seed sintético | fixtures → SQLite | `CORE-07` | ✅ idempotente |
 
 O restante do contrato em [contracts/openapi.yaml](../contracts/openapi.yaml) ainda **não está implementado**.
 
@@ -41,6 +42,7 @@ python3 -m venv .venv
 cd server
 cp .env.example .env        # opcional; defaults já são seguros
 ../.venv/bin/alembic upgrade head
+../.venv/bin/python -m app.seed
 ../.venv/bin/uvicorn app.main:app --reload --port 8000 --no-access-log
 ```
 
@@ -56,7 +58,7 @@ cd server
 ../.venv/bin/pytest
 ```
 
-Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs e configuração por ambiente.
+Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace e seed idempotente.
 
 ## Banco e migrações
 
@@ -74,6 +76,25 @@ Regras:
 - Migração é a fonte de verdade do schema; não use `create_all` em produção.
 - Toda alteração de modelo entra com migração e teste.
 - O arquivo SQLite fica em `server/data/` e é ignorado pelo Git.
+
+## Seed sintético
+
+```bash
+../.venv/bin/python -m app.seed
+```
+
+O comando é **idempotente**: limpa as tabelas do dataset e recarrega as [fixtures](../contracts/fixtures/README.md) de `contracts/fixtures/mvp/`.
+
+| Entidade | Itens |
+|:--|:--|
+| Site | 1 |
+| Usuário | 2 |
+| Ativo | 4 (saudável, degradado, fora do ar, sem telemetria) |
+| Interface / serviço | 5 / 5 |
+| Amostra de métrica | 19 |
+| Incidente / evento | 3 / 5 |
+
+Nunca use o seed em produção: os dados são fictícios e as senhas são hashes inválidos de propósito.
 
 ## Configuração
 
@@ -112,6 +133,7 @@ server/
 │   ├── main.py          # app FastAPI, docs e OpenAPI
 │   ├── db.py            # engine, sessão e Base
 │   ├── models.py        # 10 tabelas do modelo canônico
+│   ├── seed.py          # carrega as fixtures sintéticas
 │   ├── api/
 │   │   ├── health.py    # /health e /health/ready
 │   │   └── models.py    # modelos de resposta
@@ -120,8 +142,10 @@ server/
 │       └── logging.py   # JSON + trace_id
 ├── migrations/          # Alembic: env.py + versions/0001
 ├── tests/
+│   ├── conftest.py
 │   ├── test_health.py
-│   └── test_logging.py
+│   ├── test_logging.py
+│   └── test_seed.py
 ├── alembic.ini
 ├── pyproject.toml
 └── .env.example

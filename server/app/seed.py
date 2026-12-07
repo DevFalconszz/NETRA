@@ -4,8 +4,8 @@ Uso (depois de `alembic upgrade head`):
 
     python -m app.seed
 
-O comando é idempotente: limpa as tabelas do dataset e recarrega. Nunca use em
-produção; as fixtures não contêm dados reais.
+O comando exige banco vazio e nunca apaga dados. Use apenas ambiente local
+descartável; as fixtures não contêm dados reais.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.db import SessionLocal
@@ -58,7 +58,7 @@ def _dt(value: str | None) -> datetime | None:
 
 
 def seed_database(session: Session) -> dict[str, int]:
-    """Recarrega o dataset e retorna a contagem por entidade."""
+    """Carrega fixtures somente quando todas as tabelas estão vazias."""
     for model in (
         AuditEvent,
         IncidentEvent,
@@ -71,7 +71,8 @@ def seed_database(session: Session) -> dict[str, int]:
         User,
         Site,
     ):
-        session.execute(delete(model))
+        if session.execute(select(func.count()).select_from(model)).scalar_one():
+            raise ValueError("Seed recusado: o banco contém dados; use um banco vazio e descartável.")
 
     sites = _load("sites.json")
     users = _load("users.json")
@@ -195,9 +196,6 @@ def seed_database(session: Session) -> dict[str, int]:
 
 def main() -> None:
     with SessionLocal() as session:
-        table_count = session.execute(select(func.count()).select_from(Site)).scalar_one()
-        if table_count is not None and table_count > 0:
-            print(f"Seed: recarregando dataset ({table_count} site(s) existente(s)).")
         counts = seed_database(session)
     print("Seed concluído:", ", ".join(f"{name}={value}" for name, value in counts.items()))
 

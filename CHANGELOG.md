@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- [Política de segredos](docs/security/SECRETS.md) (`SEC-03`); integração com cofre permanece planejada.
 - Fundação modular inicial (`MOD-01`): catálogo interno estático dos módulos planejados, testes e [sequência de evolução](docs/architecture/MODULAR.md); não habilita módulos nem expõe API.
 - [Personas e jobs-to-be-done](docs/product/PERSONAS.md): Ana (PME), Rafael (MSP) e Camila (homelab), com dores, objetivos, JTBD e anti-personas.
 - [Escopo e non-goals](docs/product/SCOPE.md): fronteira do MVP, itens fora, MoSCoW, premissas e critérios de saída.
@@ -28,7 +29,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - [Contratos da API](contracts/README.md): rotas, envelopes, compatibilidade e validação.
 - [Fixtures sintéticas](contracts/fixtures/README.md): quatro cenários (saudável, degradado, fora do ar, sem telemetria) com validador.
 - [Contract tests](scripts/check_contracts.py): OpenAPI 3.0.3, exemplos, fixtures e paridade com a implementação, executados no CI.
-- Seed idempotente (`python -m app.seed`) que carrega as fixtures no SQLite, com teste de contagem e recarga.
+- Seed (`python -m app.seed`) que carrega as fixtures no SQLite vazio e recusa bancos com dados, sem apagá-los.
 - Repositórios read-only para ativos, métricas, incidentes e auditoria, com filtros, paginação e testes sobre o seed.
 - Envelope único de erro para 4xx/5xx, com código estável, `trace_id` e sem stack trace no corpo.
 - [Índice de definição de produto](docs/product/README.md).

@@ -20,7 +20,7 @@ Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem s
 | Config por ambiente | `NETRA_*` + `.env` | `CORE-02` | ✅ |
 | Banco + migrações | SQLAlchemy 2.x + Alembic | `CORE-05` | ✅ 10 tabelas versionadas |
 | Logging estruturado | JSON + `trace_id` | `CORE-03` | ✅ |
-| Seed sintético | fixtures → SQLite | `CORE-07` | ✅ idempotente |
+| Seed sintético | fixtures → SQLite | `CORE-07` | ✅ somente em banco vazio |
 | Repositórios read-only | ativos, métricas, incidentes, auditoria | `CORE-06` | ✅ consultas testadas |
 | Erros padronizados | envelope único 4xx/5xx | `CORE-14` | ✅ sem stack trace |
 
@@ -60,7 +60,7 @@ cd server
 ../.venv/bin/pytest
 ```
 
-Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace, seed idempotente, repositórios read-only e envelope de erros.
+Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace, seed com recusa em banco preenchido, repositórios read-only e envelope de erros.
 
 ## Banco e migrações
 
@@ -85,7 +85,7 @@ Regras:
 ../.venv/bin/python -m app.seed
 ```
 
-O comando é **idempotente**: limpa as tabelas do dataset e recarrega as [fixtures](../contracts/fixtures/README.md) de `contracts/fixtures/mvp/`.
+O comando carrega as [fixtures](../contracts/fixtures/README.md) apenas em banco vazio e recusa nova execução se houver dados. Não apaga nem substitui registros. Use um banco local descartável e não execute o seed concorrentemente com outros processos.
 
 | Entidade | Itens |
 |:--|:--|

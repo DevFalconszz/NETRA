@@ -26,14 +26,14 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
 | 1 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
-| 2 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
+| 2 | `CORE-11` | Autenticação | Sessões antes de expor dados protegidos. |
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
 | 5 | `ARCH-07` | ADR de versionamento de API | Formaliza a política de compatibilidade. |
 | 6 | `CORE-08` | API de inventário | Primeira leitura real sobre o seed. |
 | 7 | `CORE-09` | API de métricas | Série por ativo e janela. |
 | 8 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
-| 9 | `CORE-11` | Autenticação | Login e refresh antes de expor dados. |
+| 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
 | 10 | `CORE-16` | Dockerfile | Imagem reproduzível para operar o Core. |
 
 ## Marcos
@@ -105,7 +105,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|:--|:--|
 | `SEC-01` | ✅ | Threat model STRIDE | P0 | `ARCH-02` | Ativos, ameaças e controles mapeados |
 | `SEC-02` | ✅ | Classificação de dados | P1 | `SEC-01` | Público, interno, sensível e secreto |
-| `SEC-03` | ⬜ | Política de segredos | P1 | `SEC-02` | Cofre, rotação e proibição no repo |
+| `SEC-03` | ✅ | Política de segredos | P1 | `SEC-02` | [Política de armazenamento, rotação e proibições](security/SECRETS.md); implementação de cofre permanece pendente |
 | `SEC-04` | ✅ | Design de AuthN/AuthZ | P0 | `ARCH-03` | Papéis, escopos e fluxos |
 | `SEC-05` | ⬜ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração, refresh e logout |
 | `SEC-06` | ⬜ | TLS e headers de segurança | P1 | `GATE-02` | HSTS, CSP e TLS válido |
@@ -367,6 +367,7 @@ O catálogo interno é apenas metadado estático; nenhuma das funcionalidades ab
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `SEC-03`: política de segredos; `CORE-07`: seed recusa banco preenchido sem apagar dados. |
 | 2026-12-07 | M1: envelope único de erro para 4xx/5xx, com trace id e sem stack trace. |
 | 2026-12-07 | M1: repositórios read-only para ativos, métricas, incidentes e auditoria. |
 | 2026-12-07 | M1: seed idempotente carrega as fixtures sintéticas no SQLite. |

@@ -17,6 +17,8 @@ Esta pasta reúne os documentos que respondem **para quem**, **o quê** e **com 
 | [Escopo e non-goals](SCOPE.md) | O que entra no MVP, o que fica fora e por quê. | `PROD-05`, `PROD-07` |
 | [Requisitos funcionais](REQUIREMENTS.md) | O que o sistema deve fazer, com critério de aceitação. | `PROD-02`, `PROD-10` |
 | [Requisitos não funcionais](NON-FUNCTIONAL.md) | Metas de desempenho, segurança, privacidade e qualidade. | `PROD-03` |
+| [Métricas de sucesso](METRICS.md) | Como saber se o MVP resolve o problema. | `PROD-04` |
+| [Fluxos de usuário](FLOWS.md) | Login, dashboard, ativos, incidentes e offline. | `PROD-06` |
 
 ## Encadeamento
 
@@ -61,8 +63,6 @@ ARCH / CON / SEC / CORE / MOB
 
 | Tarefa | Entrega |
 |:--|:--|
-| `PROD-04` | Métricas de sucesso. |
-| `PROD-06` | Fluxos de usuário do app. |
 | `PROD-08` | Entrevistas de validação. |
 | `PROD-09` | Jornada de diagnóstico atual vs. desejada. |
 

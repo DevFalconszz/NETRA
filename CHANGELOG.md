@@ -14,11 +14,13 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - [Escopo e non-goals](docs/product/SCOPE.md): fronteira do MVP, itens fora, MoSCoW, premissas e critérios de saída.
 - [Requisitos funcionais](docs/product/REQUIREMENTS.md): 15 requisitos com prioridade, marco, rastreabilidade e critérios de aceitação.
 - [Requisitos não funcionais](docs/product/NON-FUNCTIONAL.md): metas mensuráveis de desempenho, segurança, privacidade, acessibilidade e operação.
+- [Métricas de sucesso](docs/product/METRICS.md): cinco métricas com definição, método e metas iniciais.
+- [Fluxos de usuário](docs/product/FLOWS.md): login, dashboard, ativos, incidentes e estados offline.
 - [Índice de definição de produto](docs/product/README.md).
 
 ### Alterado
 
-- [Backlog](docs/TODO.md): `PROD-01`, `PROD-02`, `PROD-03`, `PROD-05`, `PROD-07` e `PROD-10` concluídos; próximos 10 atualizados.
+- [Backlog](docs/TODO.md): `PROD-01`, `PROD-02`, `PROD-03`, `PROD-04`, `PROD-05`, `PROD-06`, `PROD-07` e `PROD-10` concluídos; próximos 10 atualizados.
 - [Índice de documentação](docs/README.md) e [PROJECT](docs/PROJECT.md) passaram a apontar para a definição de produto.
 - Versão do conceito elevada para `0.4.0-dev`.
 

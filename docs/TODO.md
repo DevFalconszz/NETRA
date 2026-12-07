@@ -26,15 +26,15 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
 | 1 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
-| 2 | `CON-08` | Fixtures sintéticas | Dataset reproduzível para Core e testes. |
-| 3 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
-| 4 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
-| 5 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
-| 6 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
-| 7 | `CORE-07` | Seed de dados sintéticos | Popula o schema já migrado. |
-| 8 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
-| 9 | `ARCH-07` | ADR de versionamento de API | Fecha a divergência OpenAPI 3.0.3 × 3.1.0. |
-| 10 | `CORE-14` | Validação e erros | Padroniza 4xx/5xx sobre o envelope. |
+| 2 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
+| 3 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
+| 4 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
+| 5 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
+| 6 | `CORE-07` | Seed de dados sintéticos | Popula o schema com as fixtures. |
+| 7 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
+| 8 | `ARCH-07` | ADR de versionamento de API | Fecha a divergência OpenAPI 3.0.3 × 3.1.0. |
+| 9 | `CORE-14` | Validação e erros | Padroniza 4xx/5xx sobre o envelope. |
+| 10 | `CORE-08` | API de inventário | Primeira leitura real sobre o seed. |
 
 ## Marcos
 
@@ -129,7 +129,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CON-05` | ✅ | Envelope de erro | P0 | `CON-01` | Código, mensagem, detalhe e trace |
 | `CON-06` | ⬜ | Paginação, filtros e ordenação | P1 | `CON-01` | Convenção única |
 | `CON-07` | ⬜ | Versionamento e compatibilidade | P1 | `ARCH-07` | Política de breaking change |
-| `CON-08` | ⬜ | Fixtures sintéticas | P0 | `CON-02..04` | Dataset reproduzível |
+| `CON-08` | ✅ | Fixtures sintéticas | P0 | `CON-02..04` | Dataset reproduzível |
 | `CON-09` | ⬜ | Contract tests | P0 | `CON-01`, `QA-04` | CI valida schemas |
 | `CON-10` | ⬜ | Exemplos documentados | P1 | `CON-01` | Request/response por endpoint |
 | `CON-11` | ⬜ | SDK/cliente gerado | P3 | `CON-01` | Avaliação registrada |
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: fixtures sintéticas com quatro cenários e validador sem dependências. |
 | 2026-12-07 | M1: logging JSON com trace id por requisição, sem query string ou credencial. |
 | 2026-12-07 | M1: schema SQLite versionado com SQLAlchemy 2.x e Alembic; readiness passa a 200 após migração. |
 | 2026-12-07 | M1: estratégia de eventos/telemetria com polling, séries, retenção e regras. |

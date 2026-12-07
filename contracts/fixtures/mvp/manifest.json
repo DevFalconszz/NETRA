@@ -1,0 +1,21 @@
+{
+  "fixture_version": "1.0.0",
+  "contract_version": "0.1.0",
+  "generated_at": "2026-12-07T12:00:00Z",
+  "synthetic": true,
+  "description": "Dataset determinístico do MVP: rede 192.0.2.0/24 com cenários saudável, degradado, fora do ar e sem telemetria.",
+  "files": {
+    "sites": "sites.json",
+    "assets": "assets.json",
+    "interfaces": "interfaces.json",
+    "services": "services.json",
+    "metric_samples": "metric-samples.json",
+    "incidents": "incidents.json"
+  },
+  "scenarios": {
+    "healthy": ["11111111-1111-4111-8111-111111111111"],
+    "degraded": ["11111111-1111-4111-8111-111111111112"],
+    "down": ["11111111-1111-4111-8111-111111111113"],
+    "unknown": ["11111111-1111-4111-8111-111111111114"]
+  }
+}

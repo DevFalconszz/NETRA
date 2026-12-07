@@ -25,6 +25,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - ADR [0006](docs/adr/0006-gateway-acesso-remoto.md): gateway reverso com TLS e auth da aplicação.
 - [OpenAPI v0](contracts/openapi.yaml): 13 operações, 34 schemas, autenticação, erros e exemplos sintéticos.
 - [Contratos da API](contracts/README.md): rotas, envelopes, compatibilidade e validação.
+- [Fixtures sintéticas](contracts/fixtures/README.md): quatro cenários (saudável, degradado, fora do ar, sem telemetria) com validador.
 - [Índice de definição de produto](docs/product/README.md).
 - Esqueleto executável do [NETRA Core](server/README.md) em FastAPI: `GET /api/v1/health`, `GET /api/v1/health/ready`, OpenAPI e Swagger UI.
 - [Estratégia de eventos e telemetria](docs/architecture/TELEMETRY.md): polling, séries, agregação, retenção, incidentes e regras de alerta.
@@ -36,7 +37,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Alterado
 
-- [Backlog](docs/TODO.md): `PROD-01` a `PROD-07`, `PROD-10`, `ARCH-01` a `ARCH-06`, `ARCH-08` a `ARCH-10`, `CON-01` a `CON-05`, `CORE-01` a `CORE-05`, `SEC-01`, `SEC-02` e `SEC-04` concluídos; próximos 10 atualizados.
+- [Backlog](docs/TODO.md): `PROD-01` a `PROD-07`, `PROD-10`, `ARCH-01` a `ARCH-06`, `ARCH-08` a `ARCH-10`, `CON-01` a `CON-05`, `CON-08`, `CORE-01` a `CORE-05`, `SEC-01`, `SEC-02` e `SEC-04` concluídos; próximos 10 atualizados.
 - [README](README.md) e [site](docs/index.html) passaram a mostrar o Core como **esqueleto em implementação**, não como produto pronto.
 - [SECURITY](SECURITY.md) passou a apontar para o threat model e a classificação de dados.
 - [Índice de documentação](docs/README.md) e [PROJECT](docs/PROJECT.md) passaram a apontar para a definição de produto.

@@ -14,6 +14,7 @@ Contrato **v0** da API do Core. Ele é a fronteira entre app, Core, adaptadores 
 | Arquivo | Conteúdo |
 |:--|:--|
 | [openapi.yaml](openapi.yaml) | Especificação OpenAPI 3.0.3 com rotas, schemas, exemplos e erros. |
+| [fixtures/](fixtures/README.md) | Dataset sintético determinístico (ativos, métricas, incidentes) e validador. |
 
 Schemas vivem em `components/schemas` dentro do OpenAPI para evitar duplicação. As tarefas `CON-02`, `CON-03` e `CON-04` são atendidas por esses componentes.
 
@@ -176,6 +177,12 @@ print(spec['openapi'], len(spec['paths']), len(spec['components']['schemas']))
 PY
 ```
 
+Fixtures sintéticas:
+
+```bash
+python3 contracts/fixtures/validate.py
+```
+
 Quando `CON-09` existir, o CI valida refs, schemas e exemplos automaticamente. Até lá, a validação é manual.
 
 ## Compatibilidade
@@ -196,7 +203,6 @@ Política completa em `CON-07` e ADR de versionamento (`ARCH-07`).
 | Item | Tarefa |
 |:--|:--|
 | Contract tests no CI | `CON-09` |
-| Fixtures versionadas | `CON-08` |
 | Convenção de filtros/ordenação | `CON-06` |
 | Cliente/SDK gerado | `CON-11` |
 | Implementação real | `CORE-01` em diante |

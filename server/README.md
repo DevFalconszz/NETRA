@@ -164,7 +164,13 @@ O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no
 
 `GET /api/v1/assets` aceita `limit`, `offset`, `site_id`, `status`, `type` e `q`; `GET /api/v1/assets/{asset_id}` retorna interfaces e serviços. Ambos exigem Bearer de sessão `viewer` ou `admin` e consultam somente o banco local, sem acessar equipamento ou adaptador externo. Leituras e recursos inexistentes após autenticação são auditados, sem query nem token. Se a gravação de auditoria falhar, os dados não são devolvidos. Dados das fixtures são sintéticos e históricos.
 
-O seed atual contém usuários com hashes inválidos e exige banco vazio; portanto não combina diretamente com o provisionamento experimental de administrador no mesmo banco. Os testes montam sessões sintéticas diretamente; um fluxo local integrado e seguro de usuários mais dados permanece pendente (`CORE-11`, `QA-03`).
+O seed completo contém usuários com hashes inválidos e exige banco vazio; não combina com o provisionamento de administrador. Para testar **somente o inventário** após criar o administrador, existe uma alternativa local:
+
+```bash
+../.venv/bin/python -m app.mock_inventory
+```
+
+Esse comando aceita apenas `NETRA_ENV=development` e SQLite; carrega quatro ativos, interfaces e serviços do adaptador mock, sem métricas ou incidentes. Ele exige inventário vazio e não remove nem altera usuários, sessões ou auditoria. Caso já haja dados de inventário, recusa a operação; falhas revertem a importação. Use exclusivamente banco de desenvolvimento descartável. Os testes `QA-03` cobrem provisionamento, importação mock e consulta autenticada sem rede. Ainda não há scheduler nem integração com equipamentos reais.
 
 O login registra eventos experimentais de sucesso, falha e bloqueio no banco, sem registrar nome tentado, senha, token, IP ou corpo. O sucesso e a sessão são gravados na mesma transação. Logout também registra sucesso ou recusa; a revogação e o evento de sucesso compartilham a transação. Auditoria de refresh, leituras e política de retenção ainda estão pendentes; falhas de validação anteriores ao endpoint não geram esses eventos.
 

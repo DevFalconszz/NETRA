@@ -30,7 +30,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
-| 6 | `QA-03` | Integração com mocks | Integrar Core e adaptador sintético sem rede. |
+| 6 | `ADP-08` | Timeout, retry e erros | Isolar falhas dos futuros adaptadores. |
 | 7 | `CORE-09` | API de métricas | Série por ativo e janela. |
 | 8 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
@@ -245,7 +245,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|:--|:--|
 | `QA-01` | ⬜ | Estratégia de testes | P0 | `PROD-02` | Pirâmide e ferramentas definidas |
 | `QA-02` | ⬜ | Testes unitários backend | P0 | `CORE-17` | Cobertura acordada |
-| `QA-03` | ⬜ | Integração com mocks | P0 | `ADP-02` | Fluxo Core→adapter |
+| `QA-03` | ✅ | Integração com mocks | P0 | `ADP-02` | Fluxo Core→mock→banco→API autenticada testado sem rede; rollback e preservação de dados |
 | `QA-04` | ⬜ | Contract tests | P0 | `CON-09` | Schemas validados |
 | `QA-05` | ⬜ | E2E mobile/backend | P0 | `MOB-06` | Fluxo crítico automatizado |
 | `QA-06` | ⬜ | Testes de segurança | P1 | `SEC-13` | SAST/DAST e revisão |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `QA-03`: importação mock de inventário e consulta autenticada integradas e testadas sem rede. |
 | 2026-12-07 | `CORE-08`: inventário local autenticado, auditado e testado; sem integração com equipamentos. |
 | 2026-12-07 | `ADP-02`: adaptador mock para ativos, métricas e incidentes sintéticos; sem acesso à rede. |
 | 2026-12-07 | `ADP-01`: interface de leitura, modelos canônicos e taxonomia de erros testados; mock e controles de E/S pendentes. |

@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `QA-03`: integração local explícita Core→mock→banco→API de inventário autenticada, sem rede e com rollback em falha.
 - `CORE-08`: endpoints experimentais de inventário local com sessão, escopo de leitura, paginação, filtros e auditoria; sem conexão a equipamentos.
 - `ADP-02`: adaptador mock somente leitura com fixtures sintéticas, janelas UTC e testes sem rede; ainda não conectado à API ou ao scheduler.
 - `ADP-01`: interface de adaptador somente leitura, modelos canônicos e erros fechados, com testes; mock e integrações continuam pendentes.

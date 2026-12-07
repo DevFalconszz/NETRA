@@ -307,6 +307,24 @@ O catálogo interno é apenas metadado estático; nenhuma das funcionalidades ab
 | `MOD-13` | ⬜ | Integração Intelligence | P2 | `MOD-01`, `SEC-09` | Especificação própria, contexto autorizado e testes de privacidade |
 | `MOD-14` | 🔮 | Operation Manager | P2 | `AUTO-01..10` | Executor separado e simulado com aprovação e auditoria |
 
+## Master–Client — implantação e vinculação
+
+Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e não presumir confiança de QR ou descoberta.
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `ARCH-13` | ⬜ | Identidade da instalação e Core | P0 | `ARCH-03` | Contrato de identidade e política de troca/recuperação de confiança revisados |
+| `SETUP-01` | ⬜ | Especificar primeiro provisionamento | P0 | `ARCH-13`, `SEC-04` | Acesso local, ameaças, interrupção e concorrência especificados |
+| `SETUP-02` | ⬜ | Criar primeiro admin sem senha padrão | P0 | `SETUP-01`, `CORE-11` | Operação local atômica, segura e irrepetível; testes de abuso |
+| `SETUP-03` | ⬜ | Configurar nome, diretórios e TLS | P1 | `SETUP-01` | Persistência protegida e identidade verificável; falhas testadas |
+| `SETUP-04` | ⬜ | Finalizar e bloquear assistente | P0 | `SETUP-02`, `SETUP-03` | Após conclusão não é acessível; interrupções e tentativas remotas testadas |
+| `MOB-13` | ⬜ | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | Endereço HTTPS, falhas de identidade e troca de certificado testados |
+| `MOB-14` | ⬜ | Descoberta e QR opcionais | P2 | `MOB-13` | Escopo autorizado; não cria confiança automaticamente |
+| `MOB-15` | ⬜ | Perfis isolados por Core | P1 | `MOB-13`, `MOB-05` | Contas, tokens e dados não cruzam instalações; testes |
+| `MOB-16` | ⬜ | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login, refresh, logout e offline por Core testados |
+| `OPS-11` | ⬜ | Serviço e instalação Linux | P1 | `SETUP-04` | Instalação, inicialização, rede, upgrade e recuperação testados |
+| `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Instalação, serviço, diretórios, rede, upgrade e recuperação testados |
+
 ## AUTO — Automação supervisionada
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |

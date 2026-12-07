@@ -47,6 +47,7 @@
 | [Threat model](security/THREAT-MODEL.md) | STRIDE, ativos, fronteiras e controles por marco. |
 | [AuthN/AuthZ](security/AUTHZ.md) | Papéis, escopos, matriz de endpoints e testes. |
 | [Classificação de dados](security/DATA-CLASSIFICATION.md) | O que pode ser armazenado, logado e compartilhado. |
+| [Master–Client](adr/0007-master-client.md) | Core Master, cliente Android e vínculo por instalação. |
 | [Política de segredos](security/SECRETS.md) | Armazenamento, rotação e resposta a vazamento planejados. |
 | [Contribuição](../CONTRIBUTING.md) | Como propor mudanças. |
 | [ADRs](adr/README.md) | Decisões de arquitetura registradas. |

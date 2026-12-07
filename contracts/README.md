@@ -7,7 +7,9 @@
 Contrato **v0** da API do Core. Ele é a fronteira entre app, Core, adaptadores e testes.
 
 > [!IMPORTANT]
-> Estado: **proposto**. Nada aqui está implementado. O contrato pode mudar até o primeiro `CORE-01` validado, mas mudanças depois disso seguem a política de compatibilidade abaixo.
+> Estado: **proposto e parcialmente implementado**: apenas saúde e readiness têm endpoints no Core. Login, inventário e demais rotas ainda não estão implementados; ver [server/](../server/README.md). Compatibilidade e testes continuam em evolução.
+
+O contrato é servido por cada Core Master e consumido por cliente Android após seleção de instalação, validação de identidade e TLS. Cada Core mantém contas e sessões próprias. Provisionamento inicial, identidade de instalação, consulta/revogação administrativa de sessões e descoberta/QR ainda não têm contrato nem implementação; serão definidos sem pressupor que descoberta ou QR provem identidade (`SETUP-01..04`, `MOB-13..16`). Não adicionar rotas hipotéticas ao OpenAPI como se estivessem prontas.
 
 ## Arquivos
 

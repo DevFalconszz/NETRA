@@ -4,6 +4,8 @@
 
 # 📖 NETRA · Glossário
 
+**Core Master:** servidor principal auto-hospedado de uma instalação, previsto para Linux ou Windows. **Master–Client:** arquitetura em que o Core processa e gerencia infraestrutura autorizada e o Android atua como cliente; não implica um produto já operacional. **First-Time Setup:** assistente local planejado para provisionamento inicial seguro e único do administrador.
+
 Termos usados no projeto, na documentação e no backlog. As definições são **contextuais**: descrevem como o NETRA emprega cada palavra, não necessariamente a definição mais ampla da indústria.
 
 > [!TIP]

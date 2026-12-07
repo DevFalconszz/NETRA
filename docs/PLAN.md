@@ -7,7 +7,7 @@
 Este documento explica **como sair do conceito e chegar a uma versão operável**, conectando visão, marcos, caminho crítico, riscos e decisões. A lista acionável fica em [TODO.md](TODO.md).
 
 > [!IMPORTANT]
-> O NETRA ainda é um conceito. O plano abaixo é uma sequência proposta, com estimativas relativas — não um compromisso de prazo. Nenhuma fase é considerada concluída sem evidência verificável.
+> O NETRA é um projeto experimental com esqueleto de Core, não um produto operacional. O plano é uma sequência proposta, sem compromisso de prazo; nenhuma fase está concluída sem evidência verificável.
 
 ## 1. Objetivo do plano
 
@@ -66,6 +66,8 @@ M6  REL-01..12 → OPS-01..09
 ## 5. Frentes de trabalho
 
 A expansão modular solicitada está detalhada em [Evolução modular](architecture/MODULAR.md) e no grupo `MOD` do backlog. Os módulos são planejados; o catálogo interno não significa habilitação ou funcionamento. Autenticação, autorização e auditoria precedem a exposição de dados protegidos.
+
+O [ADR 0007](adr/0007-master-client.md) fixa o modelo Core Master single-node + cliente Android. O planejamento acrescenta `SETUP-01..04` (primeira instalação protegida), `MOB-13..16` (vínculo seguro, perfis e sessão), `OPS-11..12` (instalação e serviço Linux/Windows) e `ARCH-13` (identidade de instalação). Isso não antecipa conclusão de autenticação, Windows ou licença. `REL-01` depende da escolha do mantenedor; avaliar MIT, Apache 2.0, GPLv3 e AGPLv3 não constitui aprovação.
 
 | Frente | Responsabilidade | Arquivo de referência |
 |:--|:--|:--|

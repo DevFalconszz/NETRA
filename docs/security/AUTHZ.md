@@ -6,6 +6,8 @@
 
 Design de autenticação, autorização, sessão e auditoria do MVP. Implementa a decisão do [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md) e os controles do [threat model](THREAT-MODEL.md).
 
+O design é **planejado**, não autenticação HTTP funcional. Cada Core Master mantém suas contas e sessões; selecionar um Core e validar TLS precede o login. Perfis Android não compartilham credenciais automaticamente. No primeiro uso, um assistente local protegido criará o primeiro admin sem senha padrão, com proteção contra execução concorrente e bloqueio permanente após conclusão (`SETUP-01..04`); o mecanismo seguro ainda será definido e testado. Ver [ADR 0007](../adr/0007-master-client.md).
+
 > [!IMPORTANT]
 > O servidor é a única autoridade. A UI pode esconder ações, mas **nunca** é fonte de autorização. Negar por padrão.
 
@@ -63,7 +65,7 @@ Design de autenticação, autorização, sessão e auditoria do MVP. Implementa 
 | `PATCH` | `/config` | Access | admin | `config:write` | Auditado. |
 | `POST` | `/sessions/{id}/revoke` | Access | admin | `sessions:revoke` | Também próprio logout. |
 
-> No app do MVP, `PATCH /incidents/{id}` não é exposto. A rota existe para o Core e para testes, sempre `admin`.
+> No app do MVP, `PATCH /incidents/{id}` não é exposto. A rota está proposta no contrato, mas ainda não foi implementada; quando existir, será restrita a `admin`.
 
 ## 5. Ciclo de sessão
 

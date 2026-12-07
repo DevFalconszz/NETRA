@@ -24,7 +24,9 @@
 
 ## O que é o NETRA?
 
-NETRA é uma proposta de plataforma **mobile-first, modular e auto-hospedada** para observabilidade, inventário e documentação de infraestruturas de rede sob administração autorizada. A ideia central é simples: transformar dados espalhados entre consoles, planilhas e documentos em **uma visão técnica consistente** — sem obrigar quem opera a abrir cinco ferramentas para responder “o que está acontecendo com a rede?”.
+NETRA é uma proposta de plataforma **modular e auto-hospedada**, com proposta de licenciamento open source, para observabilidade, documentação, diagnóstico e administração supervisionada de redes autorizadas. O repositório é público, mas **a licença ainda não foi escolhida**; não é software já licenciado como open source.
+
+Na arquitetura **NETRA Master–Client**, cada instalação terá um **Core Master** em um computador Linux ou Windows e o **NETRA Mobile** como cliente Android. O Master deverá processar e armazenar dados, autenticar usuários e comunicar-se com equipamentos autorizados, mesmo com o app desconectado. O Android oferece a interface; o operador mantém as decisões. O app não acessará consoles diretamente nem receberá credenciais dos equipamentos. Suporte aos dois sistemas operacionais e funcionamento como serviço são planejados, ainda não validados.
 
 > [!IMPORTANT]
 > **Estado real, sem marketing:** a identidade visual, a documentação, o modelo de rede e a landing page estática estão publicados. Existe um **esqueleto do backend** (saúde e contrato OpenAPI), mas inventário, métricas, incidentes, autenticação, o aplicativo Android e as integrações operacionais **ainda não foram implementados**. Este repositório é uma fundação documental com o primeiro tijolo de código, não um produto pronto.
@@ -102,6 +104,8 @@ flowchart LR
 ```
 
 **A primeira entrega será somente leitura e usará dados sintéticos.** A administração remota real depende de autenticação, autorização, auditoria e revisão de segurança.
+
+O Gateway é uma camada de acesso seguro: HTTPS do Core ou proxy no uso local e proxy protegido com controles adicionais no acesso remoto. Não é necessário instalar o NETRA no firewall nem dedicar uma placa a cada dispositivo; o Master usa conectividade, rotas e VLANs autorizadas. Veja o [ADR 0007](docs/adr/0007-master-client.md).
 
 ## Princípios de engenharia
 

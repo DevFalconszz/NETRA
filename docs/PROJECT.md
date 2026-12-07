@@ -6,7 +6,7 @@
 
 ## 1. Objetivo
 
-Centralizar a observação de infraestruturas de rede autorizadas e, em fases futuras, apoiar operações de recuperação supervisionadas. O NETRA não pretende substituir firewalls, switches ou controladores: ele organiza o **contexto** que essas ferramentas não entregam sozinhas.
+Centralizar a observação de infraestruturas de rede autorizadas e, em fases futuras, apoiar operações de recuperação supervisionadas. Na arquitetura **NETRA Master–Client**, um Core Master auto-hospedado em Linux ou Windows é o servidor da instalação; o Android é cliente autenticado. O Master deverá operar mesmo com o app fechado. O operador mantém o controle das decisões. O NETRA não substitui firewalls, switches ou controladores.
 
 ## 2. Problema e público
 
@@ -32,7 +32,7 @@ Centralizar a observação de infraestruturas de rede autorizadas e, em fases fu
 └──────────┬──────────┘
            │
 ┌──────────▼──────────┐
-│  NETRA Core         │  Python · FastAPI
+│  NETRA Core Master  │  Linux / Windows · Python / FastAPI
 │  API / authz /      │
 │  inventário /       │
 │  auditoria          │
@@ -69,6 +69,8 @@ Centralizar a observação de infraestruturas de rede autorizadas e, em fases fu
 5. O app renderiza dashboard, lista de ativos e incidentes.
 
 **Nenhuma escrita em equipamento ocorre no MVP.**
+
+O fluxo acima é planejado, não implementado ponta a ponta. O app não acessa consoles nem recebe credenciais dos equipamentos. O Master usa conectividade e rotas autorizadas; não exige instalação no firewall ou uma placa por dispositivo. No uso local o Gateway pode ser HTTPS no Core ou proxy; remotamente aplica-se o [ADR 0006](adr/0006-gateway-acesso-remoto.md). Ver [ADR 0007](adr/0007-master-client.md).
 
 ## 5. Escopo do MVP
 

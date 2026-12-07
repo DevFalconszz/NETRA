@@ -6,6 +6,8 @@
 
 Esta pasta reúne os documentos que respondem **para quem**, **o quê** e **com quais limites** o NETRA será construído. É a base da fase **M1 — Definição**.
 
+O produto planejado tem um Core Master independente em Linux ou Windows por instalação e um cliente Android. O app seleciona e verifica o Core antes do login; módulos e coleta deverão continuar no servidor quando o cliente desconectar. [ADR 0007](../adr/0007-master-client.md).
+
 > [!IMPORTANT]
 > Todo o conteúdo aqui é **planejamento**. Nenhum requisito descreve comportamento já implementado. O estado real continua explícito no [README](../../README.md) e no [backlog](../TODO.md).
 
@@ -47,15 +49,14 @@ ARCH / CON / SEC / CORE / MOB
 | Dados | Sintéticos | Nenhuma rede real no repositório ou nos testes. |
 | Plataforma móvel | Android/Kotlin | Sem iOS no MVP. |
 | Banco do MVP | SQLite | PostgreSQL é decisão separada (`ARCH-04`). |
-| Autenticação | A decidir em ADR | Base para `CORE-11` e `MOB-05`. |
+| Autenticação | Sessões opacas, [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md) | Implementação parcial; login HTTP pendente. |
 
 ## Decisões em aberto
 
 | Decisão | Bloqueia | Onde será registrada |
 |:--|:--|:--|
-| Mecanismo de autenticação | `FR-09`, `FR-10` | ADR de autenticação (`ARCH-03`). |
-| Persistência de produção | Deploy e migrações | ADR de persistência (`ARCH-04`). |
-| Perfil de acesso | Papéis e escopos | `SEC-04`. |
+| Identidade TLS, vinculação e recuperação de confiança | Seleção segura de Core | `MOB-13`, `MOB-14`. |
+| Suporte validado a Linux e Windows | Instalação e serviço | `OPS-11`, `OPS-12`. |
 | Android mínimo | Build e alcance | `MOB-01`. |
 | Licença | Publicação e contribuição | `DOC-03`. |
 

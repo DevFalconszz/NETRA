@@ -16,6 +16,7 @@ Registro curto das decisões que moldam o projeto. Cada ADR descreve contexto, d
 | [0004](0004-persistencia-sqlite.md) | SQLite com SQLAlchemy e Alembic no MVP | Aceito |
 | [0005](0005-adaptadores-read-only.md) | Adaptadores somente leitura com modelo canônico | Aceito |
 | [0006](0006-gateway-acesso-remoto.md) | Gateway reverso com TLS e auth da aplicação | Aceito |
+| [0007](0007-master-client.md) | Arquitetura Master–Client e implantação | Aceito como direção; implementação pendente |
 
 ## Quando criar um ADR
 

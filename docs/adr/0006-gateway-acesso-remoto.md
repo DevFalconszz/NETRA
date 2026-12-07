@@ -21,6 +21,8 @@ As opções consideradas:
 
 ## Decisão
 
+O [ADR 0007](0007-master-client.md) esclarece que Gateway é uma camada lógica e que o acesso local poderá usar HTTPS no Core ou um proxy. A decisão abaixo continua vigente para **acesso remoto**, não implica que exista gateway implementado nem obriga exposição pública para operação local.
+
 Adotar **gateway reverso com TLS automático** como caminho padrão de acesso remoto, mantendo **WireGuard como opção documentada para administração**.
 
 | Item | Decisão |

@@ -4,6 +4,10 @@
 
 # ⬡ NETRA Core
 
+O **Core Master** é o servidor principal planejado de cada instalação NETRA: deverá executar em um computador Linux ou Windows, manter dados e módulos locais e continuar ativo com o Android desconectado. O operador autorizado mantém o controle; o app não acessa equipamentos diretamente. Um único Master por instalação é previsto inicialmente. A execução como serviço, inicialização automática, instalação, atualização, backup e recuperação nos dois sistemas ainda não foram validados. Este guia descreve apenas o esqueleto local de desenvolvimento; os comandos abaixo não são instruções de implantação segura.
+
+O primeiro uso terá um assistente local protegido, sem senha padrão, que criará o primeiro admin de forma atômica e ficará inacessível após a conclusão. Identidade da instalação, TLS, vinculação e recuperação de confiança estão planejados em [ADR 0007](../docs/adr/0007-master-client.md) e `SETUP-01..04`; não há assistente implementado.
+
 Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, documentação OpenAPI e o schema SQLite versionado. Inventário, métricas, incidentes e autenticação são planejados (M2).
 
 > [!IMPORTANT]

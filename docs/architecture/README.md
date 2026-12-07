@@ -4,7 +4,7 @@
 
 # 🏗️ NETRA · Arquitetura (C4)
 
-Visão de arquitetura do MVP e dos limites planejados. Os diagramas usam **C4 nível 1 (contexto)** e **nível 2 (containers)**. Tudo aqui é **planejado**: não há implementação validada.
+Visão **NETRA Master–Client** do MVP e dos limites planejados. Cada instalação terá um Core Master single-node em computador Linux ou Windows; o Android será cliente. O Core deverá manter processamento, dados e coleta independentemente do app. Os diagramas são alvo arquitetural, não evidência de implementação completa; existe apenas um esqueleto local do Core.
 
 > [!IMPORTANT]
 > Regra de ouro: o app **nunca** fala diretamente com pfSense, UniFi ou qualquer console administrativo. Todo acesso passa pelo Core e, em acesso remoto, pelo gateway.
@@ -67,7 +67,7 @@ flowchart TB
         GW["⬡ Gateway<br/>TLS · auth · rate limit<br/>M4"]
     end
 
-    subgraph Host["Host auto-hospedado"]
+    subgraph Host["Core Master auto-hospedado · Linux / Windows planejados"]
         API["⚙️ Core API<br/>FastAPI · authz · inventário"]
         SCH["⏱️ Scheduler<br/>coleta periódica"]
         SEN["📈 Sentinel<br/>normalização · regras"]
@@ -98,12 +98,12 @@ flowchart TB
 | Container | Responsabilidade | Não faz | Estado |
 |:--|:--|:--|:--|
 | **App Android** | Dashboard, ativos, incidentes, estados offline. | Falar com equipamento, executar ação. | Planejado |
-| **Gateway** | TLS, autenticação de borda, rate limit, roteamento. | Lógica de inventário. | Planejado (M4) |
-| **Core API** | Contratos, authz, inventário, consulta, auditoria. | Coletar direto do equipamento. | Planejado |
+| **Gateway** | Camada TLS e acesso protegido: Core HTTPS ou proxy local; proxy remoto conforme ADR 0006. | Lógica de inventário. | Planejado |
+| **Core API** | Contratos, authz, inventário, consulta, auditoria. | Coletar direto do equipamento. | Esqueleto local; auth e API de dados pendentes |
 | **Scheduler** | Disparar coleta periódica com lock. | Decidir regra de alerta. | Planejado |
 | **Sentinel** | Normalizar métricas, avaliar regras, abrir incidentes. | Persistir segredo de fornecedor. | Planejado |
 | **Adaptadores** | Traduzir fornecedor para modelo canônico. | Escrever configuração. | Mock no M2 |
-| **Banco** | Persistir estado, histórico e auditoria. | Ser fonte de verdade externa. | Planejado |
+| **Banco** | Persistir estado, histórico e auditoria. | Ser fonte de verdade externa. | Schema e migrações locais; auditoria funcional pendente |
 | **Auditoria** | Registrar leitura sensível e ação. | Guardar payload sensível. | Planejado |
 
 ## Fluxo de uma requisição (MVP)
@@ -129,22 +129,21 @@ sequenceDiagram
 ## Implantação do MVP
 
 ```text
-┌──────────────── host Linux ────────────────┐
-│  docker compose (ou processo local)        │
-│  ├── core-api :8000                        │
-│  ├── scheduler (mesmo processo/worker)     │
-│  └── volume: ./data/netra.db               │
-│                                            │
-│  app Android → http://<host>:8000 (dev)    │
-│  produção → gateway TLS (M4)               │
+┌────────── computador Core Master ──────────┐
+│ Linux / Windows · serviço persistente       │
+│ Core, módulos, adaptadores e dados locais  │
+│ Gateway HTTPS local ou proxy protegido      │
 └────────────────────────────────────────────┘
+   Android → HTTPS autenticado → Core Master
 ```
+
+Diagrama de destino, não um comando de instalação. O servidor atual é apenas desenvolvimento em localhost; não possui TLS nem autenticação HTTP. O gateway remoto segue o [ADR 0006](../adr/0006-gateway-acesso-remoto.md). Suporte, serviço automático e recuperação em Linux e Windows exigem validação; não é necessário instalar o Core no firewall nem uma placa por equipamento.
 
 | Decisão | MVP | Pós-MVP |
 |:--|:--|:--|
 | Banco | SQLite em volume local | PostgreSQL (`ARCH-04`). |
-| Execução | Container único + volume | Separação de worker e API. |
-| Acesso | Local/rede confiável | Gateway TLS (`M4`). |
+| Execução | Serviço único planejado em Linux ou Windows; processo local para desenvolvimento | Separação de worker e API, se necessário. |
+| Acesso | HTTPS autenticado no Core ou proxy local, a validar | Proxy TLS e controles adicionais (`M4`). |
 | Coleta | Mock/fixtures | Adaptadores reais (`M3`). |
 | Escala | Single-node | Avaliação de HA. |
 
@@ -173,11 +172,11 @@ sequenceDiagram
 
 | Item | MVP | Observação |
 |:--|:--|:--|
-| Host | Linux x86_64, 1 vCPU, 512 MB RAM, 1 GB livre | Valores mínimos a validar. |
+| Host | Linux ou Windows, single-node | Instalação, serviço, rede e recuperação ainda não validados; capacidade a medir. |
 | Porta interna | `8000/tcp` para a API | Só localhost ou rede confiável no MVP. |
 | Porta externa | `443/tcp` via gateway | Somente em M4. |
 | Volume | `./data` → banco e backups | Backup não fica no mesmo disco ideal. |
-| Variáveis | `NETRA_ENV`, `NETRA_DB_URL`, `NETRA_SECRETS_*` | Sem segredo com default. |
+| Variáveis | `NETRA_ENV`, `NETRA_DATABASE_URL` | Configuração atual local; gestão segura de segredos é pendente. |
 | Processos | `core-api` + worker de coleta | Podem rodar no mesmo container no MVP. |
 | Logs | stdout em JSON | Coletados pelo host. |
 | Backup | snapshot do banco + retenção | Restore testado em `OPS-03`. |
@@ -188,6 +187,7 @@ sequenceDiagram
 
 - [Modelo de dados](DATA-MODEL.md)
 - [Eventos e telemetria](TELEMETRY.md)
+- [ADR Master–Client](../adr/0007-master-client.md)
 - [ADRs](../adr/README.md)
 - [Definição de produto](../product/README.md)
 - [Plano mestre](../PLAN.md)

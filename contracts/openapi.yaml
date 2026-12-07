@@ -3,7 +3,8 @@ info:
   title: NETRA Core API
   version: 0.1.0
   description: |
-    Contrato v0 da API do NETRA Core. Estado: **proposto**, não implementado.
+    Contrato v0 da API do NETRA Core Master. Estado: **proposto e parcialmente implementado**;
+    somente os endpoints de saúde estão disponíveis. Autenticação e dados permanecem planejados.
 
     Princípios:
     - Somente leitura de equipamentos no MVP; nenhuma rota altera configuração de rede.

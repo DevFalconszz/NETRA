@@ -22,6 +22,8 @@ JWT foi considerado, mas validação offline não é necessária e revogação d
 
 ## Decisão
 
+O [ADR 0007](0007-master-client.md) complementa esta decisão: sessões e contas pertencem a cada Core Master; seleção e verificação TLS antecedem o login. Os prazos e a estratégia abaixo permanecem vigentes e sua implementação HTTP está pendente.
+
 Adotar **token de acesso opaco + refresh token rotativo**, ambos aleatórios e armazenados apenas como hash no banco.
 
 | Item | Decisão |

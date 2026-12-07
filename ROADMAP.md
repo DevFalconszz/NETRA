@@ -25,6 +25,19 @@ Este roadmap é a **visão resumida** do caminho. A estratégia completa, o cami
 
 A expansão para os 11 módulos e Intelligence está detalhada em [Evolução modular](docs/architecture/MODULAR.md) e nas tarefas `MOD` do [backlog](docs/TODO.md). Eles permanecem planejados; operações administrativas ficam condicionadas aos controles de M5.
 
+O modelo [Master–Client](docs/adr/0007-master-client.md) acrescenta provisionamento inicial local seguro, vínculo TLS e sessões por instalação antes do uso; suporte Linux e Windows só será declarado após testes de instalação, serviço, atualização e recuperação. O repositório é público com proposta open source, mas a licença depende da decisão do mantenedor (`REL-01`).
+
+### Avaliação de licença — decisão pendente
+
+| Opção a avaliar | Aspecto a considerar |
+|:--|:--|
+| MIT | Permissiva; poucas condições para redistribuição. |
+| Apache 2.0 | Permissiva; inclui disposições explícitas sobre patentes e avisos. |
+| GPLv3 | Copyleft para distribuição de trabalhos derivados, sujeito aos termos da licença. |
+| AGPLv3 | Copyleft que também prevê disponibilização de código em determinadas interações pela rede. |
+
+Esta comparação é orientação inicial, não aconselhamento jurídico nem escolha de licença. O mantenedor deverá definir distribuição, modificações e contribuições, registrar a decisão, publicar `LICENSE` e atualizar metadados e documentação (`REL-01`, `DOC-03`).
+
 **Regra de bloqueio:** um marco não começa se o critério de saída do anterior não estiver demonstrado. Exceção: spikes técnicos curtos, registrados como tarefa e limitados a um timebox.
 
 ## M0 — Fundação ✅

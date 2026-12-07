@@ -77,4 +77,4 @@ Formato sugerido: `tipo(escopo): descrição curta`.
 
 ## Licença
 
-A licença ainda não foi definida. Ao contribuir, você concorda que sua contribuição poderá ser redistribuída sob a licença que o projeto adotar. Não presuma permissões open source até a publicação de um arquivo `LICENSE`.
+O repositório é público e há **proposta de distribuição open source**, mas a licença e a política de contribuições externas ainda não foram definidas pelo mantenedor. A publicação do código não concede automaticamente uma licença open source. Antes de contribuir ou reutilizar código, consulte o mantenedor sobre permissões; não se presume autorização de redistribuição futura. Avaliação de MIT, Apache 2.0, GPLv3 e AGPLv3 e decisão registrada estão pendentes (`REL-01`).

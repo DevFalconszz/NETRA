@@ -13,7 +13,7 @@ Fluxos do MVP Android, derivados dos [requisitos](REQUIREMENTS.md) e das [person
 
 ```mermaid
 flowchart LR
-    A["Login"] --> B["Dashboard"]
+    A["Selecionar Core e verificar TLS"] --> L["Login"] --> B["Dashboard"]
     B --> C["Ativos"]
     B --> D["Incidentes"]
     C --> E["Detalhe do ativo"]
@@ -23,11 +23,17 @@ flowchart LR
     B --> G["Configuração de conexão"]
 ```
 
-## Fluxo 1 — Login
+## Fluxo 0 — Selecionar e verificar o Core (planejado)
+
+Na primeira execução, cadastrar manualmente o endereço HTTPS do Core Master ou, quando implementados, selecionar descoberta local autorizada ou QR de configuração. Descoberta e QR não são prova de identidade. O app deve validar TLS e identidade do Core antes de enviar credenciais; certificados inválidos ou identidade divergente bloqueiam o login. O mecanismo de identidade inicial, troca de certificados e recuperação ainda será definido e testado (`MOB-13`, `MOB-14`).
+
+Perfis de múltiplos Cores são planejados: cada instalação mantém suas próprias contas, dados e sessões; não compartilhar credenciais automaticamente. Após login, mostrar Core, instalação, usuário, conexão, módulos e última atualização. Sem conexão não se inventa sessão. Não há implementação Android atualmente.
+
+## Fluxo 1 — Login no Core selecionado (planejado)
 
 ```mermaid
 flowchart TD
-    A["Abrir app"] --> B{"Sessão válida?"}
+    A["Core selecionado e TLS validado"] --> B{"Sessão válida neste Core?"}
     B -- "Sim" --> C["Dashboard"]
     B -- "Não" --> D["Tela de login"]
     D --> E["Informar usuário e senha"]
@@ -47,6 +53,7 @@ flowchart TD
 - Após 3 falhas, o servidor aplica atraso progressivo (`SEC-07`).
 - Sem rede, o login mostra erro e permite tentar novamente; não abre sessão falsa.
 - Logout limpa token local e tenta revogar no servidor; se falhar, avisa e mantém o usuário fora.
+- Access token opaco de 15 minutos e refresh rotativo de 30 dias conforme [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md); renovação falha leva ao login. Endpoints ainda não implementados.
 
 ## Fluxo 2 — Dashboard
 
@@ -115,7 +122,7 @@ flowchart TD
 
 - Severidade tem rótulo e ícone: `critical`, `high`, `medium`, `low`.
 - Estado tem rótulo: `open`, `acknowledged`, `resolved`.
-- No MVP, o app **não altera** estado do incidente; a transição existe apenas na API e nos testes (`FR-07`).
+- No MVP, o app **não altera** estado do incidente; a transição é proposta no contrato, ainda não implementada (`FR-07`).
 - Incidente resolvido continua acessível para histórico.
 
 ## Fluxo 5 — Offline, erro e carregamento

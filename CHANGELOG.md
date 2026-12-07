@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- [ADR 0007](docs/adr/0007-master-client.md): arquitetura Master–Client, Core independente, vínculo TLS e provisionamento inicial planejados; Linux e Windows ainda não validados.
 - `SEC-07` em andamento: limitador interno persistente para autenticação com testes de concorrência; ainda não conectado a endpoints.
 - `CORE-11` em andamento: sessões internas com rotação, revogação e detecção de reuso; migração `0002` e testes. Login HTTP ainda não está disponível.
 - `CORE-11` em andamento: primitivas internas testadas de senha Argon2id e tokens opacos; login e sessões ainda não implementados.

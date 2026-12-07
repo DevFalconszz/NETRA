@@ -29,7 +29,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 2 | `CORE-11` | Autenticação | Sessões antes de expor dados protegidos. |
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
-| 5 | `ARCH-07` | ADR de versionamento de API | Formaliza a política de compatibilidade. |
+| 5 | `CON-07` | Compatibilidade entre versões | Aplicar a política do ADR e validar evolução. |
 | 6 | `CORE-08` | API de inventário | Primeira leitura real sobre o seed. |
 | 7 | `CORE-09` | API de métricas | Série por ativo e janela. |
 | 8 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
@@ -92,7 +92,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `ARCH-04` | ✅ | ADR de persistência | P0 | `ARCH-02` | SQLite ou PostgreSQL decidido |
 | `ARCH-05` | ✅ | ADR de gateway/túnel | P1 | `ARCH-02`, `SEC-01` | Opção alinhada ao threat model |
 | `ARCH-06` | ✅ | ADR de adaptadores | P0 | `ARCH-02` | Interface, erros e testes definidos |
-| `ARCH-07` | ⬜ | ADR de versionamento de API | P1 | `CON-01` | Política de compatibilidade |
+| `ARCH-07` | ✅ | ADR de versionamento de API | P1 | `CON-01` | [ADR 0008](adr/0008-versionamento-api.md): decisão e política de compatibilidade |
 | `ARCH-08` | ✅ | Modelo de dados (ER) | P0 | `PROD-02` | Entidades, relações e índices |
 | `ARCH-09` | ✅ | Estratégia de eventos/telemetria | P1 | `ARCH-08` | Modelo de séries e incidentes |
 | `ARCH-10` | ✅ | Requisitos de implantação | P1 | `ARCH-02` | Single-node, portas, volumes e backup |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `ARCH-07`: ADR 0008 registra versão da API e política de compatibilidade; automação continua pendente em `CON-07`. |
 | 2026-12-07 | `CORE-13`: auditoria experimental de logout, com revogação e evento na mesma transação. |
 | 2026-12-07 | `CORE-13`: auditoria experimental de sucesso, falha e bloqueio de login sem credenciais. |
 | 2026-12-07 | `CORE-12`: base de autorização por escopos testada; rotas de dados ainda não existem. |

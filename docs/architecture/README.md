@@ -188,6 +188,7 @@ Diagrama de destino, não um comando de instalação. O servidor atual é apenas
 - [Modelo de dados](DATA-MODEL.md)
 - [Eventos e telemetria](TELEMETRY.md)
 - [ADR Master–Client](../adr/0007-master-client.md)
+- [ADR de versionamento da API](../adr/0008-versionamento-api.md)
 - [ADRs](../adr/README.md)
 - [Definição de produto](../product/README.md)
 - [Plano mestre](../PLAN.md)

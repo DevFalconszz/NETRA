@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- [ADR 0008](docs/adr/0008-versionamento-api.md): política de versionamento e compatibilidade da API (`ARCH-07`); automação e compatibilidade entre versões continuam pendentes.
 - `CORE-13`: auditoria experimental de logout bem-sucedido e negado; revogação e evento de sucesso são atômicos.
 - `CORE-13` em andamento: auditoria experimental de login bem-sucedido, negado e limitado; demais acessos ainda não auditados.
 - `CORE-12`: base experimental de autorização por escopos com testes; integração às rotas de dados e auditoria permanecem pendentes.

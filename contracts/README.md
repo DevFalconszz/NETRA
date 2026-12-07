@@ -167,7 +167,7 @@ Incidente:
 4. Listas são paginadas com `limit`, `offset` e `total`.
 5. `PATCH /incidents` aceita apenas `acknowledged` e `resolved`.
 6. Tokens e senhas nunca aparecem em resposta de erro ou log.
-7. Campos novos entram opcionais; remoção/renomeação exige versão.
+7. Campos novos entram opcionais e exigem análise de compatibilidade; remoção/renomeação exige nova geração de API quando publicada.
 
 ## Validação
 
@@ -197,14 +197,14 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) roda ess
 
 | Mudança | Classificação |
 |:--|:--|
-| Campo opcional novo | Compatível. |
+| Campo opcional novo | Condicional: ver diferenças entre requisição e resposta no ADR. |
 | Campo obrigatório novo | Quebra compatibilidade. |
 | Remoção ou renomeação | Quebra compatibilidade. |
 | Novo endpoint | Compatível. |
-| Mudança de tipo ou enum | Quebra compatibilidade. |
+| Mudança de tipo ou enum | Potencialmente incompatível, inclusive nova opção em resposta. |
 | Correção de exemplo | Compatível. |
 
-Política completa em `CON-07` e ADR de versionamento (`ARCH-07`).
+Decisão arquitetural e regras completas em [ADR 0008](../docs/adr/0008-versionamento-api.md) (`ARCH-07`). A automação e validação de compatibilidade entre versões permanecem em `CON-07` e `CON-09`; não estão concluídas apenas pela publicação do ADR.
 
 ## Pendências conhecidas
 

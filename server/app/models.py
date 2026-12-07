@@ -303,6 +303,15 @@ class AuthRateBucket(Base):
     attempts: Mapped[int] = mapped_column(Integer, nullable=False)
 
 
+class InstallationSetup(Base):
+    """Marcador persistente do primeiro provisionamento da instalação."""
+
+    __tablename__ = "installation_setup"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    completed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
 class AuditEvent(Base):
     __tablename__ = "audit_event"
 

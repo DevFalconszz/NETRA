@@ -33,6 +33,7 @@ from app.models import (
     IncidentEventType,
     IncidentSeverity,
     IncidentStatus,
+    InstallationSetup,
     Interface,
     InterfaceStatus,
     MetricName,
@@ -72,6 +73,7 @@ def seed_database(session: Session) -> dict[str, int]:
         AuthSession,
         AuthRateBucket,
         ConsumedRefreshToken,
+        InstallationSetup,
         User,
         Site,
     ):

@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `SETUP-02`: comando interativo experimental de primeiro administrador em SQLite, com bloqueio persistente e testes de concorrência; assistente completo e recuperação ainda pendentes.
 - `CORE-11`: endpoints experimentais de login, refresh e logout com limite persistente e testes HTTP; provisionamento seguro e auditoria continuam pendentes.
 - [ADR 0007](docs/adr/0007-master-client.md): arquitetura Master–Client, Core independente, vínculo TLS e provisionamento inicial planejados; Linux e Windows ainda não validados.
 - `SEC-07` em andamento: limitador interno persistente para autenticação com testes de concorrência; ainda não conectado a endpoints.

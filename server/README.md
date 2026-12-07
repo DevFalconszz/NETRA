@@ -6,7 +6,13 @@
 
 O **Core Master** é o servidor principal planejado de cada instalação NETRA: deverá executar em um computador Linux ou Windows, manter dados e módulos locais e continuar ativo com o Android desconectado. O operador autorizado mantém o controle; o app não acessa equipamentos diretamente. Um único Master por instalação é previsto inicialmente. A execução como serviço, inicialização automática, instalação, atualização, backup e recuperação nos dois sistemas ainda não foram validados. Este guia descreve apenas o esqueleto local de desenvolvimento; os comandos abaixo não são instruções de implantação segura.
 
-O primeiro uso terá um assistente local protegido, sem senha padrão, que criará o primeiro admin de forma atômica e ficará inacessível após a conclusão. Identidade da instalação, TLS, vinculação e recuperação de confiança estão planejados em [ADR 0007](../docs/adr/0007-master-client.md) e `SETUP-01..04`; não há assistente implementado.
+O primeiro uso terá um assistente local protegido. Há agora um **comando experimental** para criar o primeiro admin, sem senha padrão; ele ainda não é o assistente completo. Identidade da instalação, TLS, vinculação e recuperação de confiança estão planejados em [ADR 0007](../docs/adr/0007-master-client.md) e `SETUP-01..04`.
+
+### Primeiro administrador experimental
+
+Em ambiente de desenvolvimento descartável, aplique as migrações e, a partir de `server/`, execute `../.venv/bin/python -m app.setup_admin` em um terminal interativo. O comando solicita e confirma a senha sem eco e não aceita senha em argumentos. Requer SQLite atualizado, nenhum usuário e senha de 12 a 256 caracteres; usuário em minúsculas com 3–120 caracteres (`a-z`, `0-9`, `.`, `_`, `-`). Ele registra a conclusão na mesma transação e recusa execuções posteriores, inclusive se o usuário for removido. Não existe endpoint HTTP de setup.
+
+O seed contém usuários sintéticos e por isso é **incompatível** com esse provisionamento no mesmo banco. Um TTY pode ser remoto (por exemplo, SSH): o acesso deve ser limitado pelas permissões do host e do arquivo SQLite; o comando não prova presença física nem substitui segurança do sistema. Não use em produção: recuperação segura, auditoria e revisão independente ainda estão pendentes. Não remova o marcador nem reverta a migração como método de recuperação.
 
 Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite e endpoints experimentais de autenticação. APIs de inventário, métricas e incidentes são planejadas (M2).
 
@@ -148,7 +154,7 @@ Toda falha usa o mesmo envelope, inclusive 404 de rota inexistente e 500 inesper
 
 ## Autenticação em construção
 
-`app/core/credentials.py` contém primitivas internas testadas: Argon2id com salt aleatório (64 MiB, 3 iterações, paralelismo 4) e tokens opacos de 32 bytes com hash SHA-256. `app/core/sessions.py` contém criação, validação, revogação e rotação com detecção de reuso; a migração `0002` guarda hashes consumidos. Os endpoints HTTP de login, refresh e logout são **experimentais**; ainda não protegem rotas de dados. Provisionamento de usuário, auditoria, autorização e proteção de proxy continuam pendentes em `CORE-11`, `CORE-12` e `SEC-07`. Os usuários das fixtures não possuem senhas válidas. A retenção e limpeza dos hashes consumidos ainda precisam de política e implementação.
+`app/core/credentials.py` contém primitivas internas testadas: Argon2id com salt aleatório (64 MiB, 3 iterações, paralelismo 4) e tokens opacos de 32 bytes com hash SHA-256. `app/core/sessions.py` contém criação, validação, revogação e rotação com detecção de reuso; a migração `0002` guarda hashes consumidos. Os endpoints HTTP de login, refresh e logout são **experimentais**; ainda não protegem rotas de dados. O comando inicial é parcial; auditoria, autorização e proteção de proxy continuam pendentes em `CORE-11`, `CORE-12` e `SEC-07`. Os usuários das fixtures não possuem senhas válidas. A retenção e limpeza dos hashes consumidos ainda precisam de política e implementação.
 
 O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no SQLite (`0003`), com janela fixa de cinco minutos: até 30 tentativas por origem e 10 por usuário no login; refresh tem limite de 30 por origem. Está conectado aos endpoints experimentais e usa o endereço de conexão direta, sem confiar em cabeçalhos de proxy. A política de proxy confiável e auditoria permanecem pendentes. Contadores usam hashes pseudonimizados, não anônimos; janelas antigas são removidas na próxima tentativa. O backend ainda não está pronto para exposição pública.
 

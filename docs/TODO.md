@@ -315,7 +315,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 |:--|:--|:--|:--|:--|:--|
 | `ARCH-13` | ⬜ | Identidade da instalação e Core | P0 | `ARCH-03` | Contrato de identidade e política de troca/recuperação de confiança revisados |
 | `SETUP-01` | ⬜ | Especificar primeiro provisionamento | P0 | `ARCH-13`, `SEC-04` | Acesso local, ameaças, interrupção e concorrência especificados |
-| `SETUP-02` | ⬜ | Criar primeiro admin sem senha padrão | P0 | `SETUP-01`, `CORE-11` | Operação local atômica, segura e irrepetível; testes de abuso |
+| `SETUP-02` | 🟡 | Criar primeiro admin sem senha padrão | P0 | `SETUP-01`, `CORE-11` | Comando experimental atômico e testes; proteção do host, recuperação e revisão de segurança pendentes |
 | `SETUP-03` | ⬜ | Configurar nome, diretórios e TLS | P1 | `SETUP-01` | Persistência protegida e identidade verificável; falhas testadas |
 | `SETUP-04` | ⬜ | Finalizar e bloquear assistente | P0 | `SETUP-02`, `SETUP-03` | Após conclusão não é acessível; interrupções e tentativas remotas testadas |
 | `MOB-13` | ⬜ | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | Endereço HTTPS, falhas de identidade e troca de certificado testados |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `SETUP-02`: comando experimental de primeiro admin; assistente e revisão de segurança continuam pendentes. |
 | 2026-12-07 | `CORE-11`: endpoints experimentais de login, refresh e logout; provisionamento e auditoria pendentes. |
 | 2026-12-07 | `SEC-07`: limitador SQLite interno testado, ainda sem integração HTTP. |
 | 2026-12-07 | `CORE-11`: sessões internas, rotação e detecção de reuso; login HTTP ainda pendente. |

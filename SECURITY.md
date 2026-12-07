@@ -11,7 +11,7 @@
 
 O Core Master é a fronteira responsável por autenticação, autorização, auditoria e comunicação com dispositivos; o Android é cliente e não recebe credenciais administrativas de equipamentos. Cada Core mantém contas e sessões isoladas. Antes de enviar credenciais, o cliente deverá validar TLS e identidade do Core; descoberta local e QR não provam identidade. A escolha do mecanismo de confiança e recuperação é pendente ([ADR 0007](docs/adr/0007-master-client.md)).
 
-O provisionamento do primeiro administrador deverá ser local, sem senha padrão, atômico e indisponível após a conclusão; não existe no código atual. O gateway é uma camada lógica HTTPS local ou proxy; acesso remoto exige os controles do [ADR 0006](docs/adr/0006-gateway-acesso-remoto.md), sem expor consoles. Não usar o servidor de desenvolvimento sem TLS/autenticação fora de localhost.
+O provisionamento do primeiro administrador deverá ser local, sem senha padrão, atômico e indisponível após a conclusão. Existe um comando interativo experimental, não um assistente completo; TTY pode ser remoto e exige proteção de acesso ao host e banco. O gateway é uma camada lógica HTTPS local ou proxy; acesso remoto exige os controles do [ADR 0006](docs/adr/0006-gateway-acesso-remoto.md), sem expor consoles. Não usar o servidor de desenvolvimento sem TLS/autenticação fora de localhost.
 
 O NETRA lida com metadados de infraestrutura: ativos, portas, VLANs, serviços, métricas e eventos. Mesmo sem acesso de escrita, esses dados podem revelar a estrutura de uma rede e facilitar ataques.
 

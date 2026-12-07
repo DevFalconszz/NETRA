@@ -142,6 +142,10 @@ Toda falha usa o mesmo envelope, inclusive 404 de rota inexistente e 500 inesper
 - `X-Trace-Id` acompanha toda resposta, inclusive erro.
 - O log JSON registra o tipo da exceção, sem stack trace no corpo da resposta; outros handlers de logging podem ter políticas diferentes.
 
+## Autenticação em construção
+
+`app/core/credentials.py` contém primitivas internas testadas: Argon2id com salt aleatório (64 MiB, 3 iterações, paralelismo 4) e geração de tokens opacos de 32 bytes com hash SHA-256. Isso **não implementa login nem protege rotas**. Sessões, refresh rotativo com detecção de reuso, revogação, rate limit e autorização continuam pendentes em `CORE-11`, `CORE-12` e `SEC-07`. Os usuários das fixtures não possuem senhas válidas.
+
 ## Configuração
 
 Variáveis com prefixo `NETRA_` (ver [`.env.example`](.env.example)):

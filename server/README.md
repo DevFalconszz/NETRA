@@ -14,7 +14,7 @@ Em ambiente de desenvolvimento descartável, aplique as migrações e, a partir 
 
 O seed contém usuários sintéticos e por isso é **incompatível** com esse provisionamento no mesmo banco. Um TTY pode ser remoto (por exemplo, SSH): o acesso deve ser limitado pelas permissões do host e do arquivo SQLite; o comando não prova presença física nem substitui segurança do sistema. Não use em produção: recuperação segura, auditoria e revisão independente ainda estão pendentes. Não remova o marcador nem reverta a migração como método de recuperação.
 
-Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite e endpoints experimentais de autenticação. APIs de inventário, métricas e incidentes são planejadas (M2).
+Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite, autenticação e inventário somente leitura experimentais. APIs de métricas e incidentes são planejadas (M2).
 
 > [!IMPORTANT]
 > Nada aqui atende tráfego real. `GET /health/ready` só responde **200** depois de aplicar as migrações. Sem banco, responde **503** de propósito.
@@ -158,7 +158,13 @@ Toda falha usa o mesmo envelope, inclusive 404 de rota inexistente e 500 inesper
 
 O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no SQLite (`0003`), com janela fixa de cinco minutos: até 30 tentativas por origem e 10 por usuário no login; refresh tem limite de 30 por origem. Está conectado aos endpoints experimentais e usa o endereço de conexão direta, sem confiar em cabeçalhos de proxy. A política de proxy confiável e auditoria permanecem pendentes. Contadores usam hashes pseudonimizados, não anônimos; janelas antigas são removidas na próxima tentativa. O backend ainda não está pronto para exposição pública.
 
-`app/core/authorization.py` fornece dependências experimentais que validam a sessão e aplicam escopos `viewer`/`admin`, negando permissões desconhecidas. Foram testadas em rotas isoladas de teste; **não há ainda rotas de dados protegidas**. Autorização por recurso e auditoria continuam pendentes (`CORE-12`, `CORE-13`).
+`app/core/authorization.py` fornece dependências experimentais que validam a sessão e aplicam escopos `viewer`/`admin`, negando permissões desconhecidas. As rotas de inventário usam `assets:read` e registram consultas autorizadas; autorização granular por recurso, auditoria abrangente e revisão de segurança continuam pendentes (`CORE-12`, `CORE-13`).
+
+### Inventário experimental (`CORE-08`)
+
+`GET /api/v1/assets` aceita `limit`, `offset`, `site_id`, `status`, `type` e `q`; `GET /api/v1/assets/{asset_id}` retorna interfaces e serviços. Ambos exigem Bearer de sessão `viewer` ou `admin` e consultam somente o banco local, sem acessar equipamento ou adaptador externo. Leituras e recursos inexistentes após autenticação são auditados, sem query nem token. Se a gravação de auditoria falhar, os dados não são devolvidos. Dados das fixtures são sintéticos e históricos.
+
+O seed atual contém usuários com hashes inválidos e exige banco vazio; portanto não combina diretamente com o provisionamento experimental de administrador no mesmo banco. Os testes montam sessões sintéticas diretamente; um fluxo local integrado e seguro de usuários mais dados permanece pendente (`CORE-11`, `QA-03`).
 
 O login registra eventos experimentais de sucesso, falha e bloqueio no banco, sem registrar nome tentado, senha, token, IP ou corpo. O sucesso e a sessão são gravados na mesma transação. Logout também registra sucesso ou recusa; a revogação e o evento de sucesso compartilham a transação. Auditoria de refresh, leituras e política de retenção ainda estão pendentes; falhas de validação anteriores ao endpoint não geram esses eventos.
 

@@ -27,7 +27,8 @@ def list_assets(
     if asset_type:
         conditions.append(Asset.type == asset_type)
     if query:
-        conditions.append(Asset.name.ilike(f"%{query}%"))
+        escaped = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        conditions.append(Asset.name.ilike(f"%{escaped}%", escape="\\"))
 
     total = session.execute(select(func.count()).select_from(Asset).where(*conditions)).scalar_one()
     statement = (

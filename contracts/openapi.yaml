@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: |
     Contrato v0 da API do NETRA Core Master. Estado: **proposto e parcialmente implementado**;
-    saúde e endpoints de autenticação experimentais estão disponíveis; APIs de dados permanecem planejadas.
+    saúde, autenticação experimental e inventário somente leitura estão disponíveis; métricas e incidentes permanecem planejados.
 
     Princípios:
     - Somente leitura de equipamentos no MVP; nenhuma rota altera configuração de rede.
@@ -231,6 +231,8 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
   /assets/{asset_id}:
     get:
       tags: [Assets]
@@ -252,6 +254,8 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
   /assets/{asset_id}/metrics/latest:
     get:
       tags: [Metrics]

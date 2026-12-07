@@ -30,7 +30,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
-| 6 | `CORE-08` | API de inventário | Primeira leitura real sobre o seed. |
+| 6 | `QA-03` | Integração com mocks | Integrar Core e adaptador sintético sem rede. |
 | 7 | `CORE-09` | API de métricas | Série por ativo e janela. |
 | 8 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
@@ -145,7 +145,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-05` | ✅ | Banco e migrações | P0 | `ARCH-04` | Schema criado e versionado |
 | `CORE-06` | ✅ | Modelos e repositórios | P0 | `CORE-05`, `CON-02` | CRUD read-only testado |
 | `CORE-07` | ✅ | Seed de dados sintéticos | P0 | `CON-08` | Comando único popula dataset |
-| `CORE-08` | ⬜ | API de inventário | P0 | `CORE-06` | Lista e detalhe de ativos |
+| `CORE-08` | ✅ | API de inventário | P0 | `CORE-06` | Lista e detalhe autenticados, auditados e testados com dados sintéticos |
 | `CORE-09` | ⬜ | API de métricas | P0 | `CORE-06`, `CON-03` | Série por ativo e janela |
 | `CORE-10` | ⬜ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista, detalhe e estado |
 | `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Endpoints experimentais e testes HTTP; provisionamento, auditoria e revisão de segurança pendentes |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `CORE-08`: inventário local autenticado, auditado e testado; sem integração com equipamentos. |
 | 2026-12-07 | `ADP-02`: adaptador mock para ativos, métricas e incidentes sintéticos; sem acesso à rede. |
 | 2026-12-07 | `ADP-01`: interface de leitura, modelos canônicos e taxonomia de erros testados; mock e controles de E/S pendentes. |
 | 2026-12-07 | `CON-07`: gate de compatibilidade em pull requests com oasdiff fixado e cenários sintéticos. |

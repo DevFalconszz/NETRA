@@ -25,8 +25,8 @@ class MockAdapter(ReadOnlyAdapter):
     """Snapshot em memória, carregado uma vez na construção.
 
     O carregamento de arquivos ocorre na construção e não possui deadline; as
-    chamadas seguintes operam apenas em memória. Controle centralizado de E/S,
-    timeout e retry será implementado em ADP-08.
+    chamadas seguintes operam apenas em memória. O AdapterRunner limita a
+    espera das chamadas, mas não controla a leitura de arquivos na construção.
     """
 
     def __init__(self, fixture_dir: Path = FIXTURES) -> None:

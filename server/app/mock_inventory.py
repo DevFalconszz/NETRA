@@ -10,6 +10,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
 from app.adapters.mock import MockAdapter
+from app.adapters.runner import AdapterRunner
 from app.core.config import get_settings
 from app.db import engine
 from app.models import Asset, Incident, Interface, MetricSample, Service, Site
@@ -27,7 +28,11 @@ def import_mock_inventory(database: Engine, adapter: MockAdapter) -> int:
         raise ValueError("Apenas o adaptador sintético local é permitido.")
     if database.dialect.name != "sqlite":
         raise ValueError("Importação sintética disponível apenas para SQLite.")
-    assets = adapter.list_assets(timeout_seconds=1)
+    runner = AdapterRunner(adapter)
+    try:
+        assets = runner.run("list_assets", timeout_seconds=1)
+    finally:
+        runner.close()
     if not assets or any(str(item.site_id) != _SITE_ID or item.source.value != "mock" for item in assets):
         raise ValueError("Snapshot sintético inválido.")
     with Session(database) as db:

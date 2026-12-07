@@ -30,8 +30,8 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
-| 6 | `ADP-08` | Timeout, retry e erros | Isolar falhas dos futuros adaptadores. |
-| 7 | `CORE-09` | API de métricas | Série por ativo e janela. |
+| 6 | `CORE-09` | API de métricas | Série por ativo e janela; depende de dados sintéticos. |
+| 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
 | 8 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
 | 10 | `CORE-16` | Dockerfile | Imagem reproduzível para operar o Core. |
@@ -183,7 +183,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `ADP-05` | ⬜ | SNMP genérico | P3 | `ADP-01` | Spike avaliado |
 | `ADP-06` | ⬜ | Descoberta de equipamentos | P3 | `ADP-05` | Escopo e limites definidos |
 | `ADP-07` | ⬜ | Normalização por fornecedor | P0 | `ADP-03/04` | Modelo canônico único |
-| `ADP-08` | ⬜ | Timeout, retry e erros | P0 | `ADP-01` | Falha isolada e observável |
+| `ADP-08` | ✅ | Timeout, retry e erros | P0 | `ADP-01` | Executor testado por fonte com espera limitada, retry e logs; limites de threads documentados |
 | `ADP-09` | ⬜ | Fixtures de contrato | P0 | `ADP-03/04` | Testes sem equipamento |
 | `ADP-10` | ⬜ | Credenciais mínimas | P1 | `SEC-03` | Guia por fornecedor |
 | `ADP-11` | ⬜ | Matriz de compatibilidade | P1 | `ADP-03/04` | Versões suportadas |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `ADP-08`: executor de leitura com timeout de espera, retry limitado, erros seguros e testes de isolamento. |
 | 2026-12-07 | `QA-03`: importação mock de inventário e consulta autenticada integradas e testadas sem rede. |
 | 2026-12-07 | `CORE-08`: inventário local autenticado, auditado e testado; sem integração com equipamentos. |
 | 2026-12-07 | `ADP-02`: adaptador mock para ativos, métricas e incidentes sintéticos; sem acesso à rede. |

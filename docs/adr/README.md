@@ -15,6 +15,7 @@ Registro curto das decisões que moldam o projeto. Cada ADR descreve contexto, d
 | [0003](0003-autenticacao-sessao-opaca.md) | Autenticação com sessão opaca e refresh rotativo | Aceito |
 | [0004](0004-persistencia-sqlite.md) | SQLite com SQLAlchemy e Alembic no MVP | Aceito |
 | [0005](0005-adaptadores-read-only.md) | Adaptadores somente leitura com modelo canônico | Aceito |
+| [0006](0006-gateway-acesso-remoto.md) | Gateway reverso com TLS e auth da aplicação | Aceito |
 
 ## Quando criar um ADR
 

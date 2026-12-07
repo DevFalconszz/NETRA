@@ -44,6 +44,7 @@
 | [Modelo de dados](architecture/DATA-MODEL.md) | Entidades, relações, índices e convenções. |
 | [Segurança](../SECURITY.md) | Limites, dados proibidos e disclosure. |
 | [Threat model](security/THREAT-MODEL.md) | STRIDE, ativos, fronteiras e controles por marco. |
+| [AuthN/AuthZ](security/AUTHZ.md) | Papéis, escopos, matriz de endpoints e testes. |
 | [Classificação de dados](security/DATA-CLASSIFICATION.md) | O que pode ser armazenado, logado e compartilhado. |
 | [Contribuição](../CONTRIBUTING.md) | Como propor mudanças. |
 | [ADRs](adr/README.md) | Decisões de arquitetura registradas. |

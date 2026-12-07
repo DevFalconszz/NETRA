@@ -27,14 +27,14 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|
 | 1 | `CON-01` | OpenAPI v0 | Contrato antes do código. |
 | 2 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
-| 3 | `ARCH-05` | ADR de gateway/túnel | Threat model pronto destrava a decisão. |
-| 4 | `SEC-04` | Design de AuthN/AuthZ | Define papéis, escopos e fluxos. |
-| 5 | `ARCH-09` | Estratégia de eventos/telemetria | Fecha o modelo de séries e incidentes. |
-| 6 | `CON-02` | Schema de ativos | Primeiro contrato de dados concreto. |
-| 7 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
-| 8 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
-| 9 | `CON-03` | Schema de métricas/eventos | Base do histórico e do Sentinel. |
-| 10 | `CON-04` | Schema de alertas/incidentes | Base da tela de incidentes. |
+| 3 | `ARCH-09` | Estratégia de eventos/telemetria | Fecha o modelo de séries e incidentes. |
+| 4 | `CON-02` | Schema de ativos | Primeiro contrato de dados concreto. |
+| 5 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
+| 6 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
+| 7 | `CON-03` | Schema de métricas/eventos | Base do histórico e do Sentinel. |
+| 8 | `CON-04` | Schema de alertas/incidentes | Base da tela de incidentes. |
+| 9 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
+| 10 | `CORE-02` | Configuração por ambiente | Defaults seguros para rodar localmente. |
 
 ## Marcos
 
@@ -90,7 +90,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `ARCH-02` | ✅ | C4 nível 2 — containers | P0 | `ARCH-01` | Mobile, gateway, core, banco e adaptadores |
 | `ARCH-03` | ✅ | ADR de autenticação | P0 | `ARCH-02` | Decisão e consequências registradas |
 | `ARCH-04` | ✅ | ADR de persistência | P0 | `ARCH-02` | SQLite ou PostgreSQL decidido |
-| `ARCH-05` | ⬜ | ADR de gateway/túnel | P1 | `ARCH-02`, `SEC-01` | Opção alinhada ao threat model |
+| `ARCH-05` | ✅ | ADR de gateway/túnel | P1 | `ARCH-02`, `SEC-01` | Opção alinhada ao threat model |
 | `ARCH-06` | ✅ | ADR de adaptadores | P0 | `ARCH-02` | Interface, erros e testes definidos |
 | `ARCH-07` | ⬜ | ADR de versionamento de API | P1 | `CON-01` | Política de compatibilidade |
 | `ARCH-08` | ✅ | Modelo de dados (ER) | P0 | `PROD-02` | Entidades, relações e índices |
@@ -106,7 +106,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SEC-01` | ✅ | Threat model STRIDE | P0 | `ARCH-02` | Ativos, ameaças e controles mapeados |
 | `SEC-02` | ✅ | Classificação de dados | P1 | `SEC-01` | Público, interno, sensível e secreto |
 | `SEC-03` | ⬜ | Política de segredos | P1 | `SEC-02` | Cofre, rotação e proibição no repo |
-| `SEC-04` | ⬜ | Design de AuthN/AuthZ | P0 | `ARCH-03` | Papéis, escopos e fluxos |
+| `SEC-04` | ✅ | Design de AuthN/AuthZ | P0 | `ARCH-03` | Papéis, escopos e fluxos |
 | `SEC-05` | ⬜ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração, refresh e logout |
 | `SEC-06` | ⬜ | TLS e headers de segurança | P1 | `GATE-02` | HSTS, CSP e TLS válido |
 | `SEC-07` | ⬜ | Rate limit e brute force | P1 | `GATE-03` | Limites por IP e usuário |
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: ADR de gateway e design de AuthN/AuthZ publicados. |
 | 2026-12-07 | M1: arquitetura C4, modelo de dados e ADRs 0003–0005 publicados. |
 | 2026-12-07 | M1: personas, escopo, requisitos funcionais, RNF e MoSCoW publicados. |
 | 2026-12-07 | Criação do plano mestre, backlog completo, glossário e alinhamento de README/roadmap. |

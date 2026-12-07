@@ -22,6 +22,7 @@ Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem s
 | Logging estruturado | JSON + `trace_id` | `CORE-03` | ✅ |
 | Seed sintético | fixtures → SQLite | `CORE-07` | ✅ idempotente |
 | Repositórios read-only | ativos, métricas, incidentes, auditoria | `CORE-06` | ✅ consultas testadas |
+| Erros padronizados | envelope único 4xx/5xx | `CORE-14` | ✅ sem stack trace |
 
 O restante do contrato em [contracts/openapi.yaml](../contracts/openapi.yaml) ainda **não está implementado**.
 
@@ -59,7 +60,7 @@ cd server
 ../.venv/bin/pytest
 ```
 
-Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace, seed idempotente e repositórios read-only.
+Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace, seed idempotente, repositórios read-only e envelope de erros.
 
 ## Banco e migrações
 
@@ -110,6 +111,37 @@ A camada `app/repositories/` contém consultas read-only, sem dependência de HT
 
 Regras aplicadas: ordenação determinística, total separado da página, ausência de métrica vira `null`, e `limit` mantém as amostras mais recentes da série.
 
+## Erros
+
+Toda falha usa o mesmo envelope, inclusive 404 de rota inexistente e 500 inesperado:
+
+```json
+{
+  "error": {
+    "code": "not_found",
+    "message": "Recurso não encontrado.",
+    "details": {},
+    "trace_id": "4f1c2b7e8a9d"
+  }
+}
+```
+
+| HTTP | Código | Uso |
+|:--|:--|:--|
+| `400` | `invalid_request` | Requisição malformada. |
+| `401` | `unauthorized` | Sem sessão válida. |
+| `403` | `forbidden` | Sem permissão. |
+| `404` | `not_found` | Inexistente ou não acessível. |
+| `405` | `method_not_allowed` | Método não suportado. |
+| `409` | `conflict` | Conflito de estado. |
+| `422` | `validation_error` | Corpo/parâmetro inválido; `details.fields` é seguro. |
+| `429` | `rate_limited` | Limite excedido. |
+| `500` | `internal_error` | Falha inesperada, sem stack trace na resposta. |
+
+- Use `raise ApiError(status, code, message, details)` para erros de aplicação.
+- `X-Trace-Id` acompanha toda resposta, inclusive erro.
+- O log JSON registra o tipo da exceção, sem stack trace no corpo da resposta; outros handlers de logging podem ter políticas diferentes.
+
 ## Configuração
 
 Variáveis com prefixo `NETRA_` (ver [`.env.example`](.env.example)):
@@ -150,6 +182,7 @@ server/
 │   ├── seed.py          # carrega as fixtures sintéticas
 │   ├── repositories/    # consultas read-only
 │   ├── api/
+│   │   ├── errors.py    # envelope 4xx/5xx
 │   │   ├── health.py    # /health e /health/ready
 │   │   └── models.py    # modelos de resposta
 │   └── core/
@@ -158,6 +191,7 @@ server/
 ├── migrations/          # Alembic: env.py + versions/0001
 ├── tests/
 │   ├── conftest.py
+│   ├── test_errors.py
 │   ├── test_health.py
 │   ├── test_logging.py
 │   ├── test_repositories.py
@@ -171,10 +205,10 @@ server/
 
 | Tarefa | Objetivo |
 |:--|:--|
-| `CORE-14` | Validação e envelope de erros padronizado |
 | `CORE-08` | API de inventário (lista e detalhe) |
 | `CORE-09` | API de métricas (atual e série) |
 | `CORE-10` | API de incidentes (lista e detalhe) |
+| `CORE-11` | Autenticação (login, refresh e logout) |
 
 > [!NOTE]
 > O gerador OpenAPI do FastAPI está fixado em **3.0.3** para bater com o contrato. `scripts/check_contracts.py` verifica versão, rotas, status e schemas no CI (`CON-09`).

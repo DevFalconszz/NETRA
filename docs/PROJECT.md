@@ -53,7 +53,7 @@ Centralizar a observação de infraestruturas de rede autorizadas e, em fases fu
 | Componente | Responsabilidade | Estado |
 |:--|:--|:--|
 | **Mobile** | Dashboard, incidentes, estado da conexão. | Planejado |
-| **Core** | API, identidade, autorização, inventário, auditoria. | Planejado |
+| **Core** | API, identidade, autorização, inventário, auditoria. | Esqueleto local implementado; identidade e API de inventário planejadas |
 | **Sentinel** | Coleta periódica, métricas, histórico e alertas. | Planejado |
 | **Modules** | Adaptadores por fornecedor, testáveis com fixtures. | Planejado |
 | **Gateway** | Acesso remoto seguro, sem expor consoles. | Planejado |

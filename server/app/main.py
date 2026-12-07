@@ -9,7 +9,17 @@ import secrets
 import time
 
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.errors import (
+    ApiError,
+    api_error_handler,
+    error_response,
+    http_exception_handler,
+    unhandled_exception_handler,
+    validation_exception_handler,
+)
 from app.api.health import router as health_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging, get_logger, trace_id_var
@@ -36,6 +46,10 @@ app = FastAPI(
 app.openapi_version = "3.0.3"
 
 app.include_router(health_router, prefix=settings.api_prefix)
+app.add_exception_handler(ApiError, api_error_handler)
+app.add_exception_handler(StarletteHTTPException, http_exception_handler)
+app.add_exception_handler(RequestValidationError, validation_exception_handler)
+app.add_exception_handler(Exception, unhandled_exception_handler)
 
 
 @app.middleware("http")
@@ -59,7 +73,9 @@ async def trace_id_middleware(request: Request, call_next):
                 "duration_ms": round((time.perf_counter() - started) * 1000, 2),
             },
         )
-        raise
+        response = error_response(500, "internal_error", "Erro interno.")
+        response.headers["X-Trace-Id"] = trace_id
+        return response
     else:
         duration_ms = round((time.perf_counter() - started) * 1000, 2)
         logger.info(

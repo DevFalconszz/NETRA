@@ -30,11 +30,11 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
 | 5 | `ARCH-07` | ADR de versionamento de API | Formaliza a política de compatibilidade. |
-| 6 | `CORE-14` | Validação e erros | Padroniza 4xx/5xx sobre o envelope. |
-| 7 | `CORE-08` | API de inventário | Primeira leitura real sobre o seed. |
-| 8 | `CORE-09` | API de métricas | Série por ativo e janela. |
-| 9 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
-| 10 | `CORE-11` | Autenticação | Login e refresh antes de expor dados. |
+| 6 | `CORE-08` | API de inventário | Primeira leitura real sobre o seed. |
+| 7 | `CORE-09` | API de métricas | Série por ativo e janela. |
+| 8 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
+| 9 | `CORE-11` | Autenticação | Login e refresh antes de expor dados. |
+| 10 | `CORE-16` | Dockerfile | Imagem reproduzível para operar o Core. |
 
 ## Marcos
 
@@ -151,7 +151,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-11` | ⬜ | Autenticação | P0 | `SEC-04`, `ARCH-03` | Login e refresh funcionando |
 | `CORE-12` | ⬜ | Autorização | P1 | `CORE-11`, `SEC-04` | Escopos por rota |
 | `CORE-13` | ⬜ | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Evento por acesso sensível |
-| `CORE-14` | ⬜ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
+| `CORE-14` | ✅ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
 | `CORE-15` | ⬜ | Observabilidade do Core | P1 | `CORE-03` | Métricas e logs do serviço |
 | `CORE-16` | ⬜ | Dockerfile | P1 | `CORE-01` | Imagem reproduzível |
 | `CORE-17` | ⬜ | Testes unitários/integração | P0 | `QA-01` | Endpoints cobertos |
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: envelope único de erro para 4xx/5xx, com trace id e sem stack trace. |
 | 2026-12-07 | M1: repositórios read-only para ativos, métricas, incidentes e auditoria. |
 | 2026-12-07 | M1: seed idempotente carrega as fixtures sintéticas no SQLite. |
 | 2026-12-07 | M1: contract tests no CI validam OpenAPI 3.0.3, exemplos, fixtures e paridade com o Core. |

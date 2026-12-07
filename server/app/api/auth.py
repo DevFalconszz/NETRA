@@ -8,9 +8,10 @@ from sqlalchemy.orm import Session
 from app.api.errors import ApiError, error_response
 from app.core.auth_rate_limit import check_auth_limit
 from app.core.credentials import hash_password, verify_password
+from app.core.logging import trace_id_var
 from app.core.sessions import create_session, revoke_access, rotate_refresh
 from app.db import get_db
-from app.models import User
+from app.models import AuditAction, AuditEvent, AuditResult, User
 
 router = APIRouter(prefix="/auth", tags=["Auth"])
 _dummy_hash = hash_password("credencial-sintetica-invalida")
@@ -51,11 +52,21 @@ def login(body: LoginRequest, request: Request, response: Response, db: Session 
     # Nomes só de espaços recebem resposta genérica, sem contornar o limitador.
     limited = _limit(request, db, "login", username or "<vazio>")
     if limited is not None:
+        db.add(AuditEvent(action=AuditAction.login, resource_type="session", result=AuditResult.denied,
+                          trace_id=trace_id_var.get()))
+        db.commit()
         return limited
     user = db.execute(select(User).where(User.username == username)).scalar_one_or_none()
     valid = verify_password(body.password, user.password_hash if user else _dummy_hash)
     if not valid or user is None or user.disabled_at is not None:
+        # Não registrar nome tentado, senha, token, IP ou payload.
+        db.add(AuditEvent(action=AuditAction.login, resource_type="session", result=AuditResult.denied,
+                          trace_id=trace_id_var.get()))
+        db.commit()
         raise ApiError(401, "unauthorized", "Credenciais inválidas.")
+    # A sessão e seu evento são persistidos no mesmo commit por create_session.
+    db.add(AuditEvent(actor_id=user.id, action=AuditAction.login, resource_type="session",
+                      result=AuditResult.success, trace_id=trace_id_var.get()))
     pair = create_session(db, user)
     response.headers["Cache-Control"] = "no-store"
     return TokenResponse(access_token=pair.access_token, refresh_token=pair.refresh_token)

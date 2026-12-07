@@ -1,10 +1,11 @@
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import sessionmaker
 
 from app.core.credentials import hash_password
 from app.db import get_db
 from app.main import app
-from app.models import User, UserRole
+from app.models import AuditEvent, User, UserRole
 
 
 def test_login_refresh_reuse_and_logout(migrated_engine) -> None:
@@ -38,6 +39,16 @@ def test_login_refresh_reuse_and_logout(migrated_engine) -> None:
             again = client.post("/api/v1/auth/login", json={"username": "ana", "password": "senha-sintetica"}).json()
             assert client.post("/api/v1/auth/logout", headers={"Authorization": "Bearer " + again["access_token"]}).status_code == 204
             assert client.post("/api/v1/auth/refresh", json={"refresh_token": again["refresh_token"]}).status_code == 401
+        with factory() as db:
+            events = list(db.execute(select(AuditEvent).order_by(AuditEvent.created_at, AuditEvent.id)).scalars())
+            assert len(events) == 4
+            assert sorted(event.result.value for event in events) == ["denied", "denied", "success", "success"]
+            assert all(event.action.value == "login" and event.trace_id != "-" for event in events)
+            assert all(event.actor_id is None for event in events if event.result.value == "denied")
+            for event in events:
+                content = str(event.__dict__)
+                assert "senha-sintetica" not in content and first["access_token"] not in content
+                assert first["refresh_token"] not in content and "errada" not in content
     finally:
         app.dependency_overrides.pop(get_db, None)
 

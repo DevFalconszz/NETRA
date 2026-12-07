@@ -1,15 +1,25 @@
 """Aplicação FastAPI do NETRA Core.
 
-Estado atual: esqueleto do MVP. Apenas saúde e documentação OpenAPI estão
-implementadas; inventário, métricas, incidentes e autenticação são planejados.
+Estado atual: esqueleto do MVP. Saúde, schema versionado e logging estruturado
+estão implementados; inventário, métricas, incidentes e autenticação são planejados.
 """
 
-from fastapi import FastAPI
+import re
+import secrets
+import time
+
+from fastapi import FastAPI, Request
 
 from app.api.health import router as health_router
 from app.core.config import get_settings
+from app.core.logging import configure_logging, get_logger, trace_id_var
 
 settings = get_settings()
+configure_logging(settings.log_level)
+
+logger = get_logger("netra.access")
+
+_TRACE_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
 
 app = FastAPI(
     title="NETRA Core API",
@@ -24,6 +34,46 @@ app = FastAPI(
 )
 
 app.include_router(health_router, prefix=settings.api_prefix)
+
+
+@app.middleware("http")
+async def trace_id_middleware(request: Request, call_next):
+    """Propaga um `trace_id` seguro e registra a requisição sem dados sensíveis."""
+    incoming = request.headers.get("X-Request-ID", "")
+    trace_id = incoming if _TRACE_ID_PATTERN.fullmatch(incoming) else secrets.token_hex(8)
+    token = trace_id_var.set(trace_id)
+    started = time.perf_counter()
+    path = request.url.path
+
+    try:
+        response = await call_next(request)
+    except Exception:
+        logger.exception(
+            "request failed",
+            extra={
+                "event": "request",
+                "method": request.method,
+                "path": path,
+                "duration_ms": round((time.perf_counter() - started) * 1000, 2),
+            },
+        )
+        raise
+    else:
+        duration_ms = round((time.perf_counter() - started) * 1000, 2)
+        logger.info(
+            "request completed",
+            extra={
+                "event": "request",
+                "method": request.method,
+                "path": path,
+                "status_code": response.status_code,
+                "duration_ms": duration_ms,
+            },
+        )
+        response.headers["X-Trace-Id"] = trace_id
+        return response
+    finally:
+        trace_id_var.reset(token)
 
 
 @app.get("/", include_in_schema=False)

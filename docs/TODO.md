@@ -25,16 +25,16 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
-| 1 | `CORE-03` | Logging estruturado | Base de observabilidade e auditoria. |
-| 2 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
-| 3 | `CON-08` | Fixtures sintéticas | Dataset reproduzível para Core e testes. |
-| 4 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
-| 5 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
-| 6 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
-| 7 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
-| 8 | `CORE-07` | Seed de dados sintéticos | Popula o schema já migrado. |
-| 9 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
-| 10 | `ARCH-07` | ADR de versionamento de API | Fecha a divergência OpenAPI 3.0.3 × 3.1.0. |
+| 1 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
+| 2 | `CON-08` | Fixtures sintéticas | Dataset reproduzível para Core e testes. |
+| 3 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
+| 4 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
+| 5 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
+| 6 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
+| 7 | `CORE-07` | Seed de dados sintéticos | Popula o schema já migrado. |
+| 8 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
+| 9 | `ARCH-07` | ADR de versionamento de API | Fecha a divergência OpenAPI 3.0.3 × 3.1.0. |
+| 10 | `CORE-14` | Validação e erros | Padroniza 4xx/5xx sobre o envelope. |
 
 ## Marcos
 
@@ -140,7 +140,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|:--|:--|
 | `CORE-01` | ✅ | Esqueleto FastAPI | P0 | `ARCH-11`, `CON-01` | `/health` 200 e OpenAPI disponível |
 | `CORE-02` | ✅ | Configuração por ambiente | P0 | `CORE-01` | `.env` e defaults seguros |
-| `CORE-03` | ⬜ | Logging estruturado | P1 | `CORE-01` | JSON, níveis e trace id |
+| `CORE-03` | ✅ | Logging estruturado | P1 | `CORE-01` | JSON, níveis e trace id |
 | `CORE-04` | ✅ | Health/readiness | P0 | `CORE-01` | Liveness e readiness separados |
 | `CORE-05` | ✅ | Banco e migrações | P0 | `ARCH-04` | Schema criado e versionado |
 | `CORE-06` | ⬜ | Modelos e repositórios | P0 | `CORE-05`, `CON-02` | CRUD read-only testado |
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: logging JSON com trace id por requisição, sem query string ou credencial. |
 | 2026-12-07 | M1: schema SQLite versionado com SQLAlchemy 2.x e Alembic; readiness passa a 200 após migração. |
 | 2026-12-07 | M1: estratégia de eventos/telemetria com polling, séries, retenção e regras. |
 | 2026-12-07 | M1: esqueleto do Core com health, readiness honesto, config por ambiente e testes. |

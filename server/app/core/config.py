@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     version: str = "0.1.0"
     api_prefix: str = "/api/v1"
     database_url: str = "sqlite:///./data/netra.db"
+    log_level: str = "INFO"
 
 
 @lru_cache

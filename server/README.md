@@ -19,6 +19,7 @@ Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem s
 | Swagger UI | `GET /api/v1/docs` | `CORE-01` | ✅ 200 |
 | Config por ambiente | `NETRA_*` + `.env` | `CORE-02` | ✅ |
 | Banco + migrações | SQLAlchemy 2.x + Alembic | `CORE-05` | ✅ 10 tabelas versionadas |
+| Logging estruturado | JSON + `trace_id` | `CORE-03` | ✅ |
 
 O restante do contrato em [contracts/openapi.yaml](../contracts/openapi.yaml) ainda **não está implementado**.
 
@@ -40,7 +41,7 @@ python3 -m venv .venv
 cd server
 cp .env.example .env        # opcional; defaults já são seguros
 ../.venv/bin/alembic upgrade head
-../.venv/bin/uvicorn app.main:app --reload --port 8000
+../.venv/bin/uvicorn app.main:app --reload --port 8000 --no-access-log
 ```
 
 O banco padrão é `server/data/netra.db` (ignorado pelo Git). Depois acesse:
@@ -84,8 +85,24 @@ Variáveis com prefixo `NETRA_` (ver [`.env.example`](.env.example)):
 | `NETRA_VERSION` | `0.1.0` | Versão exposta em `/health` |
 | `NETRA_API_PREFIX` | `/api/v1` | Prefixo das rotas |
 | `NETRA_DATABASE_URL` | `sqlite:///./data/netra.db` | Banco do MVP (ainda não usado) |
+| `NETRA_LOG_LEVEL` | `INFO` | Nível do logging JSON |
 
 Segredos reais nunca entram no repositório (`SEC-03`). O `.env` é ignorado pelo Git.
+
+## Logs
+
+Cada requisição gera uma linha JSON com `trace_id`, método, caminho, status e duração:
+
+```json
+{"ts":"2026-12-07T14:02:11Z","level":"INFO","logger":"netra.access","message":"request completed","trace_id":"7bae8e589fab0db3","method":"GET","path":"/api/v1/health","status_code":200,"duration_ms":10.86,"event":"request"}
+```
+
+Regras:
+
+- `X-Request-ID` válido (até 64 caracteres `[A-Za-z0-9._-]`) é reaproveitado; inválido é substituído.
+- A resposta sempre inclui `X-Trace-Id`.
+- Query string, headers, corpo, token e senha **não** entram no log.
+- O access log padrão do Uvicorn é desativado porque incluiria a query string.
 
 ## Estrutura
 
@@ -99,10 +116,12 @@ server/
 │   │   ├── health.py    # /health e /health/ready
 │   │   └── models.py    # modelos de resposta
 │   └── core/
-│       └── config.py    # Settings (NETRA_*)
+│       ├── config.py    # Settings (NETRA_*)
+│       └── logging.py   # JSON + trace_id
 ├── migrations/          # Alembic: env.py + versions/0001
 ├── tests/
-│   └── test_health.py
+│   ├── test_health.py
+│   └── test_logging.py
 ├── alembic.ini
 ├── pyproject.toml
 └── .env.example
@@ -112,8 +131,8 @@ server/
 
 | Tarefa | Objetivo |
 |:--|:--|
-| `CORE-03` | Logging estruturado com trace id |
 | `CORE-06` | Modelos e repositórios read-only |
+| `CORE-14` | Validação e envelope de erros padronizado |
 | `CON-08` | Fixtures sintéticas versionadas |
 | `CON-09` | Contract tests comparando `openapi.yaml` com a implementação |
 

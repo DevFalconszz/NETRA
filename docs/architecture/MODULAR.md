@@ -28,6 +28,6 @@ O Core mantém inventário canônico, identidade, autorização, auditoria e int
 5. Intelligence: somente contexto sanitizado e autorizado; nenhum provedor externo recebe segredos ou configuração completa.
 6. Energia e operações: primeiro simulação; depois laboratório autorizado, executor separado, aprovação humana, limites, auditoria e recuperação. Firewall desligado requer agente e conectividade independentes previamente validados.
 
-Cada módulo exige especificação própria, contratos, testes sintéticos, integração Core e Android, revisão de permissões e privacidade, documentação e critérios de aceitação antes de ser considerado concluído. A lista detalhada está em [TODO.md](../TODO.md). A especificação de Intelligence é separada e ainda não foi fornecida.
+Cada módulo exige especificação própria, contratos, testes sintéticos, integração Core e Android, revisão de permissões e privacidade, documentação e critérios de aceitação antes de ser considerado concluído. A lista detalhada está em [TODO.md](../TODO.md); a especificação separada está em [NETRA Intelligence](../ai/README.md).
 
 Os marcos M0–M6 existentes continuam vigentes; essas etapas detalham o escopo, sem antecipar aprovação de segurança ou operação em rede real.

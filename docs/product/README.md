@@ -1,0 +1,77 @@
+> [!NOTE]
+> **NETRA · Navegação**  
+> [Visão](../../README.md) · [Documentação](../README.md) · [Plano](../PLAN.md) · [Backlog](../TODO.md) · [Arquitetura](../PROJECT.md) · [Glossário](../GLOSSARY.md)
+
+# 🧭 NETRA · Definição de produto
+
+Esta pasta reúne os documentos que respondem **para quem**, **o quê** e **com quais limites** o NETRA será construído. É a base da fase **M1 — Definição**.
+
+> [!IMPORTANT]
+> Todo o conteúdo aqui é **planejamento**. Nenhum requisito descreve comportamento já implementado. O estado real continua explícito no [README](../../README.md) e no [backlog](../TODO.md).
+
+## Documentos
+
+| Documento | Responde | Tarefas |
+|:--|:--|:--|
+| [Personas e JTBD](PERSONAS.md) | Para quem o produto existe e qual trabalho resolve. | `PROD-01`, `PROD-08` |
+| [Escopo e non-goals](SCOPE.md) | O que entra no MVP, o que fica fora e por quê. | `PROD-05`, `PROD-07` |
+| [Requisitos funcionais](REQUIREMENTS.md) | O que o sistema deve fazer, com critério de aceitação. | `PROD-02`, `PROD-10` |
+| [Requisitos não funcionais](NON-FUNCTIONAL.md) | Metas de desempenho, segurança, privacidade e qualidade. | `PROD-03` |
+
+## Encadeamento
+
+```text
+PERSONAS
+   │  dores e jobs
+   ▼
+SCOPE  ──────────► non-goals
+   │  fronteira do MVP
+   ▼
+REQUIREMENTS
+   │  FR-01 … FR-15
+   ▼
+NON-FUNCTIONAL
+   │  NFR-01 … NFR-15
+   ▼
+ARCH / CON / SEC / CORE / MOB
+```
+
+## Decisões já tomadas
+
+| Decisão | Valor | Consequência |
+|:--|:--|:--|
+| Modelo de entrega | Auto-hospedado, single-node | Sem multi-tenant e sem HA no MVP. |
+| Modo de operação | Somente leitura | Nenhuma escrita em equipamento no MVP. |
+| Dados | Sintéticos | Nenhuma rede real no repositório ou nos testes. |
+| Plataforma móvel | Android/Kotlin | Sem iOS no MVP. |
+| Banco do MVP | SQLite | PostgreSQL é decisão separada (`ARCH-04`). |
+| Autenticação | A decidir em ADR | Base para `CORE-11` e `MOB-05`. |
+
+## Decisões em aberto
+
+| Decisão | Bloqueia | Onde será registrada |
+|:--|:--|:--|
+| Mecanismo de autenticação | `FR-09`, `FR-10` | ADR de autenticação (`ARCH-03`). |
+| Persistência de produção | Deploy e migrações | ADR de persistência (`ARCH-04`). |
+| Perfil de acesso | Papéis e escopos | `SEC-04`. |
+| Android mínimo | Build e alcance | `MOB-01`. |
+| Licença | Publicação e contribuição | `DOC-03`. |
+
+## O que ainda falta nesta fase
+
+| Tarefa | Entrega |
+|:--|:--|
+| `PROD-04` | Métricas de sucesso. |
+| `PROD-06` | Fluxos de usuário do app. |
+| `PROD-08` | Entrevistas de validação. |
+| `PROD-09` | Jornada de diagnóstico atual vs. desejada. |
+
+## Regras de mudança
+
+1. Mudou persona ou escopo? Atualize este índice e o [backlog](../TODO.md).
+2. Mudou requisito? Atualize o critério de aceitação e a rastreabilidade.
+3. Mudou meta não funcional? Registre a justificativa em [NON-FUNCTIONAL.md](NON-FUNCTIONAL.md).
+4. Decisão estrutural? Crie um [ADR](../adr/README.md).
+5. Termo novo? Adicione ao [glossário](../GLOSSARY.md).
+
+> Product discovery não termina em M1: as entrevistas (`PROD-08`) podem reordenar o backlog, mas não autorizam implementar funcionalidade fora do escopo sem decisão explícita.

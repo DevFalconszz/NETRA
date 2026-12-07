@@ -25,16 +25,16 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
-| 1 | `PROD-01` | Personas e jobs-to-be-done | Sem usuário claro, o MVP vira coleção de telas. |
-| 2 | `PROD-02` | Requisitos funcionais do MVP | Base para contratos, testes e escopo. |
-| 3 | `PROD-05` | Escopo e non-goals | Evita crescimento descontrolado. |
-| 4 | `ARCH-01` | C4 nível 1 (contexto) | Define fronteiras e sistemas externos. |
-| 5 | `ARCH-02` | C4 nível 2 (containers) | Orienta Core, gateway, app e banco. |
-| 6 | `ARCH-03` | ADR de autenticação | Decisão que trava todo o resto. |
-| 7 | `ARCH-04` | ADR de persistência | Define migrações, deploy e backup. |
-| 8 | `CON-01` | OpenAPI v0 | Contrato antes do código. |
-| 9 | `SEC-01` | Threat model STRIDE | Segurança precisa nascer no desenho. |
-| 10 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
+| 1 | `PROD-04` | Métricas de sucesso | Fecha a definição com forma objetiva de medir valor. |
+| 2 | `PROD-06` | Fluxos de usuário do app | Traduz requisitos em telas e estados. |
+| 3 | `ARCH-01` | C4 nível 1 (contexto) | Define fronteiras e sistemas externos. |
+| 4 | `ARCH-02` | C4 nível 2 (containers) | Orienta Core, gateway, app e banco. |
+| 5 | `ARCH-03` | ADR de autenticação | Decisão que trava todo o resto. |
+| 6 | `ARCH-04` | ADR de persistência | Define migrações, deploy e backup. |
+| 7 | `CON-01` | OpenAPI v0 | Contrato antes do código. |
+| 8 | `SEC-01` | Threat model STRIDE | Segurança precisa nascer no desenho. |
+| 9 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
+| 10 | `PROD-08` | Entrevistas com 3–5 usuários | Valida ou corrige as hipóteses de persona. |
 
 ## Marcos
 
@@ -71,16 +71,16 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `PROD-01` | ⬜ | Personas e jobs-to-be-done | P0 | — | 2–3 personas com dores e tarefas |
-| `PROD-02` | ⬜ | Requisitos funcionais do MVP | P0 | `PROD-01` | Lista priorizada com critérios de aceitação |
-| `PROD-03` | ⬜ | Requisitos não funcionais | P0 | `PROD-01` | Metas de latência, RAM, bateria e segurança |
+| `PROD-01` | ✅ | Personas e jobs-to-be-done | P0 | — | 2–3 personas com dores e tarefas |
+| `PROD-02` | ✅ | Requisitos funcionais do MVP | P0 | `PROD-01` | Lista priorizada com critérios de aceitação |
+| `PROD-03` | ✅ | Requisitos não funcionais | P0 | `PROD-01` | Metas de latência, RAM, bateria e segurança |
 | `PROD-04` | ⬜ | Métricas de sucesso | P1 | `PROD-02` | 3–5 métricas com forma de medir |
-| `PROD-05` | ⬜ | Escopo e non-goals | P0 | `PROD-01` | Dentro/fora explícito e assinado |
+| `PROD-05` | ✅ | Escopo e non-goals | P0 | `PROD-01` | Dentro/fora explícito e assinado |
 | `PROD-06` | ⬜ | Fluxos de usuário do app | P0 | `PROD-02` | Login, dashboard, ativo e incidente |
-| `PROD-07` | ⬜ | Priorização MoSCoW | P1 | `PROD-02` | Must/Should/Could/Won't acordados |
+| `PROD-07` | ✅ | Priorização MoSCoW | P1 | `PROD-02` | Must/Should/Could/Won't acordados |
 | `PROD-08` | ⬜ | Entrevistas com 3–5 usuários | P1 | `PROD-01` | Notas e insights registrados |
 | `PROD-09` | ⬜ | Jornada de diagnóstico | P2 | `PROD-08` | Atual vs. desejada documentada |
-| `PROD-10` | ⬜ | Critérios de aceitação por feature | P0 | `PROD-02` | Cada feature tem cenário verificável |
+| `PROD-10` | ✅ | Critérios de aceitação por feature | P0 | `PROD-02` | Cada feature tem cenário verificável |
 
 ## ARCH — Arquitetura e decisões
 
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: personas, escopo, requisitos funcionais, RNF e MoSCoW publicados. |
 | 2026-12-07 | Criação do plano mestre, backlog completo, glossário e alinhamento de README/roadmap. |
 | 2026-12-02 | Publicação do site, metadados e nova identidade visual. |
 

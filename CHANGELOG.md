@@ -6,6 +6,27 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O projeto ainda não segue versionamento semântico estrito.
 
+## 0.4.0-dev — Definição de produto (2026-12-07)
+
+### Adicionado
+
+- [Personas e jobs-to-be-done](docs/product/PERSONAS.md): Ana (PME), Rafael (MSP) e Camila (homelab), com dores, objetivos, JTBD e anti-personas.
+- [Escopo e non-goals](docs/product/SCOPE.md): fronteira do MVP, itens fora, MoSCoW, premissas e critérios de saída.
+- [Requisitos funcionais](docs/product/REQUIREMENTS.md): 15 requisitos com prioridade, marco, rastreabilidade e critérios de aceitação.
+- [Requisitos não funcionais](docs/product/NON-FUNCTIONAL.md): metas mensuráveis de desempenho, segurança, privacidade, acessibilidade e operação.
+- [Índice de definição de produto](docs/product/README.md).
+
+### Alterado
+
+- [Backlog](docs/TODO.md): `PROD-01`, `PROD-02`, `PROD-03`, `PROD-05`, `PROD-07` e `PROD-10` concluídos; próximos 10 atualizados.
+- [Índice de documentação](docs/README.md) e [PROJECT](docs/PROJECT.md) passaram a apontar para a definição de produto.
+- Versão do conceito elevada para `0.4.0-dev`.
+
+### Notas
+
+- Personas são hipóteses até a execução de `PROD-08`.
+- Nenhuma funcionalidade de produto foi implementada; os requisitos descrevem o MVP planejado.
+
 ## 0.3.0-dev — Planejamento executável (2026-12-07)
 
 ### Adicionado

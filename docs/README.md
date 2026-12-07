@@ -27,6 +27,7 @@
 | Documento | Para quê |
 |:--|:--|
 | [Visão do projeto](PROJECT.md) | Objetivo, arquitetura, MVP e decisões em aberto. |
+| [Definição de produto](product/README.md) | Personas, escopo, requisitos funcionais e não funcionais. |
 | [Plano mestre](PLAN.md) | Marcos M0–M6, caminho crítico, riscos e definição de pronto. |
 | [Backlog executável](TODO.md) | To-do list completo, com IDs, prioridades e dependências. |
 | [Roadmap](../ROADMAP.md) | Visão por fases, alinhada ao plano e ao backlog. |

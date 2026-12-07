@@ -132,6 +132,7 @@ Decisões relevantes devem virar ADRs em `docs/adr/` quando o projeto entrar em 
 
 ## 10. Documentação relacionada
 
+- [Definição de produto](product/README.md) — personas, escopo e requisitos.
 - [Modelo de documentação de redes](network-site-template/README.md)
 - [Roadmap](../ROADMAP.md)
 - [Pitch](PITCH.md)

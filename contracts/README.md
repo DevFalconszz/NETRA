@@ -193,6 +193,19 @@ Contrato + exemplos + fixtures + paridade com a implementação:
 
 O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) roda essas validações e os testes do Core a cada push que toque `server/`, `contracts/` ou `scripts/`. O contrato é validado como OpenAPI 3.0.3 e o gerador do FastAPI está fixado nessa versão (`CON-09`).
 
+### Compatibilidade entre versões (`CON-07`)
+
+Em pull requests, o CI compara `contracts/openapi.yaml` com a versão da branch-base usando **oasdiff 1.42.0**, com versão e checksum fixados. Avisos e erros bloqueiam o check; referências externas são desativadas. Os testes sintéticos do próprio verificador cobrem contrato idêntico, mudança documental, remoção de endpoint, novo campo obrigatório e novo valor de enum em resposta.
+
+Para executar localmente, instale oasdiff 1.42.0 de fonte confiável e use:
+
+```bash
+OASDIFF_BIN=oasdiff .venv/bin/python scripts/test_api_compatibility.py
+oasdiff breaking /caminho/contrato-anterior.yaml contracts/openapi.yaml --allow-external-refs=false --fail-on WARN
+```
+
+Mesmo na fase `0.x`, o gate é conservador: uma quebra detectada requer análise e migração conforme o ADR. Alterações emergenciais exigem revisão explícita do mantenedor; não há exceção automática. Pushes diretos e execução manual não comparam com a branch-base, portanto proteger `main` e exigir o check no GitHub é uma configuração operacional **ainda pendente**. O verificador não detecta toda mudança semântica nem substitui revisão humana, testes de respostas reais ou testes do Android.
+
 ## Compatibilidade
 
 | Mudança | Classificação |
@@ -204,7 +217,7 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) roda ess
 | Mudança de tipo ou enum | Potencialmente incompatível, inclusive nova opção em resposta. |
 | Correção de exemplo | Compatível. |
 
-Decisão arquitetural e regras completas em [ADR 0008](../docs/adr/0008-versionamento-api.md) (`ARCH-07`). A automação e validação de compatibilidade entre versões permanecem em `CON-07` e `CON-09`; não estão concluídas apenas pela publicação do ADR.
+Decisão arquitetural e regras completas em [ADR 0008](../docs/adr/0008-versionamento-api.md) (`ARCH-07`). O gate básico de compatibilidade em pull requests é `CON-07`; validação abrangente da implementação e do cliente continua pendente em `CON-09` e `QA-05`.
 
 ## Pendências conhecidas
 

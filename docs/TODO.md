@@ -29,7 +29,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 2 | `CORE-11` | Autenticação | Sessões antes de expor dados protegidos. |
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
-| 5 | `CON-07` | Compatibilidade entre versões | Aplicar a política do ADR e validar evolução. |
+| 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `CORE-08` | API de inventário | Primeira leitura real sobre o seed. |
 | 7 | `CORE-09` | API de métricas | Série por ativo e janela. |
 | 8 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
@@ -128,7 +128,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CON-04` | ✅ | Schema de alertas/incidentes | P0 | `ARCH-09` | Estado, severidade e histórico |
 | `CON-05` | ✅ | Envelope de erro | P0 | `CON-01` | Código, mensagem, detalhe e trace |
 | `CON-06` | ⬜ | Paginação, filtros e ordenação | P1 | `CON-01` | Convenção única |
-| `CON-07` | ⬜ | Versionamento e compatibilidade | P1 | `ARCH-07` | Política de breaking change |
+| `CON-07` | ✅ | Versionamento e compatibilidade | P1 | `ARCH-07` | ADR 0008 e gate de pull requests com testes sintéticos; proteção de branch e testes E2E separados |
 | `CON-08` | ✅ | Fixtures sintéticas | P0 | `CON-02..04` | Dataset reproduzível |
 | `CON-09` | ✅ | Contract tests | P0 | `CON-01`, `QA-04` | CI valida schemas |
 | `CON-10` | ⬜ | Exemplos documentados | P1 | `CON-01` | Request/response por endpoint |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `CON-07`: gate de compatibilidade em pull requests com oasdiff fixado e cenários sintéticos. |
 | 2026-12-07 | `ARCH-07`: ADR 0008 registra versão da API e política de compatibilidade; automação continua pendente em `CON-07`. |
 | 2026-12-07 | `CORE-13`: auditoria experimental de logout, com revogação e evento na mesma transação. |
 | 2026-12-07 | `CORE-13`: auditoria experimental de sucesso, falha e bloqueio de login sem credenciais. |

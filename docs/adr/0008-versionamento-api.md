@@ -4,7 +4,7 @@
 
 # ADR 0008 — Versionamento e compatibilidade da API
 
-- **Status:** Aceito como política de arquitetura; automação completa e política de releases ainda pendentes.
+- **Status:** Aceito como política de arquitetura; gate básico em pull requests implementado, política de releases ainda pendente.
 - **Data:** 2026-12-07
 - **Tarefa:** `ARCH-07`; implementação e verificação contínua: `CON-07`.
 
@@ -45,4 +45,4 @@ O prefixo explícito simplifica coexistência e diagnóstico, mas pode exigir ma
 
 ## Validação e pendências
 
-Na revisão inicial, executar `.venv/bin/python scripts/check_contracts.py`, os testes do Core e validação de links. O verificador atual valida o contrato manual, exemplos, fixtures e um subconjunto da paridade; **não** verifica automaticamente todas as respostas reais, compatibilidade entre versões, OpenAPI gerado ou clientes Android. Essas lacunas permanecem em `CON-07`, `CON-09` e `QA-05`; o ADR não as declara resolvidas.
+Na revisão inicial, executar `.venv/bin/python scripts/check_contracts.py`, os testes do Core e validação de links. Para `CON-07`, o CI compara pull requests com o contrato da branch-base usando oasdiff fixado e testado; instruções e limites estão em [contratos](../../contracts/README.md). Isso não cobre pushes diretos sem proteção de branch, semântica arbitrária, todas as respostas reais, OpenAPI gerado ou clientes Android. Essas lacunas permanecem em `CON-09`, `QA-05` e na configuração de proteção do repositório.

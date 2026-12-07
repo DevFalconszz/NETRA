@@ -31,6 +31,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -40,6 +42,26 @@ jobs:
 
       - name: Install Core and dev tools
         run: pip install -e './server[dev]'
+
+      - name: Install pinned oasdiff
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/oasdiff.tar.gz" https://github.com/oasdiff/oasdiff/releases/download/v1.42.0/oasdiff_1.42.0_linux_amd64.tar.gz
+          echo '38e86350eac8a1cb6e0dfe2e87b0fee04ebb44f552e2db693ce7284cbaed9462  '"$RUNNER_TEMP/oasdiff.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/oasdiff.tar.gz" -C "$RUNNER_TEMP" oasdiff
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Test compatibility gate
+        run: python scripts/test_api_compatibility.py
+
+      - name: Compare pull request to base contract
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git show "$BASE_SHA:contracts/openapi.yaml" > "$RUNNER_TEMP/openapi-base.yaml"
+          oasdiff breaking "$RUNNER_TEMP/openapi-base.yaml" contracts/openapi.yaml --allow-external-refs=false --fail-on WARN
 
       - name: Validate synthetic fixtures
         run: python contracts/fixtures/validate.py

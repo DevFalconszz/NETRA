@@ -20,6 +20,8 @@ Definir uma **interface única de adaptador somente leitura** e um **modelo can�
 
 ### Interface mínima
 
+Implementada em [`server/app/adapters/contracts.py`](../../server/app/adapters/contracts.py) (`ADP-01`). Cada chamada exige `timeout_seconds` nomeado; a aplicação efetiva do timeout e o retry continuam em `ADP-08`. Os modelos tipados são fronteiras internas e não implementam comunicação com equipamentos.
+
 ```text
 health() -> AdapterHealth
 list_assets() -> list[Asset]

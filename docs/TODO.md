@@ -176,7 +176,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `ADP-01` | ⬜ | Interface de adaptador | P0 | `ARCH-06` | Contrato de leitura e erros |
+| `ADP-01` | ✅ | Interface de adaptador | P0 | `ARCH-06` | [Contrato de leitura, tipos e erros](../server/app/adapters/contracts.py), testado sem equipamento |
 | `ADP-02` | ⬜ | Mock adapter | P0 | `ADP-01` | Dados sintéticos estáveis |
 | `ADP-03` | ⬜ | pfSense read-only | P0 | `ADP-01`, `SEC-03` | Leituras autorizadas e testadas |
 | `ADP-04` | ⬜ | UniFi read-only | P0 | `ADP-01`, `SEC-03` | Leituras autorizadas e testadas |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `ADP-01`: interface de leitura, modelos canônicos e taxonomia de erros testados; mock e controles de E/S pendentes. |
 | 2026-12-07 | `CON-07`: gate de compatibilidade em pull requests com oasdiff fixado e cenários sintéticos. |
 | 2026-12-07 | `ARCH-07`: ADR 0008 registra versão da API e política de compatibilidade; automação continua pendente em `CON-07`. |
 | 2026-12-07 | `CORE-13`: auditoria experimental de logout, com revogação e evento na mesma transação. |

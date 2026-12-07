@@ -21,6 +21,7 @@ Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem s
 | Banco + migrações | SQLAlchemy 2.x + Alembic | `CORE-05` | ✅ 10 tabelas versionadas |
 | Logging estruturado | JSON + `trace_id` | `CORE-03` | ✅ |
 | Seed sintético | fixtures → SQLite | `CORE-07` | ✅ idempotente |
+| Repositórios read-only | ativos, métricas, incidentes, auditoria | `CORE-06` | ✅ consultas testadas |
 
 O restante do contrato em [contracts/openapi.yaml](../contracts/openapi.yaml) ainda **não está implementado**.
 
@@ -58,7 +59,7 @@ cd server
 ../.venv/bin/pytest
 ```
 
-Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace e seed idempotente.
+Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace, seed idempotente e repositórios read-only.
 
 ## Banco e migrações
 
@@ -95,6 +96,19 @@ O comando é **idempotente**: limpa as tabelas do dataset e recarrega as [fixtur
 | Incidente / evento | 3 / 5 |
 
 Nunca use o seed em produção: os dados são fictícios e as senhas são hashes inválidos de propósito.
+
+## Repositórios
+
+A camada `app/repositories/` contém consultas read-only, sem dependência de HTTP:
+
+| Módulo | Consultas |
+|:--|:--|
+| `assets.py` | Lista com filtros/paginação; detalhe com interfaces e serviços. |
+| `metrics.py` | Última amostra por métrica; série por janela. |
+| `incidents.py` | Lista por severidade/status; detalhe com eventos. |
+| `audit.py` | Eventos por ator, ação e janela. |
+
+Regras aplicadas: ordenação determinística, total separado da página, ausência de métrica vira `null`, e `limit` mantém as amostras mais recentes da série.
 
 ## Configuração
 
@@ -134,6 +148,7 @@ server/
 │   ├── db.py            # engine, sessão e Base
 │   ├── models.py        # 10 tabelas do modelo canônico
 │   ├── seed.py          # carrega as fixtures sintéticas
+│   ├── repositories/    # consultas read-only
 │   ├── api/
 │   │   ├── health.py    # /health e /health/ready
 │   │   └── models.py    # modelos de resposta
@@ -145,6 +160,7 @@ server/
 │   ├── conftest.py
 │   ├── test_health.py
 │   ├── test_logging.py
+│   ├── test_repositories.py
 │   └── test_seed.py
 ├── alembic.ini
 ├── pyproject.toml
@@ -155,10 +171,10 @@ server/
 
 | Tarefa | Objetivo |
 |:--|:--|
-| `CORE-06` | Modelos e repositórios read-only |
-| `CORE-07` | Seed com as fixtures sintéticas |
-| `CORE-08` | API de inventário (lista e detalhe) |
 | `CORE-14` | Validação e envelope de erros padronizado |
+| `CORE-08` | API de inventário (lista e detalhe) |
+| `CORE-09` | API de métricas (atual e série) |
+| `CORE-10` | API de incidentes (lista e detalhe) |
 
 > [!NOTE]
 > O gerador OpenAPI do FastAPI está fixado em **3.0.3** para bater com o contrato. `scripts/check_contracts.py` verifica versão, rotas, status e schemas no CI (`CON-09`).

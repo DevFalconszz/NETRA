@@ -43,6 +43,8 @@
 | [Arquitetura C4](architecture/README.md) | Contexto, containers, implantação e fronteiras. |
 | [Modelo de dados](architecture/DATA-MODEL.md) | Entidades, relações, índices e convenções. |
 | [Segurança](../SECURITY.md) | Limites, dados proibidos e disclosure. |
+| [Threat model](security/THREAT-MODEL.md) | STRIDE, ativos, fronteiras e controles por marco. |
+| [Classificação de dados](security/DATA-CLASSIFICATION.md) | O que pode ser armazenado, logado e compartilhado. |
 | [Contribuição](../CONTRIBUTING.md) | Como propor mudanças. |
 | [ADRs](adr/README.md) | Decisões de arquitetura registradas. |
 | [Histórico](../CHANGELOG.md) | O que mudou e quando. |

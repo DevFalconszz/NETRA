@@ -32,6 +32,8 @@ Documentação preenchida de um local deve ficar em **repositório privado e res
 
 ## Modelo de ameaças (resumo)
 
+O detalhamento STRIDE, ativos, fronteiras e riscos residuais está em [docs/security/THREAT-MODEL.md](docs/security/THREAT-MODEL.md). A classificação de dados está em [docs/security/DATA-CLASSIFICATION.md](docs/security/DATA-CLASSIFICATION.md).
+
 | Ativo | Ameaça | Controle pretendido |
 |:--|:--|:--|
 | Credenciais de equipamentos | Vazamento e reutilização | Cofre de segredos, rotação, escopo mínimo. |

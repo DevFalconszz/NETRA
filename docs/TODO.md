@@ -26,15 +26,15 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
 | 1 | `CON-01` | OpenAPI v0 | Contrato antes do código. |
-| 2 | `SEC-01` | Threat model STRIDE | Segurança precisa nascer no desenho. |
-| 3 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
-| 4 | `ARCH-09` | Estratégia de eventos/telemetria | Fecha o modelo de séries e incidentes. |
-| 5 | `CON-02` | Schema de ativos | Primeiro contrato de dados concreto. |
-| 6 | `CON-03` | Schema de métricas/eventos | Base do histórico e do Sentinel. |
-| 7 | `CON-04` | Schema de alertas/incidentes | Base da tela de incidentes. |
-| 8 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
-| 9 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
-| 10 | `PROD-08` | Entrevistas com 3–5 usuários | Valida ou corrige as hipóteses de persona. |
+| 2 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
+| 3 | `ARCH-05` | ADR de gateway/túnel | Threat model pronto destrava a decisão. |
+| 4 | `SEC-04` | Design de AuthN/AuthZ | Define papéis, escopos e fluxos. |
+| 5 | `ARCH-09` | Estratégia de eventos/telemetria | Fecha o modelo de séries e incidentes. |
+| 6 | `CON-02` | Schema de ativos | Primeiro contrato de dados concreto. |
+| 7 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
+| 8 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
+| 9 | `CON-03` | Schema de métricas/eventos | Base do histórico e do Sentinel. |
+| 10 | `CON-04` | Schema de alertas/incidentes | Base da tela de incidentes. |
 
 ## Marcos
 
@@ -103,8 +103,8 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `SEC-01` | ⬜ | Threat model STRIDE | P0 | `ARCH-02` | Ativos, ameaças e controles mapeados |
-| `SEC-02` | ⬜ | Classificação de dados | P1 | `SEC-01` | Público, interno, sensível e secreto |
+| `SEC-01` | ✅ | Threat model STRIDE | P0 | `ARCH-02` | Ativos, ameaças e controles mapeados |
+| `SEC-02` | ✅ | Classificação de dados | P1 | `SEC-01` | Público, interno, sensível e secreto |
 | `SEC-03` | ⬜ | Política de segredos | P1 | `SEC-02` | Cofre, rotação e proibição no repo |
 | `SEC-04` | ⬜ | Design de AuthN/AuthZ | P0 | `ARCH-03` | Papéis, escopos e fluxos |
 | `SEC-05` | ⬜ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração, refresh e logout |

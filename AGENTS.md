@@ -16,3 +16,13 @@ Antes de alterar o projeto, leia README.md, docs/PROJECT.md, ROADMAP.md e SECURI
 - Não implemente comandos arbitrários, bypass de autenticação nem operações destrutivas.
 - Preserve docs/network-site-template como modelo genérico com valores DEFAULT. Para redes reais, trabalhe em armazenamento privado.
 - Em cada mudança, relate testes executados e riscos remanescentes.
+
+## Backlog e execução
+
+- Toda tarefa executada deve referenciar um ID do [backlog](docs/TODO.md) (ex.: `CORE-01`, `SEC-04`).
+- Ao concluir, atualize o status no backlog **e** registre a evidência que sustenta a conclusão.
+- Uma tarefa só vira ✅ quando cumpre a [definição de pronto](docs/PLAN.md#6-definição-de-pronto-global).
+- Mudou o escopo? Atualize [PLAN.md](docs/PLAN.md), [TODO.md](docs/TODO.md) e, se visível, o `CHANGELOG`.
+- Decisão relevante? Registre um ADR em [docs/adr](docs/adr/README.md).
+- Não marque tarefas como concluídas por documentação parcial: documentação e implementação são entregas distintas.
+- Termo novo? Adicione ao [glossário](docs/GLOSSARY.md) na mesma mudança.

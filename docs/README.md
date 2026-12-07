@@ -1,6 +1,6 @@
 > [!NOTE]
 > **NETRA · Navegação**  
-> [Visão](https://github.com/DevFalconszz/netra/blob/main/README.md) · [Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) · [Rede local](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) · [Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) · [Pitch](https://github.com/DevFalconszz/netra/blob/main/docs/PITCH.md) · [Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md)
+> [Visão](https://github.com/DevFalconszz/netra/blob/main/README.md) · [Plano](https://github.com/DevFalconszz/netra/blob/main/docs/PLAN.md) · [Backlog](https://github.com/DevFalconszz/netra/blob/main/docs/TODO.md) · [Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) · [Rede local](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) · [Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) · [Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md)
 
 # 📚 NETRA · Central de documentação
 
@@ -14,9 +14,10 @@
 | Se você é... | Leia nesta ordem |
 |:--|:--|
 | **Curioso / visitante** | [README](../README.md) → [Pitch](PITCH.md) → [Website](https://devfalconszz.github.io/netra/) |
+| **Quero executar o projeto** | [Plano mestre](PLAN.md) → [Backlog](TODO.md) → [Roadmap](../ROADMAP.md) |
 | **Engenheiro de redes** | [Modelo de rede local](network-site-template/README.md) → [Topologia](network-site-template/TOPOLOGY.md) → [WAN/LAN](network-site-template/WAN-LAN.md) |
-| **Desenvolvedor** | [Projeto técnico](PROJECT.md) → [Contratos](../contracts/README.md) → [AGENTS](../AGENTS.md) → [Contribuição](../CONTRIBUTING.md) |
-| **Segurança** | [SECURITY](../SECURITY.md) → [Projeto técnico](PROJECT.md) → [Roadmap](../ROADMAP.md) |
+| **Desenvolvedor** | [Projeto técnico](PROJECT.md) → [Backlog](TODO.md) → [Contratos](../contracts/README.md) → [AGENTS](../AGENTS.md) → [Contribuição](../CONTRIBUTING.md) |
+| **Segurança** | [SECURITY](../SECURITY.md) → [Projeto técnico](PROJECT.md) → [Plano mestre](PLAN.md) |
 | **Mantenedor do site** | [PAGES](PAGES.md) → [REPOSITORY](REPOSITORY.md) → [Identidade](branding/IDENTITY.md) |
 
 ## Mapa completo
@@ -26,9 +27,12 @@
 | Documento | Para quê |
 |:--|:--|
 | [Visão do projeto](PROJECT.md) | Objetivo, arquitetura, MVP e decisões em aberto. |
-| [Roadmap](../ROADMAP.md) | Fases, entregas e critérios de saída. |
+| [Plano mestre](PLAN.md) | Marcos M0–M6, caminho crítico, riscos e definição de pronto. |
+| [Backlog executável](TODO.md) | To-do list completo, com IDs, prioridades e dependências. |
+| [Roadmap](../ROADMAP.md) | Visão por fases, alinhada ao plano e ao backlog. |
 | [Pitch](PITCH.md) | Roteiro de apresentação e comparação de estado. |
 | [Identidade visual](branding/IDENTITY.md) | Marca, tokens de cor e regras de uso. |
+| [Glossário](GLOSSARY.md) | Termos de produto, rede, segurança e operação. |
 
 ### ⚙️ Engenharia e segurança
 

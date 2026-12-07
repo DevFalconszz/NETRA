@@ -11,7 +11,7 @@
 [![Website](https://img.shields.io/badge/website-online-00C896?style=flat-square&logo=githubpages&logoColor=white)](https://devfalconszz.github.io/netra/)
 [![Pages](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/deploy-pages.yml?label=deploy&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/deploy-pages.yml)
 [![Estado](https://img.shields.io/badge/estado-conceito-F6A623?style=flat-square)](ROADMAP.md)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.2.0--dev-00A87E?style=flat-square)](CHANGELOG.md)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.3.0--dev-00A87E?style=flat-square)](CHANGELOG.md)
 [![Arquitetura](https://img.shields.io/badge/arquitetura-mobile--first-45E0A1?style=flat-square)](docs/PROJECT.md)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-a%20definir-263B35?style=flat-square)](#licença)
 
@@ -19,7 +19,7 @@
 
 > [!NOTE]
 > **NETRA · Navegação principal**  
-> [🏠 Visão geral](README.md) · [📚 Documentação](docs/README.md) · [🏗️ Arquitetura](docs/PROJECT.md) · [🧭 Redes locais](docs/network-site-template/README.md) · [🗺️ Roadmap](ROADMAP.md) · [🎯 Pitch](docs/PITCH.md) · [🛡️ Segurança](SECURITY.md) · [🌐 Website](https://devfalconszz.github.io/netra/)
+> [🏠 Visão geral](README.md) · [📚 Documentação](docs/README.md) · [🗺️ Plano](docs/PLAN.md) · [✅ Backlog](docs/TODO.md) · [🏗️ Arquitetura](docs/PROJECT.md) · [🧭 Redes locais](docs/network-site-template/README.md) · [🎯 Pitch](docs/PITCH.md) · [🛡️ Segurança](SECURITY.md) · [🌐 Website](https://devfalconszz.github.io/netra/)
 
 ## O que é o NETRA?
 
@@ -42,11 +42,27 @@ Redes pequenas e médias costumam acumular equipamentos de fornecedores diferent
 | **Integrações** | Adaptadores independentes para fornecedores autorizados. |
 | **Automação responsável** | Operações futuras com aprovação, limites e auditoria. |
 
+## Planejamento executável
+
+O caminho do conceito até uma versão operável está documentado em dois níveis: o **plano mestre** explica a estratégia, e o **backlog** lista o que fazer, em que ordem e com qual critério de aceitação.
+
+| Documento | Conteúdo |
+|:--|:--|
+| [🗺️ Plano mestre](docs/PLAN.md) | Marcos M0–M6, caminho crítico, riscos, decisões abertas e definição de pronto. |
+| [✅ Backlog](docs/TODO.md) | Tarefas com ID, prioridade, dependências e critério de pronto. |
+| [🧭 Roadmap](ROADMAP.md) | Visão resumida por fase, alinhada ao plano. |
+| [📖 Glossário](docs/GLOSSARY.md) | Termos de produto, rede, segurança e operação. |
+
+**Sequência de entrega:** M0 Fundação ✅ → M1 Definição → M2 MVP read-only → M3 Integrações reais → M4 Acesso remoto → M5 Operações supervisionadas → M6 Release 1.0.
+
+> O backlog é vivo. Cada tarefa tem um ID estável (`CORE-01`, `SEC-04`, `MOB-06`…) que deve ser citado em issues, commits e PRs.
+
 ## Status em um relance
 
 | Componente | Estado | Evidência |
 |:--|:--|:--|
 | Documentação e identidade | ✅ Publicadas | [docs/](docs/README.md) · [assets/](assets/README.md) |
+| Plano e backlog | ✅ Publicados | [PLAN](docs/PLAN.md) · [TODO](docs/TODO.md) |
 | Landing page estática | ✅ Publicada | [devfalconszz.github.io/netra](https://devfalconszz.github.io/netra/) |
 | Deploy contínuo (GitHub Pages) | ✅ Ativo | [workflow](.github/workflows/deploy-pages.yml) |
 | Modelo de documentação de redes | ✅ Disponível | [network-site-template](docs/network-site-template/README.md) |
@@ -110,6 +126,7 @@ flowchart LR
 | **Ver o site publicado** | [devfalconszz.github.io/netra](https://devfalconszz.github.io/netra/) |
 | **Apresentar o NETRA em um pitch** | [Roteiro de pitch](docs/PITCH.md) |
 | **Entender o projeto e a arquitetura** | [Projeto técnico](docs/PROJECT.md) · [Roadmap](ROADMAP.md) |
+| **Executar o projeto do início ao fim** | [Plano mestre](docs/PLAN.md) · [Backlog](docs/TODO.md) · [Glossário](docs/GLOSSARY.md) |
 | **Mapear uma instalação de rede** | [Modelo de documentação com DEFAULT](docs/network-site-template/README.md) |
 | **Ver o caminho da internet na instalação** | [Topologia](docs/network-site-template/TOPOLOGY.md) · [WAN/LAN](docs/network-site-template/WAN-LAN.md) |
 | **Contribuir ou usar IA no desenvolvimento** | [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) |

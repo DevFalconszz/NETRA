@@ -1,0 +1,352 @@
+> [!NOTE]
+> **NETRA · Navegação**  
+> [Visão](../README.md) · [Documentação](README.md) · [Plano mestre](PLAN.md) · [Arquitetura](PROJECT.md) · [Roadmap](../ROADMAP.md) · [Segurança](../SECURITY.md) · [Glossário](GLOSSARY.md)
+
+# ✅ NETRA · Backlog executável
+
+Este é o **to-do list completo** do projeto, do estado atual até uma versão operável. A estratégia, os marcos e os riscos estão em [PLAN.md](PLAN.md). O resumo por fases está em [ROADMAP.md](../ROADMAP.md).
+
+> [!IMPORTANT]
+> Nada aqui é promessa de prazo. O backlog é vivo: tarefas podem ser divididas, fundidas ou reordenadas. Uma tarefa só muda para concluída quando atende à [definição de pronto](PLAN.md#6-definição-de-pronto-global).
+
+## Legenda
+
+| Símbolo | Significado |
+|:--|:--|
+| ✅ | Concluído e verificável |
+| 🟡 | Em andamento |
+| ⬜ | A fazer |
+| ⛔ | Bloqueado |
+| 🔮 | Futuro, fora do MVP |
+
+**Prioridade:** `P0` caminho crítico do MVP · `P1` necessário para produção/segurança · `P2` importante pós-MVP · `P3` opcional/exploratório.
+
+## Agora — próximos 10
+
+| # | ID | Tarefa | Por que agora |
+|:--|:--|:--|:--|
+| 1 | `PROD-01` | Personas e jobs-to-be-done | Sem usuário claro, o MVP vira coleção de telas. |
+| 2 | `PROD-02` | Requisitos funcionais do MVP | Base para contratos, testes e escopo. |
+| 3 | `PROD-05` | Escopo e non-goals | Evita crescimento descontrolado. |
+| 4 | `ARCH-01` | C4 nível 1 (contexto) | Define fronteiras e sistemas externos. |
+| 5 | `ARCH-02` | C4 nível 2 (containers) | Orienta Core, gateway, app e banco. |
+| 6 | `ARCH-03` | ADR de autenticação | Decisão que trava todo o resto. |
+| 7 | `ARCH-04` | ADR de persistência | Define migrações, deploy e backup. |
+| 8 | `CON-01` | OpenAPI v0 | Contrato antes do código. |
+| 9 | `SEC-01` | Threat model STRIDE | Segurança precisa nascer no desenho. |
+| 10 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
+
+## Marcos
+
+| Marco | Foco | Critério de saída | Backlog relacionado |
+|:--|:--|:--|:--|
+| **M0** ✅ | Fundação | Docs, marca, site e Pages no ar | `DOC-01`, `DOC-02`, `WEB-01`, `WEB-02`, `WEB-04`, `WEB-10` |
+| **M1** ⬜ | Definição | Requisitos, arquitetura, contratos v0 e threat model | `PROD`, `ARCH`, `CON`, `SEC-01` |
+| **M2** ⬜ | MVP read-only | Core + mock + Android com dados sintéticos | `CORE`, `SENT-01..03`, `ADP-01/02`, `MOB`, `QA-01..05` |
+| **M3** ⬜ | Integrações | pfSense/UniFi read-only, histórico e alertas | `ADP-03..11`, `SENT-04..10`, `QA-10` |
+| **M4** ⬜ | Acesso remoto | Gateway, TLS, auth, authz e rate limit | `GATE`, `SEC-04..08`, `QA-06` |
+| **M5** ⬜ | Operações | Ações allowlist com aprovação e rollback | `AUTO`, `SEC-10`, `OPS-03/04` |
+| **M6** ⬜ | Release 1.0 | Licença, runbooks, backup, upgrade e suporte | `REL`, `OPS`, `DOC-03..09` |
+
+---
+
+## DOC — Documentação e governança
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `DOC-01` | ✅ | Backlog completo e plano mestre | P0 | — | `PLAN.md` e `TODO.md` publicados e linkados |
+| `DOC-02` | ✅ | Glossário de termos | P1 | — | `GLOSSARY.md` cobre rede, produto e segurança |
+| `DOC-03` | ⬜ | Definir licença | P1 | — | `LICENSE` aprovado e badge atualizado |
+| `DOC-04` | ⬜ | Código de conduta | P2 | — | `CODE_OF_CONDUCT.md` publicado |
+| `DOC-05` | ✅ | Templates de issue e PR | P1 | — | Templates revisados e utilizáveis |
+| `DOC-06` | ⬜ | Guia de estilo da documentação | P2 | `DOC-01` | Tom, links, status e exemplos padronizados |
+| `DOC-07` | ⬜ | Política de versionamento e releases | P1 | `DOC-03` | SemVer, tags e critérios definidos |
+| `DOC-08` | ⬜ | Checklist de release | P1 | `DOC-07` | Checklist reproduzível em `docs/RELEASE.md` |
+| `DOC-09` | ⬜ | Auditoria de links e ortografia | P2 | `INFRA-04` | CI falha em link quebrado |
+| `DOC-10` | ⬜ | Revisão de ADRs e riscos por marco | P1 | — | Registro revisado a cada marco |
+| `DOC-11` | ⬜ | Guia de contribuição com docs | P2 | `DOC-06` | Seção prática em `CONTRIBUTING` |
+| `DOC-12` | ⬜ | Página de status do projeto | P2 | `PROD-04` | Status real por componente |
+
+## PROD — Produto e requisitos
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `PROD-01` | ⬜ | Personas e jobs-to-be-done | P0 | — | 2–3 personas com dores e tarefas |
+| `PROD-02` | ⬜ | Requisitos funcionais do MVP | P0 | `PROD-01` | Lista priorizada com critérios de aceitação |
+| `PROD-03` | ⬜ | Requisitos não funcionais | P0 | `PROD-01` | Metas de latência, RAM, bateria e segurança |
+| `PROD-04` | ⬜ | Métricas de sucesso | P1 | `PROD-02` | 3–5 métricas com forma de medir |
+| `PROD-05` | ⬜ | Escopo e non-goals | P0 | `PROD-01` | Dentro/fora explícito e assinado |
+| `PROD-06` | ⬜ | Fluxos de usuário do app | P0 | `PROD-02` | Login, dashboard, ativo e incidente |
+| `PROD-07` | ⬜ | Priorização MoSCoW | P1 | `PROD-02` | Must/Should/Could/Won't acordados |
+| `PROD-08` | ⬜ | Entrevistas com 3–5 usuários | P1 | `PROD-01` | Notas e insights registrados |
+| `PROD-09` | ⬜ | Jornada de diagnóstico | P2 | `PROD-08` | Atual vs. desejada documentada |
+| `PROD-10` | ⬜ | Critérios de aceitação por feature | P0 | `PROD-02` | Cada feature tem cenário verificável |
+
+## ARCH — Arquitetura e decisões
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `ARCH-01` | ⬜ | C4 nível 1 — contexto | P0 | `PROD-05` | Diagrama e fronteiras externas |
+| `ARCH-02` | ⬜ | C4 nível 2 — containers | P0 | `ARCH-01` | Mobile, gateway, core, banco e adaptadores |
+| `ARCH-03` | ⬜ | ADR de autenticação | P0 | `ARCH-02` | Decisão e consequências registradas |
+| `ARCH-04` | ⬜ | ADR de persistência | P0 | `ARCH-02` | SQLite ou PostgreSQL decidido |
+| `ARCH-05` | ⬜ | ADR de gateway/túnel | P1 | `ARCH-02`, `SEC-01` | Opção alinhada ao threat model |
+| `ARCH-06` | ⬜ | ADR de adaptadores | P0 | `ARCH-02` | Interface, erros e testes definidos |
+| `ARCH-07` | ⬜ | ADR de versionamento de API | P1 | `CON-01` | Política de compatibilidade |
+| `ARCH-08` | ⬜ | Modelo de dados (ER) | P0 | `PROD-02` | Entidades, relações e índices |
+| `ARCH-09` | ⬜ | Estratégia de eventos/telemetria | P1 | `ARCH-08` | Modelo de séries e incidentes |
+| `ARCH-10` | ⬜ | Requisitos de implantação | P1 | `ARCH-02` | Single-node, portas, volumes e backup |
+| `ARCH-11` | ⬜ | Spike técnico da stack | P0 | `ARCH-02` | FastAPI + Android hello-world integrados |
+| `ARCH-12` | ⬜ | Revisão de arquitetura | P1 | `ARCH-01..10` | Revisão registrada e ajustes |
+
+## SEC — Segurança e privacidade
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `SEC-01` | ⬜ | Threat model STRIDE | P0 | `ARCH-02` | Ativos, ameaças e controles mapeados |
+| `SEC-02` | ⬜ | Classificação de dados | P1 | `SEC-01` | Público, interno, sensível e secreto |
+| `SEC-03` | ⬜ | Política de segredos | P1 | `SEC-02` | Cofre, rotação e proibição no repo |
+| `SEC-04` | ⬜ | Design de AuthN/AuthZ | P0 | `ARCH-03` | Papéis, escopos e fluxos |
+| `SEC-05` | ⬜ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração, refresh e logout |
+| `SEC-06` | ⬜ | TLS e headers de segurança | P1 | `GATE-02` | HSTS, CSP e TLS válido |
+| `SEC-07` | ⬜ | Rate limit e brute force | P1 | `GATE-03` | Limites por IP e usuário |
+| `SEC-08` | ⬜ | Auditoria e logs sem PII | P1 | `CORE-13` | Eventos consultáveis e redigidos |
+| `SEC-09` | ⬜ | Privacidade e LGPD | P1 | `SEC-02` | Base legal, retenção e exclusão |
+| `SEC-10` | ⬜ | Checklist de hardening | P1 | `SEC-06` | Host, container e app revisados |
+| `SEC-11` | ⬜ | Resposta a incidentes | P1 | `SEC-08` | Contatos, triagem e comunicação |
+| `SEC-12` | ⬜ | SCA e dependências | P1 | `INFRA-04` | Dependabot/SCA ativos |
+| `SEC-13` | ⬜ | SAST/DAST | P1 | `QA-06` | Pipeline e relatório |
+| `SEC-14` | ⬜ | Política de disclosure | P1 | `DOC-03` | Canal privado e SLA definidos |
+
+## CON — Contratos e dados
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `CON-01` | ⬜ | OpenAPI v0 | P0 | `PROD-02` | Health, ativos, métricas e incidentes |
+| `CON-02` | ⬜ | Schema de ativos | P0 | `ARCH-08` | Campos, tipos e exemplos |
+| `CON-03` | ⬜ | Schema de métricas/eventos | P0 | `ARCH-09` | Série temporal e evento |
+| `CON-04` | ⬜ | Schema de alertas/incidentes | P0 | `ARCH-09` | Estado, severidade e histórico |
+| `CON-05` | ⬜ | Envelope de erro | P0 | `CON-01` | Código, mensagem, detalhe e trace |
+| `CON-06` | ⬜ | Paginação, filtros e ordenação | P1 | `CON-01` | Convenção única |
+| `CON-07` | ⬜ | Versionamento e compatibilidade | P1 | `ARCH-07` | Política de breaking change |
+| `CON-08` | ⬜ | Fixtures sintéticas | P0 | `CON-02..04` | Dataset reproduzível |
+| `CON-09` | ⬜ | Contract tests | P0 | `CON-01`, `QA-04` | CI valida schemas |
+| `CON-10` | ⬜ | Exemplos documentados | P1 | `CON-01` | Request/response por endpoint |
+| `CON-11` | ⬜ | SDK/cliente gerado | P3 | `CON-01` | Avaliação registrada |
+
+## CORE — Backend
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `CORE-01` | ⬜ | Esqueleto FastAPI | P0 | `ARCH-11`, `CON-01` | `/health` 200 e OpenAPI disponível |
+| `CORE-02` | ⬜ | Configuração por ambiente | P0 | `CORE-01` | `.env` e defaults seguros |
+| `CORE-03` | ⬜ | Logging estruturado | P1 | `CORE-01` | JSON, níveis e trace id |
+| `CORE-04` | ⬜ | Health/readiness | P0 | `CORE-01` | Liveness e readiness separados |
+| `CORE-05` | ⬜ | Banco e migrações | P0 | `ARCH-04` | Schema criado e versionado |
+| `CORE-06` | ⬜ | Modelos e repositórios | P0 | `CORE-05`, `CON-02` | CRUD read-only testado |
+| `CORE-07` | ⬜ | Seed de dados sintéticos | P0 | `CON-08` | Comando único popula dataset |
+| `CORE-08` | ⬜ | API de inventário | P0 | `CORE-06` | Lista e detalhe de ativos |
+| `CORE-09` | ⬜ | API de métricas | P0 | `CORE-06`, `CON-03` | Série por ativo e janela |
+| `CORE-10` | ⬜ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista, detalhe e estado |
+| `CORE-11` | ⬜ | Autenticação | P0 | `SEC-04`, `ARCH-03` | Login e refresh funcionando |
+| `CORE-12` | ⬜ | Autorização | P1 | `CORE-11`, `SEC-04` | Escopos por rota |
+| `CORE-13` | ⬜ | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Evento por acesso sensível |
+| `CORE-14` | ⬜ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
+| `CORE-15` | ⬜ | Observabilidade do Core | P1 | `CORE-03` | Métricas e logs do serviço |
+| `CORE-16` | ⬜ | Dockerfile | P1 | `CORE-01` | Imagem reproduzível |
+| `CORE-17` | ⬜ | Testes unitários/integração | P0 | `QA-01` | Endpoints cobertos |
+| `CORE-18` | ⬜ | Documentação de execução | P1 | `CORE-01` | Passo a passo local |
+
+## SENT — Sentinel e telemetria
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `SENT-01` | ⬜ | Modelo de coleta | P0 | `ARCH-09` | Polling, intervalo e timeout |
+| `SENT-02` | ⬜ | Scheduler | P0 | `SENT-01` | Execução periódica com lock |
+| `SENT-03` | ⬜ | Normalização de métricas | P0 | `CON-03` | Unidades e nomes canônicos |
+| `SENT-04` | ⬜ | Histórico e retenção | P1 | `CORE-09` | Consulta por janela e política |
+| `SENT-05` | ⬜ | Regras de alerta | P0 | `CON-04` | Limiar, duração e severidade |
+| `SENT-06` | ⬜ | Deduplicação e silenciamento | P1 | `SENT-05` | Sem spam e com snooze |
+| `SENT-07` | ⬜ | Notificações | P2 | `SENT-05` | E-mail/webhook configurável |
+| `SENT-08` | ⬜ | Fixtures de telemetria | P0 | `CON-08` | Normal, degradado e falha |
+| `SENT-09` | ⬜ | Testes de regras | P0 | `QA-02` | Casos de borda cobertos |
+| `SENT-10` | ⬜ | Saúde do coletor | P1 | `SENT-02` | Métricas de atraso e erro |
+
+## ADP — Adaptadores
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `ADP-01` | ⬜ | Interface de adaptador | P0 | `ARCH-06` | Contrato de leitura e erros |
+| `ADP-02` | ⬜ | Mock adapter | P0 | `ADP-01` | Dados sintéticos estáveis |
+| `ADP-03` | ⬜ | pfSense read-only | P0 | `ADP-01`, `SEC-03` | Leituras autorizadas e testadas |
+| `ADP-04` | ⬜ | UniFi read-only | P0 | `ADP-01`, `SEC-03` | Leituras autorizadas e testadas |
+| `ADP-05` | ⬜ | SNMP genérico | P3 | `ADP-01` | Spike avaliado |
+| `ADP-06` | ⬜ | Descoberta de equipamentos | P3 | `ADP-05` | Escopo e limites definidos |
+| `ADP-07` | ⬜ | Normalização por fornecedor | P0 | `ADP-03/04` | Modelo canônico único |
+| `ADP-08` | ⬜ | Timeout, retry e erros | P0 | `ADP-01` | Falha isolada e observável |
+| `ADP-09` | ⬜ | Fixtures de contrato | P0 | `ADP-03/04` | Testes sem equipamento |
+| `ADP-10` | ⬜ | Credenciais mínimas | P1 | `SEC-03` | Guia por fornecedor |
+| `ADP-11` | ⬜ | Matriz de compatibilidade | P1 | `ADP-03/04` | Versões suportadas |
+
+## MOB — Android
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `MOB-01` | ⬜ | Projeto Android Kotlin | P0 | `ARCH-11` | Build debug e release |
+| `MOB-02` | ⬜ | Tema/design system verde | P1 | `MOB-01` | Tokens e componentes |
+| `MOB-03` | ⬜ | Navegação | P0 | `MOB-01` | Dashboard, ativo e incidente |
+| `MOB-04` | ⬜ | Cliente HTTP | P0 | `CON-01` | Retrofit/OkHttp com erros |
+| `MOB-05` | ⬜ | Auth e storage seguro | P0 | `CORE-11` | Token em Keystore |
+| `MOB-06` | ⬜ | Dashboard | P0 | `MOB-04` | Saúde, contadores e alertas |
+| `MOB-07` | ⬜ | Ativos | P0 | `MOB-04` | Lista, busca e detalhe |
+| `MOB-08` | ⬜ | Incidentes | P0 | `MOB-04` | Lista, detalhe e estado |
+| `MOB-09` | ⬜ | Offline, erro e loading | P1 | `MOB-04` | Estados claros e retry |
+| `MOB-10` | ⬜ | Acessibilidade | P1 | `MOB-03` | Contraste, TalkBack e toque |
+| `MOB-11` | ⬜ | Performance, RAM e bateria | P1 | `MOB-06` | Orçamento medido |
+| `MOB-12` | ⬜ | Testes unitários/UI | P0 | `QA-01` | Fluxos críticos cobertos |
+| `MOB-13` | ⬜ | Build de release/assinatura | P1 | `MOB-01` | APK/AAB assinado |
+| `MOB-14` | ⬜ | Documentação de instalação | P1 | `MOB-13` | Requisitos e passo a passo |
+
+## GATE — Gateway e acesso remoto
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `GATE-01` | ⬜ | Escolha da arquitetura | P1 | `ARCH-05`, `SEC-01` | Decisão e ADR |
+| `GATE-02` | ⬜ | TLS | P1 | `GATE-01` | Certificado válido e renovação |
+| `GATE-03` | ⬜ | Auth no gateway | P1 | `SEC-04` | Sem bypass |
+| `GATE-04` | ⬜ | Rate limit/WAF básico | P1 | `GATE-03` | Limites testados |
+| `GATE-05` | ⬜ | Sem consoles expostos | P1 | `GATE-01` | Varredura confirma |
+| `GATE-06` | ⬜ | Hardening do host | P1 | `SEC-10` | Checklist aplicado |
+| `GATE-07` | ⬜ | Auditoria de acesso | P1 | `SEC-08` | Logs de conexão e auth |
+| `GATE-08` | ⬜ | Teste de penetração interno | P1 | `QA-06` | Relatório e correções |
+| `GATE-09` | ⬜ | Runbook de exposição/rollback | P1 | `OPS-04` | Passos e reversão |
+| `GATE-10` | ⬜ | Documentação de rede | P1 | `GATE-01` | Portas, fluxos e firewall |
+
+## INFRA — Infraestrutura e DevOps
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `INFRA-01` | ⬜ | Estrutura do monorepo | P0 | — | Pastas e ownership claros |
+| `INFRA-02` | ⬜ | Makefile/tasks | P1 | `INFRA-01` | Comandos comuns padronizados |
+| `INFRA-03` | ⬜ | Docker Compose local | P1 | `CORE-16` | Core + banco sobem juntos |
+| `INFRA-04` | ⬜ | CI lint + testes backend | P0 | `CORE-17` | PR bloqueado se falhar |
+| `INFRA-05` | ⬜ | CI Android | P1 | `MOB-01` | Build e testes no PR |
+| `INFRA-06` | ⬜ | CI docs/links | P2 | `DOC-09` | Links e HTML validados |
+| `INFRA-07` | ⬜ | Staging | P2 | `INFRA-03` | Ambiente de validação |
+| `INFRA-08` | ⬜ | Versionamento de imagens | P1 | `INFRA-03` | Tags por commit/release |
+| `INFRA-09` | ⬜ | Backup e restore | P1 | `CORE-05` | Ensaio documentado |
+| `INFRA-10` | ⬜ | Observabilidade do ambiente | P1 | `CORE-15` | Logs, métricas e alertas |
+| `INFRA-11` | ⬜ | Hardening de containers | P1 | `CORE-16` | Non-root, limites e scan |
+| `INFRA-12` | ⬜ | Documentação de deploy | P1 | `INFRA-03` | Passo a passo reproduzível |
+
+## QA — Qualidade e testes
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `QA-01` | ⬜ | Estratégia de testes | P0 | `PROD-02` | Pirâmide e ferramentas definidas |
+| `QA-02` | ⬜ | Testes unitários backend | P0 | `CORE-17` | Cobertura acordada |
+| `QA-03` | ⬜ | Integração com mocks | P0 | `ADP-02` | Fluxo Core→adapter |
+| `QA-04` | ⬜ | Contract tests | P0 | `CON-09` | Schemas validados |
+| `QA-05` | ⬜ | E2E mobile/backend | P0 | `MOB-06` | Fluxo crítico automatizado |
+| `QA-06` | ⬜ | Testes de segurança | P1 | `SEC-13` | SAST/DAST e revisão |
+| `QA-07` | ⬜ | Performance e carga | P2 | `CORE-09` | Metas e relatório |
+| `QA-08` | ⬜ | Acessibilidade | P1 | `MOB-10` | Checklist WCAG |
+| `QA-09` | ⬜ | Bateria e RAM Android | P1 | `MOB-11` | Medição em aparelho |
+| `QA-10` | ⬜ | Resiliência | P1 | `ADP-08` | Timeout, queda e retry |
+| `QA-11` | ⬜ | Dados sintéticos reproduzíveis | P0 | `CON-08` | Seed determinístico |
+| `QA-12` | ⬜ | Relatório de qualidade | P1 | `QA-01` | Evidência por release |
+
+## WEB — Site e marca
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `WEB-01` | ✅ | Landing page publicada | P0 | — | Site no ar |
+| `WEB-02` | ✅ | Documentação publicada | P0 | — | Docs no repositório |
+| `WEB-03` | ⬜ | Acessibilidade do site | P1 | `WEB-01` | WCAG AA e teclado |
+| `WEB-04` | ✅ | SEO, sitemap e Open Graph | P1 | — | Metadados e sitemap |
+| `WEB-05` | ⬜ | Social preview do repositório | P2 | — | Upload manual da capa |
+| `WEB-06` | ⬜ | Status/roadmap no site | P2 | `PROD-04` | Status real visível |
+| `WEB-07` | ⬜ | Analytics privacy-friendly | P3 | `WEB-01` | Opt-in e sem cookies |
+| `WEB-08` | ⬜ | Testes de links/HTML | P2 | `INFRA-06` | CI valida o site |
+| `WEB-09` | ⬜ | Otimização de imagens | P2 | `WEB-01` | PNG/WebP e lazy load |
+| `WEB-10` | ✅ | Guia de identidade | P1 | — | `IDENTITY.md` atualizado |
+
+## OPS — Operações e suporte
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `OPS-01` | ⬜ | Runbook de instalação | P1 | `INFRA-12` | Instalação do zero |
+| `OPS-02` | ⬜ | Runbook de upgrade | P1 | `INFRA-08` | Upgrade e rollback |
+| `OPS-03` | ⬜ | Runbook de backup/restore | P1 | `INFRA-09` | Ensaio e evidência |
+| `OPS-04` | ⬜ | Runbook de incidentes | P1 | `SEC-11` | Triagem e comunicação |
+| `OPS-05` | ⬜ | Monitoramento do NETRA | P1 | `INFRA-10` | Sinais e alertas |
+| `OPS-06` | ⬜ | FAQ e suporte | P2 | — | Perguntas recorrentes |
+| `OPS-07` | ⬜ | Telemetria opt-in | P3 | `SEC-09` | Privacidade por padrão |
+| `OPS-08` | ⬜ | Plano de capacidade | P2 | `QA-07` | Limites e crescimento |
+| `OPS-09` | ⬜ | Troubleshooting | P2 | `OPS-01` | Sintomas e correções |
+| `OPS-10` | ⬜ | SLA e escopo de suporte | P2 | `OPS-06` | Expectativa explícita |
+
+## AUTO — Automação supervisionada
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `AUTO-01` | 🔮 | Catálogo de ações | P2 | `SEC-10` | Allowlist e riscos |
+| `AUTO-02` | 🔮 | Modelo de aprovação | P2 | `AUTO-01` | Quem aprova e como |
+| `AUTO-03` | 🔮 | Pré-condições | P2 | `AUTO-01` | Validação antes da ação |
+| `AUTO-04` | 🔮 | Execução com limites | P2 | `AUTO-02` | Timeout e concorrência |
+| `AUTO-05` | 🔮 | Rollback | P2 | `AUTO-03` | Reversão testada |
+| `AUTO-06` | 🔮 | Auditoria e notificação | P2 | `AUTO-04` | Trilha completa |
+| `AUTO-07` | 🔮 | Dry-run | P2 | `AUTO-03` | Simulação sem efeito |
+| `AUTO-08` | 🔮 | Kill switch | P2 | `AUTO-04` | Parada imediata |
+| `AUTO-09` | 🔮 | Testes de falha | P2 | `AUTO-05` | Cenários destrutivos |
+| `AUTO-10` | 🔮 | Revisão de segurança | P2 | `AUTO-01..09` | Aprovação para release |
+
+## REL — Release e comunidade
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `REL-01` | ⬜ | Licença | P1 | — | Arquivo `LICENSE` |
+| `REL-02` | ⬜ | Política de versões | P1 | `REL-01` | SemVer e suporte |
+| `REL-03` | ⬜ | Checklist de release | P1 | `REL-02` | Itens e responsáveis |
+| `REL-04` | ⬜ | Notas de release | P1 | `REL-03` | Modelo e histórico |
+| `REL-05` | ⬜ | Tag e artefatos | P1 | `REL-03` | Tag e checksums |
+| `REL-06` | ⬜ | GitHub Releases | P1 | `REL-05` | Release publicada |
+| `REL-07` | ⬜ | Código de conduta | P2 | — | `CODE_OF_CONDUCT.md` |
+| `REL-08` | ⬜ | Security policy | P1 | `SEC-14` | `SECURITY.md` revisado |
+| `REL-09` | ⬜ | Templates | P1 | `DOC-05` | Issue/PR revisados |
+| `REL-10` | ⬜ | Roadmap público | P1 | `PLAN` | `ROADMAP.md` alinhado |
+| `REL-11` | ⬜ | Guia de contribuição | P1 | `DOC-06` | `CONTRIBUTING` completo |
+| `REL-12` | ⬜ | Retrospectiva pós-release | P2 | `REL-06` | Lições e ações |
+
+---
+
+## Fora de escopo (por enquanto)
+
+- Execução remota arbitrária ou shell em equipamentos.
+- Substituir firewall, switch ou controlador do fornecedor.
+- Acesso a redes sem autorização explícita.
+- Multi-tenant, faturamento e SLA enterprise no 1.0.
+- App iOS no MVP.
+- SSO empresarial no MVP.
+- Automação irrestrita ou sem aprovação humana.
+- Coleta de dados reais de clientes no repositório público.
+
+## Dependências externas
+
+| Dependência | Usada em | Risco | Plano |
+|:--|:--|:--|:--|
+| API pfSense | `ADP-03` | Mudança de versão | Fixtures e matriz de compatibilidade |
+| API UniFi | `ADP-04` | Mudança de versão | Fixtures e feature flag |
+| Android SDK | `MOB` | Requisitos de build | Versões fixadas no CI |
+| GitHub Actions | `INFRA` | Limites e mudanças | Workflows versionados |
+| GitHub Pages | `WEB` | Publicação | Deploy validado |
+| Certificado TLS | `GATE-02` | Expiração | Renovação automatizada |
+
+## Histórico do backlog
+
+| Data | Mudança |
+|:--|:--|
+| 2026-12-07 | Criação do plano mestre, backlog completo, glossário e alinhamento de README/roadmap. |
+| 2026-12-02 | Publicação do site, metadados e nova identidade visual. |
+
+> Atualize este histórico a cada revisão relevante do escopo.

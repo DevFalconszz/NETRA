@@ -6,6 +6,26 @@
 
 Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). O projeto ainda não segue versionamento semântico estrito.
 
+## 0.3.0-dev — Planejamento executável (2026-12-07)
+
+### Adicionado
+
+- [Plano mestre](docs/PLAN.md) com marcos M0–M6, caminho crítico, riscos, decisões abertas e definição de pronto.
+- [Backlog executável](docs/TODO.md) com 16 frentes de trabalho, 188 tarefas, IDs estáveis, prioridades e dependências.
+- [Glossário](docs/GLOSSARY.md) cobrindo produto, arquitetura, redes, segurança, operação e siglas.
+- Regra de execução de backlog em [AGENTS.md](AGENTS.md): referenciar ID, atualizar status e exigir DoD.
+
+### Alterado
+
+- [Roadmap](ROADMAP.md) reescrito como visão por fases alinhada a M0–M6 e conectado ao plano e ao backlog.
+- [Índice de documentação](docs/README.md) e [README](README.md) passaram a destacar planejamento, backlog e glossário.
+- Versão do conceito elevada para `0.3.0-dev`.
+
+### Notas
+
+- Nenhuma funcionalidade de produto foi implementada nesta entrada; trata-se de planejamento e documentação.
+- O status real por componente continua explícito: backend, app e integrações seguem planejados.
+
 ## 0.2.0-dev — Nova identidade visual (2026-12-02)
 
 ### Alterado

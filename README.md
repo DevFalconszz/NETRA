@@ -26,7 +26,7 @@
 NETRA é uma proposta de plataforma **mobile-first, modular e auto-hospedada** para observabilidade, inventário e documentação de infraestruturas de rede sob administração autorizada. A ideia central é simples: transformar dados espalhados entre consoles, planilhas e documentos em **uma visão técnica consistente** — sem obrigar quem opera a abrir cinco ferramentas para responder “o que está acontecendo com a rede?”.
 
 > [!IMPORTANT]
-> **Estado real, sem marketing:** a identidade visual, a documentação, o modelo de rede e a landing page estática estão publicados. O backend, o aplicativo Android e as integrações operacionais **ainda não foram implementados**. Este repositório é uma fundação documental, não um produto pronto.
+> **Estado real, sem marketing:** a identidade visual, a documentação, o modelo de rede e a landing page estática estão publicados. Existe um **esqueleto do backend** (saúde e contrato OpenAPI), mas inventário, métricas, incidentes, autenticação, o aplicativo Android e as integrações operacionais **ainda não foram implementados**. Este repositório é uma fundação documental com o primeiro tijolo de código, não um produto pronto.
 
 ### O problema
 
@@ -66,7 +66,7 @@ O caminho do conceito até uma versão operável está documentado em dois níve
 | Landing page estática | ✅ Publicada | [devfalconszz.github.io/netra](https://devfalconszz.github.io/netra/) |
 | Deploy contínuo (GitHub Pages) | ✅ Ativo | [workflow](.github/workflows/deploy-pages.yml) |
 | Modelo de documentação de redes | ✅ Disponível | [network-site-template](docs/network-site-template/README.md) |
-| NETRA Core / FastAPI | ⏳ Planejado | [server/](server/README.md) |
+| NETRA Core / FastAPI | 🟡 Esqueleto em implementação | [server/](server/README.md) · saúde + OpenAPI |
 | Aplicativo Android | ⏳ Planejado | [apps/mobile/](apps/mobile/README.md) |
 | Adaptadores pfSense / UniFi | ⏳ Planejado | [modules/](modules/README.md) |
 | Automação supervisionada | ⛔ Fora do MVP | [ROADMAP.md](ROADMAP.md) |

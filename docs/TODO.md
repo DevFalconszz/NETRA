@@ -26,15 +26,15 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
 | 1 | `ARCH-09` | Estratégia de eventos/telemetria | Fecha o modelo de séries e incidentes. |
-| 2 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
+| 2 | `CORE-03` | Logging estruturado | Base de observabilidade e auditoria. |
 | 3 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
 | 4 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
 | 5 | `CON-08` | Fixtures sintéticas | Dataset reproduzível para Core e testes. |
 | 6 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
-| 7 | `CORE-02` | Configuração por ambiente | Defaults seguros para rodar localmente. |
-| 8 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
-| 9 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
-| 10 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
+| 7 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
+| 8 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
+| 9 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
+| 10 | `ARCH-07` | ADR de versionamento de API | Fecha a divergência OpenAPI 3.0.3 × 3.1.0. |
 
 ## Marcos
 
@@ -138,10 +138,10 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `CORE-01` | ⬜ | Esqueleto FastAPI | P0 | `ARCH-11`, `CON-01` | `/health` 200 e OpenAPI disponível |
-| `CORE-02` | ⬜ | Configuração por ambiente | P0 | `CORE-01` | `.env` e defaults seguros |
+| `CORE-01` | ✅ | Esqueleto FastAPI | P0 | `ARCH-11`, `CON-01` | `/health` 200 e OpenAPI disponível |
+| `CORE-02` | ✅ | Configuração por ambiente | P0 | `CORE-01` | `.env` e defaults seguros |
 | `CORE-03` | ⬜ | Logging estruturado | P1 | `CORE-01` | JSON, níveis e trace id |
-| `CORE-04` | ⬜ | Health/readiness | P0 | `CORE-01` | Liveness e readiness separados |
+| `CORE-04` | ✅ | Health/readiness | P0 | `CORE-01` | Liveness e readiness separados |
 | `CORE-05` | ⬜ | Banco e migrações | P0 | `ARCH-04` | Schema criado e versionado |
 | `CORE-06` | ⬜ | Modelos e repositórios | P0 | `CORE-05`, `CON-02` | CRUD read-only testado |
 | `CORE-07` | ⬜ | Seed de dados sintéticos | P0 | `CON-08` | Comando único popula dataset |
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: esqueleto do Core com health, readiness honesto, config por ambiente e testes. |
 | 2026-12-07 | M1: contrato OpenAPI v0 e schemas de ativos, métricas, incidentes e erros publicados. |
 | 2026-12-07 | M1: ADR de gateway e design de AuthN/AuthZ publicados. |
 | 2026-12-07 | M1: arquitetura C4, modelo de dados e ADRs 0003–0005 publicados. |

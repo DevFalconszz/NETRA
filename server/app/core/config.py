@@ -1,0 +1,31 @@
+"""Configuração do NETRA Core por ambiente.
+
+Defaults são seguros para desenvolvimento local. Nenhum segredo real deve
+ser versionado; use variáveis de ambiente ou um `.env` local ignorado pelo Git.
+"""
+
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Configuração tipada, lida de `NETRA_*` e de um `.env` opcional."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="NETRA_",
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    env: str = "development"
+    version: str = "0.1.0"
+    api_prefix: str = "/api/v1"
+    database_url: str = "sqlite:///./data/netra.db"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Retorna uma instância única por processo."""
+    return Settings()

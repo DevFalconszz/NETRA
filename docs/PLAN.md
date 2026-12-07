@@ -65,6 +65,8 @@ M6  REL-01..12 → OPS-01..09
 
 ## 5. Frentes de trabalho
 
+A expansão modular solicitada está detalhada em [Evolução modular](architecture/MODULAR.md) e no grupo `MOD` do backlog. Os módulos são planejados; o catálogo interno não significa habilitação ou funcionamento. Autenticação, autorização e auditoria precedem a exposição de dados protegidos.
+
 | Frente | Responsabilidade | Arquivo de referência |
 |:--|:--|:--|
 | **DOC** | Governança, licença, guias e consistência | [TODO](TODO.md) · [README](README.md) |

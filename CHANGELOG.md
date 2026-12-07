@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- Fundação modular inicial (`MOD-01`): catálogo interno estático dos módulos planejados, testes e [sequência de evolução](docs/architecture/MODULAR.md); não habilita módulos nem expõe API.
 - [Personas e jobs-to-be-done](docs/product/PERSONAS.md): Ana (PME), Rafael (MSP) e Camila (homelab), com dores, objetivos, JTBD e anti-personas.
 - [Escopo e non-goals](docs/product/SCOPE.md): fronteira do MVP, itens fora, MoSCoW, premissas e critérios de saída.
 - [Requisitos funcionais](docs/product/REQUIREMENTS.md): 15 requisitos com prioridade, marco, rastreabilidade e critérios de aceitação.

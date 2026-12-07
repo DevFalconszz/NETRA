@@ -47,6 +47,8 @@ Redes pequenas e médias costumam acumular equipamentos de fornecedores diferent
 
 O caminho do conceito até uma versão operável está documentado em dois níveis: o **plano mestre** explica a estratégia, e o **backlog** lista o que fazer, em que ordem e com qual critério de aceitação.
 
+A expansão para os módulos de infraestrutura, observabilidade e operações está planejada em [Evolução modular](docs/architecture/MODULAR.md); os módulos e o aplicativo ainda não estão implementados.
+
 | Documento | Conteúdo |
 |:--|:--|
 | [🗺️ Plano mestre](docs/PLAN.md) | Marcos M0–M6, caminho crítico, riscos, decisões abertas e definição de pronto. |

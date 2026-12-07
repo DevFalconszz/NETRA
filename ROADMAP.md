@@ -23,6 +23,8 @@ Este roadmap é a **visão resumida** do caminho. A estratégia completa, o cami
 
 **Sequência:** `M0 ✅ → M1 → M2 → M3 → M4 → M5 → M6`
 
+A expansão para os 11 módulos e Intelligence está detalhada em [Evolução modular](docs/architecture/MODULAR.md) e nas tarefas `MOD` do [backlog](docs/TODO.md). Eles permanecem planejados; operações administrativas ficam condicionadas aos controles de M5.
+
 **Regra de bloqueio:** um marco não começa se o critério de saída do anterior não estiver demonstrado. Exceção: spikes técnicos curtos, registrados como tarefa e limitados a um timebox.
 
 ## M0 — Fundação ✅

@@ -286,6 +286,27 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `OPS-09` | ⬜ | Troubleshooting | P2 | `OPS-01` | Sintomas e correções |
 | `OPS-10` | ⬜ | SLA e escopo de suporte | P2 | `OPS-06` | Expectativa explícita |
 
+## MOD — Expansão modular
+
+O catálogo interno é apenas metadado estático; nenhuma das funcionalidades abaixo está concluída. Ver [arquitetura modular](architecture/MODULAR.md).
+
+| ID | St | Tarefa | Pri | Dep | Pronto quando |
+|:--|:--|:--|:--|:--|:--|
+| `MOD-01` | 🟡 | Fundação e gerenciador de módulos | P0 | `CORE-11`, `CORE-12`, `CORE-13` | Ciclo de vida isolado, permissões e testes; catálogo interno já iniciado |
+| `MOD-02` | ⬜ | Power Manager | P2 | `MOD-01`, `AUTO-01` | Simulação, autorização, Android e laboratório validados |
+| `MOD-03` | ⬜ | Topology | P1 | `MOD-01`, `CORE-08` | Evidências, conflitos, mapa Android e testes sintéticos |
+| `MOD-04` | ⬜ | Switch Manager | P1 | `MOD-03` | Interfaces, criticidade e Android somente leitura testados |
+| `MOD-05` | ⬜ | Firewall Manager | P1 | `MOD-01`, `ADP-03` | Adaptador, falhas e Android testados com dados sintéticos |
+| `MOD-06` | ⬜ | Network Diagnostics | P1 | `MOD-01`, `SEC-04` | Escopo autorizado, falhas, histórico e Android testados |
+| `MOD-07` | ⬜ | Sentinel modular | P1 | `MOD-01`, `SENT-01` | Regras, incidentes e Android validados com fixtures |
+| `MOD-08` | ⬜ | Wi-Fi Manager | P1 | `MOD-03`, `ADP-04` | Capacidades, localização e Android testados |
+| `MOD-09` | ⬜ | Hardware Monitor | P1 | `MOD-01` | Coleta simulada, agente seguro e Android testados |
+| `MOD-10` | ⬜ | Service Manager | P1 | `MOD-01` | Dependências, falhas e Android testados |
+| `MOD-11` | ⬜ | Backup & Configuration | P1 | `MOD-01`, `SEC-03` | Proteção, integridade, retenção e Android testados |
+| `MOD-12` | ⬜ | Operations Center | P1 | `MOD-01`, `MOB-01` | Dashboard Android tolera falhas e módulos ausentes |
+| `MOD-13` | ⬜ | Integração Intelligence | P2 | `MOD-01`, `SEC-09` | Especificação própria, contexto autorizado e testes de privacidade |
+| `MOD-14` | 🔮 | Operation Manager | P2 | `AUTO-01..10` | Executor separado e simulado com aprovação e auditoria |
+
 ## AUTO — Automação supervisionada
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |

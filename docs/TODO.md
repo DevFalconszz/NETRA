@@ -25,14 +25,14 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
-| 1 | `ARCH-09` | Estratégia de eventos/telemetria | Fecha o modelo de séries e incidentes. |
-| 2 | `CORE-03` | Logging estruturado | Base de observabilidade e auditoria. |
-| 3 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
-| 4 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
-| 5 | `CON-08` | Fixtures sintéticas | Dataset reproduzível para Core e testes. |
-| 6 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
-| 7 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
-| 8 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
+| 1 | `CORE-03` | Logging estruturado | Base de observabilidade e auditoria. |
+| 2 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
+| 3 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
+| 4 | `CON-08` | Fixtures sintéticas | Dataset reproduzível para Core e testes. |
+| 5 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
+| 6 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
+| 7 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
+| 8 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 9 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
 | 10 | `ARCH-07` | ADR de versionamento de API | Fecha a divergência OpenAPI 3.0.3 × 3.1.0. |
 
@@ -94,7 +94,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `ARCH-06` | ✅ | ADR de adaptadores | P0 | `ARCH-02` | Interface, erros e testes definidos |
 | `ARCH-07` | ⬜ | ADR de versionamento de API | P1 | `CON-01` | Política de compatibilidade |
 | `ARCH-08` | ✅ | Modelo de dados (ER) | P0 | `PROD-02` | Entidades, relações e índices |
-| `ARCH-09` | ⬜ | Estratégia de eventos/telemetria | P1 | `ARCH-08` | Modelo de séries e incidentes |
+| `ARCH-09` | ✅ | Estratégia de eventos/telemetria | P1 | `ARCH-08` | Modelo de séries e incidentes |
 | `ARCH-10` | ✅ | Requisitos de implantação | P1 | `ARCH-02` | Single-node, portas, volumes e backup |
 | `ARCH-11` | ⬜ | Spike técnico da stack | P0 | `ARCH-02` | FastAPI + Android hello-world integrados |
 | `ARCH-12` | ⬜ | Revisão de arquitetura | P1 | `ARCH-01..10` | Revisão registrada e ajustes |
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: estratégia de eventos/telemetria com polling, séries, retenção e regras. |
 | 2026-12-07 | M1: esqueleto do Core com health, readiness honesto, config por ambiente e testes. |
 | 2026-12-07 | M1: contrato OpenAPI v0 e schemas de ativos, métricas, incidentes e erros publicados. |
 | 2026-12-07 | M1: ADR de gateway e design de AuthN/AuthZ publicados. |

@@ -187,6 +187,7 @@ sequenceDiagram
 ## Documentos relacionados
 
 - [Modelo de dados](DATA-MODEL.md)
+- [Eventos e telemetria](TELEMETRY.md)
 - [ADRs](../adr/README.md)
 - [Definição de produto](../product/README.md)
 - [Plano mestre](../PLAN.md)

@@ -42,6 +42,7 @@
 | [Agentes de IA](../AGENTS.md) | Regras para desenvolvimento assistido. |
 | [Arquitetura C4](architecture/README.md) | Contexto, containers, implantação e fronteiras. |
 | [Modelo de dados](architecture/DATA-MODEL.md) | Entidades, relações, índices e convenções. |
+| [Eventos e telemetria](architecture/TELEMETRY.md) | Amostras, séries, incidentes, retenção e regras. |
 | [Segurança](../SECURITY.md) | Limites, dados proibidos e disclosure. |
 | [Threat model](security/THREAT-MODEL.md) | STRIDE, ativos, fronteiras e controles por marco. |
 | [AuthN/AuthZ](security/AUTHZ.md) | Papéis, escopos, matriz de endpoints e testes. |

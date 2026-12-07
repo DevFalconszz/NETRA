@@ -25,16 +25,16 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
-| 1 | `CON-01` | OpenAPI v0 | Contrato antes do código. |
+| 1 | `ARCH-09` | Estratégia de eventos/telemetria | Fecha o modelo de séries e incidentes. |
 | 2 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
-| 3 | `ARCH-09` | Estratégia de eventos/telemetria | Fecha o modelo de séries e incidentes. |
-| 4 | `CON-02` | Schema de ativos | Primeiro contrato de dados concreto. |
-| 5 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
-| 6 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
-| 7 | `CON-03` | Schema de métricas/eventos | Base do histórico e do Sentinel. |
-| 8 | `CON-04` | Schema de alertas/incidentes | Base da tela de incidentes. |
+| 3 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
+| 4 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
+| 5 | `CON-08` | Fixtures sintéticas | Dataset reproduzível para Core e testes. |
+| 6 | `CON-09` | Contract tests | CI valida o contrato contra a implementação. |
+| 7 | `CORE-02` | Configuração por ambiente | Defaults seguros para rodar localmente. |
+| 8 | `CORE-06` | Modelos e repositórios | CRUD read-only testado. |
 | 9 | `SEC-03` | Política de segredos | Define cofre, rotação e proibição no repo. |
-| 10 | `CORE-02` | Configuração por ambiente | Defaults seguros para rodar localmente. |
+| 10 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
 
 ## Marcos
 
@@ -122,11 +122,11 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `CON-01` | ⬜ | OpenAPI v0 | P0 | `PROD-02` | Health, ativos, métricas e incidentes |
-| `CON-02` | ⬜ | Schema de ativos | P0 | `ARCH-08` | Campos, tipos e exemplos |
-| `CON-03` | ⬜ | Schema de métricas/eventos | P0 | `ARCH-09` | Série temporal e evento |
-| `CON-04` | ⬜ | Schema de alertas/incidentes | P0 | `ARCH-09` | Estado, severidade e histórico |
-| `CON-05` | ⬜ | Envelope de erro | P0 | `CON-01` | Código, mensagem, detalhe e trace |
+| `CON-01` | ✅ | OpenAPI v0 | P0 | `PROD-02` | Health, ativos, métricas e incidentes |
+| `CON-02` | ✅ | Schema de ativos | P0 | `ARCH-08` | Campos, tipos e exemplos |
+| `CON-03` | ✅ | Schema de métricas/eventos | P0 | `ARCH-09` | Série temporal e evento |
+| `CON-04` | ✅ | Schema de alertas/incidentes | P0 | `ARCH-09` | Estado, severidade e histórico |
+| `CON-05` | ✅ | Envelope de erro | P0 | `CON-01` | Código, mensagem, detalhe e trace |
 | `CON-06` | ⬜ | Paginação, filtros e ordenação | P1 | `CON-01` | Convenção única |
 | `CON-07` | ⬜ | Versionamento e compatibilidade | P1 | `ARCH-07` | Política de breaking change |
 | `CON-08` | ⬜ | Fixtures sintéticas | P0 | `CON-02..04` | Dataset reproduzível |
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: contrato OpenAPI v0 e schemas de ativos, métricas, incidentes e erros publicados. |
 | 2026-12-07 | M1: ADR de gateway e design de AuthN/AuthZ publicados. |
 | 2026-12-07 | M1: arquitetura C4, modelo de dados e ADRs 0003–0005 publicados. |
 | 2026-12-07 | M1: personas, escopo, requisitos funcionais, RNF e MoSCoW publicados. |

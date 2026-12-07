@@ -1,7 +1,204 @@
 > [!NOTE]
 > **NETRA · Navegação**  
-> [Visão](https://github.com/DevFalconszz/netra/blob/main/README.md) · [Documentação](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) · [Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) · [Rede local](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) · [Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) · [Pitch](https://github.com/DevFalconszz/netra/blob/main/docs/PITCH.md) · [Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md)
+> [Visão](https://github.com/DevFalconszz/netra/blob/main/README.md) · [Documentação](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) · [Plano](https://github.com/DevFalconszz/netra/blob/main/docs/PLAN.md) · [Backlog](https://github.com/DevFalconszz/netra/blob/main/docs/TODO.md) · [Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/architecture/README.md) · [AuthZ](https://github.com/DevFalconszz/netra/blob/main/docs/security/AUTHZ.md)
 
-# API Contracts
+# 🔌 NETRA · Contratos da API
 
-Local reservado para contratos REST JSON e schemas tipados versionados. Contratos ainda não aprovados.
+Contrato **v0** da API do Core. Ele é a fronteira entre app, Core, adaptadores e testes.
+
+> [!IMPORTANT]
+> Estado: **proposto**. Nada aqui está implementado. O contrato pode mudar até o primeiro `CORE-01` validado, mas mudanças depois disso seguem a política de compatibilidade abaixo.
+
+## Arquivos
+
+| Arquivo | Conteúdo |
+|:--|:--|
+| [openapi.yaml](openapi.yaml) | Especificação OpenAPI 3.0.3 com rotas, schemas, exemplos e erros. |
+
+Schemas vivem em `components/schemas` dentro do OpenAPI para evitar duplicação. As tarefas `CON-02`, `CON-03` e `CON-04` são atendidas por esses componentes.
+
+## Versão e base
+
+| Item | Valor |
+|:--|:--|
+| Versão do contrato | `0.1.0` |
+| Prefixo | `/api/v1` |
+| Formato | JSON UTF-8 |
+| Datas | ISO 8601 em UTC |
+| IDs | UUID v4 em texto |
+| Autenticação | Bearer token opaco (ADR 0003) |
+
+## Autenticação
+
+| Rota | Auth | Papel |
+|:--|:--|:--|
+| `GET /health`, `GET /health/ready` | Pública | — |
+| `POST /auth/login` | Pública, com rate limit | — |
+| `POST /auth/refresh` | Refresh token | — |
+| `POST /auth/logout` | Access token | viewer/admin |
+| Demais rotas | Access token | viewer/admin, conforme escopo |
+| `PATCH /incidents/{id}` | Access token | admin |
+| `GET /audit` | Access token | admin |
+
+Regras completas em [docs/security/AUTHZ.md](../docs/security/AUTHZ.md).
+
+```http
+Authorization: Bearer <access_token>
+```
+
+## Endpoints
+
+| Método | Rota | Resumo | Requisito |
+|:--|:--|:--|:--|
+| `GET` | `/health` | Saúde do processo | `FR-01` |
+| `GET` | `/health/ready` | Prontidão e dependências | `FR-01` |
+| `POST` | `/auth/login` | Login | `FR-09` |
+| `POST` | `/auth/refresh` | Renovação rotativa | `FR-09` |
+| `POST` | `/auth/logout` | Logout e revogação | `FR-09` |
+| `GET` | `/assets` | Lista de ativos | `FR-02` |
+| `GET` | `/assets/{asset_id}` | Detalhe do ativo | `FR-03` |
+| `GET` | `/assets/{asset_id}/metrics/latest` | Métricas atuais | `FR-04` |
+| `GET` | `/assets/{asset_id}/metrics` | Histórico | `FR-05` |
+| `GET` | `/incidents` | Lista de incidentes | `FR-06` |
+| `GET` | `/incidents/{incident_id}` | Detalhe e linha do tempo | `FR-07` |
+| `PATCH` | `/incidents/{incident_id}` | Transição de estado (admin) | `FR-07` |
+| `GET` | `/audit` | Auditoria (admin) | `FR-11` |
+
+## Envelope de erro
+
+Toda falha usa o mesmo formato:
+
+```json
+{
+  "error": {
+    "code": "not_found",
+    "message": "Recurso não encontrado.",
+    "details": {},
+    "trace_id": "4f1c2b7e8a9d"
+  }
+}
+```
+
+| Código HTTP | Uso |
+|:--|:--|
+| `400` | Parâmetro inválido. |
+| `401` | Sem token, token inválido ou sessão revogada. |
+| `403` | Autenticado sem permissão. |
+| `404` | Inexistente **ou** não acessível. |
+| `409` | Transição de estado inválida. |
+| `422` | Corpo válido em formato, inválido em regra. |
+| `429` | Rate limit excedido. |
+| `500` | Erro interno, sem stack trace. |
+
+**Nunca** retornar senha, token, stack trace, caminho interno ou payload sensível em `details`.
+
+## Schemas principais
+
+| Schema | Campos essenciais | Tarefa |
+|:--|:--|:--|
+| `Asset` | `id`, `site_id`, `name`, `type`, `status`, `source`, timestamps | `CON-02` |
+| `AssetDetail` | `Asset` + `interfaces`, `services` | `CON-02` |
+| `MetricSample` | `asset_id`, `metric`, `value`, `unit`, `captured_at` | `CON-03` |
+| `LatestMetrics` | `asset_id`, `captured_at`, `metrics{}` | `CON-03` |
+| `MetricSeries` | `metric`, `unit`, `from`, `to`, `samples[]` | `CON-03` |
+| `Incident` | `severity`, `status`, `title`, timestamps | `CON-04` |
+| `IncidentDetail` | `Incident` + `events[]` | `CON-04` |
+| `AuditEvent` | `action`, `resource_type`, `result`, `trace_id` | `FR-11` |
+| `ErrorEnvelope` | `error.code`, `error.message`, `trace_id` | `CON-05` |
+
+## Exemplos sintéticos
+
+Ativo:
+
+```json
+{
+  "id": "11111111-1111-4111-8111-111111111111",
+  "site_id": "22222222-2222-4222-8222-222222222222",
+  "name": "FW-EDGE-01",
+  "type": "firewall",
+  "vendor": "mock",
+  "model": "NETRA-MOCK",
+  "status": "healthy",
+  "source": "mock",
+  "last_seen_at": "2026-12-07T11:59:00Z",
+  "created_at": "2026-12-01T09:00:00Z",
+  "updated_at": "2026-12-07T11:59:00Z"
+}
+```
+
+Métrica atual:
+
+```json
+{
+  "asset_id": "11111111-1111-4111-8111-111111111111",
+  "captured_at": "2026-12-07T11:59:00Z",
+  "metrics": {
+    "cpu": { "value": 23.5, "unit": "percent" },
+    "latency": { "value": 12.4, "unit": "milliseconds" }
+  }
+}
+```
+
+Incidente:
+
+```json
+{
+  "id": "33333333-3333-4333-8333-333333333333",
+  "site_id": "22222222-2222-4222-8222-222222222222",
+  "asset_id": "11111111-1111-4111-8111-111111111111",
+  "severity": "high",
+  "status": "open",
+  "title": "Latência acima do limiar",
+  "description": "Cenário sintético de degradação.",
+  "opened_at": "2026-12-07T11:45:00Z",
+  "acknowledged_at": null,
+  "resolved_at": null
+}
+```
+
+## Regras de consistência
+
+1. `status = unknown` quando não há dado; nunca inferir `healthy`.
+2. Métrica ausente é `null`, não `0`.
+3. `404` também cobre recurso não acessível, para não vazar existência.
+4. Listas são paginadas com `limit`, `offset` e `total`.
+5. `PATCH /incidents` aceita apenas `acknowledged` e `resolved`.
+6. Tokens e senhas nunca aparecem em resposta de erro ou log.
+7. Campos novos entram opcionais; remoção/renomeação exige versão.
+
+## Validação
+
+```bash
+python3 - <<'PY'
+import yaml
+spec = yaml.safe_load(open('contracts/openapi.yaml'))
+print(spec['openapi'], len(spec['paths']), len(spec['components']['schemas']))
+PY
+```
+
+Quando `CON-09` existir, o CI valida refs, schemas e exemplos automaticamente. Até lá, a validação é manual.
+
+## Compatibilidade
+
+| Mudança | Classificação |
+|:--|:--|
+| Campo opcional novo | Compatível. |
+| Campo obrigatório novo | Quebra compatibilidade. |
+| Remoção ou renomeação | Quebra compatibilidade. |
+| Novo endpoint | Compatível. |
+| Mudança de tipo ou enum | Quebra compatibilidade. |
+| Correção de exemplo | Compatível. |
+
+Política completa em `CON-07` e ADR de versionamento (`ARCH-07`).
+
+## Pendências conhecidas
+
+| Item | Tarefa |
+|:--|:--|
+| Contract tests no CI | `CON-09` |
+| Fixtures versionadas | `CON-08` |
+| Convenção de filtros/ordenação | `CON-06` |
+| Cliente/SDK gerado | `CON-11` |
+| Implementação real | `CORE-01` em diante |
+
+> O contrato é a fonte de verdade para o app e o Core. Mudou uma rota ou schema? Atualize este README, o `openapi.yaml` e os testes na mesma entrega.

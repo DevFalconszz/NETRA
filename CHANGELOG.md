@@ -23,11 +23,13 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - [Design de AuthN/AuthZ](docs/security/AUTHZ.md): papéis, escopos, matriz de endpoints e casos de teste.
 - [Classificação de dados](docs/security/DATA-CLASSIFICATION.md): público, interno, confidencial e secreto.
 - ADR [0006](docs/adr/0006-gateway-acesso-remoto.md): gateway reverso com TLS e auth da aplicação.
+- [OpenAPI v0](contracts/openapi.yaml): 13 operações, 34 schemas, autenticação, erros e exemplos sintéticos.
+- [Contratos da API](contracts/README.md): rotas, envelopes, compatibilidade e validação.
 - [Índice de definição de produto](docs/product/README.md).
 
 ### Alterado
 
-- [Backlog](docs/TODO.md): `PROD-01` a `PROD-07`, `PROD-10`, `ARCH-01` a `ARCH-06`, `ARCH-08`, `ARCH-10`, `SEC-01`, `SEC-02` e `SEC-04` concluídos; próximos 10 atualizados.
+- [Backlog](docs/TODO.md): `PROD-01` a `PROD-07`, `PROD-10`, `ARCH-01` a `ARCH-06`, `ARCH-08`, `ARCH-10`, `CON-01` a `CON-05`, `SEC-01`, `SEC-02` e `SEC-04` concluídos; próximos 10 atualizados.
 - [SECURITY](SECURITY.md) passou a apontar para o threat model e a classificação de dados.
 - [Índice de documentação](docs/README.md) e [PROJECT](docs/PROJECT.md) passaram a apontar para a definição de produto.
 - Versão do conceito elevada para `0.4.0-dev`.

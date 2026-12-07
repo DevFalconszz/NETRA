@@ -1,0 +1,1040 @@
+openapi: 3.0.3
+info:
+  title: NETRA Core API
+  version: 0.1.0
+  description: |
+    Contrato v0 da API do NETRA Core. Estado: **proposto**, não implementado.
+
+    Princípios:
+    - Somente leitura de equipamentos no MVP; nenhuma rota altera configuração de rede.
+    - Toda rota de dados exige Bearer token, exceto saúde e login/refresh.
+    - Erros usam o envelope `ErrorEnvelope`.
+    - Dados de exemplo são sintéticos (`192.0.2.0/24`, nomes fictícios).
+
+    Autenticação: sessão opaca com access token de 15 minutos e refresh rotativo de 30 dias (ADR 0003).
+  contact:
+    name: NETRA
+    url: https://github.com/DevFalconszz/netra
+  license:
+    name: A definir
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Desenvolvimento local
+  - url: https://netra.example.com/api/v1
+    description: Produção planejada (M4)
+tags:
+  - name: Health
+    description: Saúde do serviço.
+  - name: Auth
+    description: Login, refresh e logout.
+  - name: Assets
+    description: Inventário somente leitura.
+  - name: Metrics
+    description: Métricas atuais e histórico curto.
+  - name: Incidents
+    description: Incidentes e linha do tempo.
+  - name: Audit
+    description: Auditoria de leitura e acesso.
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      tags: [Health]
+      operationId: getHealth
+      summary: Saúde do processo
+      description: Retorna estado básico sem expor detalhe interno, segredo ou stack trace.
+      security: []
+      responses:
+        '200':
+          description: Processo saudável.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: ok
+                version: 0.1.0
+                time: '2026-12-07T12:00:00Z'
+        '503':
+          description: Processo degradado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: degraded
+                version: 0.1.0
+                time: '2026-12-07T12:00:00Z'
+  /health/ready:
+    get:
+      tags: [Health]
+      operationId: getReadiness
+      summary: Prontidão para receber tráfego
+      description: Verifica dependências essenciais, como banco e migrações.
+      security: []
+      responses:
+        '200':
+          description: Pronto.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+              example:
+                status: ready
+                checks:
+                  database: ok
+                  migrations: ok
+        '503':
+          description: Não pronto.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+              example:
+                status: not_ready
+                checks:
+                  database: error
+                  migrations: pending
+  /auth/login:
+    post:
+      tags: [Auth]
+      operationId: login
+      summary: Autenticar operador
+      description: Valida credencial e cria sessão. Resposta de erro não revela se o usuário existe.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              username: ana
+              password: senha-sintetica
+      responses:
+        '200':
+          description: Sessão criada.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenPair'
+              example:
+                access_token: access_synthetic_token
+                refresh_token: refresh_synthetic_token
+                token_type: Bearer
+                expires_in: 900
+                refresh_expires_in: 2592000
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      operationId: refreshSession
+      summary: Renovar sessão
+      description: Rotaciona o refresh token. Reuso de refresh invalida a cadeia e revoga a sessão.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RefreshRequest'
+            example:
+              refresh_token: refresh_synthetic_token
+      responses:
+        '200':
+          description: Novo par de tokens.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenPair'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+  /auth/logout:
+    post:
+      tags: [Auth]
+      operationId: logout
+      summary: Encerrar sessão atual
+      description: Revoga a sessão no servidor. Idempotente.
+      responses:
+        '204':
+          description: Sessão revogada.
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /assets:
+    get:
+      tags: [Assets]
+      operationId: listAssets
+      summary: Listar ativos
+      description: Lista paginada do inventário canônico. Nunca retorna credencial ou configuração de equipamento.
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+        - name: site_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/AssetStatus'
+        - name: type
+          in: query
+          schema:
+            $ref: '#/components/schemas/AssetType'
+        - name: q
+          in: query
+          description: Busca por nome, com no máximo 120 caracteres.
+          schema:
+            type: string
+            maxLength: 120
+      responses:
+        '200':
+          description: Lista de ativos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetList'
+              example:
+                data:
+                  - id: 11111111-1111-4111-8111-111111111111
+                    site_id: 22222222-2222-4222-8222-222222222222
+                    name: FW-EDGE-01
+                    type: firewall
+                    vendor: mock
+                    model: NETRA-MOCK
+                    status: healthy
+                    source: mock
+                    last_seen_at: '2026-12-07T11:59:00Z'
+                    created_at: '2026-12-01T09:00:00Z'
+                    updated_at: '2026-12-07T11:59:00Z'
+                pagination:
+                  limit: 50
+                  offset: 0
+                  total: 1
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /assets/{asset_id}:
+    get:
+      tags: [Assets]
+      operationId: getAsset
+      summary: Detalhar ativo
+      description: Retorna ativo, interfaces e serviços. `404` é usado também quando o recurso não é acessível.
+      parameters:
+        - $ref: '#/components/parameters/AssetId'
+      responses:
+        '200':
+          description: Detalhe do ativo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssetDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /assets/{asset_id}/metrics/latest:
+    get:
+      tags: [Metrics]
+      operationId: getLatestMetric
+      summary: Métrica mais recente
+      description: Retorna a amostra mais recente por métrica. Ausência é `null`, nunca zero inventado.
+      parameters:
+        - $ref: '#/components/parameters/AssetId'
+        - name: metric
+          in: query
+          schema:
+            $ref: '#/components/schemas/MetricName'
+      responses:
+        '200':
+          description: Métricas atuais, possivelmente vazias.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LatestMetrics'
+              example:
+                asset_id: 11111111-1111-4111-8111-111111111111
+                captured_at: '2026-12-07T11:59:00Z'
+                metrics:
+                  cpu:
+                    value: 23.5
+                    unit: percent
+                  memory:
+                    value: 41.2
+                    unit: percent
+                  uptime:
+                    value: 86400
+                    unit: seconds
+                  latency:
+                    value: 12.4
+                    unit: milliseconds
+                  packet_loss:
+                    value: 0
+                    unit: percent
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /assets/{asset_id}/metrics:
+    get:
+      tags: [Metrics]
+      operationId: listMetrics
+      summary: Histórico de métricas
+      description: Série temporal ordenada. A janela padrão é de 1 hora e o máximo é de 7 dias.
+      parameters:
+        - $ref: '#/components/parameters/AssetId'
+        - name: metric
+          in: query
+          required: true
+          schema:
+            $ref: '#/components/schemas/MetricName'
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 1000
+            default: 240
+      responses:
+        '200':
+          description: Série de métricas.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricSeries'
+              example:
+                asset_id: 11111111-1111-4111-8111-111111111111
+                metric: latency
+                unit: milliseconds
+                from: '2026-12-07T11:00:00Z'
+                to: '2026-12-07T12:00:00Z'
+                samples:
+                  - captured_at: '2026-12-07T11:58:00Z'
+                    value: 11.8
+                  - captured_at: '2026-12-07T11:59:00Z'
+                    value: 12.4
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /incidents:
+    get:
+      tags: [Incidents]
+      operationId: listIncidents
+      summary: Listar incidentes
+      description: Lista priorizada por severidade e recência.
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+        - name: status
+          in: query
+          schema:
+            $ref: '#/components/schemas/IncidentStatus'
+        - name: severity
+          in: query
+          schema:
+            $ref: '#/components/schemas/IncidentSeverity'
+        - name: asset_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Lista de incidentes.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /incidents/{incident_id}:
+    get:
+      tags: [Incidents]
+      operationId: getIncident
+      summary: Detalhar incidente
+      parameters:
+        - $ref: '#/components/parameters/IncidentId'
+      responses:
+        '200':
+          description: Incidente com linha do tempo.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Incidents]
+      operationId: updateIncident
+      summary: Atualizar estado do incidente
+      description: Exclusivo para `admin`. O app do MVP não expõe esta ação. Transições inválidas retornam `409`.
+      parameters:
+        - $ref: '#/components/parameters/IncidentId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IncidentUpdate'
+            example:
+              status: acknowledged
+              note: Triagem iniciada.
+      responses:
+        '200':
+          description: Incidente atualizado.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+  /audit:
+    get:
+      tags: [Audit]
+      operationId: listAuditEvents
+      summary: Consultar auditoria
+      description: Exclusivo para `admin`. Eventos não contêm senha, token ou payload sensível.
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Offset'
+        - name: actor_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: action
+          in: query
+          schema:
+            $ref: '#/components/schemas/AuditAction'
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date-time
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Lista de eventos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuditList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: opaque
+      description: Access token opaco de 15 minutos (ADR 0003).
+  parameters:
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+    Offset:
+      name: offset
+      in: query
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
+    AssetId:
+      name: asset_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    IncidentId:
+      name: incident_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    BadRequest:
+      description: Requisição inválida.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: invalid_request
+              message: Parâmetro inválido.
+              details:
+                field: from
+              trace_id: 4f1c2b7e8a9d
+    Unauthorized:
+      description: Não autenticado ou sessão inválida.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: unauthorized
+              message: Autenticação necessária.
+              details: {}
+              trace_id: 4f1c2b7e8a9d
+    Forbidden:
+      description: Autenticado sem permissão.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: forbidden
+              message: Permissão insuficiente.
+              details: {}
+              trace_id: 4f1c2b7e8a9d
+    NotFound:
+      description: Recurso inexistente ou não acessível.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: not_found
+              message: Recurso não encontrado.
+              details: {}
+              trace_id: 4f1c2b7e8a9d
+    Conflict:
+      description: Transição ou estado conflitante.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: invalid_transition
+              message: Transição de estado não permitida.
+              details:
+                from: resolved
+                to: acknowledged
+              trace_id: 4f1c2b7e8a9d
+    UnprocessableEntity:
+      description: Corpo válido em formato, inválido em regra.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+    TooManyRequests:
+      description: Limite de requisições excedido.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: rate_limited
+              message: Muitas tentativas. Tente novamente depois.
+              details:
+                retry_after_seconds: 30
+              trace_id: 4f1c2b7e8a9d
+  schemas:
+    Health:
+      type: object
+      required: [status, version, time]
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        version:
+          type: string
+          example: 0.1.0
+        time:
+          type: string
+          format: date-time
+    Readiness:
+      type: object
+      required: [status, checks]
+      properties:
+        status:
+          type: string
+          enum: [ready, not_ready]
+        checks:
+          type: object
+          additionalProperties:
+            type: string
+            enum: [ok, error, pending]
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          description: Código estável, em snake_case.
+          example: not_found
+        message:
+          type: string
+          description: Mensagem segura para o cliente.
+        details:
+          type: object
+          additionalProperties: true
+          description: Contexto não sensível.
+        trace_id:
+          type: string
+          description: Correlação com logs.
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          $ref: '#/components/schemas/Error'
+    Pagination:
+      type: object
+      required: [limit, offset, total]
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+        offset:
+          type: integer
+          minimum: 0
+        total:
+          type: integer
+          minimum: 0
+    AssetStatus:
+      type: string
+      enum: [healthy, degraded, down, unknown]
+    AssetType:
+      type: string
+      enum: [firewall, switch, access_point, server, service, unknown]
+    AssetSource:
+      type: string
+      enum: [mock, pfsense, unifi]
+    Asset:
+      type: object
+      required: [id, site_id, name, type, status, source, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        site_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          maxLength: 120
+        type:
+          $ref: '#/components/schemas/AssetType'
+        vendor:
+          type: string
+          nullable: true
+        model:
+          type: string
+          nullable: true
+        status:
+          $ref: '#/components/schemas/AssetStatus'
+        source:
+          $ref: '#/components/schemas/AssetSource'
+        last_seen_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    Interface:
+      type: object
+      required: [id, asset_id, name, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        asset_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          maxLength: 64
+        mac:
+          type: string
+          nullable: true
+          description: Somente sintético no MVP.
+        ip_address:
+          type: string
+          nullable: true
+        prefix:
+          type: integer
+          minimum: 0
+          maximum: 128
+          nullable: true
+        vlan_id:
+          type: integer
+          minimum: 1
+          maximum: 4094
+          nullable: true
+        status:
+          type: string
+          enum: [up, down, unknown]
+    Service:
+      type: object
+      required: [id, asset_id, name, protocol, state]
+      properties:
+        id:
+          type: string
+          format: uuid
+        asset_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          maxLength: 64
+        protocol:
+          type: string
+          enum: [tcp, udp, icmp, other]
+        port:
+          type: integer
+          minimum: 0
+          maximum: 65535
+          nullable: true
+        state:
+          type: string
+          enum: [running, stopped, unknown]
+    AssetDetail:
+      allOf:
+        - $ref: '#/components/schemas/Asset'
+        - type: object
+          required: [interfaces, services]
+          properties:
+            interfaces:
+              type: array
+              items:
+                $ref: '#/components/schemas/Interface'
+            services:
+              type: array
+              items:
+                $ref: '#/components/schemas/Service'
+    AssetList:
+      type: object
+      required: [data, pagination]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Asset'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    MetricName:
+      type: string
+      enum: [cpu, memory, uptime, latency, packet_loss]
+    MetricUnit:
+      type: string
+      enum: [percent, seconds, milliseconds, bytes]
+    MetricSample:
+      type: object
+      required: [id, asset_id, metric, value, unit, captured_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        asset_id:
+          type: string
+          format: uuid
+        metric:
+          $ref: '#/components/schemas/MetricName'
+        value:
+          type: number
+        unit:
+          $ref: '#/components/schemas/MetricUnit'
+        captured_at:
+          type: string
+          format: date-time
+    MetricValue:
+      type: object
+      required: [value, unit]
+      properties:
+        value:
+          type: number
+        unit:
+          $ref: '#/components/schemas/MetricUnit'
+    LatestMetrics:
+      type: object
+      required: [asset_id, metrics]
+      properties:
+        asset_id:
+          type: string
+          format: uuid
+        captured_at:
+          type: string
+          format: date-time
+          nullable: true
+        metrics:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/MetricValue'
+          example:
+            cpu:
+              value: 23.5
+              unit: percent
+    MetricPoint:
+      type: object
+      required: [captured_at, value]
+      properties:
+        captured_at:
+          type: string
+          format: date-time
+        value:
+          type: number
+    MetricSeries:
+      type: object
+      required: [asset_id, metric, unit, from, to, samples]
+      properties:
+        asset_id:
+          type: string
+          format: uuid
+        metric:
+          $ref: '#/components/schemas/MetricName'
+        unit:
+          $ref: '#/components/schemas/MetricUnit'
+        from:
+          type: string
+          format: date-time
+        to:
+          type: string
+          format: date-time
+        samples:
+          type: array
+          items:
+            $ref: '#/components/schemas/MetricPoint'
+    IncidentSeverity:
+      type: string
+      enum: [critical, high, medium, low]
+    IncidentStatus:
+      type: string
+      enum: [open, acknowledged, resolved]
+    Incident:
+      type: object
+      required: [id, site_id, severity, status, title, opened_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        site_id:
+          type: string
+          format: uuid
+        asset_id:
+          type: string
+          format: uuid
+          nullable: true
+        severity:
+          $ref: '#/components/schemas/IncidentSeverity'
+        status:
+          $ref: '#/components/schemas/IncidentStatus'
+        title:
+          type: string
+          maxLength: 200
+        description:
+          type: string
+          nullable: true
+        opened_at:
+          type: string
+          format: date-time
+        acknowledged_at:
+          type: string
+          format: date-time
+          nullable: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+    IncidentEvent:
+      type: object
+      required: [id, incident_id, type, message, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        incident_id:
+          type: string
+          format: uuid
+        type:
+          type: string
+          enum: [opened, acknowledged, resolved, note]
+        message:
+          type: string
+          maxLength: 1000
+        actor_id:
+          type: string
+          format: uuid
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+    IncidentDetail:
+      allOf:
+        - $ref: '#/components/schemas/Incident'
+        - type: object
+          required: [events]
+          properties:
+            events:
+              type: array
+              items:
+                $ref: '#/components/schemas/IncidentEvent'
+    IncidentList:
+      type: object
+      required: [data, pagination]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Incident'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    IncidentUpdate:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [acknowledged, resolved]
+        note:
+          type: string
+          maxLength: 1000
+          nullable: true
+    AuditAction:
+      type: string
+      enum: [read, login, logout, config_change]
+    AuditResult:
+      type: string
+      enum: [success, denied, error]
+    AuditEvent:
+      type: object
+      required: [id, action, resource_type, result, trace_id, created_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        actor_id:
+          type: string
+          format: uuid
+          nullable: true
+        action:
+          $ref: '#/components/schemas/AuditAction'
+        resource_type:
+          type: string
+          maxLength: 64
+        resource_id:
+          type: string
+          nullable: true
+        result:
+          $ref: '#/components/schemas/AuditResult'
+        trace_id:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+    AuditList:
+      type: object
+      required: [data, pagination]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuditEvent'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 120
+        password:
+          type: string
+          format: password
+          minLength: 1
+          maxLength: 256
+          writeOnly: true
+    RefreshRequest:
+      type: object
+      required: [refresh_token]
+      properties:
+        refresh_token:
+          type: string
+          minLength: 1
+          writeOnly: true
+    TokenPair:
+      type: object
+      required: [access_token, refresh_token, token_type, expires_in, refresh_expires_in]
+      properties:
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        token_type:
+          type: string
+          enum: [Bearer]
+        expires_in:
+          type: integer
+          example: 900
+        refresh_expires_in:
+          type: integer
+          example: 2592000

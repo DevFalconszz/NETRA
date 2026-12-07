@@ -149,7 +149,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-09` | ⬜ | API de métricas | P0 | `CORE-06`, `CON-03` | Série por ativo e janela |
 | `CORE-10` | ⬜ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista, detalhe e estado |
 | `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Endpoints experimentais e testes HTTP; provisionamento, auditoria e revisão de segurança pendentes |
-| `CORE-12` | ⬜ | Autorização | P1 | `CORE-11`, `SEC-04` | Escopos por rota |
+| `CORE-12` | 🟡 | Autorização | P1 | `CORE-11`, `SEC-04` | Dependência e matriz testadas; integração às rotas de dados e autorização por recurso pendentes |
 | `CORE-13` | ⬜ | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Evento por acesso sensível |
 | `CORE-14` | ✅ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
 | `CORE-15` | ⬜ | Observabilidade do Core | P1 | `CORE-03` | Métricas e logs do serviço |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `CORE-12`: base de autorização por escopos testada; rotas de dados ainda não existem. |
 | 2026-12-07 | `SETUP-02`: comando experimental de primeiro admin; assistente e revisão de segurança continuam pendentes. |
 | 2026-12-07 | `CORE-11`: endpoints experimentais de login, refresh e logout; provisionamento e auditoria pendentes. |
 | 2026-12-07 | `SEC-07`: limitador SQLite interno testado, ainda sem integração HTTP. |

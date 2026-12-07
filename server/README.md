@@ -158,6 +158,8 @@ Toda falha usa o mesmo envelope, inclusive 404 de rota inexistente e 500 inesper
 
 O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no SQLite (`0003`), com janela fixa de cinco minutos: até 30 tentativas por origem e 10 por usuário no login; refresh tem limite de 30 por origem. Está conectado aos endpoints experimentais e usa o endereço de conexão direta, sem confiar em cabeçalhos de proxy. A política de proxy confiável e auditoria permanecem pendentes. Contadores usam hashes pseudonimizados, não anônimos; janelas antigas são removidas na próxima tentativa. O backend ainda não está pronto para exposição pública.
 
+`app/core/authorization.py` fornece dependências experimentais que validam a sessão e aplicam escopos `viewer`/`admin`, negando permissões desconhecidas. Foram testadas em rotas isoladas de teste; **não há ainda rotas de dados protegidas**. Autorização por recurso e auditoria continuam pendentes (`CORE-12`, `CORE-13`).
+
 ## Configuração
 
 Variáveis com prefixo `NETRA_` (ver [`.env.example`](.env.example)):

@@ -25,16 +25,16 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | # | ID | Tarefa | Por que agora |
 |:--|:--|:--|:--|
-| 1 | `ARCH-01` | C4 nível 1 (contexto) | Define fronteiras e sistemas externos. |
-| 2 | `ARCH-02` | C4 nível 2 (containers) | Orienta Core, gateway, app e banco. |
-| 3 | `ARCH-03` | ADR de autenticação | Decisão que trava todo o resto. |
-| 4 | `ARCH-04` | ADR de persistência | Define migrações, deploy e backup. |
-| 5 | `CON-01` | OpenAPI v0 | Contrato antes do código. |
-| 6 | `SEC-01` | Threat model STRIDE | Segurança precisa nascer no desenho. |
-| 7 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
-| 8 | `PROD-08` | Entrevistas com 3–5 usuários | Valida ou corrige as hipóteses de persona. |
-| 9 | `ARCH-08` | Modelo de dados (ER) | Define entidades e relações do MVP. |
-| 10 | `ARCH-06` | ADR de adaptadores | Fixa o contrato de leitura e erros. |
+| 1 | `CON-01` | OpenAPI v0 | Contrato antes do código. |
+| 2 | `SEC-01` | Threat model STRIDE | Segurança precisa nascer no desenho. |
+| 3 | `CORE-01` | Esqueleto FastAPI | Primeiro tijolo executável do backend. |
+| 4 | `ARCH-09` | Estratégia de eventos/telemetria | Fecha o modelo de séries e incidentes. |
+| 5 | `CON-02` | Schema de ativos | Primeiro contrato de dados concreto. |
+| 6 | `CON-03` | Schema de métricas/eventos | Base do histórico e do Sentinel. |
+| 7 | `CON-04` | Schema de alertas/incidentes | Base da tela de incidentes. |
+| 8 | `CORE-05` | Banco e migrações | Torna o modelo executável. |
+| 9 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
+| 10 | `PROD-08` | Entrevistas com 3–5 usuários | Valida ou corrige as hipóteses de persona. |
 
 ## Marcos
 
@@ -86,16 +86,16 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `ARCH-01` | ⬜ | C4 nível 1 — contexto | P0 | `PROD-05` | Diagrama e fronteiras externas |
-| `ARCH-02` | ⬜ | C4 nível 2 — containers | P0 | `ARCH-01` | Mobile, gateway, core, banco e adaptadores |
-| `ARCH-03` | ⬜ | ADR de autenticação | P0 | `ARCH-02` | Decisão e consequências registradas |
-| `ARCH-04` | ⬜ | ADR de persistência | P0 | `ARCH-02` | SQLite ou PostgreSQL decidido |
+| `ARCH-01` | ✅ | C4 nível 1 — contexto | P0 | `PROD-05` | Diagrama e fronteiras externas |
+| `ARCH-02` | ✅ | C4 nível 2 — containers | P0 | `ARCH-01` | Mobile, gateway, core, banco e adaptadores |
+| `ARCH-03` | ✅ | ADR de autenticação | P0 | `ARCH-02` | Decisão e consequências registradas |
+| `ARCH-04` | ✅ | ADR de persistência | P0 | `ARCH-02` | SQLite ou PostgreSQL decidido |
 | `ARCH-05` | ⬜ | ADR de gateway/túnel | P1 | `ARCH-02`, `SEC-01` | Opção alinhada ao threat model |
-| `ARCH-06` | ⬜ | ADR de adaptadores | P0 | `ARCH-02` | Interface, erros e testes definidos |
+| `ARCH-06` | ✅ | ADR de adaptadores | P0 | `ARCH-02` | Interface, erros e testes definidos |
 | `ARCH-07` | ⬜ | ADR de versionamento de API | P1 | `CON-01` | Política de compatibilidade |
-| `ARCH-08` | ⬜ | Modelo de dados (ER) | P0 | `PROD-02` | Entidades, relações e índices |
+| `ARCH-08` | ✅ | Modelo de dados (ER) | P0 | `PROD-02` | Entidades, relações e índices |
 | `ARCH-09` | ⬜ | Estratégia de eventos/telemetria | P1 | `ARCH-08` | Modelo de séries e incidentes |
-| `ARCH-10` | ⬜ | Requisitos de implantação | P1 | `ARCH-02` | Single-node, portas, volumes e backup |
+| `ARCH-10` | ✅ | Requisitos de implantação | P1 | `ARCH-02` | Single-node, portas, volumes e backup |
 | `ARCH-11` | ⬜ | Spike técnico da stack | P0 | `ARCH-02` | FastAPI + Android hello-world integrados |
 | `ARCH-12` | ⬜ | Revisão de arquitetura | P1 | `ARCH-01..10` | Revisão registrada e ajustes |
 
@@ -346,6 +346,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | M1: arquitetura C4, modelo de dados e ADRs 0003–0005 publicados. |
 | 2026-12-07 | M1: personas, escopo, requisitos funcionais, RNF e MoSCoW publicados. |
 | 2026-12-07 | Criação do plano mestre, backlog completo, glossário e alinhamento de README/roadmap. |
 | 2026-12-02 | Publicação do site, metadados e nova identidade visual. |

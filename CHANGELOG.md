@@ -16,11 +16,14 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - [Requisitos não funcionais](docs/product/NON-FUNCTIONAL.md): metas mensuráveis de desempenho, segurança, privacidade, acessibilidade e operação.
 - [Métricas de sucesso](docs/product/METRICS.md): cinco métricas com definição, método e metas iniciais.
 - [Fluxos de usuário](docs/product/FLOWS.md): login, dashboard, ativos, incidentes e estados offline.
+- [Arquitetura C4](docs/architecture/README.md): contexto, containers, implantação e requisitos de host.
+- [Modelo de dados](docs/architecture/DATA-MODEL.md): entidades, relações, índices e convenções.
+- ADRs [0003](docs/adr/0003-autenticacao-sessao-opaca.md), [0004](docs/adr/0004-persistencia-sqlite.md) e [0005](docs/adr/0005-adaptadores-read-only.md).
 - [Índice de definição de produto](docs/product/README.md).
 
 ### Alterado
 
-- [Backlog](docs/TODO.md): `PROD-01`, `PROD-02`, `PROD-03`, `PROD-04`, `PROD-05`, `PROD-06`, `PROD-07` e `PROD-10` concluídos; próximos 10 atualizados.
+- [Backlog](docs/TODO.md): `PROD-01` a `PROD-07`, `PROD-10`, `ARCH-01` a `ARCH-04`, `ARCH-06`, `ARCH-08` e `ARCH-10` concluídos; próximos 10 atualizados.
 - [Índice de documentação](docs/README.md) e [PROJECT](docs/PROJECT.md) passaram a apontar para a definição de produto.
 - Versão do conceito elevada para `0.4.0-dev`.
 

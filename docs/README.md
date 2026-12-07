@@ -40,6 +40,8 @@
 | Documento | Para quê |
 |:--|:--|
 | [Agentes de IA](../AGENTS.md) | Regras para desenvolvimento assistido. |
+| [Arquitetura C4](architecture/README.md) | Contexto, containers, implantação e fronteiras. |
+| [Modelo de dados](architecture/DATA-MODEL.md) | Entidades, relações, índices e convenções. |
 | [Segurança](../SECURITY.md) | Limites, dados proibidos e disclosure. |
 | [Contribuição](../CONTRIBUTING.md) | Como propor mudanças. |
 | [ADRs](adr/README.md) | Decisões de arquitetura registradas. |

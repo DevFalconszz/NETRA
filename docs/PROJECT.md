@@ -133,6 +133,8 @@ Decisões relevantes devem virar ADRs em `docs/adr/` quando o projeto entrar em 
 ## 10. Documentação relacionada
 
 - [Definição de produto](product/README.md) — personas, escopo e requisitos.
+- [Arquitetura C4](architecture/README.md) — contexto, containers e implantação.
+- [Modelo de dados](architecture/DATA-MODEL.md) — entidades e relações do MVP.
 - [Modelo de documentação de redes](network-site-template/README.md)
 - [Roadmap](../ROADMAP.md)
 - [Pitch](PITCH.md)

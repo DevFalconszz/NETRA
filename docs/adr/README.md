@@ -12,6 +12,9 @@ Registro curto das decisões que moldam o projeto. Cada ADR descreve contexto, d
 |:--|:--|:--|
 | [0001](0001-documentacao-antes-do-codigo.md) | Documentação antes do código | Aceito |
 | [0002](0002-github-pages-via-actions.md) | GitHub Pages via GitHub Actions | Aceito |
+| [0003](0003-autenticacao-sessao-opaca.md) | Autenticação com sessão opaca e refresh rotativo | Aceito |
+| [0004](0004-persistencia-sqlite.md) | SQLite com SQLAlchemy e Alembic no MVP | Aceito |
+| [0005](0005-adaptadores-read-only.md) | Adaptadores somente leitura com modelo canônico | Aceito |
 
 ## Quando criar um ADR
 

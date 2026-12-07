@@ -41,9 +41,11 @@ def test_login_refresh_reuse_and_logout(migrated_engine) -> None:
             assert client.post("/api/v1/auth/refresh", json={"refresh_token": again["refresh_token"]}).status_code == 401
         with factory() as db:
             events = list(db.execute(select(AuditEvent).order_by(AuditEvent.created_at, AuditEvent.id)).scalars())
-            assert len(events) == 4
-            assert sorted(event.result.value for event in events) == ["denied", "denied", "success", "success"]
-            assert all(event.action.value == "login" and event.trace_id != "-" for event in events)
+            assert len(events) == 6
+            assert sorted(event.result.value for event in events) == ["denied", "denied", "denied", "success", "success", "success"]
+            assert sum(event.action.value == "login" for event in events) == 4
+            assert sum(event.action.value == "logout" for event in events) == 2
+            assert all(event.trace_id != "-" for event in events)
             assert all(event.actor_id is None for event in events if event.result.value == "denied")
             for event in events:
                 content = str(event.__dict__)

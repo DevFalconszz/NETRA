@@ -160,7 +160,7 @@ O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no
 
 `app/core/authorization.py` fornece dependências experimentais que validam a sessão e aplicam escopos `viewer`/`admin`, negando permissões desconhecidas. Foram testadas em rotas isoladas de teste; **não há ainda rotas de dados protegidas**. Autorização por recurso e auditoria continuam pendentes (`CORE-12`, `CORE-13`).
 
-O login registra eventos experimentais de sucesso, falha e bloqueio no banco, sem registrar nome tentado, senha, token, IP ou corpo. O sucesso e a sessão são gravados na mesma transação. Auditoria de refresh, logout, leituras e política de retenção ainda estão pendentes; falhas de validação anteriores ao endpoint não geram esse evento.
+O login registra eventos experimentais de sucesso, falha e bloqueio no banco, sem registrar nome tentado, senha, token, IP ou corpo. O sucesso e a sessão são gravados na mesma transação. Logout também registra sucesso ou recusa; a revogação e o evento de sucesso compartilham a transação. Auditoria de refresh, leituras e política de retenção ainda estão pendentes; falhas de validação anteriores ao endpoint não geram esses eventos.
 
 ## Configuração
 

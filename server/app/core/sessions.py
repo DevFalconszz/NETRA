@@ -7,7 +7,7 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.core.credentials import generate_token, hash_token
-from app.models import AuthSession, ConsumedRefreshToken, User
+from app.models import AuditAction, AuditEvent, AuditResult, AuthSession, ConsumedRefreshToken, User
 
 ACCESS_TTL = timedelta(minutes=15)
 REFRESH_TTL = timedelta(days=30)
@@ -73,10 +73,15 @@ def rotate_refresh(db: Session, token: str) -> TokenPair | None:
     return None
 
 
-def revoke_access(db: Session, token: str) -> bool:
+def revoke_access(db: Session, token: str, *, audit_trace_id: str | None = None) -> bool:
     result = db.execute(update(AuthSession).where(
         AuthSession.access_hash == hash_token(token), AuthSession.revoked_at.is_(None),
         AuthSession.access_expires_at > _now(),
-    ).values(revoked_at=_now()))
+    ).values(revoked_at=_now()).returning(AuthSession.user_id))
+    actor_id = result.scalar_one_or_none()
+    if audit_trace_id is not None:
+        db.add(AuditEvent(actor_id=actor_id, action=AuditAction.logout, resource_type="session",
+                          result=AuditResult.success if actor_id is not None else AuditResult.denied,
+                          trace_id=audit_trace_id))
     db.commit()
-    return result.rowcount == 1
+    return actor_id is not None

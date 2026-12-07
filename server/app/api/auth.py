@@ -87,6 +87,11 @@ def refresh(body: RefreshRequest, request: Request, response: Response, db: Sess
 @router.post("/logout", status_code=204, responses={401: {"description": "Sessão inválida"}})
 def logout(authorization: str | None = Header(default=None), db: Session = Depends(get_db)) -> Response:
     scheme, _, token = (authorization or "").partition(" ")
-    if scheme.lower() != "bearer" or not token or len(token) > 512 or not revoke_access(db, token):
+    if scheme.lower() != "bearer" or not token or len(token) > 512:
+        db.add(AuditEvent(action=AuditAction.logout, resource_type="session", result=AuditResult.denied,
+                          trace_id=trace_id_var.get()))
+        db.commit()
+        raise ApiError(401, "unauthorized", "Sessão inválida.")
+    if not revoke_access(db, token, audit_trace_id=trace_id_var.get()):
         raise ApiError(401, "unauthorized", "Sessão inválida.")
     return Response(status_code=204, headers={"Cache-Control": "no-store"})

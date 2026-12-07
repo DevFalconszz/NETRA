@@ -150,7 +150,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-10` | ⬜ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista, detalhe e estado |
 | `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Endpoints experimentais e testes HTTP; provisionamento, auditoria e revisão de segurança pendentes |
 | `CORE-12` | 🟡 | Autorização | P1 | `CORE-11`, `SEC-04` | Dependência e matriz testadas; integração às rotas de dados e autorização por recurso pendentes |
-| `CORE-13` | 🟡 | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Login auditado; leitura sensível, refresh, logout e retenção pendentes |
+| `CORE-13` | 🟡 | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Login e logout auditados; leitura sensível, refresh e retenção pendentes |
 | `CORE-14` | ✅ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
 | `CORE-15` | ⬜ | Observabilidade do Core | P1 | `CORE-03` | Métricas e logs do serviço |
 | `CORE-16` | ⬜ | Dockerfile | P1 | `CORE-01` | Imagem reproduzível |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `CORE-13`: auditoria experimental de logout, com revogação e evento na mesma transação. |
 | 2026-12-07 | `CORE-13`: auditoria experimental de sucesso, falha e bloqueio de login sem credenciais. |
 | 2026-12-07 | `CORE-12`: base de autorização por escopos testada; rotas de dados ainda não existem. |
 | 2026-12-07 | `SETUP-02`: comando experimental de primeiro admin; assistente e revisão de segurança continuam pendentes. |

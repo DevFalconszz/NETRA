@@ -18,7 +18,7 @@ Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem s
 | OpenAPI | `GET /api/v1/openapi.json` | `CORE-01` | ✅ 200 |
 | Swagger UI | `GET /api/v1/docs` | `CORE-01` | ✅ 200 |
 | Config por ambiente | `NETRA_*` + `.env` | `CORE-02` | ✅ |
-| Banco + migrações | SQLAlchemy 2.x + Alembic | `CORE-05` | ✅ 10 tabelas versionadas |
+| Banco + migrações | SQLAlchemy 2.x + Alembic | `CORE-05` | ✅ schema versionado |
 | Logging estruturado | JSON + `trace_id` | `CORE-03` | ✅ |
 | Seed sintético | fixtures → SQLite | `CORE-07` | ✅ somente em banco vazio |
 | Repositórios read-only | ativos, métricas, incidentes, auditoria | `CORE-06` | ✅ consultas testadas |
@@ -144,7 +144,7 @@ Toda falha usa o mesmo envelope, inclusive 404 de rota inexistente e 500 inesper
 
 ## Autenticação em construção
 
-`app/core/credentials.py` contém primitivas internas testadas: Argon2id com salt aleatório (64 MiB, 3 iterações, paralelismo 4) e geração de tokens opacos de 32 bytes com hash SHA-256. Isso **não implementa login nem protege rotas**. Sessões, refresh rotativo com detecção de reuso, revogação, rate limit e autorização continuam pendentes em `CORE-11`, `CORE-12` e `SEC-07`. Os usuários das fixtures não possuem senhas válidas.
+`app/core/credentials.py` contém primitivas internas testadas: Argon2id com salt aleatório (64 MiB, 3 iterações, paralelismo 4) e tokens opacos de 32 bytes com hash SHA-256. `app/core/sessions.py` contém criação, validação, revogação e rotação com detecção de reuso; a migração `0002` guarda hashes consumidos. Isso **não implementa login HTTP nem protege rotas**. Provisionamento de usuário, endpoints, rate limit, auditoria e autorização continuam pendentes em `CORE-11`, `CORE-12` e `SEC-07`. Os usuários das fixtures não possuem senhas válidas. A retenção e limpeza dos hashes consumidos ainda precisam de política e implementação.
 
 ## Configuração
 
@@ -182,7 +182,7 @@ server/
 ├── app/
 │   ├── main.py          # app FastAPI, docs e OpenAPI
 │   ├── db.py            # engine, sessão e Base
-│   ├── models.py        # 10 tabelas do modelo canônico
+│   ├── models.py        # modelos do Core e sessões
 │   ├── seed.py          # carrega as fixtures sintéticas
 │   ├── repositories/    # consultas read-only
 │   ├── api/

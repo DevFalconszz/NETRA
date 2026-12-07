@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `CORE-11` em andamento: sessões internas com rotação, revogação e detecção de reuso; migração `0002` e testes. Login HTTP ainda não está disponível.
 - `CORE-11` em andamento: primitivas internas testadas de senha Argon2id e tokens opacos; login e sessões ainda não implementados.
 - [Política de segredos](docs/security/SECRETS.md) (`SEC-03`); integração com cofre permanece planejada.
 - Fundação modular inicial (`MOD-01`): catálogo interno estático dos módulos planejados, testes e [sequência de evolução](docs/architecture/MODULAR.md); não habilita módulos nem expõe API.

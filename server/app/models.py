@@ -283,6 +283,16 @@ class AuthSession(Base):
     user: Mapped[User] = relationship(back_populates="sessions")
 
 
+class ConsumedRefreshToken(Base):
+    """Hash de refresh já utilizado, associado à sessão para detectar reuso."""
+
+    __tablename__ = "consumed_refresh_token"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("session.id"), nullable=False, index=True)
+    consumed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utcnow)
+
+
 class AuditEvent(Base):
     __tablename__ = "audit_event"
 

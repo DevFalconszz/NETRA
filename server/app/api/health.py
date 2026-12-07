@@ -3,6 +3,8 @@
 from datetime import datetime, timezone
 from pathlib import Path
 
+from alembic.config import Config
+from alembic.script import ScriptDirectory
 from fastapi import APIRouter, Depends, Response, status
 from sqlalchemy import inspect, text
 from sqlalchemy.engine import Engine
@@ -37,11 +39,13 @@ def _database_and_migrations(engine: Engine) -> tuple[str, str]:
 
     try:
         with engine.connect() as connection:
-            version = connection.execute(text("SELECT version_num FROM alembic_version")).scalar()
+            versions = set(connection.execute(text("SELECT version_num FROM alembic_version")).scalars())
+        config = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
+        heads = set(ScriptDirectory.from_config(config).get_heads())
     except Exception:
         return "error", "pending"
 
-    return ("ok", "ok") if version else ("ok", "pending")
+    return ("ok", "ok") if heads and versions == heads else ("ok", "pending")
 
 
 @router.get(

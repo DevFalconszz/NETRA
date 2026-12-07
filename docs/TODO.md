@@ -148,7 +148,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-08` | ⬜ | API de inventário | P0 | `CORE-06` | Lista e detalhe de ativos |
 | `CORE-09` | ⬜ | API de métricas | P0 | `CORE-06`, `CON-03` | Série por ativo e janela |
 | `CORE-10` | ⬜ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista, detalhe e estado |
-| `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Primitivas Argon2id e token opaco testadas; login, refresh, revogação e rate limit pendentes |
+| `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Primitivas e sessões internas testadas; endpoints, provisionamento, rate limit e auditoria pendentes |
 | `CORE-12` | ⬜ | Autorização | P1 | `CORE-11`, `SEC-04` | Escopos por rota |
 | `CORE-13` | ⬜ | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Evento por acesso sensível |
 | `CORE-14` | ✅ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
@@ -367,6 +367,7 @@ O catálogo interno é apenas metadado estático; nenhuma das funcionalidades ab
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-07 | `CORE-11`: sessões internas, rotação e detecção de reuso; login HTTP ainda pendente. |
 | 2026-12-07 | `CORE-11`: primitivas internas de senha Argon2id e tokens opacos; autenticação HTTP continua pendente. |
 | 2026-12-07 | `SEC-03`: política de segredos; `CORE-07`: seed recusa banco preenchido sem apagar dados. |
 | 2026-12-07 | M1: envelope único de erro para 4xx/5xx, com trace id e sem stack trace. |

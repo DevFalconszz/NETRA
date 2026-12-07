@@ -26,6 +26,7 @@ from app.models import (
     AssetType,
     AuditEvent,
     AuthSession,
+    ConsumedRefreshToken,
     Incident,
     IncidentEvent,
     IncidentEventType,
@@ -68,6 +69,7 @@ def seed_database(session: Session) -> dict[str, int]:
         Interface,
         Asset,
         AuthSession,
+        ConsumedRefreshToken,
         User,
         Site,
     ):

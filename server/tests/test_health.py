@@ -1,10 +1,14 @@
 from datetime import datetime
+from pathlib import Path
 
+from alembic import command
+from alembic.config import Config
 from fastapi.testclient import TestClient
-from sqlalchemy import inspect
+from sqlalchemy import create_engine, inspect
 from sqlalchemy.engine import Engine
 
 from app.core.config import Settings
+from app.db import get_engine
 from app.main import app
 
 client = TestClient(app)
@@ -35,6 +39,22 @@ def test_readiness_is_ready_after_migrations(migrated_engine: Engine) -> None:
     assert body["checks"] == {"database": "ok", "migrations": "ok"}
 
 
+def test_readiness_rejects_outdated_revision(tmp_path: Path) -> None:
+    url = f"sqlite:///{tmp_path / 'old.db'}"
+    config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+    config.set_main_option("sqlalchemy.url", url)
+    command.upgrade(config, "0001")
+    engine = create_engine(url)
+    app.dependency_overrides[get_engine] = lambda: engine
+    try:
+        response = client.get("/api/v1/health/ready")
+        assert response.status_code == 503
+        assert response.json()["checks"]["migrations"] == "pending"
+    finally:
+        app.dependency_overrides.pop(get_engine, None)
+        engine.dispose()
+
+
 def test_migration_creates_expected_tables(migrated_engine: Engine) -> None:
     tables = set(inspect(migrated_engine).get_table_names())
     expected = {
@@ -47,6 +67,7 @@ def test_migration_creates_expected_tables(migrated_engine: Engine) -> None:
         "incident_event",
         "user",
         "session",
+        "consumed_refresh_token",
         "audit_event",
         "alembic_version",
     }

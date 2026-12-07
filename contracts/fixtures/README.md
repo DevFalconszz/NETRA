@@ -7,7 +7,7 @@
 Dataset determinístico para Core, app e testes. **Nenhum dado real**: nomes, MACs, IPs e incidentes são fictícios.
 
 > [!IMPORTANT]
-> Estado: **consumidas pelo seed do Core** (`CORE-07`). Elas seguem o contrato v0 e o modelo de dados.
+> Estado: **consumidas pelo seed do Core** (`CORE-07`) e pelo adaptador mock (`ADP-02`); ainda não alimentam uma API de inventário ou scheduler. Elas seguem o contrato v0 e o modelo de dados.
 
 ## Arquivos
 

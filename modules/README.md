@@ -12,4 +12,10 @@ A interface Python está em [`server/app/adapters/contracts.py`](../server/app/a
 
 Erros têm mensagens fixas e códigos `unavailable`, `auth`, `timeout`, `data` e `unsupported`; implementações não devem registrar exceções ou payloads brutos que possam conter segredos. `timeout_seconds` é obrigatório em cada método; cada implementação deve validá-lo e aplicá-lo à E/S. O contrato, por si só, **não aplica timeout, retry ou isolamento**: esses controles pertencem a `ADP-08`. Janelas de métricas devem ser UTC, inclusivas e ordenadas (`since <= until`), verificadas por cada implementação.
 
-Validação: `cd server && ../.venv/bin/pytest tests/test_adapter_contracts.py`. O adaptador de teste é apenas um dublê em memória. O mock reproduzível `ADP-02`, normalização por fornecedor `ADP-07` e integrações reais ainda não foram implementados; nenhum equipamento é acessado por esta interface.
+## Adaptador mock (`ADP-02`)
+
+[`MockAdapter`](../server/app/adapters/mock.py) carrega uma vez as [fixtures sintéticas v1](../contracts/fixtures/README.md), sem conexão de rede ou banco. Expõe ativos com interfaces e serviços, amostras por janela UTC inclusiva e incidentes. Respostas são ordenadas de forma determinística; ativo ausente retorna `None` e janela sem amostras retorna lista vazia. A interface atual de `Incident` não inclui a linha do tempo; os eventos aninhados das fixtures não são retornados pelo mock.
+
+`health=ok` indica somente que o snapshot local foi carregado; não afirma disponibilidade de equipamentos. A construção rejeita arquivos inválidos com `AdapterDataError` sem expor seu conteúdo ou caminho. As chamadas rejeitam timeout inválido, mas não há temporizador para leitura de arquivos na construção nem garantia centralizada de timeout/retry; isso continua em `ADP-08`. Os dados têm timestamps fixos e não representam telemetria atual. O adaptador ainda não está ligado às rotas nem ao scheduler.
+
+Validação: `cd server && ../.venv/bin/pytest tests/test_adapter_contracts.py tests/test_mock_adapter.py`. Normalização por fornecedor `ADP-07` e integrações reais ainda não foram implementadas.

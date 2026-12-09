@@ -24,7 +24,7 @@ def latest_by_metric(session: Session, asset_id: str) -> tuple[datetime | None, 
         statement = (
             select(MetricSample)
             .where(MetricSample.asset_id == asset_id, MetricSample.metric == metric)
-            .order_by(MetricSample.captured_at.desc())
+            .order_by(MetricSample.captured_at.desc(), MetricSample.id.desc())
             .limit(1)
         )
         sample = session.execute(statement).scalar_one_or_none()
@@ -54,7 +54,7 @@ def list_series(
     statement = (
         select(MetricSample)
         .where(*conditions)
-        .order_by(MetricSample.captured_at.desc())
+        .order_by(MetricSample.captured_at.desc(), MetricSample.id.desc())
         .limit(limit)
     )
     newest_first = list(session.execute(statement).scalars().all())

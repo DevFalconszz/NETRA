@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `CORE-09`: métricas atuais e série histórica somente leitura, com janela limitada, unidades canônicas, escopo `metrics:read` e auditoria; ausência de amostra não vira zero.
 - `ADP-08`: executor de leituras por fonte com espera limitada, retry controlado, validação de resposta e logs seguros; thread bloqueada não é cancelada.
 - `QA-03`: integração local explícita Core→mock→banco→API de inventário autenticada, sem rede e com rollback em falha.
 - `CORE-08`: endpoints experimentais de inventário local com sessão, escopo de leitura, paginação, filtros e auditoria; sem conexão a equipamentos.

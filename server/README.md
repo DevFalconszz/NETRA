@@ -14,7 +14,7 @@ Em ambiente de desenvolvimento descartável, aplique as migrações e, a partir 
 
 O seed contém usuários sintéticos e por isso é **incompatível** com esse provisionamento no mesmo banco. Um TTY pode ser remoto (por exemplo, SSH): o acesso deve ser limitado pelas permissões do host e do arquivo SQLite; o comando não prova presença física nem substitui segurança do sistema. Não use em produção: recuperação segura, auditoria e revisão independente ainda estão pendentes. Não remova o marcador nem reverta a migração como método de recuperação.
 
-Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite, autenticação e inventário somente leitura experimentais. APIs de métricas e incidentes são planejadas (M2).
+Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite, autenticação, inventário e métricas somente leitura experimentais. A API de incidentes é planejada (M2).
 
 > [!IMPORTANT]
 > Nada aqui atende tráfego real. `GET /health/ready` só responde **200** depois de aplicar as migrações. Sem banco, responde **503** de propósito.
@@ -32,6 +32,8 @@ Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem s
 | Logging estruturado | JSON + `trace_id` | `CORE-03` | ✅ |
 | Seed sintético | fixtures → SQLite | `CORE-07` | ✅ somente em banco vazio |
 | Repositórios read-only | ativos, métricas, incidentes, auditoria | `CORE-06` | ✅ consultas testadas |
+| Inventário | `GET /api/v1/assets` e `/{id}` | `CORE-08` | ✅ autenticado e auditado |
+| Métricas | `GET /api/v1/assets/{id}/metrics` e `/latest` | `CORE-09` | ✅ autenticado e auditado |
 | Erros padronizados | envelope único 4xx/5xx | `CORE-14` | ✅ sem stack trace |
 
 O restante do contrato em [contracts/openapi.yaml](../contracts/openapi.yaml) ainda **não está implementado**.
@@ -158,7 +160,7 @@ Toda falha usa o mesmo envelope, inclusive 404 de rota inexistente e 500 inesper
 
 O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no SQLite (`0003`), com janela fixa de cinco minutos: até 30 tentativas por origem e 10 por usuário no login; refresh tem limite de 30 por origem. Está conectado aos endpoints experimentais e usa o endereço de conexão direta, sem confiar em cabeçalhos de proxy. A política de proxy confiável e auditoria permanecem pendentes. Contadores usam hashes pseudonimizados, não anônimos; janelas antigas são removidas na próxima tentativa. O backend ainda não está pronto para exposição pública.
 
-`app/core/authorization.py` fornece dependências experimentais que validam a sessão e aplicam escopos `viewer`/`admin`, negando permissões desconhecidas. As rotas de inventário usam `assets:read` e registram consultas autorizadas; autorização granular por recurso, auditoria abrangente e revisão de segurança continuam pendentes (`CORE-12`, `CORE-13`).
+`app/core/authorization.py` fornece dependências experimentais que validam a sessão e aplicam escopos `viewer`/`admin`, negando permissões desconhecidas. As rotas de inventário usam `assets:read`; as de métricas usam `metrics:read`. Ambas registram as consultas autorizadas. Autorização granular por recurso, auditoria abrangente e revisão de segurança continuam pendentes (`CORE-12`, `CORE-13`).
 
 ### Inventário experimental (`CORE-08`)
 
@@ -171,6 +173,10 @@ O seed completo contém usuários com hashes inválidos e exige banco vazio; nã
 ```
 
 Esse comando aceita apenas `NETRA_ENV=development` e SQLite; carrega quatro ativos, interfaces e serviços do adaptador mock, sem métricas ou incidentes. Ele exige inventário vazio e não remove nem altera usuários, sessões ou auditoria. Caso já haja dados de inventário, recusa a operação; falhas revertem a importação. Use exclusivamente banco de desenvolvimento descartável. Os testes `QA-03` cobrem provisionamento, importação mock e consulta autenticada sem rede. Ainda não há scheduler nem integração com equipamentos reais.
+
+### Métricas experimentais (`CORE-09`)
+
+`GET /api/v1/assets/{asset_id}/metrics/latest` devolve a amostra mais recente por métrica; `metric` é opcional. `GET /api/v1/assets/{asset_id}/metrics?metric=...` devolve a série ordenada, com janela padrão de uma hora, máximo de sete dias e `limit` de 1 a 1000 (as amostras mais recentes são mantidas). Datas exigem fuso explícito. Ativo inexistente retorna **404** e é auditado como negado. A ausência de amostras retorna coleção vazia, nunca valor zero inventado. Ambas as rotas exigem `metrics:read`, consultam somente o banco local e auditam a leitura; a gravação da auditoria precisa concluir para os dados serem entregues. Não há coleta, agregação, retenção automática nem conexão com equipamentos reais.
 
 O login registra eventos experimentais de sucesso, falha e bloqueio no banco, sem registrar nome tentado, senha, token, IP ou corpo. O sucesso e a sessão são gravados na mesma transação. Logout também registra sucesso ou recusa; a revogação e o evento de sucesso compartilham a transação. Auditoria de refresh, leituras e política de retenção ainda estão pendentes; falhas de validação anteriores ao endpoint não geram esses eventos.
 
@@ -237,8 +243,6 @@ server/
 
 | Tarefa | Objetivo |
 |:--|:--|
-| `CORE-08` | API de inventário (lista e detalhe) |
-| `CORE-09` | API de métricas (atual e série) |
 | `CORE-10` | API de incidentes (lista e detalhe) |
 | `CORE-11` | Autenticação (login, refresh e logout) |
 

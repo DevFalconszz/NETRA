@@ -30,7 +30,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
-| 6 | `CORE-09` | API de métricas | Série por ativo e janela; depende de dados sintéticos. |
+| 6 | `QA-04` | Contract tests | Formatar a verificação de schemas já usada no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
 | 8 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
@@ -146,7 +146,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-06` | ✅ | Modelos e repositórios | P0 | `CORE-05`, `CON-02` | CRUD read-only testado |
 | `CORE-07` | ✅ | Seed de dados sintéticos | P0 | `CON-08` | Comando único popula dataset |
 | `CORE-08` | ✅ | API de inventário | P0 | `CORE-06` | Lista e detalhe autenticados, auditados e testados com dados sintéticos |
-| `CORE-09` | ⬜ | API de métricas | P0 | `CORE-06`, `CON-03` | Série por ativo e janela |
+| `CORE-09` | ✅ | API de métricas | P0 | `CORE-06`, `CON-03` | Atual e série autenticadas, auditadas e testadas com janela e ausência de dados |
 | `CORE-10` | ⬜ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista, detalhe e estado |
 | `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Endpoints experimentais e testes HTTP; provisionamento, auditoria e revisão de segurança pendentes |
 | `CORE-12` | 🟡 | Autorização | P1 | `CORE-11`, `SEC-04` | Dependência e matriz testadas; integração às rotas de dados e autorização por recurso pendentes |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `CORE-09`: métricas atual e série por janela, autenticadas, auditadas e testadas; dados locais, sem coleta. |
 | 2026-12-07 | `ADP-08`: executor de leitura com timeout de espera, retry limitado, erros seguros e testes de isolamento. |
 | 2026-12-07 | `QA-03`: importação mock de inventário e consulta autenticada integradas e testadas sem rede. |
 | 2026-12-07 | `CORE-08`: inventário local autenticado, auditado e testado; sem integração com equipamentos. |

@@ -32,7 +32,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `QA-04` | Contract tests | Formatar a verificação de schemas já usada no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
-| 8 | `CORE-10` | API de incidentes | Lista, detalhe e estado. |
+| 8 | `CORE-13` | Auditoria de leitura | Fechar refresh e política de retenção. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
 | 10 | `CORE-16` | Dockerfile | Imagem reproduzível para operar o Core. |
 
@@ -147,7 +147,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-07` | ✅ | Seed de dados sintéticos | P0 | `CON-08` | Comando único popula dataset |
 | `CORE-08` | ✅ | API de inventário | P0 | `CORE-06` | Lista e detalhe autenticados, auditados e testados com dados sintéticos |
 | `CORE-09` | ✅ | API de métricas | P0 | `CORE-06`, `CON-03` | Atual e série autenticadas, auditadas e testadas com janela e ausência de dados |
-| `CORE-10` | ⬜ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista, detalhe e estado |
+| `CORE-10` | ✅ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista e detalhe autenticados, auditados e testados; `PATCH` fora do MVP |
 | `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Endpoints experimentais e testes HTTP; provisionamento, auditoria e revisão de segurança pendentes |
 | `CORE-12` | 🟡 | Autorização | P1 | `CORE-11`, `SEC-04` | Dependência e matriz testadas; integração às rotas de dados e autorização por recurso pendentes |
 | `CORE-13` | 🟡 | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Login e logout auditados; leitura sensível, refresh e retenção pendentes |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `CORE-10`: incidentes em lista e detalhe, com prioridade, filtros, linha do tempo e auditoria; transição de estado permanece fora do MVP. |
 | 2026-12-09 | `CORE-09`: métricas atual e série por janela, autenticadas, auditadas e testadas; dados locais, sem coleta. |
 | 2026-12-07 | `ADP-08`: executor de leitura com timeout de espera, retry limitado, erros seguros e testes de isolamento. |
 | 2026-12-07 | `QA-03`: importação mock de inventário e consulta autenticada integradas e testadas sem rede. |

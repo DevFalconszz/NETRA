@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `SEC-08`: logging JSON sem query string, header de autorização, mensagem de exceção ou stack trace; `httpx`/`httpcore` silenciados em INFO e redação coberta por testes.
 - `SEC-05`: expiração de access e refresh, rotação com reuso revogando a cadeia, logout e bloqueio de usuário desativado validados por testes; revogação administrativa em massa segue fora do MVP.
 - `CON-06`: convenção única de paginação, filtros e ordenação, com ordem fixa e desempate por `id`; paginação sem lacunas coberta por teste.
 - `CON-10`: [`docs/API.md`](docs/API.md) reúne exemplos de requisição e resposta, envelope de erro e limites por endpoint, derivados do contrato e do seed sintético.

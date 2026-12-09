@@ -238,8 +238,8 @@ Regras:
 
 - `X-Request-ID` válido (até 64 caracteres `[A-Za-z0-9._-]`) é reaproveitado; inválido é substituído.
 - A resposta sempre inclui `X-Trace-Id`.
-- Query string, headers, corpo, token e senha **não** entram no log.
-- O access log padrão do Uvicorn é desativado porque incluiria a query string.
+- Query string, headers, corpo, token, senha e mensagem de exceção **não** entram no log; o formato JSON registra apenas o tipo da exceção.
+- O access log padrão do Uvicorn é desativado porque incluiria a query string; `httpx`/`httpcore` ficam em `WARNING` para não registrar a URL completa.
 
 ## Estrutura
 

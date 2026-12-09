@@ -57,6 +57,9 @@ def configure_logging(level: str = "INFO") -> None:
 
     # O access log do Uvicorn inclui query string; nossa linha JSON não.
     logging.getLogger("uvicorn.access").disabled = True
+    # Clientes HTTP registram a URL completa, inclusive query; não logue em INFO.
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+    logging.getLogger("httpcore").setLevel(logging.WARNING)
 
 
 def get_logger(name: str) -> logging.Logger:

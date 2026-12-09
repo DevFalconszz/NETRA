@@ -110,7 +110,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SEC-05` | ✅ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração de access/refresh, rotação com reuso revogando a cadeia, logout e usuário desativado testados; revogação administrativa em massa não exposta |
 | `SEC-06` | ⬜ | TLS e headers de segurança | P1 | `GATE-02` | HSTS, CSP e TLS válido |
 | `SEC-07` | 🟡 | Rate limit e brute force | P1 | `GATE-03` | Contadores integrados ao login/refresh; proxy confiável e proteção completa pendentes |
-| `SEC-08` | ⬜ | Auditoria e logs sem PII | P1 | `CORE-13` | Eventos consultáveis e redigidos |
+| `SEC-08` | ✅ | Auditoria e logs sem PII | P1 | `CORE-13` | Eventos consultáveis e sem senha/token/payload; logs JSON sem query, header, mensagem de exceção ou stack trace |
 | `SEC-09` | ⬜ | Privacidade e LGPD | P1 | `SEC-02` | Base legal, retenção e exclusão |
 | `SEC-10` | ⬜ | Checklist de hardening | P1 | `SEC-06` | Host, container e app revisados |
 | `SEC-11` | ⬜ | Resposta a incidentes | P1 | `SEC-08` | Contatos, triagem e comunicação |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `SEC-08`: logs JSON sem query, header ou mensagem de exceção; `httpx`/`httpcore` silenciados e eventos de auditoria redigidos testados. |
 | 2026-12-09 | `SEC-05`: expiração, rotação com detecção de reuso, logout e bloqueio de usuário desativado cobertos por testes. |
 | 2026-12-09 | `CON-06`: convenção de paginação, filtros e ordenação documentada; ordem fixa com desempate e paginação sem lacunas testada. |
 | 2026-12-09 | `CON-10`: `docs/API.md` com exemplos de request/response, erros e limites por endpoint, derivados do contrato e do seed. |

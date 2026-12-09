@@ -68,3 +68,36 @@ def test_configure_logging_is_idempotent() -> None:
 def test_uvicorn_access_log_with_query_is_disabled() -> None:
     configure_logging("INFO")
     assert logging.getLogger("uvicorn.access").disabled is True
+
+
+def test_json_formatter_does_not_serialize_exception_message() -> None:
+    record = logging.LogRecord(
+        name="netra.error",
+        level=logging.ERROR,
+        pathname=__file__,
+        lineno=1,
+        msg="request failed",
+        args=(),
+        exc_info=(ValueError, ValueError("senha-secreta-123"), None),
+    )
+    payload = json.loads(JsonFormatter().format(record))
+    assert payload["exc_type"] == "ValueError"
+    assert "senha-secreta-123" not in json.dumps(payload)
+
+
+def test_request_log_omits_query_and_authorization(caplog) -> None:
+    caplog.set_level(logging.INFO, logger="netra.access")
+    with TestClient(app) as client:
+        client.get("/api/v1/health?token=segredo-na-query",
+                   headers={"Authorization": "Bearer segredo-no-header"})
+    logged = "\n".join(record.getMessage() + str(record.__dict__)
+                       for record in caplog.records if record.name == "netra.access")
+    assert "segredo-na-query" not in logged
+    assert "segredo-no-header" not in logged
+
+
+def test_validation_error_does_not_echo_password() -> None:
+    with TestClient(app) as client:
+        response = client.post("/api/v1/auth/login", json={"username": "ana", "password": 1234567890123})
+    assert response.status_code == 422
+    assert "1234567890123" not in response.text

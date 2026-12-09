@@ -131,7 +131,7 @@ sequenceDiagram
 
 **Nunca registrar:** senha, token, refresh, payload completo, IP público real de cliente, MAC real.
 
-> Implementação atual: os eventos registram ator, ação, tipo de recurso, resultado, `trace_id` e horário. Nome tentado, IP de origem, user agent e motivo ainda **não** são gravados; a decisão de campo e retenção faz parte de `SEC-08`. Não trate a tabela acima como evidência de que esses campos já existem.
+> Implementação atual: os eventos registram ator, ação, tipo de recurso, resultado, `trace_id` e horário. Nome tentado, IP de origem, user agent e motivo **não** são gravados; foram omitidos por minimização e só entram com revisão explícita de PII e retenção (`SEC-09`). Não trate a tabela acima como evidência de que esses campos já existem.
 
 ## 8. Casos de teste obrigatórios
 

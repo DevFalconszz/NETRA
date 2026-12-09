@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `QA-04` e `CORE-17`: paridade contrato/exemplos/fixtures no CI e cobertura de todos os endpoints implementados por testes de API.
 - `QA-11`: seed determinístico corrigido para `received_at`, com teste que compara duas bases semeadas e exige snapshots idênticos.
 - `SEC-08`: logging JSON sem query string, header de autorização, mensagem de exceção ou stack trace; `httpx`/`httpcore` silenciados em INFO e redação coberta por testes.
 - `SEC-05`: expiração de access e refresh, rotação com reuso revogando a cadeia, logout e bloqueio de usuário desativado validados por testes; revogação administrativa em massa segue fora do MVP.

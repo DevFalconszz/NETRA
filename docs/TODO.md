@@ -30,11 +30,11 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CORE-18` | Documentação de execução | Consolidar o passo a passo local e em container. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
-| 6 | `QA-04` | Contract tests | Formatar a verificação de schemas já usada no CI. |
+| 6 | `QA-01` | Estratégia de testes | Fixar pirâmide, ferramentas e limites do que é validado. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
 | 8 | `DOC-09` | Auditoria de links | Adicionar verificação reproduzível antes de `INFRA-06`. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
-| 10 | `SEC-08` | Auditoria sem PII | Revisar eventos e logs antes de dados reais. |
+| 10 | `QA-02` | Cobertura backend | Definir meta e medir o que já é testado. |
 
 ## Marcos
 
@@ -154,7 +154,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-14` | ✅ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
 | `CORE-15` | ⬜ | Observabilidade do Core | P1 | `CORE-03` | Métricas e logs do serviço |
 | `CORE-16` | ✅ | Dockerfile | P1 | `CORE-01` | Imagem Python 3.12 non-root, migrações no start e healthcheck validados localmente |
-| `CORE-17` | ⬜ | Testes unitários/integração | P0 | `QA-01` | Endpoints cobertos |
+| `CORE-17` | ✅ | Testes unitários/integração | P0 | `QA-01` | Todos os endpoints implementados cobertos: saúde, auth, ativos, métricas, incidentes e auditoria |
 | `CORE-18` | ⬜ | Documentação de execução | P1 | `CORE-01` | Passo a passo local |
 
 ## SENT — Sentinel e telemetria
@@ -246,7 +246,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `QA-01` | ⬜ | Estratégia de testes | P0 | `PROD-02` | Pirâmide e ferramentas definidas |
 | `QA-02` | ⬜ | Testes unitários backend | P0 | `CORE-17` | Cobertura acordada |
 | `QA-03` | ✅ | Integração com mocks | P0 | `ADP-02` | Fluxo Core→mock→banco→API autenticada testado sem rede; rollback e preservação de dados |
-| `QA-04` | ⬜ | Contract tests | P0 | `CON-09` | Schemas validados |
+| `QA-04` | ✅ | Contract tests | P0 | `CON-09` | OpenAPI, exemplos, fixtures e paridade validados por `check_contracts.py` no CI |
 | `QA-05` | ⬜ | E2E mobile/backend | P0 | `MOB-06` | Fluxo crítico automatizado |
 | `QA-06` | ⬜ | Testes de segurança | P1 | `SEC-13` | SAST/DAST e revisão |
 | `QA-07` | ⬜ | Performance e carga | P2 | `CORE-09` | Metas e relatório |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `QA-04` e `CORE-17`: contrato/exemplos/fixtures/paridade no CI e todos os endpoints implementados cobertos por testes. |
 | 2026-12-09 | `QA-11`: seed determinístico corrigido para `received_at`; teste compara duas bases semeadas e exige snapshots idênticos. |
 | 2026-12-09 | `SEC-08`: logs JSON sem query, header ou mensagem de exceção; `httpx`/`httpcore` silenciados e eventos de auditoria redigidos testados. |
 | 2026-12-09 | `SEC-05`: expiração, rotação com detecção de reuso, logout e bloqueio de usuário desativado cobertos por testes. |

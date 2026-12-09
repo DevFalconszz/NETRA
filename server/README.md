@@ -67,6 +67,19 @@ O banco padrão é `server/data/netra.db` (ignorado pelo Git). Depois acesse:
 - `http://127.0.0.1:8000/api/v1/health`
 - `http://127.0.0.1:8000/api/v1/docs`
 
+## Docker
+
+A imagem executa as migrações no início e roda como usuário sem privilégios. O volume `/app/data` guarda o SQLite.
+
+```bash
+docker build -t netra-core:local server
+mkdir -p /tmp/netra-data && chmod 777 /tmp/netra-data
+docker run --rm -p 8080:8080 -v /tmp/netra-data:/app/data netra-core:local
+curl http://127.0.0.1:8080/api/v1/health/ready
+```
+
+O processo escuta em `0.0.0.0:8080` dentro do container. A imagem **não** inclui TLS, proxy, backup, coleta, scheduler nem usuário inicial; não a exponha diretamente à internet. O volume precisa ser gravável pelo UID 10001 (`netra`). A imagem foi construída e validada localmente com healthcheck e readiness; não há publicação em registry nem teste em outra arquitetura.
+
 ## Testar
 
 ```bash

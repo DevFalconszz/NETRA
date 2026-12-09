@@ -34,7 +34,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
 | 8 | `CON-06` | Paginação e filtros | Unificar convenção entre inventário, métricas e incidentes. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
-| 10 | `CORE-16` | Dockerfile | Imagem reproduzível para operar o Core. |
+| 10 | `INFRA-03` | Docker Compose local | Core e volume sobem com um comando. |
 
 ## Marcos
 
@@ -153,7 +153,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-13` | ✅ | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Login, refresh, logout e leituras auditados; consulta admin e retenção manual testada |
 | `CORE-14` | ✅ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
 | `CORE-15` | ⬜ | Observabilidade do Core | P1 | `CORE-03` | Métricas e logs do serviço |
-| `CORE-16` | ⬜ | Dockerfile | P1 | `CORE-01` | Imagem reproduzível |
+| `CORE-16` | ✅ | Dockerfile | P1 | `CORE-01` | Imagem Python 3.12 non-root, migrações no start e healthcheck validados localmente |
 | `CORE-17` | ⬜ | Testes unitários/integração | P0 | `QA-01` | Endpoints cobertos |
 | `CORE-18` | ⬜ | Documentação de execução | P1 | `CORE-01` | Passo a passo local |
 
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `CORE-16`: imagem Docker non-root com migrações no start, healthcheck e readiness validados localmente. |
 | 2026-12-09 | `CORE-13`: auditoria de refresh, consulta administrativa e retenção manual de 90 dias; leituras de dados registradas. |
 | 2026-12-09 | `CORE-10`: incidentes em lista e detalhe, com prioridade, filtros, linha do tempo e auditoria; transição de estado permanece fora do MVP. |
 | 2026-12-09 | `CORE-09`: métricas atual e série por janela, autenticadas, auditadas e testadas; dados locais, sem coleta. |

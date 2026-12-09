@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `CORE-16`: imagem Docker Python 3.12 sem privilégios, migrações no start, volume de dados e healthcheck; build e readiness validados localmente.
 - `CORE-13`: consulta administrativa de auditoria, registro de refresh e retenção manual de 90 dias com simulação padrão; leituras de ativos, métricas e incidentes já auditadas.
 - `CORE-10`: incidentes somente leitura em lista e detalhe, com prioridade, filtros, linha do tempo, escopo `incidents:read` e auditoria; `PATCH` não implementado no MVP.
 - `CORE-09`: métricas atuais e série histórica somente leitura, com janela limitada, unidades canônicas, escopo `metrics:read` e auditoria; ausência de amostra não vira zero.

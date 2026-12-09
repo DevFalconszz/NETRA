@@ -28,13 +28,13 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 1 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
 | 2 | `CORE-11` | Autenticação | Sessões antes de expor dados protegidos. |
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
-| 4 | `CON-10` | Exemplos documentados | Request/response por endpoint. |
+| 4 | `CORE-18` | Documentação de execução | Consolidar o passo a passo local e em container. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `QA-04` | Contract tests | Formatar a verificação de schemas já usada no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
 | 8 | `CON-06` | Paginação e filtros | Unificar convenção entre inventário, métricas e incidentes. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
-| 10 | `CON-10` | Exemplos documentados | Fechar request/response por endpoint. |
+| 10 | `SEC-08` | Auditoria sem PII | Revisar eventos e logs antes de dados reais. |
 
 ## Marcos
 
@@ -131,7 +131,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CON-07` | ✅ | Versionamento e compatibilidade | P1 | `ARCH-07` | ADR 0008 e gate de pull requests com testes sintéticos; proteção de branch e testes E2E separados |
 | `CON-08` | ✅ | Fixtures sintéticas | P0 | `CON-02..04` | Dataset reproduzível |
 | `CON-09` | ✅ | Contract tests | P0 | `CON-01`, `QA-04` | CI valida schemas |
-| `CON-10` | ⬜ | Exemplos documentados | P1 | `CON-01` | Request/response por endpoint |
+| `CON-10` | ✅ | Exemplos documentados | P1 | `CON-01` | `docs/API.md` com request/response por endpoint, estados de erro e limites; exemplos derivados do seed |
 | `CON-11` | ⬜ | SDK/cliente gerado | P3 | `CON-01` | Avaliação registrada |
 
 ## CORE — Backend
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `CON-10`: `docs/API.md` com exemplos de request/response, erros e limites por endpoint, derivados do contrato e do seed. |
 | 2026-12-09 | `INFRA-03`: Compose local com volume nomeado, porta restrita e readiness validado. |
 | 2026-12-09 | `CORE-16`: imagem Docker non-root com migrações no start, healthcheck e readiness validados localmente. |
 | 2026-12-09 | `CORE-13`: auditoria de refresh, consulta administrativa e retenção manual de 90 dias; leituras de dados registradas. |

@@ -16,7 +16,7 @@
 | **Curioso / visitante** | [README](../README.md) → [Pitch](PITCH.md) → [Website](https://devfalconszz.github.io/netra/) |
 | **Quero executar o projeto** | [Plano mestre](PLAN.md) → [Backlog](TODO.md) → [Roadmap](../ROADMAP.md) |
 | **Engenheiro de redes** | [Modelo de rede local](network-site-template/README.md) → [Topologia](network-site-template/TOPOLOGY.md) → [WAN/LAN](network-site-template/WAN-LAN.md) |
-| **Desenvolvedor** | [Projeto técnico](PROJECT.md) → [Backlog](TODO.md) → [Contratos](../contracts/README.md) → [AGENTS](../AGENTS.md) → [Contribuição](../CONTRIBUTING.md) |
+| **Desenvolvedor** | [Projeto técnico](PROJECT.md) → [Backlog](TODO.md) → [Contratos](../contracts/README.md) → [Exemplos da API](API.md) → [AGENTS](../AGENTS.md) → [Contribuição](../CONTRIBUTING.md) |
 | **Segurança** | [SECURITY](../SECURITY.md) → [Projeto técnico](PROJECT.md) → [Plano mestre](PLAN.md) |
 | **Mantenedor do site** | [PAGES](PAGES.md) → [REPOSITORY](REPOSITORY.md) → [Identidade](branding/IDENTITY.md) |
 
@@ -53,6 +53,7 @@
 | [ADRs](adr/README.md) | Decisões de arquitetura registradas. |
 | [Histórico](../CHANGELOG.md) | O que mudou e quando. |
 | [Contratos](../contracts/README.md) | Schemas e interfaces planejadas. |
+| [Exemplos da API](API.md) | Request/response por endpoint, erros e limites conhecidos. |
 | [Fixtures sintéticas](../contracts/fixtures/README.md) | Dataset reproduzível com quatro cenários e validador. |
 | [NETRA Core](../server/README.md) | Esqueleto executável do backend: saúde, OpenAPI, configuração e schema SQLite versionado. |
 

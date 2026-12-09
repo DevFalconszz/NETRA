@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: |
     Contrato v0 da API do NETRA Core Master. Estado: **proposto e parcialmente implementado**;
-    saúde, autenticação experimental e inventário somente leitura estão disponíveis; métricas e incidentes permanecem planejados.
+    saúde, autenticação experimental e leitura de inventário, métricas, incidentes e auditoria estão disponíveis; a transição de incidente permanece planejada.
 
     Princípios:
     - Somente leitura de equipamentos no MVP; nenhuma rota altera configuração de rede.

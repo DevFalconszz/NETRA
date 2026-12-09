@@ -14,7 +14,7 @@ Em ambiente de desenvolvimento descartável, aplique as migrações e, a partir 
 
 O seed contém usuários sintéticos e por isso é **incompatível** com esse provisionamento no mesmo banco. Um TTY pode ser remoto (por exemplo, SSH): o acesso deve ser limitado pelas permissões do host e do arquivo SQLite; o comando não prova presença física nem substitui segurança do sistema. Não use em produção: recuperação segura, auditoria e revisão independente ainda estão pendentes. Não remova o marcador nem reverta a migração como método de recuperação.
 
-Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite, autenticação, inventário, métricas e incidentes somente leitura experimentais. A transição de estado de incidente não é executada no MVP.
+Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite, autenticação, inventário, métricas e incidentes somente leitura experimentais. A transição de estado de incidente não é executada no MVP. Exemplos de request/response estão em [`docs/API.md`](../docs/API.md).
 
 > [!IMPORTANT]
 > Nada aqui atende tráfego real. `GET /health/ready` só responde **200** depois de aplicar as migrações. Sem banco, responde **503** de propósito.

@@ -7,7 +7,7 @@
 Contrato **v0** da API do Core. Ele é a fronteira entre app, Core, adaptadores e testes.
 
 > [!IMPORTANT]
-> Estado: **proposto e parcialmente implementado**: saúde, readiness, autenticação experimental e inventário somente leitura existem no Core. Métricas, incidentes e demais rotas ainda não estão implementados; ver [server/](../server/README.md). Compatibilidade e testes continuam em evolução.
+> Estado: **proposto e parcialmente implementado**: saúde, readiness, autenticação experimental, inventário, métricas, incidentes e auditoria somente leitura existem no Core. `PATCH /incidents/{id}` está no contrato, mas **não** foi implementado no MVP. Compatibilidade e testes continuam em evolução; ver [server/](../server/README.md) e [exemplos da API](../docs/API.md).
 
 O contrato é servido por cada Core Master e consumido por cliente Android após seleção de instalação, validação de identidade e TLS. Cada Core mantém contas e sessões próprias. Provisionamento inicial, identidade de instalação, consulta/revogação administrativa de sessões e descoberta/QR ainda não têm contrato nem implementação; serão definidos sem pressupor que descoberta ou QR provem identidade (`SETUP-01..04`, `MOB-13..16`). Não adicionar rotas hipotéticas ao OpenAPI como se estivessem prontas.
 
@@ -17,6 +17,7 @@ O contrato é servido por cada Core Master e consumido por cliente Android após
 |:--|:--|
 | [openapi.yaml](openapi.yaml) | Especificação OpenAPI 3.0.3 com rotas, schemas, exemplos e erros. |
 | [fixtures/](fixtures/README.md) | Dataset sintético determinístico (ativos, métricas, incidentes) e validador. |
+| [docs/API.md](../docs/API.md) | Exemplos de request/response por endpoint, derivados do contrato e do seed. |
 
 Schemas vivem em `components/schemas` dentro do OpenAPI para evitar duplicação. As tarefas `CON-02`, `CON-03` e `CON-04` são atendidas por esses componentes.
 
@@ -64,7 +65,7 @@ Authorization: Bearer <access_token>
 | `GET` | `/assets/{asset_id}/metrics` | Histórico | `FR-05` |
 | `GET` | `/incidents` | Lista de incidentes | `FR-06` |
 | `GET` | `/incidents/{incident_id}` | Detalhe e linha do tempo | `FR-07` |
-| `PATCH` | `/incidents/{incident_id}` | Transição de estado (admin) | `FR-07` |
+| `PATCH` | `/incidents/{incident_id}` | Transição de estado (admin) — **não implementada** | `FR-07` |
 | `GET` | `/audit` | Auditoria (admin) | `FR-11` |
 
 ## Envelope de erro
@@ -225,6 +226,6 @@ Decisão arquitetural e regras completas em [ADR 0008](../docs/adr/0008-versiona
 |:--|:--|
 | Convenção de filtros/ordenação | `CON-06` |
 | Cliente/SDK gerado | `CON-11` |
-| Implementação real | `CORE-01` em diante |
+| `PATCH /incidents/{id}` | Fora do MVP; exige autorização, confirmação e auditoria próprias. |
 
 > O contrato é a fonte de verdade para o app e o Core. Mudou uma rota ou schema? Atualize este README, o `openapi.yaml` e os testes na mesma entrega.

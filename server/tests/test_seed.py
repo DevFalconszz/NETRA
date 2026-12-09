@@ -1,13 +1,23 @@
+from pathlib import Path
+
 import pytest
 from alembic import command
 from alembic.config import Config
-from pathlib import Path
 from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 
 from app.models import (
-    Asset, AuditAction, AuditEvent, AuditResult, Incident, IncidentEvent, Interface,
-    MetricSample, Service, Site, User,
+    Asset,
+    AuditAction,
+    AuditEvent,
+    AuditResult,
+    Incident,
+    IncidentEvent,
+    Interface,
+    MetricSample,
+    Service,
+    Site,
+    User,
 )
 from app.seed import seed_database
 

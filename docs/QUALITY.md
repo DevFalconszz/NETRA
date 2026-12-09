@@ -33,6 +33,7 @@ A base é larga porque o produto ainda não tem cliente; a pirâmide será reequ
 ## Ferramentas e isolamento
 
 - **Python 3.10+** com dependências de `server[dev]`; ambiente em `.venv`.
+- **Lint com `ruff`** (também em `server[dev]`), regras `E4`, `E7`, `E9`, `F` e `I` definidas em `ruff.toml`; sem regra de comprimento de linha e sem formatação automática.
 - **SQLite temporário por teste**: `migrated_engine` aplica todas as migrações Alembic em `tmp_path`; nenhum teste toca `server/data/netra.db`.
 - **Sobrescrita de dependência**: `app.dependency_overrides[get_db]` isola cada sessão; overrides são removidos no `finally`.
 - **Dados sintéticos**: seed carrega as fixtures versionadas e recusa banco não vazio.
@@ -42,6 +43,9 @@ A base é larga porque o produto ainda não tem cliente; a pirâmide será reequ
 ## Comandos
 
 ```bash
+# lint (raiz do repositório)
+.venv/bin/ruff check server scripts contracts/fixtures/validate.py
+
 # suíte do Core
 cd server
 ../.venv/bin/pytest
@@ -105,6 +109,6 @@ Cobertura de linha ainda **não** é medida nem tem meta; isso é `QA-02`. A met
 | `QA-07` | Metas de carga e relatório. |
 | `QA-12` | Relatório de qualidade por release. |
 | `SEC-13` | SAST/DAST no pipeline. |
-| `INFRA-04` | Lint e testes bloqueando PR (proteção de branch). |
+| `INFRA-04` | Lint e testes rodam no CI; falta configurar a proteção de `main` exigindo o check. |
 
 > Este documento descreve a estratégia; a evidência executável está nos testes e no CI. Se um comando ou cobertura mudar, atualize os dois na mesma entrega.

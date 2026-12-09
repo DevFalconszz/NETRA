@@ -30,7 +30,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CORE-18` | Documentação de execução | Consolidar o passo a passo local e em container. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
-| 6 | `INFRA-04` | CI lint + testes | Fixar lint e suíte no pull request. |
+| 6 | `SEC-12` | SCA e dependências | Dependabot e verificação de dependências no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
 | 8 | `DOC-09` | Auditoria de links | Adicionar verificação reproduzível antes de `INFRA-06`. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
@@ -229,7 +229,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `INFRA-01` | ⬜ | Estrutura do monorepo | P0 | — | Pastas e ownership claros |
 | `INFRA-02` | ⬜ | Makefile/tasks | P1 | `INFRA-01` | Comandos comuns padronizados |
 | `INFRA-03` | ✅ | Docker Compose local | P1 | `CORE-16` | Core e volume sobem com `docker compose`; porta local e volume validados |
-| `INFRA-04` | ⬜ | CI lint + testes backend | P0 | `CORE-17` | PR bloqueado se falhar |
+| `INFRA-04` | ✅ | CI lint + testes backend | P0 | `CORE-17` | `ruff` (regras em `ruff.toml`) e suíte rodam no workflow de contratos; proteção de `main` exigindo o check ainda pendente |
 | `INFRA-05` | ⬜ | CI Android | P1 | `MOB-01` | Build e testes no PR |
 | `INFRA-06` | ⬜ | CI docs/links | P2 | `DOC-09` | Links e HTML validados |
 | `INFRA-07` | ⬜ | Staging | P2 | `INFRA-03` | Ambiente de validação |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `INFRA-04`: `ruff` em `server[dev]`, regras `E4,E7,E9,F,I` em `ruff.toml` e lint no CI antes da suíte; proteção de branch ainda pendente. |
 | 2026-12-09 | `QA-01`: estratégia de testes, pirâmide, ferramentas, isolamento, comandos e lacunas registrados em `docs/QUALITY.md`. |
 | 2026-12-09 | `QA-04` e `CORE-17`: contrato/exemplos/fixtures/paridade no CI e todos os endpoints implementados cobertos por testes. |
 | 2026-12-09 | `QA-11`: seed determinístico corrigido para `received_at`; teste compara duas bases semeadas e exige snapshots idênticos. |

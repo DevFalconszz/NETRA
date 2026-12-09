@@ -12,8 +12,13 @@ from app.core.authorization import require_scope
 from app.core.logging import trace_id_var
 from app.db import get_db
 from app.models import (
-    AuditAction, AuditEvent, AuditResult, IncidentEventType, IncidentSeverity,
-    IncidentStatus, User,
+    AuditAction,
+    AuditEvent,
+    AuditResult,
+    IncidentEventType,
+    IncidentSeverity,
+    IncidentStatus,
+    User,
 )
 from app.repositories.incidents import get_incident, list_incidents
 

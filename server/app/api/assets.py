@@ -12,8 +12,16 @@ from app.core.authorization import require_scope
 from app.core.logging import trace_id_var
 from app.db import get_db
 from app.models import (
-    AssetSource, AssetStatus, AssetType, AuditAction, AuditEvent, AuditResult,
-    InterfaceStatus, Protocol, ServiceState, User,
+    AssetSource,
+    AssetStatus,
+    AssetType,
+    AuditAction,
+    AuditEvent,
+    AuditResult,
+    InterfaceStatus,
+    Protocol,
+    ServiceState,
+    User,
 )
 from app.repositories.assets import get_asset, list_assets
 

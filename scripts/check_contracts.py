@@ -168,7 +168,7 @@ def main() -> int:
     sys.path.insert(0, str(ROOT / "server"))
     from fastapi.testclient import TestClient  # import tardio: depende de server/
 
-    from app.main import app  # noqa: PLC0415
+    from app.main import app
 
     client = TestClient(app)
     response = client.get(f"{prefix}/openapi.json")

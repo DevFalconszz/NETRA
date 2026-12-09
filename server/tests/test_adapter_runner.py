@@ -3,7 +3,12 @@ import threading
 
 import pytest
 
-from app.adapters.contracts import AdapterAuthError, AdapterDataError, AdapterTimeout, AdapterUnavailable
+from app.adapters.contracts import (
+    AdapterAuthError,
+    AdapterDataError,
+    AdapterTimeout,
+    AdapterUnavailable,
+)
 from app.adapters.mock import MockAdapter
 from app.adapters.runner import AdapterRunner
 

@@ -85,6 +85,9 @@ O processo escuta em `0.0.0.0:8080` dentro do container. A imagem **não** inclu
 ```bash
 cd server
 ../.venv/bin/pytest
+
+# lint (da raiz, regras em ruff.toml)
+../.venv/bin/ruff check server scripts contracts/fixtures/validate.py
 ```
 
 Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace, seed reproduzível com recusa em banco preenchido, repositórios read-only e envelope de erros. Estratégia, lacunas e comandos estão em [`docs/QUALITY.md`](../docs/QUALITY.md).

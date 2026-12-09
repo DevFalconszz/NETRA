@@ -1,5 +1,5 @@
-from datetime import datetime, timezone
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 from uuid import UUID
 
@@ -7,9 +7,19 @@ import pytest
 from pydantic import ValidationError
 
 from app.adapters.contracts import (
-    AdapterAuthError, AdapterCapabilities, AdapterDataError, AdapterHealth,
-    AdapterTimeout, AdapterUnavailable, AdapterUnsupported, Asset, Interface, MetricSample, Service, Incident,
+    AdapterAuthError,
+    AdapterCapabilities,
+    AdapterDataError,
+    AdapterHealth,
+    AdapterTimeout,
+    AdapterUnavailable,
+    AdapterUnsupported,
+    Asset,
+    Incident,
+    Interface,
+    MetricSample,
     ReadOnlyAdapter,
+    Service,
 )
 
 ASSET_ID = UUID("11111111-1111-4111-8111-111111111111")

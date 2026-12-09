@@ -12,8 +12,16 @@ from uuid import UUID
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from app.models import (
-    AssetSource, AssetStatus, AssetType, IncidentSeverity, IncidentStatus,
-    InterfaceStatus, MetricName, MetricUnit, Protocol, ServiceState,
+    AssetSource,
+    AssetStatus,
+    AssetType,
+    IncidentSeverity,
+    IncidentStatus,
+    InterfaceStatus,
+    MetricName,
+    MetricUnit,
+    Protocol,
+    ServiceState,
 )
 
 

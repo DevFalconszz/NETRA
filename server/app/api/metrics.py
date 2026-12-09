@@ -12,7 +12,15 @@ from app.api.errors import ApiError
 from app.core.authorization import require_scope
 from app.core.logging import trace_id_var
 from app.db import get_db
-from app.models import Asset, AuditAction, AuditEvent, AuditResult, MetricName, MetricUnit, User
+from app.models import (
+    Asset,
+    AuditAction,
+    AuditEvent,
+    AuditResult,
+    MetricName,
+    MetricUnit,
+    User,
+)
 from app.repositories.metrics import latest_by_metric, list_series
 
 router = APIRouter(prefix="/assets/{asset_id}/metrics", tags=["Metrics"])

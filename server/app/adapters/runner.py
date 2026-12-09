@@ -9,11 +9,21 @@ import logging
 import math
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
 
 from app.adapters.contracts import (
-    AdapterAuthError, AdapterCapabilities, AdapterDataError, AdapterHealth, AdapterTimeout,
-    AdapterUnavailable, AdapterUnsupported, Asset, Incident, MetricSample, ReadOnlyAdapter,
+    AdapterAuthError,
+    AdapterCapabilities,
+    AdapterDataError,
+    AdapterHealth,
+    AdapterTimeout,
+    AdapterUnavailable,
+    AdapterUnsupported,
+    Asset,
+    Incident,
+    MetricSample,
+    ReadOnlyAdapter,
 )
 
 _OPERATIONS = frozenset({"health", "capabilities", "list_assets", "get_asset", "read_metrics", "list_incidents"})

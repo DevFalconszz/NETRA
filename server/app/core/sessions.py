@@ -7,7 +7,14 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from app.core.credentials import generate_token, hash_token
-from app.models import AuditAction, AuditEvent, AuditResult, AuthSession, ConsumedRefreshToken, User
+from app.models import (
+    AuditAction,
+    AuditEvent,
+    AuditResult,
+    AuthSession,
+    ConsumedRefreshToken,
+    User,
+)
 
 ACCESS_TTL = timedelta(minutes=15)
 REFRESH_TTL = timedelta(days=30)

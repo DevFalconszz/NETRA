@@ -1,6 +1,11 @@
 import pytest
 
-from app.core.credentials import generate_token, hash_password, hash_token, verify_password
+from app.core.credentials import (
+    generate_token,
+    hash_password,
+    hash_token,
+    verify_password,
+)
 
 
 def test_password_hash_salted_and_verifiable() -> None:

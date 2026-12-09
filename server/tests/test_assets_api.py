@@ -1,8 +1,9 @@
-from fastapi.testclient import TestClient
+from pathlib import Path
+
 import yaml
+from fastapi.testclient import TestClient
 from jsonschema import RefResolver
 from openapi_schema_validator import OAS30Validator
-from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import sessionmaker
 

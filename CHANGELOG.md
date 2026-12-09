@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `INFRA-04`: `ruff` entra em `server[dev]` com regras `E4,E7,E9,F,I` em `ruff.toml`; lint roda no workflow de contratos antes da suíte. A proteção de `main` exigindo o check continua pendente.
 - `QA-01`: [`docs/QUALITY.md`](docs/QUALITY.md) define pirâmide, ferramentas, isolamento, comandos, cobertura por área e lacunas; sem meta de linha ainda (`QA-02`).
 - `QA-04` e `CORE-17`: paridade contrato/exemplos/fixtures no CI e cobertura de todos os endpoints implementados por testes de API.
 - `QA-11`: seed determinístico corrigido para `received_at`, com teste que compara duas bases semeadas e exige snapshots idênticos.

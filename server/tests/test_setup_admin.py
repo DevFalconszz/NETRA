@@ -4,14 +4,13 @@ from threading import Barrier
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import delete, func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.credentials import verify_password
 from app.db import get_db
 from app.main import app
 from app.models import InstallationSetup, User, UserRole
 from app.setup_admin import provision_first_admin
-from sqlalchemy.orm import sessionmaker
 
 
 def test_initial_admin_once_even_if_user_deleted(migrated_engine) -> None:

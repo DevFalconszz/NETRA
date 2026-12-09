@@ -1,12 +1,17 @@
-from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from threading import Barrier
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.credentials import hash_token
-from app.core.sessions import create_session, get_user_for_access, revoke_access, rotate_refresh
+from app.core.sessions import (
+    create_session,
+    get_user_for_access,
+    revoke_access,
+    rotate_refresh,
+)
 from app.models import AuthSession, ConsumedRefreshToken, User, UserRole
 
 

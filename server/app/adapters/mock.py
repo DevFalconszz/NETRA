@@ -9,8 +9,15 @@ from uuid import UUID
 from pydantic import ValidationError
 
 from app.adapters.contracts import (
-    AdapterCapabilities, AdapterDataError, AdapterHealth, Asset, Incident,
-    Interface, MetricSample, ReadOnlyAdapter, Service,
+    AdapterCapabilities,
+    AdapterDataError,
+    AdapterHealth,
+    Asset,
+    Incident,
+    Interface,
+    MetricSample,
+    ReadOnlyAdapter,
+    Service,
 )
 
 FIXTURES = Path(__file__).resolve().parents[3] / "contracts" / "fixtures" / "mvp"

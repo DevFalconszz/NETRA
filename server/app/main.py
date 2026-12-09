@@ -12,6 +12,9 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api.assets import router as assets_router
+from app.api.audit import router as audit_router
+from app.api.auth import router as auth_router
 from app.api.errors import (
     ApiError,
     api_error_handler,
@@ -21,9 +24,6 @@ from app.api.errors import (
     validation_exception_handler,
 )
 from app.api.health import router as health_router
-from app.api.auth import router as auth_router
-from app.api.assets import router as assets_router
-from app.api.audit import router as audit_router
 from app.api.incidents import router as incidents_router
 from app.api.metrics import router as metrics_router
 from app.core.config import get_settings

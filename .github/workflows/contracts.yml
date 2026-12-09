@@ -7,12 +7,14 @@ on:
       - "server/**"
       - "contracts/**"
       - "scripts/**"
+      - "ruff.toml"
       - ".github/workflows/contracts.yml"
   pull_request:
     paths:
       - "server/**"
       - "contracts/**"
       - "scripts/**"
+      - "ruff.toml"
       - ".github/workflows/contracts.yml"
   workflow_dispatch:
 
@@ -42,6 +44,9 @@ jobs:
 
       - name: Install Core and dev tools
         run: pip install -e './server[dev]'
+
+      - name: Lint (ruff)
+        run: ruff check server scripts contracts/fixtures/validate.py
 
       - name: Install pinned oasdiff
         run: |

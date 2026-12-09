@@ -1,0 +1,17 @@
+services:
+  core:
+    build:
+      context: ./server
+    image: netra-core:local
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${NETRA_PORT:-8080}:8080"
+    environment:
+      NETRA_ENV: development
+      NETRA_DATABASE_URL: sqlite:////app/data/netra.db
+    volumes:
+      - netra-data:/app/data
+
+volumes:
+  netra-data:

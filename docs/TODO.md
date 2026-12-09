@@ -34,7 +34,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
 | 8 | `CON-06` | Paginação e filtros | Unificar convenção entre inventário, métricas e incidentes. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
-| 10 | `INFRA-03` | Docker Compose local | Core e volume sobem com um comando. |
+| 10 | `CON-10` | Exemplos documentados | Fechar request/response por endpoint. |
 
 ## Marcos
 
@@ -228,7 +228,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|:--|:--|
 | `INFRA-01` | ⬜ | Estrutura do monorepo | P0 | — | Pastas e ownership claros |
 | `INFRA-02` | ⬜ | Makefile/tasks | P1 | `INFRA-01` | Comandos comuns padronizados |
-| `INFRA-03` | ⬜ | Docker Compose local | P1 | `CORE-16` | Core + banco sobem juntos |
+| `INFRA-03` | ✅ | Docker Compose local | P1 | `CORE-16` | Core e volume sobem com `docker compose`; porta local e volume validados |
 | `INFRA-04` | ⬜ | CI lint + testes backend | P0 | `CORE-17` | PR bloqueado se falhar |
 | `INFRA-05` | ⬜ | CI Android | P1 | `MOB-01` | Build e testes no PR |
 | `INFRA-06` | ⬜ | CI docs/links | P2 | `DOC-09` | Links e HTML validados |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `INFRA-03`: Compose local com volume nomeado, porta restrita e readiness validado. |
 | 2026-12-09 | `CORE-16`: imagem Docker non-root com migrações no start, healthcheck e readiness validados localmente. |
 | 2026-12-09 | `CORE-13`: auditoria de refresh, consulta administrativa e retenção manual de 90 dias; leituras de dados registradas. |
 | 2026-12-09 | `CORE-10`: incidentes em lista e detalhe, com prioridade, filtros, linha do tempo e auditoria; transição de estado permanece fora do MVP. |

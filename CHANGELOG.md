@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `INFRA-03`: `compose.yaml` local com Core, volume nomeado e porta restrita a `127.0.0.1`; readiness validado.
 - `CORE-16`: imagem Docker Python 3.12 sem privilégios, migrações no start, volume de dados e healthcheck; build e readiness validados localmente.
 - `CORE-13`: consulta administrativa de auditoria, registro de refresh e retenção manual de 90 dias com simulação padrão; leituras de ativos, métricas e incidentes já auditadas.
 - `CORE-10`: incidentes somente leitura em lista e detalhe, com prioridade, filtros, linha do tempo, escopo `incidents:read` e auditoria; `PATCH` não implementado no MVP.

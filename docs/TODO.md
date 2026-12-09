@@ -32,7 +32,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `QA-04` | Contract tests | Formatar a verificação de schemas já usada no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
-| 8 | `SEC-05` | Sessões e revogação | Revisar expiração, refresh, logout e limpeza. |
+| 8 | `DOC-09` | Auditoria de links | Adicionar verificação reproduzível antes de `INFRA-06`. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
 | 10 | `SEC-08` | Auditoria sem PII | Revisar eventos e logs antes de dados reais. |
 
@@ -107,7 +107,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SEC-02` | ✅ | Classificação de dados | P1 | `SEC-01` | Público, interno, sensível e secreto |
 | `SEC-03` | ✅ | Política de segredos | P1 | `SEC-02` | [Política de armazenamento, rotação e proibições](security/SECRETS.md); implementação de cofre permanece pendente |
 | `SEC-04` | ✅ | Design de AuthN/AuthZ | P0 | `ARCH-03` | Papéis, escopos e fluxos |
-| `SEC-05` | ⬜ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração, refresh e logout |
+| `SEC-05` | ✅ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração de access/refresh, rotação com reuso revogando a cadeia, logout e usuário desativado testados; revogação administrativa em massa não exposta |
 | `SEC-06` | ⬜ | TLS e headers de segurança | P1 | `GATE-02` | HSTS, CSP e TLS válido |
 | `SEC-07` | 🟡 | Rate limit e brute force | P1 | `GATE-03` | Contadores integrados ao login/refresh; proxy confiável e proteção completa pendentes |
 | `SEC-08` | ⬜ | Auditoria e logs sem PII | P1 | `CORE-13` | Eventos consultáveis e redigidos |
@@ -148,8 +148,8 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-08` | ✅ | API de inventário | P0 | `CORE-06` | Lista e detalhe autenticados, auditados e testados com dados sintéticos |
 | `CORE-09` | ✅ | API de métricas | P0 | `CORE-06`, `CON-03` | Atual e série autenticadas, auditadas e testadas com janela e ausência de dados |
 | `CORE-10` | ✅ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista e detalhe autenticados, auditados e testados; `PATCH` fora do MVP |
-| `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Endpoints experimentais e testes HTTP; provisionamento, auditoria e revisão de segurança pendentes |
-| `CORE-12` | 🟡 | Autorização | P1 | `CORE-11`, `SEC-04` | Dependência e matriz testadas; integração às rotas de dados e autorização por recurso pendentes |
+| `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Endpoints experimentais, auditoria e testes HTTP; provisionamento seguro e revisão de segurança pendentes |
+| `CORE-12` | 🟡 | Autorização | P1 | `CORE-11`, `SEC-04` | Escopos aplicados às rotas de leitura; autorização por recurso e revisão pendentes |
 | `CORE-13` | ✅ | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Login, refresh, logout e leituras auditados; consulta admin e retenção manual testada |
 | `CORE-14` | ✅ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
 | `CORE-15` | ⬜ | Observabilidade do Core | P1 | `CORE-03` | Métricas e logs do serviço |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `SEC-05`: expiração, rotação com detecção de reuso, logout e bloqueio de usuário desativado cobertos por testes. |
 | 2026-12-09 | `CON-06`: convenção de paginação, filtros e ordenação documentada; ordem fixa com desempate e paginação sem lacunas testada. |
 | 2026-12-09 | `CON-10`: `docs/API.md` com exemplos de request/response, erros e limites por endpoint, derivados do contrato e do seed. |
 | 2026-12-09 | `INFRA-03`: Compose local com volume nomeado, porta restrita e readiness validado. |

@@ -253,7 +253,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `QA-08` | ⬜ | Acessibilidade | P1 | `MOB-10` | Checklist WCAG |
 | `QA-09` | ⬜ | Bateria e RAM Android | P1 | `MOB-11` | Medição em aparelho |
 | `QA-10` | ⬜ | Resiliência | P1 | `ADP-08` | Timeout, queda e retry |
-| `QA-11` | ⬜ | Dados sintéticos reproduzíveis | P0 | `CON-08` | Seed determinístico |
+| `QA-11` | ✅ | Dados sintéticos reproduzíveis | P0 | `CON-08` | Seed determinístico: IDs e horários das fixtures, `received_at` sem relógio e teste comparando duas bases |
 | `QA-12` | ⬜ | Relatório de qualidade | P1 | `QA-01` | Evidência por release |
 
 ## WEB — Site e marca
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `QA-11`: seed determinístico corrigido para `received_at`; teste compara duas bases semeadas e exige snapshots idênticos. |
 | 2026-12-09 | `SEC-08`: logs JSON sem query, header ou mensagem de exceção; `httpx`/`httpcore` silenciados e eventos de auditoria redigidos testados. |
 | 2026-12-09 | `SEC-05`: expiração, rotação com detecção de reuso, logout e bloqueio de usuário desativado cobertos por testes. |
 | 2026-12-09 | `CON-06`: convenção de paginação, filtros e ordenação documentada; ordem fixa com desempate e paginação sem lacunas testada. |

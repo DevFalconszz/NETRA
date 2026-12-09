@@ -112,7 +112,7 @@ Regras:
 ../.venv/bin/python -m app.seed
 ```
 
-O comando carrega as [fixtures](../contracts/fixtures/README.md) apenas em banco vazio e recusa nova execução se houver dados. Não apaga nem substitui registros. Use um banco local descartável e não execute o seed concorrentemente com outros processos.
+O comando carrega as [fixtures](../contracts/fixtures/README.md) apenas em banco vazio e recusa nova execução se houver dados. Não apaga nem substitui registros. Use um banco local descartável e não execute o seed concorrentemente com outros processos. IDs, horários e valores vêm das fixtures; quando uma amostra não traz `received_at`, o seed usa o próprio `captured_at` em vez do relógio da máquina, então duas bases semeadas ficam idênticas.
 
 | Entidade | Itens |
 |:--|:--|

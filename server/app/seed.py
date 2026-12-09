@@ -147,6 +147,7 @@ def seed_database(session: Session) -> dict[str, int]:
         )
 
     for row in samples:
+        captured_at = _dt(row["captured_at"])
         session.add(
             MetricSample(
                 id=row["id"],
@@ -154,7 +155,10 @@ def seed_database(session: Session) -> dict[str, int]:
                 metric=MetricName(row["metric"]),
                 value=float(row["value"]),
                 unit=MetricUnit(row["unit"]),
-                captured_at=_dt(row["captured_at"]),
+                captured_at=captured_at,
+                # Sem campo explícito, o seed usa o mesmo instante para não
+                # depender do relógio da máquina e permanecer reproduzível.
+                received_at=_dt(row.get("received_at")) or captured_at,
             )
         )
 

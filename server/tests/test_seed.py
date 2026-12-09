@@ -1,9 +1,41 @@
 import pytest
-from sqlalchemy import func, select
+from alembic import command
+from alembic.config import Config
+from pathlib import Path
+from sqlalchemy import create_engine, func, select
 from sqlalchemy.orm import Session
 
-from app.models import Asset, AuditAction, AuditEvent, AuditResult, Incident, IncidentEvent, MetricSample, User
+from app.models import (
+    Asset, AuditAction, AuditEvent, AuditResult, Incident, IncidentEvent, Interface,
+    MetricSample, Service, Site, User,
+)
 from app.seed import seed_database
+
+ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
+
+
+def _seed_snapshot(engine) -> list[list[dict]]:
+    models = (Site, User, Asset, Interface, Service, MetricSample, Incident, IncidentEvent)
+    with Session(engine) as session:
+        seed_database(session)
+        return [
+            [{column.name: getattr(row, column.name) for column in model.__table__.columns}
+             for row in session.execute(select(model).order_by(model.id)).scalars()]
+            for model in models
+        ]
+
+
+def test_seed_is_reproducible_across_databases(tmp_path) -> None:
+    snapshots = []
+    for name in ("a", "b"):
+        url = f"sqlite:///{tmp_path / name}.db"
+        config = Config(str(ALEMBIC_INI))
+        config.set_main_option("sqlalchemy.url", url)
+        command.upgrade(config, "head")
+        engine = create_engine(url)
+        snapshots.append(_seed_snapshot(engine))
+        engine.dispose()
+    assert snapshots[0] == snapshots[1]
 
 
 def test_seed_populates_expected_counts(session: Session) -> None:

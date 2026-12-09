@@ -54,6 +54,7 @@
 | [Histórico](../CHANGELOG.md) | O que mudou e quando. |
 | [Contratos](../contracts/README.md) | Schemas e interfaces planejadas. |
 | [Exemplos da API](API.md) | Request/response por endpoint, erros e limites conhecidos. |
+| [Estratégia de testes](QUALITY.md) | Pirâmide, ferramentas, comandos e cobertura real por área. |
 | [Fixtures sintéticas](../contracts/fixtures/README.md) | Dataset reproduzível com quatro cenários e validador. |
 | [NETRA Core](../server/README.md) | Esqueleto executável do backend: saúde, OpenAPI, configuração e schema SQLite versionado. |
 

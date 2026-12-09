@@ -87,7 +87,7 @@ cd server
 ../.venv/bin/pytest
 ```
 
-Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace, seed com recusa em banco preenchido, repositórios read-only e envelope de erros.
+Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace, seed reproduzível com recusa em banco preenchido, repositórios read-only e envelope de erros. Estratégia, lacunas e comandos estão em [`docs/QUALITY.md`](../docs/QUALITY.md).
 
 ## Banco e migrações
 

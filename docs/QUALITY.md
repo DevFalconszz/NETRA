@@ -1,0 +1,110 @@
+> [!NOTE]
+> **NETRA · Navegação**  
+> [Visão](https://github.com/DevFalconszz/netra/blob/main/README.md) · [Documentação](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) · [Plano](https://github.com/DevFalconszz/netra/blob/main/docs/PLAN.md) · [Backlog](https://github.com/DevFalconszz/netra/blob/main/docs/TODO.md) · [Contratos](https://github.com/DevFalconszz/netra/blob/main/contracts/README.md) · [Core](../server/README.md)
+
+# 🧪 NETRA · Estratégia de testes
+
+Como o NETRA verifica o que afirma. O documento separa o que é **implementado e testado** do que é **planejado**; nenhum teste com dados sintéticos prova operação com equipamento real.
+
+## Objetivos
+
+1. Impedir que uma rota, schema ou exemplo do contrato divirja da implementação.
+2. Cobrir os fluxos de autenticação, leitura e auditoria com dados sintéticos reproduzíveis.
+3. Falhar cedo em regressões de segurança óbvias: token vazado, PII em log, escopo ausente.
+4. Manter a suíte rápida, determinística e executável sem rede, equipamento ou Android.
+
+**Fora do escopo atual:** carga, caos, DAST, teste em aparelho Android, integração com UniFi/pfSense e validação de TLS real.
+
+## Pirâmide adotada
+
+| Nível | O que cobre | Ferramenta | Estado |
+|:--|:--|:--|:--|
+| Unitário | Credenciais, sessões, rate limit, seed, adaptadores e taxonomia de erros. | `pytest` | ✅ implementado |
+| Integração | Repositórios sobre SQLite migrado; rotas via `TestClient` com banco temporário. | `pytest`, `httpx`/`TestClient`, Alembic | ✅ implementado |
+| Contrato | OpenAPI 3.0.3, exemplos, fixtures e paridade de operações/status. | `check_contracts.py`, `jsonschema`, `openapi-spec-validator` | ✅ no CI |
+| Compatibilidade | Diferenças entre versões do contrato. | `oasdiff` fixado + cenários sintéticos | ✅ no CI de pull request |
+| Container | Build, migrações no start, readiness e volume. | Docker/Compose | ✅ manual local |
+| E2E | App Android → Core → mock. | A definir | ⬜ bloqueado por `MOB` |
+| Segurança | SAST/DAST e casos negativos ampliados. | A definir | ⬜ `SEC-13`, `QA-06` |
+| Carga | Metas de latência e throughput. | A definir | ⬜ `QA-07` |
+
+A base é larga porque o produto ainda não tem cliente; a pirâmide será reequilibrada quando o Android e as integrações existirem. Não tratar a contagem atual como meta final.
+
+## Ferramentas e isolamento
+
+- **Python 3.10+** com dependências de `server[dev]`; ambiente em `.venv`.
+- **SQLite temporário por teste**: `migrated_engine` aplica todas as migrações Alembic em `tmp_path`; nenhum teste toca `server/data/netra.db`.
+- **Sobrescrita de dependência**: `app.dependency_overrides[get_db]` isola cada sessão; overrides são removidos no `finally`.
+- **Dados sintéticos**: seed carrega as fixtures versionadas e recusa banco não vazio.
+- **Relógio fixo onde importa**: o teste de rate limit fixa `time.time` para não cruzar a janela de 300 s; o seed não usa o relógio para `received_at`.
+- **Sem rede**: mock e testes de API não fazem chamadas externas. `httpx`/`httpcore` ficam em `WARNING` para não registrar URL ou query.
+
+## Comandos
+
+```bash
+# suíte do Core
+cd server
+../.venv/bin/pytest
+
+# contrato + exemplos + fixtures + paridade com a implementação
+cd ..
+.venv/bin/python scripts/check_contracts.py
+
+# compatibilidade entre versões (binário oasdiff 1.42.0)
+OASDIFF_BIN=/caminho/oasdiff .venv/bin/python scripts/test_api_compatibility.py
+
+# container e readiness local
+NETRA_PORT=18081 docker compose up --build -d
+curl http://127.0.0.1:18081/api/v1/health/ready
+docker compose down -v
+```
+
+O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa testes e contrato em pushes e pull requests que tocam `server/`, `contracts/` ou `scripts/`. A proteção de `main` exigindo esse check ainda é uma configuração pendente.
+
+## Cobertura por área
+
+| Área | Evidência | Lacuna |
+|:--|:--|:--|
+| Saúde e readiness | `test_health.py` | Sem teste de dependência externa real. |
+| Autenticação | `test_auth_api.py`, `test_sessions.py`, `test_credentials.py`, `test_auth_rate_limit.py` | Sem MFA, recuperação ou revogação administrativa em massa. |
+| Autorização | `test_authorization.py` e rotas com escopo | Sem autorização por recurso nem revisão independente. |
+| Inventário | `test_assets_api.py` | Sem adaptador real. |
+| Métricas | `test_metrics_api.py` | Sem coleta, agregação ou retenção automática. |
+| Incidentes | `test_incidents_api.py` | `PATCH` fora do MVP. |
+| Auditoria | `test_audit_api.py`, `test_audit_retention.py` | Sem exportação, agendamento ou revisão de PII com dados reais. |
+| Seed e fixtures | `test_seed.py`, `scripts/check_contracts.py` | Sem dataset de volume. |
+| Listas | `test_list_conventions.py` | Sem teste de concorrência de escrita (MVP é leitura). |
+| Container | Validação manual registrada no [runbook](../server/README.md) | Sem teste automatizado em CI. |
+
+Cobertura de linha ainda **não** é medida nem tem meta; isso é `QA-02`. A meta não deve ser usada para mascarar ausência de testes de segurança ou de integração real.
+
+## Regras para novos testes
+
+1. Todo endpoint implementado entra com sucesso, `401`, `403` quando aplicável, `404`/`422`/`400` relevantes e auditoria.
+2. Todo evento de auditoria novo precisa de teste que prove ausência de senha, token e payload.
+3. Teste de contrato não substitui teste de comportamento; os dois são necessários.
+4. Nada de `sleep` para sincronizar; use banco temporário, relógio fixo ou barreira explícita.
+5. Teste que dependa de ordem de lista deve declarar o desempate; a convenção está no [guia de contratos](../contracts/README.md).
+6. Falha intermitente é bug: corrigir a origem ou tornar o teste determinístico, não repetir até passar.
+7. Não usar dados reais, IP público, MAC real, credencial ou topologia de cliente em fixture.
+
+## Critérios para avançar de marco
+
+- **M2:** suíte do Core verde, contrato validado no CI, seed reproduzível e fluxo autenticado de leitura coberto. Ainda falta o app Android para E2E.
+- **M3:** adaptadores reais com testes de timeout, erro e reconexão; nenhum teste com equipamento de produção.
+- **M4:** TLS/proxy e autenticação do gateway testados; DAST básico (`SEC-13`).
+- **M5:** operações supervisionadas com confirmação, auditoria e recuperação testadas antes de qualquer escrita real.
+
+## Pendências registradas
+
+| Tarefa | O que falta |
+|:--|:--|
+| `QA-02` | Ferramenta de cobertura, meta acordada e relatório. |
+| `QA-05` | Cliente Android para o fluxo E2E. |
+| `QA-06` | Casos negativos de authz e revisão de segurança. |
+| `QA-07` | Metas de carga e relatório. |
+| `QA-12` | Relatório de qualidade por release. |
+| `SEC-13` | SAST/DAST no pipeline. |
+| `INFRA-04` | Lint e testes bloqueando PR (proteção de branch). |
+
+> Este documento descreve a estratégia; a evidência executável está nos testes e no CI. Se um comando ou cobertura mudar, atualize os dois na mesma entrega.

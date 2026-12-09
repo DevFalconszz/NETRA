@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `QA-01`: [`docs/QUALITY.md`](docs/QUALITY.md) define pirâmide, ferramentas, isolamento, comandos, cobertura por área e lacunas; sem meta de linha ainda (`QA-02`).
 - `QA-04` e `CORE-17`: paridade contrato/exemplos/fixtures no CI e cobertura de todos os endpoints implementados por testes de API.
 - `QA-11`: seed determinístico corrigido para `received_at`, com teste que compara duas bases semeadas e exige snapshots idênticos.
 - `SEC-08`: logging JSON sem query string, header de autorização, mensagem de exceção ou stack trace; `httpx`/`httpcore` silenciados em INFO e redação coberta por testes.

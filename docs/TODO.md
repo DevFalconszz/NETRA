@@ -30,7 +30,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
 | 4 | `CORE-18` | Documentação de execução | Consolidar o passo a passo local e em container. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
-| 6 | `QA-01` | Estratégia de testes | Fixar pirâmide, ferramentas e limites do que é validado. |
+| 6 | `INFRA-04` | CI lint + testes | Fixar lint e suíte no pull request. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
 | 8 | `DOC-09` | Auditoria de links | Adicionar verificação reproduzível antes de `INFRA-06`. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
@@ -243,7 +243,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `QA-01` | ⬜ | Estratégia de testes | P0 | `PROD-02` | Pirâmide e ferramentas definidas |
+| `QA-01` | ✅ | Estratégia de testes | P0 | `PROD-02` | Pirâmide, ferramentas, isolamento, comandos, cobertura por área e lacunas documentados em `docs/QUALITY.md` |
 | `QA-02` | ⬜ | Testes unitários backend | P0 | `CORE-17` | Cobertura acordada |
 | `QA-03` | ✅ | Integração com mocks | P0 | `ADP-02` | Fluxo Core→mock→banco→API autenticada testado sem rede; rollback e preservação de dados |
 | `QA-04` | ✅ | Contract tests | P0 | `CON-09` | OpenAPI, exemplos, fixtures e paridade validados por `check_contracts.py` no CI |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `QA-01`: estratégia de testes, pirâmide, ferramentas, isolamento, comandos e lacunas registrados em `docs/QUALITY.md`. |
 | 2026-12-09 | `QA-04` e `CORE-17`: contrato/exemplos/fixtures/paridade no CI e todos os endpoints implementados cobertos por testes. |
 | 2026-12-09 | `QA-11`: seed determinístico corrigido para `received_at`; teste compara duas bases semeadas e exige snapshots idênticos. |
 | 2026-12-09 | `SEC-08`: logs JSON sem query, header ou mensagem de exceção; `httpx`/`httpcore` silenciados e eventos de auditoria redigidos testados. |

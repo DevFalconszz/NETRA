@@ -30,7 +30,7 @@ Define o que pode ser armazenado, registrado, compartilhado e por quanto tempo. 
 | Inventário real | Confidencial | Instância privada | Enquanto autorizado. |
 | Métricas reais | Confidencial | Instância privada | Conforme retenção (`SENT-04`). |
 | Incidentes reais | Confidencial | Instância privada | Conforme retenção. |
-| Logs de auditoria | Confidencial | Banco/host privado | 30–90 dias (definir). |
+| Logs de auditoria | Confidencial | Banco/host privado | 90 dias por padrão; remoção manual via `app.audit_retention` (`CORE-13`). |
 | `password_hash` | Confidencial | Banco privado | Enquanto ativo. |
 | Token de sessão em claro | Secreto | Somente cliente (Keystore) | Até expirar/revogar. |
 | Hash de token | Confidencial | Banco privado | Até expirar/revogar. |

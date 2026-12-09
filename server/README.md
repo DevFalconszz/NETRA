@@ -35,6 +35,7 @@ Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem s
 | Inventário | `GET /api/v1/assets` e `/{id}` | `CORE-08` | ✅ autenticado e auditado |
 | Métricas | `GET /api/v1/assets/{id}/metrics` e `/latest` | `CORE-09` | ✅ autenticado e auditado |
 | Incidentes | `GET /api/v1/incidents` e `/{id}` | `CORE-10` | ✅ somente leitura, autenticado e auditado |
+| Auditoria | `GET /api/v1/audit` | `CORE-13` | ✅ admin, filtros e leitura auditada |
 | Erros padronizados | envelope único 4xx/5xx | `CORE-14` | ✅ sem stack trace |
 
 O restante do contrato em [contracts/openapi.yaml](../contracts/openapi.yaml) ainda **não está implementado**.
@@ -157,11 +158,11 @@ Toda falha usa o mesmo envelope, inclusive 404 de rota inexistente e 500 inesper
 
 ## Autenticação em construção
 
-`app/core/credentials.py` contém primitivas internas testadas: Argon2id com salt aleatório (64 MiB, 3 iterações, paralelismo 4) e tokens opacos de 32 bytes com hash SHA-256. `app/core/sessions.py` contém criação, validação, revogação e rotação com detecção de reuso; a migração `0002` guarda hashes consumidos. Os endpoints HTTP de login, refresh e logout são **experimentais**; ainda não protegem rotas de dados. O comando inicial é parcial; auditoria, autorização e proteção de proxy continuam pendentes em `CORE-11`, `CORE-12` e `SEC-07`. Os usuários das fixtures não possuem senhas válidas. A retenção e limpeza dos hashes consumidos ainda precisam de política e implementação.
+`app/core/credentials.py` contém primitivas internas testadas: Argon2id com salt aleatório (64 MiB, 3 iterações, paralelismo 4) e tokens opacos de 32 bytes com hash SHA-256. `app/core/sessions.py` contém criação, validação, revogação e rotação com detecção de reuso; a migração `0002` guarda hashes consumidos. Os endpoints HTTP de login, refresh e logout são **experimentais** e as rotas de dados exigem access token. O comando inicial é parcial; autorização por recurso e proteção de proxy continuam pendentes em `CORE-12` e `SEC-07`. Os usuários das fixtures não possuem senhas válidas. A retenção e limpeza dos hashes consumidos ainda precisam de política e implementação; a retenção de auditoria é manual (abaixo).
 
-O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no SQLite (`0003`), com janela fixa de cinco minutos: até 30 tentativas por origem e 10 por usuário no login; refresh tem limite de 30 por origem. Está conectado aos endpoints experimentais e usa o endereço de conexão direta, sem confiar em cabeçalhos de proxy. A política de proxy confiável e auditoria permanecem pendentes. Contadores usam hashes pseudonimizados, não anônimos; janelas antigas são removidas na próxima tentativa. O backend ainda não está pronto para exposição pública.
+O limitador interno `app/core/auth_rate_limit.py` usa contadores persistentes no SQLite (`0003`), com janela fixa de cinco minutos: até 30 tentativas por origem e 10 por usuário no login; refresh tem limite de 30 por origem. Está conectado aos endpoints experimentais e usa o endereço de conexão direta, sem confiar em cabeçalhos de proxy. A política de proxy confiável continua pendente. Contadores usam hashes pseudonimizados, não anônimos; janelas antigas são removidas na próxima tentativa. O backend ainda não está pronto para exposição pública.
 
-`app/core/authorization.py` fornece dependências experimentais que validam a sessão e aplicam escopos `viewer`/`admin`, negando permissões desconhecidas. As rotas de inventário usam `assets:read`, as de métricas usam `metrics:read` e as de incidentes usam `incidents:read`. Todas registram as consultas autorizadas. Autorização granular por recurso, auditoria abrangente e revisão de segurança continuam pendentes (`CORE-12`, `CORE-13`).
+`app/core/authorization.py` fornece dependências experimentais que validam a sessão e aplicam escopos `viewer`/`admin`, negando permissões desconhecidas. As rotas de inventário usam `assets:read`, as de métricas usam `metrics:read` e as de incidentes usam `incidents:read`. Todas registram as consultas autorizadas. Autorização granular por recurso e revisão de segurança continuam pendentes (`CORE-12`).
 
 ### Inventário experimental (`CORE-08`)
 
@@ -183,7 +184,19 @@ Esse comando aceita apenas `NETRA_ENV=development` e SQLite; carrega quatro ativ
 
 `GET /api/v1/incidents` lista incidentes priorizados por severidade e recência, com filtros `status`, `severity` e `asset_id` e paginação de 1 a 200. `GET /api/v1/incidents/{incident_id}` devolve o incidente com a linha do tempo ordenada. Ambos exigem `incidents:read`, consultam somente o banco local e auditam a leitura; ativo ou incidente inexistente retorna **404**. Incidentes resolvidos continuam consultáveis. O método `PATCH` do contrato **não** está implementado: o MVP é somente leitura e nenhuma transição de estado é executada pelo app ou pela IA. Reconhecer ou resolver exigirá autorização própria, confirmação humana, auditoria e limites.
 
-O login registra eventos experimentais de sucesso, falha e bloqueio no banco, sem registrar nome tentado, senha, token, IP ou corpo. O sucesso e a sessão são gravados na mesma transação. Logout também registra sucesso ou recusa; a revogação e o evento de sucesso compartilham a transação. Auditoria de refresh, leituras e política de retenção ainda estão pendentes; falhas de validação anteriores ao endpoint não geram esses eventos.
+### Auditoria e retenção (`CORE-13`)
+
+`GET /api/v1/audit` é exclusivo de `admin` (`audit:read`) e aceita `limit`, `offset`, `actor_id`, `action`, `from` e `to`. Datas exigem fuso explícito; janela invertida retorna **400**. A consulta é somente leitura e não contém senha, token, query nem payload. O próprio acesso à auditoria é registrado como leitura. Login, refresh e logout registram sucesso, recusa ou bloqueio; as leituras de ativos, métricas, incidentes e auditoria também são registradas. Como o enum do contrato não possui `refresh`, a continuação de sessão usa `action=login` com `resource_type=session_refresh`, o que mantém o filtro de login sem alterar o contrato. O login e o logout gravam o evento na mesma transação da sessão ou revogação; o refresh grava sucesso ou recusa junto da rotação. Falhas de validação anteriores ao endpoint ainda não geram evento.
+
+O comando abaixo aplica a retenção manual de **90 dias** por padrão. Sem `--apply`, apenas simula e não apaga nada. Com `--apply`, remove eventos mais antigos e registra a manutenção como `config_change`; o mínimo aceito é 30 dias.
+
+```bash
+cd server
+../.venv/bin/python -m app.audit_retention
+../.venv/bin/python -m app.audit_retention --apply
+```
+
+A retenção ainda não é agendada automaticamente, não exporta eventos antes de apagar e não substitui backup. Limpeza dos hashes de refresh consumidos permanece pendente.
 
 ## Configuração
 
@@ -196,6 +209,7 @@ Variáveis com prefixo `NETRA_` (ver [`.env.example`](.env.example)):
 | `NETRA_API_PREFIX` | `/api/v1` | Prefixo das rotas |
 | `NETRA_DATABASE_URL` | `sqlite:///./data/netra.db` | Banco do MVP (ainda não usado) |
 | `NETRA_LOG_LEVEL` | `INFO` | Nível do logging JSON |
+| `NETRA_AUDIT_RETENTION_DAYS` | `90` | Retenção manual de auditoria (30–3650 dias) |
 
 Segredos reais nunca entram no repositório (`SEC-03`). O `.env` é ignorado pelo Git.
 

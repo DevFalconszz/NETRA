@@ -6,6 +6,7 @@ ser versionado; use variáveis de ambiente ou um `.env` local ignorado pelo Git.
 
 from functools import lru_cache
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,6 +25,7 @@ class Settings(BaseSettings):
     api_prefix: str = "/api/v1"
     database_url: str = "sqlite:///./data/netra.db"
     log_level: str = "INFO"
+    audit_retention_days: int = Field(default=90, ge=30, le=3650)
 
 
 @lru_cache

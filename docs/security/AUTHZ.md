@@ -6,7 +6,7 @@
 
 Design de autenticação, autorização, sessão e auditoria do MVP. Implementa a decisão do [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md) e os controles do [threat model](THREAT-MODEL.md).
 
-O design está **parcialmente implementado**: endpoints experimentais de login, refresh e logout, comando interativo de primeiro admin e dependências de escopos testadas isoladamente existem; assistente completo, auditoria e autorização de recursos nas rotas reais ainda não. Cada Core Master mantém suas contas e sessões; selecionar um Core e validar TLS precede o login. Perfis Android não compartilham credenciais automaticamente. O provisionamento experimental depende da proteção do host e do banco; recuperação e revisão de segurança seguem pendentes (`SETUP-01..04`). Ver [ADR 0007](../adr/0007-master-client.md).
+O design está **parcialmente implementado**: endpoints experimentais de login, refresh e logout, comando interativo de primeiro admin, escopos aplicados às rotas de leitura e auditoria de sessões e leituras existem; autorização por recurso, proteção de proxy, recuperação e revisão independente ainda não. Cada Core Master mantém suas contas e sessões; selecionar um Core e validar TLS precede o login. Perfis Android não compartilham credenciais automaticamente. O provisionamento experimental depende da proteção do host e do banco; recuperação e revisão de segurança seguem pendentes (`SETUP-01..04`). Ver [ADR 0007](../adr/0007-master-client.md).
 
 > [!IMPORTANT]
 > O servidor é a única autoridade. A UI pode esconder ações, mas **nunca** é fonte de autorização. Negar por padrão.

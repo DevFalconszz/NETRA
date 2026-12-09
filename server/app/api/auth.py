@@ -76,8 +76,11 @@ def login(body: LoginRequest, request: Request, response: Response, db: Session 
 def refresh(body: RefreshRequest, request: Request, response: Response, db: Session = Depends(get_db)):
     limited = _limit(request, db, "refresh")
     if limited is not None:
+        db.add(AuditEvent(action=AuditAction.login, resource_type="session_refresh", result=AuditResult.denied,
+                          trace_id=trace_id_var.get()))
+        db.commit()
         return limited
-    pair = rotate_refresh(db, body.refresh_token)
+    pair = rotate_refresh(db, body.refresh_token, audit_trace_id=trace_id_var.get())
     if pair is None:
         raise ApiError(401, "unauthorized", "Sessão inválida.")
     response.headers["Cache-Control"] = "no-store"

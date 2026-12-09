@@ -41,12 +41,14 @@ def test_login_refresh_reuse_and_logout(migrated_engine) -> None:
             assert client.post("/api/v1/auth/refresh", json={"refresh_token": again["refresh_token"]}).status_code == 401
         with factory() as db:
             events = list(db.execute(select(AuditEvent).order_by(AuditEvent.created_at, AuditEvent.id)).scalars())
-            assert len(events) == 6
-            assert sorted(event.result.value for event in events) == ["denied", "denied", "denied", "success", "success", "success"]
-            assert sum(event.action.value == "login" for event in events) == 4
+            assert len(events) == 9
+            assert sorted(event.result.value for event in events) == ["denied"] * 5 + ["success"] * 4
+            assert sum(event.action.value == "login" for event in events) == 7
+            assert sum(event.resource_type == "session_refresh" for event in events) == 3
             assert sum(event.action.value == "logout" for event in events) == 2
             assert all(event.trace_id != "-" for event in events)
-            assert all(event.actor_id is None for event in events if event.result.value == "denied")
+            denied = [event for event in events if event.result.value == "denied"]
+            assert [event.resource_type for event in denied if event.actor_id is not None] == ["session_refresh"]
             for event in events:
                 content = str(event.__dict__)
                 assert "senha-sintetica" not in content and first["access_token"] not in content

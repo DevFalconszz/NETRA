@@ -99,11 +99,11 @@ flowchart TB
 |:--|:--|:--|:--|
 | **App Android** | Dashboard, ativos, incidentes, estados offline. | Falar com equipamento, executar ação. | Planejado |
 | **Gateway** | Camada TLS e acesso protegido: Core HTTPS ou proxy local; proxy remoto conforme ADR 0006. | Lógica de inventário. | Planejado |
-| **Core API** | Contratos, authz, inventário, consulta, auditoria. | Coletar direto do equipamento. | Esqueleto local; auth e API de dados pendentes |
+| **Core API** | Contratos, authz, inventário, consulta, auditoria. | Coletar direto do equipamento. | Esqueleto local; auth e APIs de leitura experimentais |
 | **Scheduler** | Disparar coleta periódica com lock. | Decidir regra de alerta. | Planejado |
 | **Sentinel** | Normalizar métricas, avaliar regras, abrir incidentes. | Persistir segredo de fornecedor. | Planejado |
 | **Adaptadores** | Traduzir fornecedor para modelo canônico. | Escrever configuração. | Mock no M2 |
-| **Banco** | Persistir estado, histórico e auditoria. | Ser fonte de verdade externa. | Schema e migrações locais; auditoria funcional pendente |
+| **Banco** | Persistir estado, histórico e auditoria. | Ser fonte de verdade externa. | Schema e migrações locais; auditoria experimental |
 | **Auditoria** | Registrar leitura sensível e ação. | Guardar payload sensível. | Planejado |
 
 ## Fluxo de uma requisição (MVP)

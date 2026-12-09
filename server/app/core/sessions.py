@@ -46,7 +46,7 @@ def get_user_for_access(db: Session, token: str) -> User | None:
     ).scalar_one_or_none()
 
 
-def rotate_refresh(db: Session, token: str) -> TokenPair | None:
+def rotate_refresh(db: Session, token: str, *, audit_trace_id: str | None = None) -> TokenPair | None:
     """Rotação atômica; reuso de hash consumido revoga a sessão inteira."""
     now = _now()
     old_hash = hash_token(token)
@@ -61,14 +61,27 @@ def rotate_refresh(db: Session, token: str) -> TokenPair | None:
                  access_expires_at=now + ACCESS_TTL, refresh_expires_at=now + REFRESH_TTL)
     )
     if result.rowcount == 1:
-        session_id = db.execute(select(AuthSession.id).where(AuthSession.refresh_hash == hash_token(pair.refresh_token))).scalar_one()
+        session_id, user_id = db.execute(
+            select(AuthSession.id, AuthSession.user_id).where(
+                AuthSession.refresh_hash == hash_token(pair.refresh_token))
+        ).one()
         db.add(ConsumedRefreshToken(token_hash=old_hash, session_id=session_id, consumed_at=now))
+        if audit_trace_id is not None:
+            # O contrato não tem ação `refresh`; a continuação da sessão é
+            # registrada como `login` com `resource_type` distinto.
+            db.add(AuditEvent(actor_id=user_id, action=AuditAction.login, resource_type="session_refresh",
+                              result=AuditResult.success, trace_id=audit_trace_id))
         db.commit()
         return pair
     consumed = db.get(ConsumedRefreshToken, old_hash)
+    actor_id = None
     if consumed is not None:
+        actor_id = db.scalar(select(AuthSession.user_id).where(AuthSession.id == consumed.session_id))
         db.execute(update(AuthSession).where(AuthSession.id == consumed.session_id,
                                               AuthSession.revoked_at.is_(None)).values(revoked_at=now))
+    if audit_trace_id is not None:
+        db.add(AuditEvent(actor_id=actor_id, action=AuditAction.login, resource_type="session_refresh",
+                          result=AuditResult.denied, trace_id=audit_trace_id))
     db.commit()
     return None
 

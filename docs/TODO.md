@@ -32,7 +32,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `QA-04` | Contract tests | Formatar a verificação de schemas já usada no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
-| 8 | `CORE-13` | Auditoria de leitura | Fechar refresh e política de retenção. |
+| 8 | `CON-06` | Paginação e filtros | Unificar convenção entre inventário, métricas e incidentes. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
 | 10 | `CORE-16` | Dockerfile | Imagem reproduzível para operar o Core. |
 
@@ -150,7 +150,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-10` | ✅ | API de incidentes | P0 | `CORE-06`, `CON-04` | Lista e detalhe autenticados, auditados e testados; `PATCH` fora do MVP |
 | `CORE-11` | 🟡 | Autenticação | P0 | `SEC-04`, `ARCH-03` | Endpoints experimentais e testes HTTP; provisionamento, auditoria e revisão de segurança pendentes |
 | `CORE-12` | 🟡 | Autorização | P1 | `CORE-11`, `SEC-04` | Dependência e matriz testadas; integração às rotas de dados e autorização por recurso pendentes |
-| `CORE-13` | 🟡 | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Login e logout auditados; leitura sensível, refresh e retenção pendentes |
+| `CORE-13` | ✅ | Auditoria de leitura | P1 | `CORE-03`, `SEC-08` | Login, refresh, logout e leituras auditados; consulta admin e retenção manual testada |
 | `CORE-14` | ✅ | Validação e erros | P0 | `CON-05` | 4xx/5xx padronizados |
 | `CORE-15` | ⬜ | Observabilidade do Core | P1 | `CORE-03` | Métricas e logs do serviço |
 | `CORE-16` | ⬜ | Dockerfile | P1 | `CORE-01` | Imagem reproduzível |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `CORE-13`: auditoria de refresh, consulta administrativa e retenção manual de 90 dias; leituras de dados registradas. |
 | 2026-12-09 | `CORE-10`: incidentes em lista e detalhe, com prioridade, filtros, linha do tempo e auditoria; transição de estado permanece fora do MVP. |
 | 2026-12-09 | `CORE-09`: métricas atual e série por janela, autenticadas, auditadas e testadas; dados locais, sem coleta. |
 | 2026-12-07 | `ADP-08`: executor de leitura com timeout de espera, retry limitado, erros seguros e testes de isolamento. |

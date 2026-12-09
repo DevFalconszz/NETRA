@@ -57,7 +57,9 @@ def test_login_refresh_reuse_and_logout(migrated_engine) -> None:
         app.dependency_overrides.pop(get_db, None)
 
 
-def test_login_limits_and_missing_bearer(migrated_engine) -> None:
+def test_login_limits_and_missing_bearer(migrated_engine, monkeypatch) -> None:
+    # Fixa a janela do limitador para não cruzar os 300 s durante o teste.
+    monkeypatch.setattr("app.core.auth_rate_limit.time.time", lambda: 1_800_000_000)
     factory = sessionmaker(bind=migrated_engine)
     def test_db():
         with factory() as db:

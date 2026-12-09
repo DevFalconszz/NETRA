@@ -68,6 +68,28 @@ Authorization: Bearer <access_token>
 | `PATCH` | `/incidents/{incident_id}` | Transição de estado (admin) — **não implementada** | `FR-07` |
 | `GET` | `/audit` | Auditoria (admin) | `FR-11` |
 
+## Paginação, filtros e ordenação
+
+Convenção única para as listas do Core (`CON-06`). Ela descreve o que já está implementado; não introduz parâmetro novo.
+
+**Paginação.** Listas de recursos usam `limit` (1–200, padrão 50), `offset` (≥ 0, padrão 0) e devolvem `pagination: {limit, offset, total}`. `total` conta todos os itens que atendem aos filtros, antes da página. `offset` além do total devolve `data: []`, nunca erro. `limit`/`offset` fora da faixa retornam `422`.
+
+**Filtros.** Filtros de enum, UUID e texto exato são combinados com AND. `q` em `/assets` é busca parcial, sem diferenciar maiúsculas, sobre o nome; `%` e `_` são tratados como literais. Parâmetro de filtro desconhecido é ignorado pelo FastAPI e não pode ser usado como contrato. Valor fora do enum ou UUID inválido retorna `422`.
+
+**Datas.** `from` e `to` são inclusivos e exigem fuso explícito; sem fuso retornam `400`. Janela invertida retorna `400`. Em métricas, a janela padrão é de 1 hora e o máximo é de 7 dias; em auditoria, a ausência de janela não limita o período.
+
+**Ordenação.** Cada lista tem ordem fixa, sem parâmetro `sort`, e um desempate estável por `id` para que a paginação não repita nem pule itens:
+
+| Lista | Ordem | Desempate |
+|:--|:--|:--|
+| `GET /assets` | `name` ascendente | `id` ascendente |
+| `GET /incidents` | severidade (`critical` → `low`) e `opened_at` descendente | `id` ascendente |
+| `GET /audit` | `created_at` descendente | `id` ascendente |
+| `GET /assets/{id}/metrics` | `captured_at` ascendente; `limit` mantém as amostras mais recentes | `id` |
+| Eventos de um incidente | `created_at` ascendente | `id` ascendente |
+
+Mudar a ordem padrão de uma lista é uma mudança de comportamento observável e exige análise de compatibilidade, documentação e teste na mesma entrega. Um parâmetro `sort` futuro só pode ser adicionado de forma opcional e compatível.
+
 ## Envelope de erro
 
 Toda falha usa o mesmo formato:

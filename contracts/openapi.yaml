@@ -178,7 +178,7 @@ paths:
       tags: [Assets]
       operationId: listAssets
       summary: Listar ativos
-      description: Lista paginada do inventário canônico. Nunca retorna credencial ou configuração de equipamento.
+      description: Lista paginada do inventário canônico, ordenada por nome com `id` como desempate. Nunca retorna credencial ou configuração de equipamento.
       parameters:
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Offset'
@@ -365,7 +365,7 @@ paths:
       tags: [Incidents]
       operationId: listIncidents
       summary: Listar incidentes
-      description: Lista priorizada por severidade e recência.
+      description: Lista priorizada por severidade (`critical` a `low`) e, dentro dela, por abertura mais recente, com `id` como desempate.
       parameters:
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Offset'
@@ -457,7 +457,7 @@ paths:
       tags: [Audit]
       operationId: listAuditEvents
       summary: Consultar auditoria
-      description: Exclusivo para `admin`. Eventos não contêm senha, token ou payload sensível.
+      description: Exclusivo para `admin`. Eventos vêm do mais recente para o mais antigo, com `id` como desempate, e não contêm senha, token ou payload sensível.
       parameters:
         - $ref: '#/components/parameters/Limit'
         - $ref: '#/components/parameters/Offset'
@@ -506,6 +506,7 @@ components:
     Limit:
       name: limit
       in: query
+      description: Tamanho da página; 1 a 200. `total` conta antes da página.
       schema:
         type: integer
         minimum: 1
@@ -514,6 +515,7 @@ components:
     Offset:
       name: offset
       in: query
+      description: Itens a pular; offset além do total devolve lista vazia.
       schema:
         type: integer
         minimum: 0

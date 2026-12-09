@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `CON-06`: convenção única de paginação, filtros e ordenação, com ordem fixa e desempate por `id`; paginação sem lacunas coberta por teste.
 - `CON-10`: [`docs/API.md`](docs/API.md) reúne exemplos de requisição e resposta, envelope de erro e limites por endpoint, derivados do contrato e do seed sintético.
 - `INFRA-03`: `compose.yaml` local com Core, volume nomeado e porta restrita a `127.0.0.1`; readiness validado.
 - `CORE-16`: imagem Docker Python 3.12 sem privilégios, migrações no start, volume de dados e healthcheck; build e readiness validados localmente.

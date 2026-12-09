@@ -32,7 +32,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `QA-04` | Contract tests | Formatar a verificação de schemas já usada no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
-| 8 | `CON-06` | Paginação e filtros | Unificar convenção entre inventário, métricas e incidentes. |
+| 8 | `SEC-05` | Sessões e revogação | Revisar expiração, refresh, logout e limpeza. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
 | 10 | `SEC-08` | Auditoria sem PII | Revisar eventos e logs antes de dados reais. |
 
@@ -127,7 +127,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CON-03` | ✅ | Schema de métricas/eventos | P0 | `ARCH-09` | Série temporal e evento |
 | `CON-04` | ✅ | Schema de alertas/incidentes | P0 | `ARCH-09` | Estado, severidade e histórico |
 | `CON-05` | ✅ | Envelope de erro | P0 | `CON-01` | Código, mensagem, detalhe e trace |
-| `CON-06` | ⬜ | Paginação, filtros e ordenação | P1 | `CON-01` | Convenção única |
+| `CON-06` | ✅ | Paginação, filtros e ordenação | P1 | `CON-01` | Convenção única documentada, ordem fixa com desempate e paginação estável testada |
 | `CON-07` | ✅ | Versionamento e compatibilidade | P1 | `ARCH-07` | ADR 0008 e gate de pull requests com testes sintéticos; proteção de branch e testes E2E separados |
 | `CON-08` | ✅ | Fixtures sintéticas | P0 | `CON-02..04` | Dataset reproduzível |
 | `CON-09` | ✅ | Contract tests | P0 | `CON-01`, `QA-04` | CI valida schemas |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-09 | `CON-06`: convenção de paginação, filtros e ordenação documentada; ordem fixa com desempate e paginação sem lacunas testada. |
 | 2026-12-09 | `CON-10`: `docs/API.md` com exemplos de request/response, erros e limites por endpoint, derivados do contrato e do seed. |
 | 2026-12-09 | `INFRA-03`: Compose local com volume nomeado, porta restrita e readiness validado. |
 | 2026-12-09 | `CORE-16`: imagem Docker non-root com migrações no start, healthcheck e readiness validados localmente. |

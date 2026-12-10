@@ -128,3 +128,8 @@ class AdapterRunner:
         """Não cancela uma operação já em execução; chame após interromper o uso."""
         self._closed = True
         self._executor.shutdown(wait=False, cancel_futures=True)
+
+    @property
+    def busy(self) -> bool:
+        """Indica chamada em andamento, inclusive após timeout do chamador."""
+        return self._lock.locked()

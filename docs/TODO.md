@@ -27,7 +27,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|
 | 1 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
 | 2 | `CORE-11` | Autenticação | Sessões antes de expor dados protegidos. |
-| 3 | `SENT-02` | Scheduler | Aplicar política de coleta com execução periódica e lock por fonte. |
+| 3 | `SENT-05` | Regras de alerta | Definir comportamento seguro para regras sintéticas. |
 | 4 | `DOC-09` | Auditoria de links | Adicionar verificação reproduzível antes de `INFRA-06`. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `SEC-12` | SCA e dependências | Dependabot e verificação de dependências no CI. |
@@ -161,8 +161,8 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `SENT-01` | ✅ | Modelo de coleta | P0 | `ARCH-09` | Política pura validada de intervalo, timeout, jitter e backoff; scheduler e execução permanecem em `SENT-02` |
-| `SENT-02` | ⬜ | Scheduler | P0 | `SENT-01` | Execução periódica com lock |
+| `SENT-01` | ✅ | Modelo de coleta | P0 | `ARCH-09` | Política pura validada de intervalo, timeout, jitter e backoff |
+| `SENT-02` | ✅ | Scheduler | P0 | `SENT-01` | Scheduler opt-in com mock, timeout e exclusão por UUID no processo; sem persistência, ativação automática ou lock entre processos |
 | `SENT-03` | ⬜ | Normalização de métricas | P0 | `CON-03` | Unidades e nomes canônicos |
 | `SENT-04` | ⬜ | Histórico e retenção | P1 | `CORE-09` | Consulta por janela e política |
 | `SENT-05` | ⬜ | Regras de alerta | P0 | `CON-04` | Limiar, duração e severidade |
@@ -171,6 +171,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SENT-08` | ⬜ | Fixtures de telemetria | P0 | `CON-08` | Normal, degradado e falha |
 | `SENT-09` | ⬜ | Testes de regras | P0 | `QA-02` | Casos de borda cobertos |
 | `SENT-10` | ⬜ | Saúde do coletor | P1 | `SENT-02` | Métricas de atraso e erro |
+| `SENT-11` | ⬜ | Integração segura do scheduler | P1 | `SENT-02`, `SENT-03`, `ADP-10` | Ciclo de vida no Core, persistência idempotente, identidade de fonte e exclusão entre processos validados antes de fontes reais |
 
 ## ADP — Adaptadores
 
@@ -385,7 +386,8 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
-| 2026-12-10 | `SENT-01`: política pura de polling com validação de intervalo/timeout, jitter e backoff testados; coleta periódica permanece em `SENT-02`. |
+| 2026-12-10 | `SENT-02`: scheduler opt-in de leitura mock, com reserva por UUID no processo, timeout, backoff e testes de concorrência; sem persistência ou coordenação entre processos. |
+| 2026-12-10 | `SENT-01`: política pura de polling com validação de intervalo/timeout, jitter e backoff testados. |
 | 2026-12-10 | `INFRA-01`: mapa do monorepo com responsabilidades funcionais, estado de cada área e revisão transversal; designação de pessoas permanece pendente. |
 | 2026-12-10 | `INFRA-02`: Makefile com instalação, lint, fixtures, contrato, testes e compatibilidade; comandos verificados localmente. |
 | 2026-12-10 | `CORE-18`: `docs/RUNBOOK.md` consolida execução local, Docker e Compose, verificação, autenticação experimental e problemas comuns. |

@@ -6,7 +6,7 @@
 
 Adaptadores versionados para equipamentos autorizados, inicialmente com mocks; futuras integrações pfSense e UniFi sujeitas a validação.
 
-A política de polling do Sentinel (`SENT-01`) fica em [`server/app/sentinel/polling.py`](../server/app/sentinel/polling.py): valida intervalo e timeout e calcula jitter/backoff sem iniciar coleta. Scheduler e integração com os adaptadores permanecem em `SENT-02`; veja a [estratégia de telemetria](../docs/architecture/TELEMETRY.md).
+A política de polling (`SENT-01`) e o scheduler sintético experimental (`SENT-02`) ficam em [`server/app/sentinel/`](../server/app/sentinel/). Para executar a demonstração opt-in, a partir de `server/`, use `../.venv/bin/python -m app.sentinel.demo` e interrompa com Ctrl+C. Ela lê apenas `list_assets` do mock, não persiste resultados nem inicia com a API. O lock é por UUID e apenas no processo; processos ou IDs diferentes não são coordenados. O timeout não cancela uma thread bloqueada. Veja a [estratégia de telemetria](../docs/architecture/TELEMETRY.md).
 
 ## Interface de leitura (`ADP-01`)
 

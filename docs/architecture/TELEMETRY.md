@@ -7,7 +7,7 @@
 Como métricas, eventos e incidentes se relacionam no MVP. Este documento fecha o modelo que o contrato (`CON-03`, `CON-04`) e o Sentinel (`SENT-01..10`) devem seguir.
 
 > [!IMPORTANT]
-> Estado: a política de polling `SENT-01` está implementada e testada como cálculo isolado; **não há coletor periódico nem scheduler**. O Core já consulta dados locais e possui mock sintético; leitura real de pfSense/UniFi permanece planejada para M3. Regras, retenção e estados derivados descritos abaixo são propostas, salvo indicação explícita.
+> Estado: política de polling `SENT-01` e scheduler sintético experimental `SENT-02` estão implementados e testados isoladamente. O scheduler não é iniciado pelo Core nem persiste resultados; não há coleta automática integrada. Leitura real de pfSense/UniFi permanece planejada para M3. Regras, retenção e estados derivados descritos abaixo são propostas, salvo indicação explícita.
 
 ## 1. Conceitos
 
@@ -60,11 +60,13 @@ O MVP usa **polling**, não streaming. É mais simples de operar, testar e limit
 | Timeout por leitura | 10 s | Política aceita 0,001 s até o intervalo; aplicação pelo executor/scheduler é separada. |
 | Jitter | ±10% | Calculado com amostra fornecida pelo chamador; resultado limitado a 15–300 s. |
 | Backoff em falha | 1×, 2×, 4× até o máximo | Primeira falha mantém 1×; após sucesso, contador volta a zero no futuro scheduler. |
-| Sobreposição de ciclos | Proibida | Um lock por fonte (`SENT-02`). |
+| Sobreposição de ciclos | Proibida | Scheduler sintético reserva UUID da fonte dentro do processo; não há lock entre processos. |
 
 **Implementado em `SENT-01`:** [`PollingPolicy`](../../server/app/sentinel/polling.py) valida parâmetros finitos e calcula, sem efeitos externos, o atraso após um ciclo. O chamador informa o número de falhas consecutivas e uma amostra de jitter entre 0 e 1; o fator é `0,9 + 0,2 × amostra`. A base é `intervalo × 2^(falhas − 1)` para falhas positivas, limitada a 300 s; sucesso usa o intervalo base. O resultado com jitter é limitado a 15–300 s, inclusive nos extremos. O primeiro agendamento, geração aleatória e persistência do contador não são implementados por essa política.
 
-**Planejado:** o scheduler (`SENT-02`) deverá garantir lock por fonte e passar o timeout ao executor. O executor atual limita a espera, mas não cancela uma thread bloqueada; não se pode prometer que o trabalho da fonte termina no timeout. Cada ciclo deverá registrar início, fim, fonte, resultado, quantidade de amostras e erro categorizado, alimentando a saúde do coletor (`SENT-10`). Não há esses eventos de ciclo hoje.
+**Scheduler sintético (`SENT-02`):** `SyntheticScheduler` executa `list_assets` do `MockAdapter` periodicamente, com primeiro ciclo imediato, timeout da política, jitter e backoff após o término de cada ciclo. Ele reserva o UUID da fonte dentro de um único processo e não permite sobreposição da mesma fonte identificada por esse UUID, mesmo após timeout. IDs diferentes, inclusive quando apontam para a mesma origem, e processos diferentes não são coordenados: não executar múltiplos processos sobre a mesma fonte. Uma falha de autenticação encerra o worker; encerramento não reinicia a instância. Após uma leitura bloqueada expirar, a reserva permanece até a chamada realmente terminar. O executor limita a espera, mas não cancela a thread bloqueada e ela pode impedir a saída limpa do processo. A parada do worker **não** garante fim da chamada do adaptador.
+
+O scheduler só lê fixtures em memória e descarta o resultado; não alimenta o banco, métricas ou incidentes e não inicia com a API. Registra apenas sucesso, falha e pausa sem payload, credenciais ou identificador de fonte. Contadores, duração e saúde do coletor continuam planejados (`SENT-10`).
 
 ## 4. Métricas canônicas
 
@@ -205,7 +207,7 @@ O Core expõe a saúde do coletor como telemetria interna, separada das métrica
 
 | Pendência | Tarefa |
 |:--|:--|
-| Implementar execução periódica, lock, aplicação da política e coleta | `SENT-02` |
+| Integrar scheduler ao ciclo de vida do Core, persistir dados e coordenar processos antes de fontes reais | `SENT-11` |
 | Normalizar métricas por fornecedor | `SENT-03`, `ADP-07` |
 | Regras e deduplicação | `SENT-05`, `SENT-06` |
 | Fixtures normal/degradado/falha | `SENT-08` |

@@ -7,7 +7,7 @@
 Dataset determinístico para Core, app e testes. **Nenhum dado real**: nomes, MACs, IPs e incidentes são fictícios.
 
 > [!IMPORTANT]
-> Estado: **consumidas pelo seed do Core** (`CORE-07`) e pelo adaptador mock (`ADP-02`); ainda não alimentam uma API de inventário ou scheduler. Elas seguem o contrato v0 e o modelo de dados.
+> Estado: consumidas pelo seed do Core e pelo adaptador mock; dados do seed podem ser consultados pelas APIs. O scheduler sintético lê o mock, mas não persiste dados. Não há coleta de equipamentos reais.
 
 ## Arquivos
 
@@ -30,6 +30,8 @@ Dataset determinístico para Core, app e testes. **Nenhum dado real**: nomes, MA
 | `degraded` | `SW-CORE-01` | CPU e latência altas, incidente reconhecido. |
 | `down` | `AP-LOBBY-01` | Perda de pacotes, interface down, incidente crítico. |
 | `unknown` | `SRV-NAS-01` | Sem telemetria; estado nunca inferido como saudável. |
+
+Os estados e incidentes são fixtures independentes, não resultado de regras em execução. Em particular, os dados atuais não contêm três amostras consecutivas acima do limiar de latência do switch; o teste `server/tests/test_telemetry_scenarios.py` verifica essa distinção (`SENT-08`).
 
 ## Convenções
 

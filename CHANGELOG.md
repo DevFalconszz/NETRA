@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `SENT-05`/`SENT-09` parciais e `SENT-08`: avaliador puro de regras sintéticas com histerese e testes de cenários; sem criação de incidentes ou operação periódica integrada.
 - `SENT-03`: validação de nomes, unidades e faixas canônicas de métricas, com timestamps em UTC e revalidação de respostas dos adaptadores; sem tradução por fornecedor.
 - `SENT-02`: scheduler experimental opt-in que executa leituras do mock com timeout, backoff e reserva por UUID no processo; não persiste dados nem coordena processos.
 - `SENT-01`: política pura de polling com intervalo e timeout validados, jitter e backoff limitados; não executa coleta por si só.

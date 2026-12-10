@@ -167,6 +167,8 @@ Regra inicial do MVP sintético:
 
 Os números são hipóteses configuráveis, não promessas de produção.
 
+**Implementação parcial de `SENT-05`:** `app/sentinel/rules.py` avalia essas quatro regras como função pura, com três amostras consecutivas e histerese. Amostras ausentes quebram a sequência sem resolver o estado; dados repetidos ou fora de ordem são recusados. A função devolve transições em memória, mas não é integrada ao scheduler, não cria incidentes e não persiste estado. Limiares são constantes no código, não configuração de usuário. A integração e a operação contínua ainda estão pendentes.
+
 ## 7. Falhas e observabilidade
 
 | Falha | Comportamento |

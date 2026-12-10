@@ -82,6 +82,7 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa 
 | Listas | `test_list_conventions.py` | Sem teste de concorrência de escrita (MVP é leitura). |
 | Polling e scheduler | `test_polling_policy.py`, `test_synthetic_scheduler.py` | Scheduler sintético isolado, sem persistência nem coordenação entre processos; timeout não cancela chamada bloqueada. |
 | Métricas canônicas | `test_metric_normalization.py` | Validação na fronteira do adaptador; tradução por fornecedor e revalidação de dados já persistidos não implementadas. |
+| Regras e cenários sintéticos | `test_sentinel_rules.py`, `test_telemetry_scenarios.py` | Avaliação em memória; não cria incidentes nem executa regras periodicamente. |
 | Container | Validação manual registrada no [runbook](../server/README.md) | Sem teste automatizado em CI. |
 
 Cobertura de linha ainda **não** é medida nem tem meta; isso é `QA-02`. A meta não deve ser usada para mascarar ausência de testes de segurança ou de integração real.

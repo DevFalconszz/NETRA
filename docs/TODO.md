@@ -165,11 +165,11 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SENT-02` | ✅ | Scheduler | P0 | `SENT-01` | Scheduler opt-in com mock, timeout e exclusão por UUID no processo; sem persistência, ativação automática ou lock entre processos |
 | `SENT-03` | ✅ | Normalização de métricas | P0 | `CON-03` | Nomes, unidades, faixas e UTC validados na fronteira do adaptador; tradução por fornecedor permanece em `ADP-07` |
 | `SENT-04` | ⬜ | Histórico e retenção | P1 | `CORE-09` | Consulta por janela e política |
-| `SENT-05` | ⬜ | Regras de alerta | P0 | `CON-04` | Limiar, duração e severidade |
+| `SENT-05` | 🟡 | Regras de alerta | P0 | `CON-04` | Avaliador puro de limiares, duração, severidade e histerese testado; integração, incidentes e configuração persistente pendentes |
 | `SENT-06` | ⬜ | Deduplicação e silenciamento | P1 | `SENT-05` | Sem spam e com snooze |
 | `SENT-07` | ⬜ | Notificações | P2 | `SENT-05` | E-mail/webhook configurável |
-| `SENT-08` | ⬜ | Fixtures de telemetria | P0 | `CON-08` | Normal, degradado e falha |
-| `SENT-09` | ⬜ | Testes de regras | P0 | `QA-02` | Casos de borda cobertos |
+| `SENT-08` | ✅ | Fixtures de telemetria | P0 | `CON-08` | Cenários sintéticos normal, degradado, falha e ausência verificados pelo mock e testes |
+| `SENT-09` | 🟡 | Testes de regras | P0 | `QA-02` | Bordas do avaliador puro cobertas; falta testar integração e persistência quando existirem |
 | `SENT-10` | ⬜ | Saúde do coletor | P1 | `SENT-02` | Métricas de atraso e erro |
 | `SENT-11` | ⬜ | Integração segura do scheduler | P1 | `SENT-02`, `SENT-03`, `ADP-10` | Ciclo de vida no Core, persistência idempotente, identidade de fonte e exclusão entre processos validados antes de fontes reais |
 
@@ -386,6 +386,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `SENT-05`, `SENT-09` parciais e `SENT-08`: avaliador puro de regras e cenários sintéticos testados; integração de incidentes pendente. |
 | 2026-12-10 | `SENT-03`: métricas canônicas validadas por nome, unidade e faixa; timestamps normalizados para UTC e respostas de adaptador revalidadas. |
 | 2026-12-10 | `SENT-02`: scheduler opt-in de leitura mock, com reserva por UUID no processo, timeout, backoff e testes de concorrência; sem persistência ou coordenação entre processos. |
 | 2026-12-10 | `SENT-01`: política pura de polling com validação de intervalo/timeout, jitter e backoff testados. |

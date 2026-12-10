@@ -4,7 +4,7 @@
 VENV ?= .venv
 PYTHON ?= $(abspath $(VENV)/bin/python)
 
-.PHONY: help install lint test coverage fixtures contract compatibility docs-check check
+.PHONY: help install lint test coverage benchmark fixtures contract compatibility docs-check check
 
 help:
 	@printf '%s\n' \
@@ -12,6 +12,7 @@ help:
 	  'make lint           Verifica o código Python com Ruff' \
 	  'make test           Executa os testes do Core' \
 	  'make coverage       Testes com cobertura de linhas e ramos (mínimo provisório 85%)' \
+	  'make benchmark      Medição sequencial local com 200 ativos sintéticos' \
 	  'make fixtures       Valida as fixtures sintéticas' \
 	  'make contract       Valida contrato, exemplos e paridade' \
 	  'make compatibility  Testa o gate de compatibilidade (requer oasdiff)' \
@@ -30,6 +31,9 @@ test:
 
 coverage:
 	cd server && "$(abspath $(PYTHON))" -m pytest --cov=app --cov-branch --cov-report=term-missing --cov-fail-under=85
+
+benchmark:
+	cd server && "$(abspath $(PYTHON))" -m app.qa.benchmark
 
 fixtures:
 	"$(PYTHON)" contracts/fixtures/validate.py

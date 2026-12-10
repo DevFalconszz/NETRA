@@ -250,7 +250,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `QA-04` | ✅ | Contract tests | P0 | `CON-09` | OpenAPI, exemplos, fixtures e paridade validados por `check_contracts.py` no CI |
 | `QA-05` | ⬜ | E2E mobile/backend | P0 | `MOB-06` | Fluxo crítico automatizado |
 | `QA-06` | ⬜ | Testes de segurança | P1 | `SEC-13` | SAST/DAST e revisão |
-| `QA-07` | ⬜ | Performance e carga | P2 | `CORE-09` | Metas e relatório |
+| `QA-07` | 🟡 | Performance e carga | P2 | `CORE-09` | Baseline de 200 ativos sintéticos e p95 sequencial registrado; concorrência, rede e carga ampla pendentes |
 | `QA-08` | ⬜ | Acessibilidade | P1 | `MOB-10` | Checklist WCAG |
 | `QA-09` | ⬜ | Bateria e RAM Android | P1 | `MOB-11` | Medição em aparelho |
 | `QA-10` | 🟡 | Resiliência | P1 | `ADP-08` | Falha/recuperação do banco, timeout e retry do mock testados; falhas de rede real e isolamento forte pendentes |
@@ -386,6 +386,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `QA-07` parcial: benchmark reproduzível sequencial com 200 ativos sintéticos e baseline local documentado; carga concorrente pendente. |
 | 2026-12-10 | `QA-02` e `QA-10` parciais: cobertura de linhas/ramos com gate provisório e testes sintéticos de queda, timeout, retry e recuperação. |
 | 2026-12-10 | `DOC-12`: quadro manual de estado por componente e limites de validação em `docs/STATUS.md`. |
 | 2026-12-10 | `DOC-06` e `DOC-11`: guia de estilo e passos para contribuir; `DOC-09` e `INFRA-06` parciais com verificação offline de links locais e HTML básico no CI. |

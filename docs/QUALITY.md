@@ -13,7 +13,7 @@ Como o NETRA verifica o que afirma. O documento separa o que é **implementado e
 3. Falhar cedo em regressões de segurança óbvias: token vazado, PII em log, escopo ausente.
 4. Manter a suíte rápida, determinística e executável sem rede, equipamento ou Android.
 
-**Fora do escopo atual:** carga, caos, DAST, teste em aparelho Android, integração com UniFi/pfSense e validação de TLS real.
+**Fora do escopo atual:** carga concorrente, caos, DAST, teste em aparelho Android, integração com UniFi/pfSense e validação de TLS real. Há apenas uma medição sequencial sintética de referência.
 
 ## Pirâmide adotada
 
@@ -26,7 +26,7 @@ Como o NETRA verifica o que afirma. O documento separa o que é **implementado e
 | Container | Build, migrações no start, readiness e volume. | Docker/Compose | ✅ manual local |
 | E2E | App Android → Core → mock. | A definir | ⬜ bloqueado por `MOB` |
 | Segurança | SAST/DAST e casos negativos ampliados. | A definir | ⬜ `SEC-13`, `QA-06` |
-| Carga | Metas de latência e throughput. | A definir | ⬜ `QA-07` |
+| Desempenho | Listagem sequencial de 200 ativos sintéticos por TestClient. | `app.qa.benchmark` | 🟡 baseline local; carga concorrente pendente (`QA-07`) |
 
 A base é larga porque o produto ainda não tem cliente; a pirâmide será reequilibrada quando o Android e as integrações existirem. Não tratar a contagem atual como meta final.
 
@@ -89,7 +89,13 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa 
 | Resiliência sintética | `test_resilience.py`, `test_adapter_runner.py` | Recuperação e retry locais; sem testes de rede real, isolamento de processo ou caos. |
 | Container | Validação manual registrada no [runbook](../server/README.md) | Sem teste automatizado em CI. |
 
-Em 10/12/2026, `make coverage` executou 204 testes e mediu **91,68% agregado de linhas e ramos** em `server/app` no Python 3.10. Esse valor é um retrato local, não uma garantia para outros ambientes. O mínimo de 85% é provisório, não uma meta acordada; sua revisão permanece em `QA-02`. O relatório aponta lacunas, por exemplo, em comandos CLI e tratamento de erros. Scripts fora de `server/app`, Android, subprocessos e equipamentos reais não integram essa medição.
+Em 10/12/2026, `make coverage` executou 209 testes e mediu **91,24% agregado de linhas e ramos** em `server/app` no Python 3.10. Esse valor é um retrato local, não uma garantia para outros ambientes. O mínimo de 85% é provisório, não uma meta acordada; sua revisão permanece em `QA-02`. O relatório aponta lacunas, por exemplo, em comandos CLI e tratamento de erros. Scripts fora de `server/app`, Android, subprocessos e equipamentos reais não integram essa medição.
+
+### Baseline de desempenho sintético
+
+Em 10/12/2026, `make benchmark` (equivalente a `cd server && ../.venv/bin/python -m app.qa.benchmark --requests 100`) criou SQLite temporário, aplicou migrações, gerou 200 ativos fictícios e mediu 100 chamadas sequenciais autenticadas de `GET /assets?limit=200` via TestClient, após uma chamada de aquecimento. No ambiente local Linux x86_64, Python 3.10.12, Intel Core i5-3470, 4 CPUs visíveis: **p95 34,09 ms**, zero respostas não-200. O percentil usa a posição `ceil(0,95 × N)` na lista ordenada; inclui processamento da aplicação e auditoria local, sem transporte TCP.
+
+O valor ficou abaixo da hipótese `NFR-01` de 300 ms **nessa única execução**, mas não valida carga concorrente, rede, outros hosts ou produção. A ferramenta usa banco temporário, não modifica o banco configurado e não mede throughput sob carga. A meta e o relatório de carga mais amplo permanecem em `QA-07`.
 
 ## Regras para novos testes
 
@@ -115,7 +121,7 @@ Em 10/12/2026, `make coverage` executou 204 testes e mediu **91,68% agregado de 
 | `QA-02` | Revisar e acordar meta de cobertura; medição local e gate provisório de 85% adicionados ao workflow. |
 | `QA-05` | Cliente Android para o fluxo E2E. |
 | `QA-06` | Casos negativos de authz e revisão de segurança. |
-| `QA-07` | Metas de carga e relatório. |
+| `QA-07` | Baseline sequencial sintético registrado; faltam teste concorrente e relatório de carga mais amplo. |
 | `QA-12` | Relatório de qualidade por release. |
 | `SEC-13` | SAST/DAST no pipeline. |
 | `INFRA-04` | Lint e testes rodam no CI; falta configurar a proteção de `main` exigindo o check. |

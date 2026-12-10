@@ -6,6 +6,8 @@
 
 Adaptadores versionados para equipamentos autorizados, inicialmente com mocks; futuras integrações pfSense e UniFi sujeitas a validação.
 
+A política de polling do Sentinel (`SENT-01`) fica em [`server/app/sentinel/polling.py`](../server/app/sentinel/polling.py): valida intervalo e timeout e calcula jitter/backoff sem iniciar coleta. Scheduler e integração com os adaptadores permanecem em `SENT-02`; veja a [estratégia de telemetria](../docs/architecture/TELEMETRY.md).
+
 ## Interface de leitura (`ADP-01`)
 
 A interface Python está em [`server/app/adapters/contracts.py`](../server/app/adapters/contracts.py), conforme [ADR 0005](../docs/adr/0005-adaptadores-read-only.md). Ela define `health`, `capabilities`, `list_assets`, `get_asset`, `read_metrics` e `list_incidents`, com modelos canônicos tipados e sem operações de escrita. IDs usam UUID, timestamps exigem fuso explícito e campos desconhecidos são rejeitados. `get_asset` retorna `None` quando ausente; capacidade não suportada deve gerar `AdapterUnsupported`, não uma lista vazia inventada.

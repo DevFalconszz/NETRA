@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `SENT-01`: política pura de polling com intervalo e timeout validados, jitter e backoff limitados; ainda sem scheduler ou coleta periódica.
 - `INFRA-01`: [`docs/MONOREPO.md`](docs/MONOREPO.md) mapeia pastas, responsabilidades funcionais e revisão transversal; responsáveis pessoais não foram designados.
 - `INFRA-02`: Makefile com atalhos locais para instalação, lint, fixtures, contrato, testes e compatibilidade; sem comandos de exclusão de dados.
 - `CORE-18`: [`docs/RUNBOOK.md`](docs/RUNBOOK.md) reúne o passo a passo local, Docker e Compose, autenticação experimental, checagens automáticas e problemas comuns.

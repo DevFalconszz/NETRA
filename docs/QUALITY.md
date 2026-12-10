@@ -80,6 +80,7 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa 
 | Auditoria | `test_audit_api.py`, `test_audit_retention.py` | Sem exportação, agendamento ou revisão de PII com dados reais. |
 | Seed e fixtures | `test_seed.py`, `scripts/check_contracts.py` | Sem dataset de volume. |
 | Listas | `test_list_conventions.py` | Sem teste de concorrência de escrita (MVP é leitura). |
+| Política de polling | `test_polling_policy.py` | Cálculo isolado; scheduler, aplicação de timeout e coleta periódica ainda não existem. |
 | Container | Validação manual registrada no [runbook](../server/README.md) | Sem teste automatizado em CI. |
 
 Cobertura de linha ainda **não** é medida nem tem meta; isso é `QA-02`. A meta não deve ser usada para mascarar ausência de testes de segurança ou de integração real.

@@ -59,13 +59,13 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `DOC-03` | ⬜ | Definir licença | P1 | — | `LICENSE` aprovado e badge atualizado |
 | `DOC-04` | ⬜ | Código de conduta | P2 | — | `CODE_OF_CONDUCT.md` publicado |
 | `DOC-05` | ✅ | Templates de issue e PR | P1 | — | Templates revisados e utilizáveis |
-| `DOC-06` | ⬜ | Guia de estilo da documentação | P2 | `DOC-01` | Tom, links, status e exemplos padronizados |
+| `DOC-06` | ✅ | Guia de estilo da documentação | P2 | `DOC-01` | Tom, estados, links, exemplos sintéticos e limites de revisão em `docs/STYLE.md` |
 | `DOC-07` | ⬜ | Política de versionamento e releases | P1 | `DOC-03` | SemVer, tags e critérios definidos |
 | `DOC-08` | ⬜ | Checklist de release | P1 | `DOC-07` | Checklist reproduzível em `docs/RELEASE.md` |
-| `DOC-09` | ⬜ | Auditoria de links e ortografia | P2 | `INFRA-04` | CI falha em link quebrado |
+| `DOC-09` | 🟡 | Auditoria de links e ortografia | P2 | `INFRA-04` | CI verifica links locais comuns; ortografia, links externos e âncoras Markdown dependem de revisão manual |
 | `DOC-10` | ⬜ | Revisão de ADRs e riscos por marco | P1 | — | Registro revisado a cada marco |
-| `DOC-11` | ⬜ | Guia de contribuição com docs | P2 | `DOC-06` | Seção prática em `CONTRIBUTING` |
-| `DOC-12` | ⬜ | Página de status do projeto | P2 | `PROD-04` | Status real por componente |
+| `DOC-11` | ✅ | Guia de contribuição com docs | P2 | `DOC-06` | Passos de edição, verificação e revisão em `CONTRIBUTING.md` |
+| `DOC-12` | ✅ | Página de status do projeto | P2 | `PROD-04` | `docs/STATUS.md` distingue estado por componente, evidências e validações pendentes |
 
 ## PROD — Produto e requisitos
 
@@ -228,11 +228,11 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
 | `INFRA-01` | ✅ | Estrutura do monorepo | P0 | — | Mapa de pastas, responsabilidades funcionais e revisão transversal em `docs/MONOREPO.md`; responsáveis pessoais e `CODEOWNERS` não designados |
-| `INFRA-02` | ✅ | Makefile/tasks | P1 | `INFRA-01` | Makefile de comandos locais testados; organização e ownership do monorepo (`INFRA-01`) continuam pendentes |
+| `INFRA-02` | ✅ | Makefile/tasks | P1 | `INFRA-01` | Comandos locais padronizados e testados; responsabilidades funcionais em `docs/MONOREPO.md` |
 | `INFRA-03` | ✅ | Docker Compose local | P1 | `CORE-16` | Core e volume sobem com `docker compose`; porta local e volume validados |
 | `INFRA-04` | ✅ | CI lint + testes backend | P0 | `CORE-17` | `ruff` (regras em `ruff.toml`) e suíte rodam no workflow de contratos; proteção de `main` exigindo o check ainda pendente |
 | `INFRA-05` | ⬜ | CI Android | P1 | `MOB-01` | Build e testes no PR |
-| `INFRA-06` | ⬜ | CI docs/links | P2 | `DOC-09` | Links e HTML validados |
+| `INFRA-06` | 🟡 | CI docs/links | P2 | `DOC-09` | Workflow verifica links locais comuns e estrutura básica do HTML; validação completa de HTML e links externos pendente |
 | `INFRA-07` | ⬜ | Staging | P2 | `INFRA-03` | Ambiente de validação |
 | `INFRA-08` | ⬜ | Versionamento de imagens | P1 | `INFRA-03` | Tags por commit/release |
 | `INFRA-09` | ⬜ | Backup e restore | P1 | `CORE-05` | Ensaio documentado |
@@ -386,6 +386,8 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `DOC-12`: quadro manual de estado por componente e limites de validação em `docs/STATUS.md`. |
+| 2026-12-10 | `DOC-06` e `DOC-11`: guia de estilo e passos para contribuir; `DOC-09` e `INFRA-06` parciais com verificação offline de links locais e HTML básico no CI. |
 | 2026-12-10 | `SENT-10` parcial: snapshot volátil dos ciclos do scheduler sintético, contadores e erros categorizados. |
 | 2026-12-10 | `SENT-06` parcial: política em memória de deduplicação e snooze testada; sem persistência ou notificações. |
 | 2026-12-10 | `SENT-04`: retenção SQLite manual de métricas, simulação por padrão e exclusão auditada; consulta por janela já existente. |

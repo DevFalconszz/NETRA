@@ -136,6 +136,7 @@ O [mapa do monorepo](docs/MONOREPO.md) distingue pastas documentais de código i
 | **Ver o site publicado** | [devfalconszz.github.io/netra](https://devfalconszz.github.io/netra/) |
 | **Apresentar o NETRA em um pitch** | [Roteiro de pitch](docs/PITCH.md) |
 | **Entender o projeto e a arquitetura** | [Projeto técnico](docs/PROJECT.md) · [Roadmap](ROADMAP.md) |
+| **Consultar o estado dos componentes** | [Status do projeto](docs/STATUS.md) · [Backlog](docs/TODO.md) |
 | **Executar o projeto do início ao fim** | [Roteiro de execução](docs/RUNBOOK.md) · [Plano mestre](docs/PLAN.md) · [Backlog](docs/TODO.md) · [Glossário](docs/GLOSSARY.md) |
 | **Mapear uma instalação de rede** | [Modelo de documentação com DEFAULT](docs/network-site-template/README.md) |
 | **Ver o caminho da internet na instalação** | [Topologia](docs/network-site-template/TOPOLOGY.md) · [WAN/LAN](docs/network-site-template/WAN-LAN.md) |

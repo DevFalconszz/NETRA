@@ -30,6 +30,7 @@
 | [Definição de produto](product/README.md) | Personas, escopo, requisitos funcionais e não funcionais. |
 | [Plano mestre](PLAN.md) | Marcos M0–M6, caminho crítico, riscos e definição de pronto. |
 | [Backlog executável](TODO.md) | To-do list completo, com IDs, prioridades e dependências. |
+| [Status do projeto](STATUS.md) | Quadro manual do estado e das validações por componente. |
 | [Roadmap](../ROADMAP.md) | Visão por fases, alinhada ao plano e ao backlog. |
 | [Pitch](PITCH.md) | Roteiro de apresentação e comparação de estado. |
 | [Identidade visual](branding/IDENTITY.md) | Marca, tokens de cor e regras de uso. |
@@ -41,6 +42,7 @@
 |:--|:--|
 | [Agentes de IA](../AGENTS.md) | Regras para desenvolvimento assistido. |
 | [Estrutura do monorepo](MONOREPO.md) | Localização das áreas, responsabilidades e revisão de mudanças transversais. |
+| [Guia de estilo](STYLE.md) | Escrita, estados, exemplos, links e revisão de documentação. |
 | [Roteiro de execução](RUNBOOK.md) | Passo a passo local, Docker e Compose, com verificação e problemas comuns. |
 | [Arquitetura C4](architecture/README.md) | Contexto, containers, implantação e fronteiras. |
 | [Modelo de dados](architecture/DATA-MODEL.md) | Entidades, relações, índices e convenções. |

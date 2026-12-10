@@ -15,6 +15,14 @@ Obrigado pelo interesse. O projeto está em fase de fundação: documentação, 
 
 Consulte o [mapa do monorepo](docs/MONOREPO.md) para localizar o código, identificar áreas afetadas e entender as responsabilidades de revisão. Não há `CODEOWNERS` nem revisores por área formalmente atribuídos atualmente.
 
+## Mudanças em documentação
+
+1. Consulte o [guia de estilo](docs/STYLE.md) e o estado da tarefa no [backlog](docs/TODO.md).
+2. Atualize os documentos afetados no mesmo PR e marque o que é planejado, implementado ou validado, sem dados reais ou segredos.
+3. Na raiz, execute `make docs-check` após `make install`; também é possível usar `python3 scripts/check_docs.py` sem instalar dependências do Core.
+4. Revise manualmente ortografia, links externos e âncoras Markdown. A verificação automatizada é limitada a links locais comuns e estrutura básica HTML.
+5. Registre no PR os comandos executados e as limitações; atualize backlog e changelog quando aplicável.
+
 ## O que ajuda neste momento
 
 | Área | Exemplos |

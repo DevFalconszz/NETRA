@@ -10,6 +10,9 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `DOC-12`: [`docs/STATUS.md`](docs/STATUS.md) resume o estado e as limitações por componente, sem representar o projeto como pronto para produção.
+- `DOC-06` e `DOC-11`: guia de estilo e instruções práticas para contribuição em documentação.
+- `DOC-09` e `INFRA-06` parciais: verificação offline de links locais comuns e estrutura básica HTML no CI; revisão de ortografia e cobertura completa de links/HTML permanecem pendentes.
 - `SENT-10` parcial: snapshot em memória de ciclos do scheduler sintético, com contadores e último erro categorizado; sem telemetria operacional persistente.
 - `SENT-06` parcial: política em memória de deduplicação de aberturas e silenciamento com prazo; sem persistência ou notificações.
 - `SENT-04`: retenção manual de métricas no SQLite, com simulação por padrão, mínimo de sete dias e exclusão auditada quando confirmada; sem agendamento.

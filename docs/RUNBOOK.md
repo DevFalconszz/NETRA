@@ -111,7 +111,7 @@ Interrompa os logs com Ctrl+C. `docker compose down` para os serviços e mantém
 
 ## Verificações automáticas
 
-Da raiz, com GNU Make e Python 3.10+, `make install` cria ou reutiliza `.venv` e instala as ferramentas. `make help` lista os atalhos; `make check` executa lint, fixtures, contrato e testes. Para verificar também a compatibilidade, instale o `oasdiff` 1.42.0 e execute `OASDIFF_BIN=/caminho/oasdiff make compatibility`. A variável `VENV` permite selecionar outro ambiente virtual. Esses atalhos usam shell Unix; Windows ainda não foi validado. Eles não apagam bancos ou volumes.
+Da raiz, com GNU Make e Python 3.10+, `make install` cria ou reutiliza `.venv` e instala as ferramentas. `make help` lista os atalhos; `make check` executa lint, verificações locais de documentação, fixtures, contrato e testes. Para verificar também a compatibilidade, instale o `oasdiff` 1.42.0 e execute `OASDIFF_BIN=/caminho/oasdiff make compatibility`. A variável `VENV` permite selecionar outro ambiente virtual. Esses atalhos usam shell Unix; Windows ainda não foi validado. Eles não apagam bancos ou volumes.
 
 Sem Make, da raiz e com o virtualenv criado:
 

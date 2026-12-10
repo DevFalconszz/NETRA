@@ -1,0 +1,30 @@
+> [!NOTE]
+> **NETRA · Navegação**  
+> [Visão](../README.md) · [Documentação](README.md) · [Plano](PLAN.md) · [Backlog](TODO.md) · [Qualidade](QUALITY.md) · [Segurança](../SECURITY.md)
+
+# NETRA · Status do projeto
+
+**Atualização manual: 10 de dezembro de 2026.** Este quadro resume o repositório; não é monitoramento em tempo real nem garantia de prontidão. O [backlog](TODO.md) contém as tarefas e dependências; os testes e workflows são a evidência executável.
+
+> [!WARNING]
+> NETRA é experimental e não está pronto para produção. O MVP previsto é single-tenant e somente leitura de equipamentos, com dados sintéticos. O Core Master é o servidor da instalação; Android é apenas cliente planejado.
+
+| Área | Implementado e verificado | Pendente ou não validado |
+|:--|:--|:--|
+| Core | API local experimental, SQLite/migrações, autenticação por sessões opacas, escopos por papel e leituras de inventário, métricas, incidentes e auditoria; testes locais. | Segurança e recuperação para produção, autorização por recurso e deploy seguro. |
+| Contrato | OpenAPI 3.0.3, fixtures e verificações de contrato e compatibilidade; 12 de 13 operações implementadas. | `PATCH /incidents/{id}` não implementado; alterações de estado seguem fora do MVP. |
+| Adaptadores | Interface read-only, executor e mock sintético. | Integrações reais UniFi, pfSense e switches; validação em laboratório autorizado. |
+| Sentinel | Política de polling, scheduler opt-in de mock, validação de métricas, regras e snooze em memória e retenção manual com simulação. | Integração ao Core e persistência de regras/incidentes, notificações, coordenação entre processos e coleta real. O scheduler não inicia com a API. |
+| Android | Documentação e fluxos planejados. | Aplicativo, integração ponta a ponta, testes em aparelho e uso offline. |
+| Infraestrutura | Imagem Docker e Compose local experimentais; CI de Core/contratos configurado; verificações locais de documentação adicionadas ao workflow. | TLS/proxy seguro, backup e restore, publicação de imagem e proteção de branch obrigatória; workflow novo ainda depende da execução no GitHub. |
+| Produto | Personas, requisitos e métricas de sucesso documentados. | Entrevistas e validação com participantes reais (`PROD-08`); não há evidência de adoção. |
+| IA e operações | Propostas documentadas com limites de segurança. | Módulo de IA e operações supervisionadas não implementados; IA não executa ações administrativas diretamente. |
+| Governança | Documentação, backlog e guias de contribuição disponíveis. | Licença, política de releases e demais decisões do mantenedor pendentes; repositório público com intenção open source, sem licença escolhida. |
+
+## Evidências e limites
+
+- A verificação local mais recente desta entrega executou **201 testes**, além de lint, fixtures, contrato e checagem offline limitada de links. Isso não representa validação de hardware, clientes reais ou produção.
+- A verificação de links não cobre links externos, âncoras Markdown, ortografia ou conformidade HTML completa. O workflow novo só estará confirmado após execução no GitHub.
+- As metas de produto e formas de medição estão em [métricas de sucesso](product/METRICS.md); não atribua resultados sem dados observados.
+
+Atualize este quadro quando uma entrega mudar o estado de uma área e registre a data e a evidência verificável. Não substitua o backlog por esta página.

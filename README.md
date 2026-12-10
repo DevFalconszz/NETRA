@@ -73,7 +73,7 @@ A expansão para os módulos de infraestrutura, observabilidade e operações es
 | CI de contrato e testes | ✅ Ativo | [workflow](.github/workflows/contracts.yml) |
 | Modelo de documentação de redes | ✅ Disponível | [network-site-template](docs/network-site-template/README.md) |
 | NETRA Core / FastAPI | 🟡 Esqueleto em implementação | [server/](server/README.md) · saúde + OpenAPI + schema SQLite |
-| Aplicativo Android | ⏳ Planejado | [apps/mobile/](apps/mobile/README.md) |
+| Aplicativo Android | 🟡 Protótipo experimental; sem validação em dispositivo | [apps/mobile/](apps/mobile/README.md) |
 | Adaptadores pfSense / UniFi | ⏳ Planejado | [modules/](modules/README.md) |
 | Automação supervisionada | ⛔ Fora do MVP | [ROADMAP.md](ROADMAP.md) |
 

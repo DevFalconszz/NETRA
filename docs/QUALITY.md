@@ -24,7 +24,7 @@ Como o NETRA verifica o que afirma. O documento separa o que é **implementado e
 | Contrato | OpenAPI 3.0.3, exemplos, fixtures e paridade de operações/status. | `check_contracts.py`, `jsonschema`, `openapi-spec-validator` | ✅ no CI |
 | Compatibilidade | Diferenças entre versões do contrato. | `oasdiff` fixado + cenários sintéticos | ✅ no CI de pull request |
 | Container | Build, migrações no start, readiness e volume. | Docker/Compose | ✅ manual local |
-| E2E | App Android → Core → mock. | A definir | ⬜ bloqueado por `MOB` |
+| E2E | Cliente Kotlin JVM → Core TLS → dados sintéticos. | `scripts/test_mobile_integration.py` | 🟡 validado localmente na JVM; interface e runtime Android pendentes |
 | Segurança | SAST/DAST e casos negativos ampliados. | A definir | ⬜ `SEC-13`, `QA-06` |
 | Desempenho | Listagem sequencial de 200 ativos sintéticos por TestClient. | `app.qa.benchmark` | 🟡 baseline local; carga concorrente pendente (`QA-07`) |
 
@@ -87,6 +87,7 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa 
 | Deduplicação e snooze | `test_sentinel_silencing.py` | Política em memória; sem persistência, integração ou notificações reais. |
 | Retenção de métricas | `test_metric_retention.py` | SQLite e execução manual; sem agendamento nem backup automático. |
 | Resiliência sintética | `test_resilience.py`, `test_adapter_runner.py` | Recuperação e retry locais; sem testes de rede real, isolamento de processo ou caos. |
+| Cliente Android experimental | Testes JVM de URL, HTTPS mock e integração `scripts/test_mobile_integration.py` contra Core TLS temporário. | Sem testes de UI ou execução em dispositivo; refresh, identidade da instalação e armazenamento seguro pendentes. |
 | Container | Validação manual registrada no [runbook](../server/README.md) | Sem teste automatizado em CI. |
 
 Em 10/12/2026, `make coverage` executou 215 testes e mediu **91,23% agregado de linhas e ramos** em `server/app` no Python 3.10. Esse valor é um retrato local, não uma garantia para outros ambientes. O mínimo de 85% é provisório, não uma meta acordada; sua revisão permanece em `QA-02`. O relatório aponta lacunas, por exemplo, em comandos CLI e tratamento de erros. Scripts fora de `server/app`, Android, subprocessos e equipamentos reais não integram essa medição.
@@ -119,7 +120,7 @@ O valor ficou abaixo da hipótese `NFR-01` de 300 ms **nessa única execução**
 | Tarefa | O que falta |
 |:--|:--|
 | `QA-02` | Revisar e acordar meta de cobertura; medição local e gate provisório de 85% adicionados ao workflow. |
-| `QA-05` | Cliente Android para o fluxo E2E. |
+| `QA-05` | Fluxo Kotlin/Core validado na JVM; falta executar UI e fluxo completo em dispositivo Android. |
 | `QA-06` | Casos negativos de authz e revisão de segurança. |
 | `QA-07` | Baseline sequencial sintético registrado; faltam teste concorrente e relatório de carga mais amplo. |
 | `QA-12` | Relatório de qualidade por release. |

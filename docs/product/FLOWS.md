@@ -27,7 +27,7 @@ flowchart LR
 
 Na primeira execução, cadastrar manualmente o endereço HTTPS do Core Master ou, quando implementados, selecionar descoberta local autorizada ou QR de configuração. Descoberta e QR não são prova de identidade. O app deve validar TLS e identidade do Core antes de enviar credenciais; certificados inválidos ou identidade divergente bloqueiam o login. O mecanismo de identidade inicial, troca de certificados e recuperação ainda será definido e testado (`MOB-13`, `MOB-14`).
 
-Perfis de múltiplos Cores são planejados: cada instalação mantém suas próprias contas, dados e sessões; não compartilhar credenciais automaticamente. Após login, mostrar Core, instalação, usuário, conexão, módulos e última atualização. Sem conexão não se inventa sessão. Não há implementação Android atualmente.
+Perfis de múltiplos Cores são planejados: cada instalação mantém suas próprias contas, dados e sessões; não compartilhar credenciais automaticamente. Após login, mostrar Core, instalação, usuário, conexão, módulos e última atualização. Sem conexão não se inventa sessão. Existe protótipo Android com endereço HTTPS manual e sessão volátil, ainda sem vínculo de identidade da instalação, perfis ou validação em dispositivo.
 
 ## Fluxo 1 — Login no Core selecionado (planejado)
 
@@ -50,7 +50,7 @@ flowchart TD
 **Regras**
 
 - Erro de login não revela se o usuário existe.
-- Após 3 falhas, o servidor aplica atraso progressivo (`SEC-07`).
+- O Core experimental aplica limites em janela fixa de cinco minutos; atraso progressivo e proteção completa de proxy permanecem pendentes (`SEC-07`).
 - Sem rede, o login mostra erro e permite tentar novamente; não abre sessão falsa.
 - Logout limpa token local e tenta revogar no servidor; se falhar, avisa e mantém o usuário fora.
 - Access token opaco de 15 minutos e refresh rotativo de 30 dias conforme [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md); renovação falha leva ao login. Endpoints do Core são experimentais; app e provisionamento ainda não implementados.

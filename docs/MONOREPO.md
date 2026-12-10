@@ -12,7 +12,7 @@ Este mapa indica **onde cada tipo de mudança pertence**, não a existência de 
 |:--|:--|:--|
 | [`server/`](../server/README.md) | Core Master: API, sessões, autorização, persistência, migrações, auditoria, adaptadores e testes Python em `server/tests/`. | Esqueleto experimental implementado e testado localmente; não pronto para produção. |
 | [`contracts/`](../contracts/README.md) | Contrato OpenAPI versionado, exemplos e fixtures sintéticas compartilhadas. Mudanças de API devem alinhar contrato, implementação e testes. | Contrato e verificações implementados; uma operação do contrato permanece planejada. |
-| [`apps/mobile/`](../apps/mobile/README.md) | Futuro cliente Android/Kotlin, consumidor da API do Core. | Documentação; aplicativo ainda não implementado. |
+| [`apps/mobile/`](../apps/mobile/README.md) | Cliente Android/Kotlin, consumidor da API do Core. | Protótipo experimental com builds locais e integração do cliente JVM; testes em dispositivo e funções de sessão pendentes. |
 | [`apps/console/`](../apps/console/README.md) e [`hardware/`](../hardware/README.md) | Extensões de console e hardware opcionais. | Planejadas; não integram o MVP atual. |
 | [`modules/`](../modules/README.md) | Documentação dos módulos e fronteiras de adaptadores. A interface, o mock e seu executor estão em `server/app/adapters/`. | Mock implementado; adaptadores reais e coleta automática planejados. |
 | [`infrastructure/`](../infrastructure/README.md) | Orientação de infraestrutura; o Compose local está em [`compose.yaml`](../compose.yaml), a imagem em `server/Dockerfile`. | Container e Compose locais experimentais; deploy seguro e backup não validados. |

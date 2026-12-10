@@ -7,7 +7,7 @@
 Roteiro linear para colocar o Core no ar em ambiente **descartável** e verificar o que responde. Ele cobre o que existe hoje: saúde, autenticação experimental e leitura de inventário, métricas, incidentes e auditoria.
 
 > [!WARNING]
-> Nada aqui é instrução de produção. Não há TLS, proxy confiável, backup, recuperação, serviço de inicialização nem aplicativo Android. Os usuários e dados do seed são sintéticos. Use um banco local que possa ser apagado.
+> Nada aqui é instrução de produção. Não há TLS configurado por padrão, proxy confiável, backup, recuperação nem serviço de inicialização. O protótipo Android ainda não foi validado em dispositivo. Os usuários e dados do seed são sintéticos. Use um banco local que possa ser apagado.
 
 ## Pré-requisitos
 

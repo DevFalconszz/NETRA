@@ -7,7 +7,7 @@
 Exemplos de requisição e resposta por endpoint do Core. Eles refletem o contrato [`contracts/openapi.yaml`](../contracts/openapi.yaml) e o **seed sintético** descrito nas [fixtures](../contracts/fixtures/README.md). O contrato é a fonte de verdade; se um exemplo divergir, o contrato e os testes vencem.
 
 > [!IMPORTANT]
-> Estado real: as rotas de leitura, a autenticação e a auditoria são **experimentais**. Não há coleta de equipamentos reais, TLS, proxy confiável, provisionamento completo nem aplicativo Android. Os exemplos abaixo **não** comprovam operação em produção.
+> Estado real: as rotas de leitura, a autenticação e a auditoria são **experimentais**. Não há coleta de equipamentos reais, TLS configurado por padrão, proxy confiável ou provisionamento completo. Existe protótipo Android não validado em dispositivo. Os exemplos abaixo **não** comprovam operação em produção.
 >
 > Implementado: `GET /health`, `GET /health/ready`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `GET /assets`, `GET /assets/{id}`, `GET /assets/{id}/metrics/latest`, `GET /assets/{id}/metrics`, `GET /incidents`, `GET /incidents/{id}` e `GET /audit`.
 >
@@ -454,12 +454,12 @@ O header `X-Trace-Id` acompanha toda resposta e correlaciona o erro com o log JS
 
 ## Limites conhecidos
 
-- Não há TLS, proxy confiável, CORS, versionamento de instalação nem descoberta de Core nesta camada; o exemplo local usa HTTP em `127.0.0.1`.
+- Não há TLS configurado por padrão, proxy confiável, CORS, versionamento de instalação nem descoberta de Core nesta camada; o exemplo local usa HTTP em `127.0.0.1`. TLS temporário com Uvicorn é usado apenas nos testes sintéticos documentados.
 - Rate limit usa o endereço direto da conexão, sem confiar em cabeçalhos de proxy.
 - A autorização ainda não é granular por recurso; os escopos atuais são por papel.
 - Não há coleta, agregação, retenção automática de métricas nem adaptadores reais (UniFi, pfSense).
 - `GET /audit` não exporta eventos e a retenção não é agendada.
-- O cliente Android não existe; estes exemplos foram exercitados apenas por testes do Core.
+- O protótipo Android ainda não foi validado em dispositivo; o cliente Kotlin foi exercitado contra Core TLS sintético na JVM.
 
 ## Veja também
 

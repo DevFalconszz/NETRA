@@ -83,6 +83,7 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa 
 | Polling e scheduler | `test_polling_policy.py`, `test_synthetic_scheduler.py` | Scheduler sintético isolado, sem persistência nem coordenação entre processos; timeout não cancela chamada bloqueada. |
 | Métricas canônicas | `test_metric_normalization.py` | Validação na fronteira do adaptador; tradução por fornecedor e revalidação de dados já persistidos não implementadas. |
 | Regras e cenários sintéticos | `test_sentinel_rules.py`, `test_telemetry_scenarios.py` | Avaliação em memória; não cria incidentes nem executa regras periodicamente. |
+| Deduplicação e snooze | `test_sentinel_silencing.py` | Política em memória; sem persistência, integração ou notificações reais. |
 | Retenção de métricas | `test_metric_retention.py` | SQLite e execução manual; sem agendamento nem backup automático. |
 | Container | Validação manual registrada no [runbook](../server/README.md) | Sem teste automatizado em CI. |
 

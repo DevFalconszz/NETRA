@@ -171,6 +171,8 @@ Os números são hipóteses configuráveis, não promessas de produção.
 
 **Implementação parcial de `SENT-05`:** `app/sentinel/rules.py` avalia essas quatro regras como função pura, com três amostras consecutivas e histerese. Amostras ausentes quebram a sequência sem resolver o estado; dados repetidos ou fora de ordem são recusados. A função devolve transições em memória, mas não é integrada ao scheduler, não cria incidentes e não persiste estado. Limiares são constantes no código, não configuração de usuário. A integração e a operação contínua ainda estão pendentes.
 
+**Implementação parcial de `SENT-06`:** `app/sentinel/silencing.py` calcula, em memória e por chave isolada pelo chamador, se uma abertura deve ser notificada. Repetições de abertura são suprimidas até resolução; um snooze ativo suprime notificação sem alterar a transição. Aberturas suprimidas não são reenviadas ao expirar o snooze. Não há gravação de snooze, autor, transações, API ou envio: o estado em memória não garante deduplicação entre processos ou reinicializações.
+
 ## 7. Falhas e observabilidade
 
 | Falha | Comportamento |

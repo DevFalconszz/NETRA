@@ -4,4 +4,4 @@
 
 # Tests
 
-Testes futuros com mocks e fixtures sintéticas, jamais intervenção em produção sem autorização.
+Esta pasta é reservada a testes compartilhados futuros. Os testes executáveis do Core e dos adaptadores sintéticos ficam em [`server/tests/`](../server/tests/); veja a [estratégia de testes](../docs/QUALITY.md). Use mocks e fixtures sintéticas, jamais intervenção em produção sem autorização.

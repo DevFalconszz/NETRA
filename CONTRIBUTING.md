@@ -13,6 +13,8 @@ Obrigado pelo interesse. O projeto está em fase de fundação: documentação, 
 3. Para mudanças grandes, abra uma issue de proposta antes do pull request.
 4. Nunca inclua dados reais de redes, credenciais ou informações de clientes.
 
+Consulte o [mapa do monorepo](docs/MONOREPO.md) para localizar o código, identificar áreas afetadas e entender as responsabilidades de revisão. Não há `CODEOWNERS` nem revisores por área formalmente atribuídos atualmente.
+
 ## O que ajuda neste momento
 
 | Área | Exemplos |

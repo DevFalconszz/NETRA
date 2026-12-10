@@ -127,6 +127,8 @@ O Gateway é uma camada de acesso seguro: HTTPS do Core ou proxy no uso local e 
 | **Console / Hardware** | Extensões opcionais | [apps/console](apps/console/README.md) · [hardware](hardware/README.md) |
 | **Infraestrutura e testes** | Deploy, validação e ferramentas | [infrastructure](infrastructure/README.md) · [tests](tests/README.md) |
 
+O [mapa do monorepo](docs/MONOREPO.md) distingue pastas documentais de código implementado e descreve as responsabilidades de cada área.
+
 ## Acesse por objetivo
 
 | Quero... | Começar aqui |

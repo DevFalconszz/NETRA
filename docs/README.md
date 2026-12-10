@@ -40,6 +40,7 @@
 | Documento | Para quê |
 |:--|:--|
 | [Agentes de IA](../AGENTS.md) | Regras para desenvolvimento assistido. |
+| [Estrutura do monorepo](MONOREPO.md) | Localização das áreas, responsabilidades e revisão de mudanças transversais. |
 | [Roteiro de execução](RUNBOOK.md) | Passo a passo local, Docker e Compose, com verificação e problemas comuns. |
 | [Arquitetura C4](architecture/README.md) | Contexto, containers, implantação e fronteiras. |
 | [Modelo de dados](architecture/DATA-MODEL.md) | Entidades, relações, índices e convenções. |

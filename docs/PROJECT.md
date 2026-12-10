@@ -53,9 +53,9 @@ Centralizar a observação de infraestruturas de rede autorizadas e, em fases fu
 | Componente | Responsabilidade | Estado |
 |:--|:--|:--|
 | **Mobile** | Dashboard, incidentes, estado da conexão. | Planejado |
-| **Core** | API, identidade, autorização, inventário, auditoria. | Esqueleto local implementado; identidade e API de inventário planejadas |
+| **Core** | API, identidade, autorização, inventário, auditoria. | Esqueleto local com autenticação, autorização por papel e APIs de leitura experimentais; identidade da instalação e segurança de produção pendentes |
 | **Sentinel** | Coleta periódica, métricas, histórico e alertas. | Planejado |
-| **Modules** | Adaptadores por fornecedor, testáveis com fixtures. | Planejado |
+| **Modules** | Adaptadores por fornecedor, testáveis com fixtures. | Interface e mock sintético implementados no Core; integrações reais planejadas |
 | **Gateway** | Acesso remoto seguro, sem expor consoles. | Planejado |
 | **Automation** | Ações limitadas, aprovadas e reversíveis. | Futuro |
 | **Hardware / Console** | Extensões opcionais. | Futuro |

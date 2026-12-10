@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `INFRA-01`: [`docs/MONOREPO.md`](docs/MONOREPO.md) mapeia pastas, responsabilidades funcionais e revisão transversal; responsáveis pessoais não foram designados.
 - `INFRA-02`: Makefile com atalhos locais para instalação, lint, fixtures, contrato, testes e compatibilidade; sem comandos de exclusão de dados.
 - `CORE-18`: [`docs/RUNBOOK.md`](docs/RUNBOOK.md) reúne o passo a passo local, Docker e Compose, autenticação experimental, checagens automáticas e problemas comuns.
 - `INFRA-04`: `ruff` entra em `server[dev]` com regras `E4,E7,E9,F,I` em `ruff.toml`; lint roda no workflow de contratos antes da suíte. A proteção de `main` exigindo o check continua pendente.

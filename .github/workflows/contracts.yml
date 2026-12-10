@@ -74,6 +74,6 @@ jobs:
       - name: Validate OpenAPI, examples and implementation parity
         run: python scripts/check_contracts.py
 
-      - name: Run Core tests
+      - name: Run Core tests with coverage
         working-directory: server
-        run: pytest
+        run: pytest --cov=app --cov-branch --cov-report=term-missing --cov-fail-under=85

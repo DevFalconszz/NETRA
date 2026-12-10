@@ -23,7 +23,7 @@
 
 ## Evidências e limites
 
-- A verificação local mais recente desta entrega executou **201 testes**, além de lint, fixtures, contrato e checagem offline limitada de links. Isso não representa validação de hardware, clientes reais ou produção.
+- Em 10/12/2026, `make coverage` executou **204 testes** e mediu **91,68% agregado de linhas e ramos** em `server/app` no Python 3.10; o limite de CI de 85% é provisório. Isso não representa validação de hardware, clientes reais ou produção.
 - A verificação de links não cobre links externos, âncoras Markdown, ortografia ou conformidade HTML completa. O workflow novo só estará confirmado após execução no GitHub.
 - As metas de produto e formas de medição estão em [métricas de sucesso](product/METRICS.md); não atribua resultados sem dados observados.
 

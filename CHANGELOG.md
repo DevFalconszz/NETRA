@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `QA-02` e `QA-10` parciais: relatório de cobertura de linhas/ramos com gate provisório de 85% e testes sintéticos de falha e recuperação de banco, timeout e retry; meta definitiva e testes reais permanecem pendentes.
 - `DOC-12`: [`docs/STATUS.md`](docs/STATUS.md) resume o estado e as limitações por componente, sem representar o projeto como pronto para produção.
 - `DOC-06` e `DOC-11`: guia de estilo e instruções práticas para contribuição em documentação.
 - `DOC-09` e `INFRA-06` parciais: verificação offline de links locais comuns e estrutura básica HTML no CI; revisão de ortografia e cobertura completa de links/HTML permanecem pendentes.

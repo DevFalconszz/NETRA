@@ -34,6 +34,7 @@ A base é larga porque o produto ainda não tem cliente; a pirâmide será reequ
 
 - **Python 3.10+** com dependências de `server[dev]`; ambiente em `.venv`.
 - **Lint com `ruff`** (também em `server[dev]`), regras `E4`, `E7`, `E9`, `F` e `I` definidas em `ruff.toml`; sem regra de comprimento de linha e sem formatação automática.
+- **Cobertura com `pytest-cov`**: `make coverage` mede linhas e ramos de `server/app` na suíte local. O CI usa limite provisório agregado de 85%; o relatório individual também deve ser revisado, pois um total alto não cobre automaticamente caminhos de segurança nem testes de outros processos.
 - **SQLite temporário por teste**: `migrated_engine` aplica todas as migrações Alembic em `tmp_path`; nenhum teste toca `server/data/netra.db`.
 - **Sobrescrita de dependência**: `app.dependency_overrides[get_db]` isola cada sessão; overrides são removidos no `finally`.
 - **Dados sintéticos**: seed carrega as fixtures versionadas e recusa banco não vazio.
@@ -85,9 +86,10 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa 
 | Regras e cenários sintéticos | `test_sentinel_rules.py`, `test_telemetry_scenarios.py` | Avaliação em memória; não cria incidentes nem executa regras periodicamente. |
 | Deduplicação e snooze | `test_sentinel_silencing.py` | Política em memória; sem persistência, integração ou notificações reais. |
 | Retenção de métricas | `test_metric_retention.py` | SQLite e execução manual; sem agendamento nem backup automático. |
+| Resiliência sintética | `test_resilience.py`, `test_adapter_runner.py` | Recuperação e retry locais; sem testes de rede real, isolamento de processo ou caos. |
 | Container | Validação manual registrada no [runbook](../server/README.md) | Sem teste automatizado em CI. |
 
-Cobertura de linha ainda **não** é medida nem tem meta; isso é `QA-02`. A meta não deve ser usada para mascarar ausência de testes de segurança ou de integração real.
+Em 10/12/2026, `make coverage` executou 204 testes e mediu **91,68% agregado de linhas e ramos** em `server/app` no Python 3.10. Esse valor é um retrato local, não uma garantia para outros ambientes. O mínimo de 85% é provisório, não uma meta acordada; sua revisão permanece em `QA-02`. O relatório aponta lacunas, por exemplo, em comandos CLI e tratamento de erros. Scripts fora de `server/app`, Android, subprocessos e equipamentos reais não integram essa medição.
 
 ## Regras para novos testes
 
@@ -110,7 +112,7 @@ Cobertura de linha ainda **não** é medida nem tem meta; isso é `QA-02`. A met
 
 | Tarefa | O que falta |
 |:--|:--|
-| `QA-02` | Ferramenta de cobertura, meta acordada e relatório. |
+| `QA-02` | Revisar e acordar meta de cobertura; medição local e gate provisório de 85% adicionados ao workflow. |
 | `QA-05` | Cliente Android para o fluxo E2E. |
 | `QA-06` | Casos negativos de authz e revisão de segurança. |
 | `QA-07` | Metas de carga e relatório. |

@@ -245,7 +245,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
 | `QA-01` | ✅ | Estratégia de testes | P0 | `PROD-02` | Pirâmide, ferramentas, isolamento, comandos, cobertura por área e lacunas documentados em `docs/QUALITY.md` |
-| `QA-02` | ⬜ | Testes unitários backend | P0 | `CORE-17` | Cobertura acordada |
+| `QA-02` | 🟡 | Testes unitários backend | P0 | `CORE-17` | Cobertura de linhas/ramos medida e CI com mínimo provisório de 85%; meta definitiva depende de acordo |
 | `QA-03` | ✅ | Integração com mocks | P0 | `ADP-02` | Fluxo Core→mock→banco→API autenticada testado sem rede; rollback e preservação de dados |
 | `QA-04` | ✅ | Contract tests | P0 | `CON-09` | OpenAPI, exemplos, fixtures e paridade validados por `check_contracts.py` no CI |
 | `QA-05` | ⬜ | E2E mobile/backend | P0 | `MOB-06` | Fluxo crítico automatizado |
@@ -253,7 +253,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `QA-07` | ⬜ | Performance e carga | P2 | `CORE-09` | Metas e relatório |
 | `QA-08` | ⬜ | Acessibilidade | P1 | `MOB-10` | Checklist WCAG |
 | `QA-09` | ⬜ | Bateria e RAM Android | P1 | `MOB-11` | Medição em aparelho |
-| `QA-10` | ⬜ | Resiliência | P1 | `ADP-08` | Timeout, queda e retry |
+| `QA-10` | 🟡 | Resiliência | P1 | `ADP-08` | Falha/recuperação do banco, timeout e retry do mock testados; falhas de rede real e isolamento forte pendentes |
 | `QA-11` | ✅ | Dados sintéticos reproduzíveis | P0 | `CON-08` | Seed determinístico: IDs e horários das fixtures, `received_at` sem relógio e teste comparando duas bases |
 | `QA-12` | ⬜ | Relatório de qualidade | P1 | `QA-01` | Evidência por release |
 
@@ -386,6 +386,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `QA-02` e `QA-10` parciais: cobertura de linhas/ramos com gate provisório e testes sintéticos de queda, timeout, retry e recuperação. |
 | 2026-12-10 | `DOC-12`: quadro manual de estado por componente e limites de validação em `docs/STATUS.md`. |
 | 2026-12-10 | `DOC-06` e `DOC-11`: guia de estilo e passos para contribuir; `DOC-09` e `INFRA-06` parciais com verificação offline de links locais e HTML básico no CI. |
 | 2026-12-10 | `SENT-10` parcial: snapshot volátil dos ciclos do scheduler sintético, contadores e erros categorizados. |

@@ -12,7 +12,7 @@
 | Área | Implementado e verificado | Pendente ou não validado |
 |:--|:--|:--|
 | Core | API local experimental, SQLite/migrações, autenticação por sessões opacas, escopos por papel e leituras de inventário, métricas, incidentes e auditoria; testes locais. | Segurança e recuperação para produção, autorização por recurso e deploy seguro. |
-| Contrato | OpenAPI 3.0.3, fixtures e verificações de contrato e compatibilidade; 12 de 13 operações implementadas. | `PATCH /incidents/{id}` não implementado; alterações de estado seguem fora do MVP. |
+| Contrato | OpenAPI 3.0.3, fixtures, verificações e avaliação de geração Kotlin; 12 de 13 operações implementadas. | SDK não adotado; `PATCH /incidents/{id}` não implementado e alterações de estado seguem fora do MVP. |
 | Adaptadores | Interface read-only, executor e mock sintético. | Integrações reais UniFi, pfSense e switches; validação em laboratório autorizado. |
 | Sentinel | Política de polling, scheduler opt-in de mock, validação de métricas, regras e snooze em memória e retenção manual com simulação. | Integração ao Core e persistência de regras/incidentes, notificações, coordenação entre processos e coleta real. O scheduler não inicia com a API. |
 | Android | Documentação e fluxos planejados. | Aplicativo, integração ponta a ponta, testes em aparelho e uso offline. |
@@ -23,7 +23,7 @@
 
 ## Evidências e limites
 
-- Em 10/12/2026, `make coverage` executou **209 testes** e mediu **91,24% agregado de linhas e ramos** em `server/app` no Python 3.10; o limite de CI de 85% é provisório. Isso não representa validação de hardware, clientes reais ou produção.
+- Em 10/12/2026, `make coverage` executou **211 testes** e mediu **91,24% agregado de linhas e ramos** em `server/app` no Python 3.10; o limite de CI de 85% é provisório. Isso não representa validação de hardware, clientes reais ou produção.
 - A verificação de links não cobre links externos, âncoras Markdown, ortografia ou conformidade HTML completa. O workflow novo só estará confirmado após execução no GitHub.
 - As metas de produto e formas de medição estão em [métricas de sucesso](product/METRICS.md); não atribua resultados sem dados observados.
 

@@ -132,7 +132,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CON-08` | ✅ | Fixtures sintéticas | P0 | `CON-02..04` | Dataset reproduzível |
 | `CON-09` | ✅ | Contract tests | P0 | `CON-01`, `QA-04` | CI valida schemas |
 | `CON-10` | ✅ | Exemplos documentados | P1 | `CON-01` | `docs/API.md` com request/response por endpoint, estados de erro e limites; exemplos derivados do seed |
-| `CON-11` | ⬜ | SDK/cliente gerado | P3 | `CON-01` | Avaliação registrada |
+| `CON-11` | ✅ | SDK/cliente gerado | P3 | `CON-01` | Avaliação de geração Kotlin registrada e reproduzível; SDK e validação Android não implementados |
 
 ## CORE — Backend
 
@@ -386,6 +386,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `CON-11`: avaliação estática reproduzível de gerador Kotlin; adoção adiada até cliente Android e revisão de segurança. |
 | 2026-12-10 | `QA-07` parcial: benchmark reproduzível sequencial com 200 ativos sintéticos e baseline local documentado; carga concorrente pendente. |
 | 2026-12-10 | `QA-02` e `QA-10` parciais: cobertura de linhas/ramos com gate provisório e testes sintéticos de queda, timeout, retry e recuperação. |
 | 2026-12-10 | `DOC-12`: quadro manual de estado por componente e limites de validação em `docs/STATUS.md`. |

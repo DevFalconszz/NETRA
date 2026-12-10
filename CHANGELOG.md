@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `CON-11`: avaliação reproduzível de gerador Kotlin, com riscos de logs e tokens e decisão de adiar adoção; nenhum SDK publicado.
 - `QA-07` parcial: benchmark sequencial de inventário com 200 ativos em SQLite temporário e baseline local documentado; sem teste de carga concorrente ou rede real.
 - `QA-02` e `QA-10` parciais: relatório de cobertura de linhas/ramos com gate provisório de 85% e testes sintéticos de falha e recuperação de banco, timeout e retry; meta definitiva e testes reais permanecem pendentes.
 - `DOC-12`: [`docs/STATUS.md`](docs/STATUS.md) resume o estado e as limitações por componente, sem representar o projeto como pronto para produção.

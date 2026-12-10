@@ -4,4 +4,4 @@
 
 # Scripts
 
-Ferramentas de verificação local: `check_contracts.py` valida contrato, exemplos, fixtures e paridade; `test_api_compatibility.py` exercita o gate com `oasdiff`; `check_docs.py` verifica links locais comuns e estrutura básica de HTML, sem rede. Na raiz, `make help` lista os atalhos disponíveis e `make check` executa as verificações principais. O roteiro e os pré-requisitos estão em [execução local](../docs/RUNBOOK.md). Não incluir automação irrestrita ou destrutiva.
+Ferramentas de verificação local: `check_contracts.py` valida contrato, exemplos, fixtures e paridade; `test_api_compatibility.py` exercita o gate com `oasdiff`; `check_docs.py` verifica links locais comuns e estrutura básica de HTML, sem rede. `evaluate_codegen.py` reproduz uma [avaliação estática de gerador Kotlin](../contracts/SDK-EVALUATION.md) com JAR fornecido e verificado pelo operador; não integra o CI nem publica um SDK. Na raiz, `make help` lista os atalhos disponíveis e `make check` executa as verificações principais. O roteiro e os pré-requisitos estão em [execução local](../docs/RUNBOOK.md). Não incluir automação irrestrita ou destrutiva.

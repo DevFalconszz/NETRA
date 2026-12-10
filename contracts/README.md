@@ -18,6 +18,7 @@ O contrato é servido por cada Core Master e consumido por cliente Android após
 | [openapi.yaml](openapi.yaml) | Especificação OpenAPI 3.0.3 com rotas, schemas, exemplos e erros. |
 | [fixtures/](fixtures/README.md) | Dataset sintético determinístico (ativos, métricas, incidentes) e validador. |
 | [docs/API.md](../docs/API.md) | Exemplos de request/response por endpoint, derivados do contrato e do seed. |
+| [SDK-EVALUATION.md](SDK-EVALUATION.md) | Avaliação do gerador Kotlin e condições de adoção; nenhum SDK publicado. |
 
 Schemas vivem em `components/schemas` dentro do OpenAPI para evitar duplicação. As tarefas `CON-02`, `CON-03` e `CON-04` são atendidas por esses componentes.
 
@@ -247,7 +248,7 @@ Decisão arquitetural e regras completas em [ADR 0008](../docs/adr/0008-versiona
 | Item | Tarefa |
 |:--|:--|
 | Convenção de filtros/ordenação | `CON-06` |
-| Cliente/SDK gerado | `CON-11` |
+| Cliente/SDK gerado | Avaliação `CON-11` concluída; adoção, implementação Android e validação seguem pendentes. |
 | `PATCH /incidents/{id}` | Fora do MVP; exige autorização, confirmação e auditoria próprias. |
 
 > O contrato é a fonte de verdade para o app e o Core. Mudou uma rota ou schema? Atualize este README, o `openapi.yaml` e os testes na mesma entrega.

@@ -28,7 +28,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 1 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
 | 2 | `CORE-11` | Autenticação | Sessões antes de expor dados protegidos. |
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
-| 4 | `INFRA-02` | Makefile/tasks | Reduzir comandos repetidos no roteiro e no CI. |
+| 4 | `INFRA-01` | Estrutura do monorepo | Clarificar pastas e responsabilidades. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `SEC-12` | SCA e dependências | Dependabot e verificação de dependências no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
@@ -227,7 +227,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
 | `INFRA-01` | ⬜ | Estrutura do monorepo | P0 | — | Pastas e ownership claros |
-| `INFRA-02` | ⬜ | Makefile/tasks | P1 | `INFRA-01` | Comandos comuns padronizados |
+| `INFRA-02` | ✅ | Makefile/tasks | P1 | `INFRA-01` | Makefile de comandos locais testados; organização e ownership do monorepo (`INFRA-01`) continuam pendentes |
 | `INFRA-03` | ✅ | Docker Compose local | P1 | `CORE-16` | Core e volume sobem com `docker compose`; porta local e volume validados |
 | `INFRA-04` | ✅ | CI lint + testes backend | P0 | `CORE-17` | `ruff` (regras em `ruff.toml`) e suíte rodam no workflow de contratos; proteção de `main` exigindo o check ainda pendente |
 | `INFRA-05` | ⬜ | CI Android | P1 | `MOB-01` | Build e testes no PR |
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `INFRA-02`: Makefile com instalação, lint, fixtures, contrato, testes e compatibilidade; comandos verificados localmente. |
 | 2026-12-10 | `CORE-18`: `docs/RUNBOOK.md` consolida execução local, Docker e Compose, verificação, autenticação experimental e problemas comuns. |
 | 2026-12-09 | `INFRA-04`: `ruff` em `server[dev]`, regras `E4,E7,E9,F,I` em `ruff.toml` e lint no CI antes da suíte; proteção de branch ainda pendente. |
 | 2026-12-09 | `QA-01`: estratégia de testes, pirâmide, ferramentas, isolamento, comandos e lacunas registrados em `docs/QUALITY.md`. |

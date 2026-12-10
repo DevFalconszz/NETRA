@@ -4,4 +4,4 @@
 
 # Scripts
 
-Ferramentas futuras de desenvolvimento local. Não incluir automação irrestrita ou destrutiva.
+Ferramentas de verificação local: `check_contracts.py` valida contrato, exemplos, fixtures e paridade; `test_api_compatibility.py` exercita o gate com `oasdiff`. Na raiz, `make help` lista os atalhos disponíveis e `make check` executa as verificações principais. O roteiro e os pré-requisitos estão em [execução local](../docs/RUNBOOK.md). Não incluir automação irrestrita ou destrutiva.

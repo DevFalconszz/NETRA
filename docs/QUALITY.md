@@ -42,6 +42,8 @@ A base é larga porque o produto ainda não tem cliente; a pirâmide será reequ
 
 ## Comandos
 
+Com GNU Make, `make install` prepara o ambiente e `make check` roda lint, fixtures, contrato e testes. `make help` lista os comandos; `OASDIFF_BIN=/caminho/oasdiff make compatibility` executa separadamente os cenários de compatibilidade. O Makefile usa shell Unix; Windows não foi validado.
+
 ```bash
 # lint (raiz do repositório)
 .venv/bin/ruff check server scripts contracts/fixtures/validate.py

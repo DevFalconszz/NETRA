@@ -28,7 +28,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 1 | `ARCH-11` | Spike técnico da stack | Prova FastAPI + Android juntos. |
 | 2 | `CORE-11` | Autenticação | Sessões antes de expor dados protegidos. |
 | 3 | `SENT-01` | Modelo de coleta | Transforma a estratégia em parâmetros executáveis. |
-| 4 | `CORE-18` | Documentação de execução | Consolidar o passo a passo local e em container. |
+| 4 | `INFRA-02` | Makefile/tasks | Reduzir comandos repetidos no roteiro e no CI. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `SEC-12` | SCA e dependências | Dependabot e verificação de dependências no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
@@ -155,7 +155,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `CORE-15` | ⬜ | Observabilidade do Core | P1 | `CORE-03` | Métricas e logs do serviço |
 | `CORE-16` | ✅ | Dockerfile | P1 | `CORE-01` | Imagem Python 3.12 non-root, migrações no start e healthcheck validados localmente |
 | `CORE-17` | ✅ | Testes unitários/integração | P0 | `QA-01` | Todos os endpoints implementados cobertos: saúde, auth, ativos, métricas, incidentes e auditoria |
-| `CORE-18` | ⬜ | Documentação de execução | P1 | `CORE-01` | Passo a passo local |
+| `CORE-18` | ✅ | Documentação de execução | P1 | `CORE-01` | `docs/RUNBOOK.md` cobre local, Docker e Compose, autenticação experimental e problemas comuns |
 
 ## SENT — Sentinel e telemetria
 
@@ -385,6 +385,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `CORE-18`: `docs/RUNBOOK.md` consolida execução local, Docker e Compose, verificação, autenticação experimental e problemas comuns. |
 | 2026-12-09 | `INFRA-04`: `ruff` em `server[dev]`, regras `E4,E7,E9,F,I` em `ruff.toml` e lint no CI antes da suíte; proteção de branch ainda pendente. |
 | 2026-12-09 | `QA-01`: estratégia de testes, pirâmide, ferramentas, isolamento, comandos e lacunas registrados em `docs/QUALITY.md`. |
 | 2026-12-09 | `QA-04` e `CORE-17`: contrato/exemplos/fixtures/paridade no CI e todos os endpoints implementados cobertos por testes. |

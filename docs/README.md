@@ -16,7 +16,7 @@
 | **Curioso / visitante** | [README](../README.md) → [Pitch](PITCH.md) → [Website](https://devfalconszz.github.io/netra/) |
 | **Quero executar o projeto** | [Plano mestre](PLAN.md) → [Backlog](TODO.md) → [Roadmap](../ROADMAP.md) |
 | **Engenheiro de redes** | [Modelo de rede local](network-site-template/README.md) → [Topologia](network-site-template/TOPOLOGY.md) → [WAN/LAN](network-site-template/WAN-LAN.md) |
-| **Desenvolvedor** | [Projeto técnico](PROJECT.md) → [Backlog](TODO.md) → [Contratos](../contracts/README.md) → [Exemplos da API](API.md) → [AGENTS](../AGENTS.md) → [Contribuição](../CONTRIBUTING.md) |
+| **Desenvolvedor** | [Projeto técnico](PROJECT.md) → [Backlog](TODO.md) → [Roteiro de execução](RUNBOOK.md) → [Contratos](../contracts/README.md) → [Exemplos da API](API.md) → [AGENTS](../AGENTS.md) → [Contribuição](../CONTRIBUTING.md) |
 | **Segurança** | [SECURITY](../SECURITY.md) → [Projeto técnico](PROJECT.md) → [Plano mestre](PLAN.md) |
 | **Mantenedor do site** | [PAGES](PAGES.md) → [REPOSITORY](REPOSITORY.md) → [Identidade](branding/IDENTITY.md) |
 
@@ -40,6 +40,7 @@
 | Documento | Para quê |
 |:--|:--|
 | [Agentes de IA](../AGENTS.md) | Regras para desenvolvimento assistido. |
+| [Roteiro de execução](RUNBOOK.md) | Passo a passo local, Docker e Compose, com verificação e problemas comuns. |
 | [Arquitetura C4](architecture/README.md) | Contexto, containers, implantação e fronteiras. |
 | [Modelo de dados](architecture/DATA-MODEL.md) | Entidades, relações, índices e convenções. |
 | [Eventos e telemetria](architecture/TELEMETRY.md) | Amostras, séries, incidentes, retenção e regras. |

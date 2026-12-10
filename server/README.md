@@ -14,7 +14,7 @@ Em ambiente de desenvolvimento descartável, aplique as migrações e, a partir 
 
 O seed contém usuários sintéticos e por isso é **incompatível** com esse provisionamento no mesmo banco. Um TTY pode ser remoto (por exemplo, SSH): o acesso deve ser limitado pelas permissões do host e do arquivo SQLite; o comando não prova presença física nem substitui segurança do sistema. Não use em produção: recuperação segura, auditoria e revisão independente ainda estão pendentes. Não remova o marcador nem reverta a migração como método de recuperação.
 
-Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite, autenticação, inventário, métricas e incidentes somente leitura experimentais. A transição de estado de incidente não é executada no MVP. Exemplos de request/response estão em [`docs/API.md`](../docs/API.md).
+Backend FastAPI do NETRA. **Estado: esqueleto em implementação** — existem saúde, OpenAPI, schema SQLite, autenticação, inventário, métricas e incidentes somente leitura experimentais. A transição de estado de incidente não é executada no MVP. Exemplos de request/response estão em [`docs/API.md`](../docs/API.md); o passo a passo local, em Docker e Compose está no [roteiro de execução](../docs/RUNBOOK.md).
 
 > [!IMPORTANT]
 > Nada aqui atende tráfego real. `GET /health/ready` só responde **200** depois de aplicar as migrações. Sem banco, responde **503** de propósito.
@@ -64,6 +64,8 @@ cp .env.example .env        # opcional; defaults já são seguros
 
 O banco padrão é `server/data/netra.db` (ignorado pelo Git). Depois acesse:
 
+O seed usa usuários sem senha válida. Para testar login, use outro banco vazio e siga a opção de primeiro administrador no [roteiro de execução](../docs/RUNBOOK.md); seed e setup são incompatíveis no mesmo banco.
+
 - `http://127.0.0.1:8000/api/v1/health`
 - `http://127.0.0.1:8000/api/v1/docs`
 
@@ -73,8 +75,13 @@ A imagem executa as migrações no início e roda como usuário sem privilégios
 
 ```bash
 docker build -t netra-core:local server
-mkdir -p /tmp/netra-data && chmod 777 /tmp/netra-data
-docker run --rm -p 8080:8080 -v /tmp/netra-data:/app/data netra-core:local
+docker volume create netra-runbook-data
+docker run --rm -p 127.0.0.1:8080:8080 -v netra-runbook-data:/app/data netra-core:local
+```
+
+Em outro terminal:
+
+```bash
 curl http://127.0.0.1:8080/api/v1/health/ready
 ```
 
@@ -87,7 +94,8 @@ cd server
 ../.venv/bin/pytest
 
 # lint (da raiz, regras em ruff.toml)
-../.venv/bin/ruff check server scripts contracts/fixtures/validate.py
+cd ..
+.venv/bin/ruff check server scripts contracts/fixtures/validate.py
 ```
 
 Cobertura atual: liveness, readiness com e sem banco, migração, tabelas esperadas, OpenAPI, docs, configuração por ambiente, logging/trace, seed reproduzível com recusa em banco preenchido, repositórios read-only e envelope de erros. Estratégia, lacunas e comandos estão em [`docs/QUALITY.md`](../docs/QUALITY.md).

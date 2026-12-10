@@ -1,6 +1,6 @@
 > [!NOTE]
 > **NETRA · Navegação**  
-> [Início](../../README.md) · [Docs](../README.md) · [Arquitetura](../architecture/README.md) · [IA: Prompt](PROMPT.md) · [IA: API](API.md) · [IA: Segurança](SECURITY.md) · [Backlog](../TODO.md)
+> [Início](../../README.md) · [Docs](../README.md) · [Arquitetura](../architecture/README.md) · [Segurança](../security/AUTHZ.md) · [Backlog](../TODO.md)
 
 # NETRA Intelligence — Rede de agentes de suporte com IA
 
@@ -153,7 +153,7 @@ Rotas futuras versionadas no Core; **não fazem parte do OpenAPI implementado at
 | `GET` | `/api/v1/ai/conversations/{id}` | `ai:chat` |
 | `DELETE` | `/api/v1/ai/conversations/{id}` | `ai:chat` |
 
-**Importante:** rotas de ferramentas são internas; não permitir que clientes ou modelos enviem uma URL arbitrária para execução de coleta. Endpoints devem suportar validação de schema, limites de tamanho, tempo, paginação, quotas, correlation ID e respostas sem segredos. Especificação de eventos em [API.md](API.md).
+**Importante:** rotas de ferramentas são internas; não permitir que clientes ou modelos enviem uma URL arbitrária para execução de coleta. Endpoints devem suportar validação de schema, limites de tamanho, tempo, paginação, quotas, correlation ID e respostas sem segredos. A especificação de eventos de IA ainda precisa ser criada.
 
 ## 9. Modelo de dados proposto
 
@@ -191,7 +191,7 @@ Definir retenção curta por padrão e deleção verificável. O modelo de dados
 | Dependência do firewall em emergência | Diagnóstico limitado por conectividade; caminho fora de banda independente quando exigido |
 | Incidentes com dados pessoais | Sanitização, retenção restrita e direito à exclusão |
 
-Consulte [SECURITY.md](SECURITY.md) e a [matriz de autorização](../security/AUTHZ.md).
+Consulte a [política de segurança do projeto](../../SECURITY.md) e a [matriz de autorização](../security/AUTHZ.md). A política específica de IA ainda precisa ser criada.
 
 ## 12. Etapas sugeridas e critérios de aceitação
 
@@ -213,9 +213,7 @@ Consulte [SECURITY.md](SECURITY.md) e a [matriz de autorização](../security/AU
 
 ## Referências internas
 
-- [Prompt-base e perfis](PROMPT.md)
-- [API e esquema de eventos](API.md)
-- [Segurança da IA](SECURITY.md)
+- Prompt-base e perfis, API de IA e segurança específica de IA: documentos planejados, ainda não publicados.
 - [Arquitetura do NETRA](../architecture/README.md)
 - [Segurança do Core](../security/AUTHZ.md)
 - [Backlog mestre](../TODO.md)

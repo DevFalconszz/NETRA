@@ -4,7 +4,7 @@
 VENV ?= .venv
 PYTHON ?= $(abspath $(VENV)/bin/python)
 
-.PHONY: help install lint test fixtures contract compatibility check
+.PHONY: help install lint test fixtures contract compatibility docs-check check
 
 help:
 	@printf '%s\n' \
@@ -14,7 +14,8 @@ help:
 	  'make fixtures       Valida as fixtures sintéticas' \
 	  'make contract       Valida contrato, exemplos e paridade' \
 	  'make compatibility  Testa o gate de compatibilidade (requer oasdiff)' \
-	  'make check          Executa lint, fixtures, contrato e testes do Core'
+	  'make docs-check     Verifica links locais e estrutura básica HTML' \
+	  'make check          Executa lint, docs, fixtures, contrato e testes do Core'
 
 install:
 	python3 -m venv "$(VENV)"
@@ -35,8 +36,12 @@ contract:
 compatibility:
 	"$(PYTHON)" scripts/test_api_compatibility.py
 
+docs-check:
+	"$(PYTHON)" scripts/check_docs.py
+
 check:
 	$(MAKE) lint
+	$(MAKE) docs-check
 	$(MAKE) fixtures
 	$(MAKE) contract
 	$(MAKE) test

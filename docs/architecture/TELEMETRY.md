@@ -109,8 +109,10 @@ Regras:
 
 - Média de percentual só é exibida como média; **p95 não é média de p95**.
 - `latest` usa `ORDER BY captured_at DESC LIMIT 1` por métrica, nunca `MAX(value)`.
-- Retenção é uma tarefa agendada (`SENT-04`), não um `DELETE` em request.
-- Exclusão é física para telemetria; histórico de incidentes é preservado.
+- Retenção não executa em request: existe comando **manual** experimental, com simulação por padrão. Agendamento automático permanece pendente.
+- Quando aplicada, a exclusão de amostras é física; histórico de incidentes é preservado.
+
+**Implementado em `SENT-04`:** consulta por janela já existe na API. A partir de `server/`, `../.venv/bin/python -m app.sentinel.retention` simula retenção de sete dias no SQLite configurado; `--days N` aceita 7–3650. `--apply` confirma exclusão permanente das amostras com `captured_at` anterior ao corte e registra auditoria na mesma transação. Não há backup automático nem agendamento; confira o banco, a simulação e o backup antes de aplicar. Use apenas ambientes descartáveis durante avaliação.
 
 ### Dimensionamento do MVP
 
@@ -205,7 +207,7 @@ O Core expõe a saúde do coletor como telemetria interna, separada das métrica
 | Polling em vez de streaming | Decidido para o MVP. |
 | `captured_at` ordena a série | Decidido. |
 | Sem interpolação de dado ausente | Decidido. |
-| Retenção bruta de 7 dias | Inicial, ajustável em `SENT-04`. |
+| Retenção bruta de 7 dias | Comando manual experimental, configurável por execução; agendamento ainda não existe. |
 | Rollup de 5 min | Adiado para M3. |
 
 | Pendência | Tarefa |

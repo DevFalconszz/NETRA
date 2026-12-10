@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- Protótipo Android experimental com Views, login volátil, listas e detalhes somente leitura por HTTPS; builds debug/release não assinado e cliente Kotlin contra Core sintético na JVM testados, sem validação em dispositivo ou refresh seguro. Workflow Android adicionado, execução remota pendente.
 - `QA-13`: carga sintética de demonstração após setup, sem usuários de fixture, com teste de login e consultas autenticadas ao Core.
 - `CON-11`: avaliação reproduzível de gerador Kotlin, com riscos de logs e tokens e decisão de adiar adoção; nenhum SDK publicado.
 - `QA-07` parcial: benchmark sequencial de inventário com 200 ativos em SQLite temporário e baseline local documentado; sem teste de carga concorrente ou rede real.

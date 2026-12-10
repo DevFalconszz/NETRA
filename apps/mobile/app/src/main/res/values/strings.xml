@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">NETRA experimental</string>
+    <string name="header">NETRA · cliente experimental</string>
+    <string name="warning">Somente testes sintéticos. Não usar em produção.</string>
+    <string name="core_url">Endereço HTTPS do Core (inclua /api/v1)</string>
+    <string name="username">Usuário</string>
+    <string name="password">Senha</string>
+    <string name="login">Entrar</string>
+    <string name="assets">Ativos</string>
+    <string name="incidents">Incidentes</string>
+    <string name="logout">Sair</string>
+</resources>

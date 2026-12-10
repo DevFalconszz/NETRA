@@ -26,6 +26,7 @@ dist/
 
 # Android
 .gradle/
+.kotlin/
 **/build/
 local.properties
 *.apk

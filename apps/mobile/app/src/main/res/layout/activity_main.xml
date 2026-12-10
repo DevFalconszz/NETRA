@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="#080F0D">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/header" android:textColor="#45E0A1" android:textSize="24sp" android:textStyle="bold" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/warning" android:textColor="#F6A623" android:paddingTop="8dp" android:paddingBottom="12dp" />
+        <EditText android:id="@+id/coreUrl" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/core_url" android:inputType="textUri" android:singleLine="true"
+            android:saveEnabled="false" android:importantForAutofill="no"
+            android:textColor="#E8F4EF" android:textColorHint="#A8BDB5" />
+        <EditText android:id="@+id/username" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/username" android:inputType="text" android:singleLine="true"
+            android:textColor="#E8F4EF" android:textColorHint="#A8BDB5" />
+        <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/password" android:inputType="textPassword" android:singleLine="true"
+            android:importantForAutofill="no" android:saveEnabled="false"
+            android:textColor="#E8F4EF" android:textColorHint="#A8BDB5" />
+        <Button android:id="@+id/login" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/login" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Button android:id="@+id/assets" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/assets" />
+            <Button android:id="@+id/incidents" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/incidents" />
+            <Button android:id="@+id/logout" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:text="@string/logout" />
+        </LinearLayout>
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="#E8F4EF" android:textSize="16sp" android:paddingTop="12dp" />
+        <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</ScrollView>

@@ -96,7 +96,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `ARCH-08` | ✅ | Modelo de dados (ER) | P0 | `PROD-02` | Entidades, relações e índices |
 | `ARCH-09` | ✅ | Estratégia de eventos/telemetria | P1 | `ARCH-08` | Modelo de séries e incidentes |
 | `ARCH-10` | ✅ | Requisitos de implantação | P1 | `ARCH-02` | Single-node, portas, volumes e backup |
-| `ARCH-11` | ⬜ | Spike técnico da stack | P0 | `ARCH-02` | FastAPI + Android hello-world integrados |
+| `ARCH-11` | 🟡 | Spike técnico da stack | P0 | `ARCH-02` | Cliente Kotlin testado contra FastAPI local por TLS na JVM; execução em dispositivo Android pendente |
 | `ARCH-12` | ⬜ | Revisão de arquitetura | P1 | `ARCH-01..10` | Revisão registrada e ajustes |
 
 ## SEC — Segurança e privacidade
@@ -193,18 +193,18 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `MOB-01` | ⬜ | Projeto Android Kotlin | P0 | `ARCH-11` | Build debug e release |
-| `MOB-02` | ⬜ | Tema/design system verde | P1 | `MOB-01` | Tokens e componentes |
-| `MOB-03` | ⬜ | Navegação | P0 | `MOB-01` | Dashboard, ativo e incidente |
-| `MOB-04` | ⬜ | Cliente HTTP | P0 | `CON-01` | Retrofit/OkHttp com erros |
-| `MOB-05` | ⬜ | Auth e storage seguro | P0 | `CORE-11` | Token em Keystore |
+| `MOB-01` | ✅ | Projeto Android Kotlin | P0 | `ARCH-11` | Builds debug e release não assinado executados localmente; assinatura e validação em dispositivo são tarefas separadas |
+| `MOB-02` | 🟡 | Tema/design system verde | P1 | `MOB-01` | Paleta aplicada às Views iniciais; sistema de componentes e acessibilidade pendentes |
+| `MOB-03` | 🟡 | Navegação | P0 | `MOB-01` | Listas e detalhes iniciais; dashboard e validação em dispositivo pendentes |
+| `MOB-04` | 🟡 | Cliente HTTP | P0 | `CON-01` | Cliente `HttpsURLConnection` manual testado na JVM; decisão Retrofit/OkHttp e erros completos pendentes |
+| `MOB-05` | 🟡 | Auth e storage seguro | P0 | `CORE-11` | Login e logout em sessão volátil; refresh e Keystore pendentes |
 | `MOB-06` | ⬜ | Dashboard | P0 | `MOB-04` | Saúde, contadores e alertas |
-| `MOB-07` | ⬜ | Ativos | P0 | `MOB-04` | Lista, busca e detalhe |
-| `MOB-08` | ⬜ | Incidentes | P0 | `MOB-04` | Lista, detalhe e estado |
-| `MOB-09` | ⬜ | Offline, erro e loading | P1 | `MOB-04` | Estados claros e retry |
+| `MOB-07` | 🟡 | Ativos | P0 | `MOB-04` | Lista inicial de até 50 e detalhe; busca, paginação e testes de UI pendentes |
+| `MOB-08` | 🟡 | Incidentes | P0 | `MOB-04` | Lista e detalhe somente leitura iniciais; paginação e testes de UI pendentes |
+| `MOB-09` | 🟡 | Offline, erro e loading | P1 | `MOB-04` | Mensagens iniciais e nova tentativa manual; comportamento offline e UI não validados |
 | `MOB-10` | ⬜ | Acessibilidade | P1 | `MOB-03` | Contraste, TalkBack e toque |
 | `MOB-11` | ⬜ | Performance, RAM e bateria | P1 | `MOB-06` | Orçamento medido |
-| `MOB-12` | ⬜ | Testes unitários/UI | P0 | `QA-01` | Fluxos críticos cobertos |
+| `MOB-12` | 🟡 | Testes unitários/UI | P0 | `QA-01` | URL, HTTPS mock e integração JVM/Core testados; testes Android de UI pendentes |
 | `MOB-13` | ⬜ | Build de release/assinatura | P1 | `MOB-01` | APK/AAB assinado |
 | `MOB-14` | ⬜ | Documentação de instalação | P1 | `MOB-13` | Requisitos e passo a passo |
 
@@ -231,7 +231,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `INFRA-02` | ✅ | Makefile/tasks | P1 | `INFRA-01` | Comandos locais padronizados e testados; responsabilidades funcionais em `docs/MONOREPO.md` |
 | `INFRA-03` | ✅ | Docker Compose local | P1 | `CORE-16` | Core e volume sobem com `docker compose`; porta local e volume validados |
 | `INFRA-04` | ✅ | CI lint + testes backend | P0 | `CORE-17` | `ruff` (regras em `ruff.toml`) e suíte rodam no workflow de contratos; proteção de `main` exigindo o check ainda pendente |
-| `INFRA-05` | ⬜ | CI Android | P1 | `MOB-01` | Build e testes no PR |
+| `INFRA-05` | 🟡 | CI Android | P1 | `MOB-01` | Workflow de build debug, testes JVM e integração TLS adicionado; execução no GitHub ainda não confirmada |
 | `INFRA-06` | 🟡 | CI docs/links | P2 | `DOC-09` | Workflow verifica links locais comuns e estrutura básica do HTML; validação completa de HTML e links externos pendente |
 | `INFRA-07` | ⬜ | Staging | P2 | `INFRA-03` | Ambiente de validação |
 | `INFRA-08` | ⬜ | Versionamento de imagens | P1 | `INFRA-03` | Tags por commit/release |
@@ -248,7 +248,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `QA-02` | 🟡 | Testes unitários backend | P0 | `CORE-17` | Cobertura de linhas/ramos medida e CI com mínimo provisório de 85%; meta definitiva depende de acordo |
 | `QA-03` | ✅ | Integração com mocks | P0 | `ADP-02` | Fluxo Core→mock→banco→API autenticada testado sem rede; rollback e preservação de dados |
 | `QA-04` | ✅ | Contract tests | P0 | `CON-09` | OpenAPI, exemplos, fixtures e paridade validados por `check_contracts.py` no CI |
-| `QA-05` | ⬜ | E2E mobile/backend | P0 | `MOB-06` | Fluxo crítico automatizado |
+| `QA-05` | 🟡 | E2E mobile/backend | P0 | `MOB-06` | Cliente Kotlin JVM → Core TLS sintético testado; fluxo em dispositivo Android e dashboard pendentes |
 | `QA-06` | ⬜ | Testes de segurança | P1 | `SEC-13` | SAST/DAST e revisão |
 | `QA-07` | 🟡 | Performance e carga | P2 | `CORE-09` | Baseline de 200 ativos sintéticos e p95 sequencial registrado; concorrência, rede e carga ampla pendentes |
 | `QA-08` | ⬜ | Acessibilidade | P1 | `MOB-10` | Checklist WCAG |
@@ -311,7 +311,9 @@ O catálogo interno é apenas metadado estático; nenhuma das funcionalidades ab
 
 ## Master–Client — implantação e vinculação
 
-Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e não presumir confiança de QR ou descoberta.
+As tarefas abaixo ainda não estão concluídas; registrar evidências por sistema e não presumir confiança de QR ou descoberta.
+
+> Os IDs `MOB-13` e `MOB-14` já aparecem também na seção Android com outros significados. Essa duplicação histórica ainda exige migração explícita de referências; use o nome da tarefa junto com o ID até ser resolvida.
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
@@ -320,10 +322,10 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 | `SETUP-02` | 🟡 | Criar primeiro admin sem senha padrão | P0 | `SETUP-01`, `CORE-11` | Comando experimental atômico e testes; proteção do host, recuperação e revisão de segurança pendentes |
 | `SETUP-03` | ⬜ | Configurar nome, diretórios e TLS | P1 | `SETUP-01` | Persistência protegida e identidade verificável; falhas testadas |
 | `SETUP-04` | ⬜ | Finalizar e bloquear assistente | P0 | `SETUP-02`, `SETUP-03` | Após conclusão não é acessível; interrupções e tentativas remotas testadas |
-| `MOB-13` | ⬜ | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | Endereço HTTPS, falhas de identidade e troca de certificado testados |
+| `MOB-13` | 🟡 | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | URL HTTPS manual e rejeição de certificado não confiável testadas na JVM; identidade da instalação e dispositivo pendentes |
 | `MOB-14` | ⬜ | Descoberta e QR opcionais | P2 | `MOB-13` | Escopo autorizado; não cria confiança automaticamente |
 | `MOB-15` | ⬜ | Perfis isolados por Core | P1 | `MOB-13`, `MOB-05` | Contas, tokens e dados não cruzam instalações; testes |
-| `MOB-16` | ⬜ | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login, refresh, logout e offline por Core testados |
+| `MOB-16` | 🟡 | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login e logout voláteis testados na JVM; refresh, offline e dispositivo pendentes |
 | `OPS-11` | ⬜ | Serviço e instalação Linux | P1 | `SETUP-04` | Instalação, inicialização, rede, upgrade e recuperação testados |
 | `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Instalação, serviço, diretórios, rede, upgrade e recuperação testados |
 
@@ -387,6 +389,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `MOB-01`: builds debug e release não assinado locais; `MOB-02..05`, `MOB-07..09`, `MOB-12`, `ARCH-11` e `QA-05` parcialmente: protótipo Android e integração Kotlin JVM/Core TLS; validação em dispositivo e funções de sessão pendentes. |
 | 2026-12-10 | `QA-13`: carga sintética após setup, com login e leitura autenticada de ativos, métricas e incidentes testados; sem criar usuários. |
 | 2026-12-10 | `CON-11`: avaliação estática reproduzível de gerador Kotlin; adoção adiada até cliente Android e revisão de segurança. |
 | 2026-12-10 | `QA-07` parcial: benchmark reproduzível sequencial com 200 ativos sintéticos e baseline local documentado; carga concorrente pendente. |

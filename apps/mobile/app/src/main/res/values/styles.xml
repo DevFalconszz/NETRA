@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.Netra" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#00C896</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#080F0D</item>
+        <item name="android:navigationBarColor">#080F0D</item>
+        <item name="android:windowBackground">#080F0D</item>
+    </style>
+</resources>

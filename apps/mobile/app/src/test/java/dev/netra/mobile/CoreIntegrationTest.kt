@@ -1,0 +1,27 @@
+package dev.netra.mobile
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Assume.assumeTrue
+import org.junit.Test
+
+/** Opt-in: o processo Python de teste cria Core e credenciais descartáveis. */
+class CoreIntegrationTest {
+    @Test fun syntheticCoreLoginReadAndLogout() {
+        val url = System.getenv("NETRA_TEST_CORE_URL")
+        val username = System.getenv("NETRA_TEST_CORE_USER")
+        val password = System.getenv("NETRA_TEST_CORE_PASSWORD")
+        assumeTrue(url != null && username != null && password != null)
+        val client = CoreClient(url!!)
+        val token = client.login(username!!, password!!)
+        assertEquals(4, client.assets(token).getJSONObject("pagination").getInt("total"))
+        assertEquals(3, client.incidents(token).getJSONObject("pagination").getInt("total"))
+        val id = "11111111-1111-4111-8111-111111111111"
+        assertEquals(id, client.asset(token, id).getString("id"))
+        assertEquals(true, client.latestMetrics(token, id).getJSONObject("metrics").length() > 0)
+        assertEquals(2, client.incident(token, "66666666-6666-4666-8666-666666666662").getJSONArray("events").length())
+        client.logout(token)
+        val failure = assertThrows(CoreClient.Failure::class.java) { client.assets(token) }
+        assertEquals(401, failure.status)
+    }
+}

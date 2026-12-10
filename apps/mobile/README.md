@@ -1,11 +1,77 @@
 > [!NOTE]
 > **NETRA · Navegação**  
-> [Visão](https://github.com/DevFalconszz/netra/blob/main/README.md) · [Documentação](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) · [Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) · [Rede local](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) · [Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) · [Pitch](https://github.com/DevFalconszz/netra/blob/main/docs/PITCH.md) · [Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md)
+> [Visão](../../README.md) · [Documentação](../../docs/README.md) · [Plano](../../docs/PLAN.md) · [Backlog](../../docs/TODO.md) · [Contratos](../../contracts/README.md) · [Segurança](../../SECURITY.md)
 
-# NETRA Mobile
+# NETRA Mobile · cliente experimental
 
-Aplicativo Android planejado com Kotlin e XML Views, interface leve, tratamento de offline e indicadores de status. Nenhum código executável implementado.
+Protótipo Android Kotlin com XML Views para testes sintéticos. Seleciona um Core por URL HTTPS, autentica, lista até 50 ativos ou incidentes e mostra detalhes, métricas atuais e eventos. Não escreve em equipamentos. O Core Master continua sendo o servidor; o Android nunca se conecta diretamente a equipamentos.
 
-O NETRA Mobile será exclusivamente cliente do **Core Master** de cada instalação. Não fala diretamente com equipamentos nem recebe suas credenciais. Antes de autenticar, selecionará um Core e validará sua conexão TLS e identidade. Cadastro manual HTTPS é planejado; descoberta local autorizada e QR são opcionais, não substituem verificação de identidade. A política para primeiro vínculo, troca de certificado e recuperação de confiança ainda será especificada e testada.
+> [!WARNING]
+> **Não usar em produção ou com credenciais reais.** Ainda faltam vínculo/identidade de instalação, renovação de refresh, armazenamento seguro de sessão, paginação completa, testes em dispositivo, acessibilidade e revisão de segurança. A sessão atual só fica em memória; após expirar ou fechar o app, é preciso entrar de novo. Se o app for encerrado sem logout, a sessão no servidor pode permanecer ativa até expirar.
 
-Após a seleção, o app fará login no Core escolhido, renovará a sessão opaca conforme [ADR 0003](../../docs/adr/0003-autenticacao-sessao-opaca.md) e permitirá logout e tratamento offline. Perfis de múltiplos Cores manterão sessões e credenciais isoladas por instalação, sem compartilhamento automático. A interface apresentará Core, usuário, conexão, módulos e última atualização. Ver [fluxos](../../docs/product/FLOWS.md) e [ADR 0007](../../docs/adr/0007-master-client.md).
+O cliente exige HTTPS, verificação padrão de certificado e hostname e não segue redirects. A build **debug** também confia em CAs explicitamente instaladas pelo usuário no dispositivo de teste; a build release não inclui essa exceção. Não é aceite automático de certificado inválido nem prova de identidade da instalação. Nunca instale a CA de teste em dispositivo de uso pessoal ou de produção.
+
+## Build e testes locais
+
+Requisitos: JDK completo, Android SDK com plataforma 36, build tools compatíveis, conectividade para dependências Gradle na primeira execução. Defina `JAVA_HOME` e `ANDROID_HOME` para suas instalações. Do diretório `apps/mobile/`:
+
+```bash
+./gradlew :app:assembleDebug :app:testDebugUnitTest
+```
+
+O APK de teste é criado em `app/build/outputs/apk/debug/app-debug.apk`. O wrapper usa Gradle 8.14.3 com SHA-256 fixado; nenhum APK de release assinado é distribuído aqui. Testes JVM incluem validação de URL HTTPS, login/leitura/logout com servidor HTTPS mock e rejeição de certificado não confiável. O teste opt-in com o Core usa certificado temporário e verifica o cliente Kotlin na JVM, **não a interface Android**:
+
+O workflow Android também foi adicionado para gerar um artefato debug experimental, mas sua execução no GitHub ainda não foi confirmada.
+
+```bash
+# Na raiz, após make install e após baixar as dependências Gradle acima:
+.venv/bin/python scripts/test_mobile_integration.py
+```
+
+Ele requer `JAVA_HOME`, `ANDROID_HOME`, OpenSSL e `keytool`; inicia o Core em `127.0.0.1` com banco, certificado e credenciais **descartáveis**, roda Gradle offline e encerra o processo criado. Não altera o banco configurado do operador.
+
+## Roteiro de teste manual em dispositivo descartável
+
+O procedimento abaixo é planejado para um emulador ou dispositivo dedicado via ADB. **Ainda não foi validado em dispositivo nesta entrega.** Usa uma CA instalada explicitamente pelo operador apenas para o APK debug e não configura acesso remoto.
+
+1. Construa o APK. Selecione o dispositivo correto com `adb devices` e instale o debug com `adb install app/build/outputs/apk/debug/app-debug.apk` a partir de `apps/mobile/`. Se já houver instalação, não a sobrescreva sem avaliar os dados existentes.
+2. Em um terminal na raiz do repositório, prepare um banco descartável e provisione o administrador sem senha padrão:
+
+   ```bash
+   umask 077
+   export NETRA_DEMO_DIR="$(mktemp -d)"
+   export NETRA_ENV=development
+   export NETRA_DATABASE_URL="sqlite:///$NETRA_DEMO_DIR/core.db"
+   cd server
+   ../.venv/bin/alembic upgrade head
+   ../.venv/bin/python -m app.setup_admin
+   ../.venv/bin/python -m app.demo_dataset
+   ```
+
+   Crie usuário e senha **sintéticos** no terminal interativo. A carga não cria usuários nem remove dados; ela recusa banco de inventário preenchido.
+
+3. No mesmo terminal, gere uma CA e um certificado exclusivamente locais, em diretório privado temporário. Não compartilhe as chaves e não as versione:
+
+   ```bash
+   openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj '/CN=NETRA Demo CA' \
+     -addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign,cRLSign' \
+     -keyout "$NETRA_DEMO_DIR/ca.key" -out "$NETRA_DEMO_DIR/ca.crt"
+   openssl req -new -newkey rsa:2048 -nodes -subj '/CN=localhost' \
+     -keyout "$NETRA_DEMO_DIR/server.key" -out "$NETRA_DEMO_DIR/server.csr"
+   printf '%s\n' 'subjectAltName=DNS:localhost' 'extendedKeyUsage=serverAuth' 'basicConstraints=CA:FALSE' > "$NETRA_DEMO_DIR/server.ext"
+   openssl x509 -req -in "$NETRA_DEMO_DIR/server.csr" -CA "$NETRA_DEMO_DIR/ca.crt" \
+     -CAkey "$NETRA_DEMO_DIR/ca.key" -CAcreateserial -days 1 -sha256 \
+     -extfile "$NETRA_DEMO_DIR/server.ext" -out "$NETRA_DEMO_DIR/server.crt"
+   ```
+
+4. Copie **somente** `ca.crt` para o dispositivo de teste, por exemplo com `adb push "$NETRA_DEMO_DIR/ca.crt" "/sdcard/Download/$(basename "$NETRA_DEMO_DIR")-ca.crt"`, e instale-a manualmente como CA de usuário nas configurações Android. O nome e o caminho da opção variam por versão. Configure `adb reverse tcp:18443 tcp:18443` depois de confirmar que a porta não está sendo usada por outro encaminhamento. Execute o Core no mesmo terminal `server/`:
+
+   ```bash
+   ../.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 18443 --no-access-log \
+     --ssl-keyfile "$NETRA_DEMO_DIR/server.key" --ssl-certfile "$NETRA_DEMO_DIR/server.crt"
+   ```
+
+5. No APK debug, informe `https://localhost:18443/api/v1` e as credenciais sintéticas criadas. Verifique ativos, métricas, incidentes, detalhes e logout. Sem CA confiável ou com hostname incorreto, a conexão deve falhar. As métricas têm datas fixas e não comprovam coleta recente.
+6. Ao terminar, pare o Core, remova a CA de teste das configurações do dispositivo e a reversão ADB. O diretório indicado por `NETRA_DEMO_DIR` contém banco e chaves: preserve-o ou remova-o apenas após confirmar que é descartável e não necessário.
+
+Para uso fora deste laboratório, TLS, identidade do Core, recuperação e política de confiança continuam pendentes conforme [ADR 0007](../../docs/adr/0007-master-client.md). Mais detalhes da API: [exemplos](../../docs/API.md).

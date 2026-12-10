@@ -1,0 +1,54 @@
+name: NETRA — Android experimental
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/mobile/**"
+      - "server/**"
+      - "contracts/fixtures/**"
+      - "scripts/test_mobile_integration.py"
+      - ".github/workflows/android.yml"
+  pull_request:
+    paths:
+      - "apps/mobile/**"
+      - "server/**"
+      - "contracts/fixtures/**"
+      - "scripts/test_mobile_integration.py"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Build debug e integração JVM/Core
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v3
+      - name: Instalar SDK da plataforma
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependências do Core
+        run: python -m pip install -e './server[dev]'
+      - name: Compilar APK debug e testar cliente JVM
+        working-directory: apps/mobile
+        run: ./gradlew :app:assembleDebug :app:testDebugUnitTest --no-daemon
+      - name: Integrar cliente JVM e Core TLS sintético
+        run: python scripts/test_mobile_integration.py
+      - name: Disponibilizar APK debug experimental
+        uses: actions/upload-artifact@v4
+        with:
+          name: netra-mobile-debug-experimental
+          path: apps/mobile/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7

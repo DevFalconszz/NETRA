@@ -1,0 +1,78 @@
+package dev.netra.mobile
+
+import okhttp3.mockwebserver.MockResponse
+import okhttp3.mockwebserver.MockWebServer
+import okhttp3.tls.HandshakeCertificates
+import okhttp3.tls.HeldCertificate
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
+import org.junit.Test
+import org.json.JSONObject
+import javax.net.ssl.HttpsURLConnection
+import javax.net.ssl.SSLHandshakeException
+
+class CoreClientTest {
+    @Test fun httpsLoginReadAndLogoutUseExpectedHeaders() {
+        val certificate = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
+        val serverCertificates = HandshakeCertificates.Builder().heldCertificate(certificate).build()
+        val clientCertificates = HandshakeCertificates.Builder().addTrustedCertificate(certificate.certificate).build()
+        val previous = HttpsURLConnection.getDefaultSSLSocketFactory()
+        val server = MockWebServer()
+        server.useHttps(serverCertificates.sslSocketFactory(), false)
+        server.start()
+        try {
+            HttpsURLConnection.setDefaultSSLSocketFactory(clientCertificates.sslSocketFactory())
+            server.enqueue(MockResponse().setBody("""{"access_token":"token_sintetico","refresh_token":"nao_usado"}"""))
+            server.enqueue(MockResponse().setBody("""{"data":[],"pagination":{"total":0}}"""))
+            server.enqueue(MockResponse().setResponseCode(204))
+            val client = CoreClient(server.url("/api/v1").toString())
+            val token = client.login("operador.sintetico", "senha-sintetica")
+            assertEquals(0, client.assets(token).getJSONArray("data").length())
+            client.logout(token)
+            val login = server.takeRequest()
+            assertEquals("/api/v1/auth/login", login.path)
+            assertEquals("operador.sintetico", JSONObject(login.body.readUtf8()).getString("username"))
+            val read = server.takeRequest()
+            assertEquals("Bearer token_sintetico", read.getHeader("Authorization"))
+            assertEquals("/api/v1/assets?limit=50", read.path)
+            assertEquals("/api/v1/auth/logout", server.takeRequest().path)
+        } finally {
+            HttpsURLConnection.setDefaultSSLSocketFactory(previous)
+            server.shutdown()
+        }
+    }
+
+    @Test fun rejectsUntrustedCertificate() {
+        val certificate = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
+        val server = MockWebServer()
+        server.useHttps(HandshakeCertificates.Builder().heldCertificate(certificate).build().sslSocketFactory(), false)
+        server.start()
+        try {
+            val client = CoreClient(server.url("/api/v1").toString())
+            assertThrows(SSLHandshakeException::class.java) { client.login("sintetico", "senha-sintetica") }
+        } finally {
+            server.shutdown()
+        }
+    }
+
+    @Test fun refusesRedirectInsteadOfForwardingCredentials() {
+        val certificate = HeldCertificate.Builder().addSubjectAlternativeName("localhost").build()
+        val previous = HttpsURLConnection.getDefaultSSLSocketFactory()
+        val server = MockWebServer()
+        server.useHttps(HandshakeCertificates.Builder().heldCertificate(certificate).build().sslSocketFactory(), false)
+        server.start()
+        try {
+            HttpsURLConnection.setDefaultSSLSocketFactory(
+                HandshakeCertificates.Builder().addTrustedCertificate(certificate.certificate).build().sslSocketFactory()
+            )
+            server.enqueue(MockResponse().setResponseCode(302).setHeader("Location", "http://example.com/"))
+            val client = CoreClient(server.url("/api/v1").toString())
+            val failure = assertThrows(CoreClient.Failure::class.java) { client.login("sintetico", "senha-sintetica") }
+            assertEquals(302, failure.status)
+            assertEquals(1, server.requestCount)
+        } finally {
+            HttpsURLConnection.setDefaultSSLSocketFactory(previous)
+            server.shutdown()
+        }
+    }
+}

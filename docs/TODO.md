@@ -256,6 +256,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `QA-10` | 🟡 | Resiliência | P1 | `ADP-08` | Falha/recuperação do banco, timeout e retry do mock testados; falhas de rede real e isolamento forte pendentes |
 | `QA-11` | ✅ | Dados sintéticos reproduzíveis | P0 | `CON-08` | Seed determinístico: IDs e horários das fixtures, `received_at` sem relógio e teste comparando duas bases |
 | `QA-12` | ⬜ | Relatório de qualidade | P1 | `QA-01` | Evidência por release |
+| `QA-13` | ✅ | Dataset sintético com login | P0 | `CORE-07`, `CORE-11` | Carga transacional após setup, sem criar usuários; login, ativos, métricas, incidentes e logout testados |
 
 ## WEB — Site e marca
 
@@ -386,6 +387,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `QA-13`: carga sintética após setup, com login e leitura autenticada de ativos, métricas e incidentes testados; sem criar usuários. |
 | 2026-12-10 | `CON-11`: avaliação estática reproduzível de gerador Kotlin; adoção adiada até cliente Android e revisão de segurança. |
 | 2026-12-10 | `QA-07` parcial: benchmark reproduzível sequencial com 200 ativos sintéticos e baseline local documentado; carga concorrente pendente. |
 | 2026-12-10 | `QA-02` e `QA-10` parciais: cobertura de linhas/ramos com gate provisório e testes sintéticos de queda, timeout, retry e recuperação. |

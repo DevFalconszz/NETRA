@@ -80,6 +80,14 @@ def seed_database(session: Session) -> dict[str, int]:
         if session.execute(select(func.count()).select_from(model)).scalar_one():
             raise ValueError("Seed recusado: o banco contém dados; use um banco vazio e descartável.")
 
+    counts = _insert_fixtures(session, include_users=True)
+    session.commit()
+    return counts
+
+
+def _insert_fixtures(session: Session, *, include_users: bool) -> dict[str, int]:
+    """Adiciona fixtures sem commit; chamador deve controlar transação e pré-condições."""
+
     sites = _load("sites.json")
     users = _load("users.json")
     assets = _load("assets.json")
@@ -91,7 +99,7 @@ def seed_database(session: Session) -> dict[str, int]:
     for row in sites:
         session.add(Site(id=row["id"], name=row["name"], description=row.get("description"), created_at=_dt(row["created_at"])))
 
-    for row in users:
+    for row in users if include_users else ():
         session.add(
             User(
                 id=row["id"],
@@ -185,16 +193,16 @@ def seed_database(session: Session) -> dict[str, int]:
                     incident_id=event["incident_id"],
                     type=IncidentEventType(event["type"]),
                     message=event["message"],
-                    actor_id=event.get("actor_id"),
+                    # No modo de demonstração os usuários da fixture não existem.
+                    actor_id=event.get("actor_id") if include_users else None,
                     created_at=_dt(event["created_at"]),
                 )
             )
             event_count += 1
 
-    session.commit()
     return {
         "sites": len(sites),
-        "users": len(users),
+        "users": len(users) if include_users else 0,
         "assets": len(assets),
         "interfaces": len(interfaces),
         "services": len(services),

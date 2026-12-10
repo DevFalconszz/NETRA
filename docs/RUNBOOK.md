@@ -56,7 +56,15 @@ Carrega as [fixtures](../contracts/fixtures/README.md) em um banco vazio e recus
 ../.venv/bin/python -m app.setup_admin
 ```
 
-O comando exige terminal interativo, banco migrado e nenhum usuário. Ele pede o usuário e solicita a senha sem eco, cria um `admin` e bloqueia novas execuções na mesma instalação. Depois disso, use `POST /auth/login` normalmente. Não há endpoint HTTP de setup. Esta opção começa com inventário vazio; não execute o seed depois do provisionamento.
+O comando exige terminal interativo, banco migrado e nenhum usuário. Ele pede o usuário e solicita a senha sem eco, cria um `admin` e bloqueia novas execuções na mesma instalação. Depois disso, use `POST /auth/login` normalmente. Não há endpoint HTTP de setup. Não execute o seed completo depois do provisionamento.
+
+Para testar dados sintéticos com login, após o setup e apenas em banco de desenvolvimento descartável e com inventário vazio, execute:
+
+```bash
+../.venv/bin/python -m app.demo_dataset
+```
+
+A carga insere ativos, métricas e incidentes sintéticos sem criar usuários ou sessões; atores dos eventos fictícios ficam sem identificação. Ela recusa outras condições de ambiente, inventário existente e repetição; não apaga dados. Registra a importação e faz rollback se houver falha. As datas são fixas, não indicam coleta recente.
 
 ### 4. Subir o Core
 
@@ -77,7 +85,7 @@ curl -s http://127.0.0.1:8000/api/v1/health/ready
 
 `health` deve retornar `200`; `ready` só retorna `200` com banco e migrações aplicadas.
 
-Na opção A2, use `POST /auth/login` pela interface interativa em `http://127.0.0.1:8000/api/v1/docs` com o administrador criado. Nas rotas protegidas, informe o cabeçalho `Authorization` com `Bearer` seguido do access token recebido. Não compartilhe nem registre senha ou tokens. A lista de ativos estará vazia nesse banco. O [guia da API](API.md) descreve os pedidos e respostas.
+Na opção A2, use `POST /auth/login` pela interface interativa em `http://127.0.0.1:8000/api/v1/docs` com o administrador criado. Nas rotas protegidas, informe o cabeçalho `Authorization` com `Bearer` seguido do access token recebido. Não compartilhe nem registre senha ou tokens. A lista de ativos estará vazia se a carga de demonstração não tiver sido executada. O [guia da API](API.md) descreve os pedidos e respostas.
 
 Swagger UI fica em `http://127.0.0.1:8000/api/v1/docs`. Exemplos completos de request/response estão em [API.md](API.md).
 

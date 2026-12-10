@@ -50,6 +50,10 @@ def test_periodic_reads_apply_policy_and_stop(monkeypatch):
         assert scheduler.stop(timeout_seconds=3)
     assert delays[:2] == [1, 0]
     assert all(0 < timeout <= 2 for timeout in cycles)
+    health = scheduler.health_snapshot()
+    assert health.completed >= 3 and health.failed == 1 and health.succeeded >= 2
+    assert health.consecutive_failures == 0 and health.last_error is None
+    assert health.last_completed_at.utcoffset().total_seconds() == 0
     with pytest.raises(RuntimeError):
         scheduler.start()
 
@@ -110,6 +114,9 @@ def test_other_source_runs_and_auth_failure_pauses_without_leaking(monkeypatch, 
             assert first.stop(timeout_seconds=2)
             assert second.stop(timeout_seconds=2)
         assert "synthetic_cycle_auth_paused" in caplog.text
+        health = first.health_snapshot()
+        assert health.completed == health.failed == 1
+        assert health.auth_paused and health.last_error == "auth"
     finally:
         first.stop(timeout_seconds=2)
         second.stop(timeout_seconds=2)

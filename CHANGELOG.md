@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `SENT-10` parcial: snapshot em memória de ciclos do scheduler sintético, com contadores e último erro categorizado; sem telemetria operacional persistente.
 - `SENT-06` parcial: política em memória de deduplicação de aberturas e silenciamento com prazo; sem persistência ou notificações.
 - `SENT-04`: retenção manual de métricas no SQLite, com simulação por padrão, mínimo de sete dias e exclusão auditada quando confirmada; sem agendamento.
 - `SENT-05`/`SENT-09` parciais e `SENT-08`: avaliador puro de regras sintéticas com histerese e testes de cenários; sem criação de incidentes ou operação periódica integrada.

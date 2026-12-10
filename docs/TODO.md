@@ -170,7 +170,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SENT-07` | ⬜ | Notificações | P2 | `SENT-05` | E-mail/webhook configurável |
 | `SENT-08` | ✅ | Fixtures de telemetria | P0 | `CON-08` | Cenários sintéticos normal, degradado, falha e ausência verificados pelo mock e testes |
 | `SENT-09` | 🟡 | Testes de regras | P0 | `QA-02` | Bordas do avaliador puro cobertas; falta testar integração e persistência quando existirem |
-| `SENT-10` | ⬜ | Saúde do coletor | P1 | `SENT-02` | Métricas de atraso e erro |
+| `SENT-10` | 🟡 | Saúde do coletor | P1 | `SENT-02` | Contadores voláteis e último erro do scheduler mock testados; atraso de amostras, persistência e exposição operacional pendentes |
 | `SENT-11` | ⬜ | Integração segura do scheduler | P1 | `SENT-02`, `SENT-03`, `ADP-10` | Ciclo de vida no Core, persistência idempotente, identidade de fonte e exclusão entre processos validados antes de fontes reais |
 
 ## ADP — Adaptadores
@@ -386,6 +386,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `SENT-10` parcial: snapshot volátil dos ciclos do scheduler sintético, contadores e erros categorizados. |
 | 2026-12-10 | `SENT-06` parcial: política em memória de deduplicação e snooze testada; sem persistência ou notificações. |
 | 2026-12-10 | `SENT-04`: retenção SQLite manual de métricas, simulação por padrão e exclusão auditada; consulta por janela já existente. |
 | 2026-12-10 | `SENT-05`, `SENT-09` parciais e `SENT-08`: avaliador puro de regras e cenários sintéticos testados; integração de incidentes pendente. |

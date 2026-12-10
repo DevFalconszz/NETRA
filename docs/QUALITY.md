@@ -80,7 +80,7 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa 
 | Auditoria | `test_audit_api.py`, `test_audit_retention.py` | Sem exportação, agendamento ou revisão de PII com dados reais. |
 | Seed e fixtures | `test_seed.py`, `scripts/check_contracts.py` | Sem dataset de volume. |
 | Listas | `test_list_conventions.py` | Sem teste de concorrência de escrita (MVP é leitura). |
-| Polling e scheduler | `test_polling_policy.py`, `test_synthetic_scheduler.py` | Scheduler sintético isolado, sem persistência nem coordenação entre processos; timeout não cancela chamada bloqueada. |
+| Polling e scheduler | `test_polling_policy.py`, `test_synthetic_scheduler.py` | Scheduler sintético isolado com contadores voláteis, sem persistência nem coordenação entre processos; timeout não cancela chamada bloqueada. |
 | Métricas canônicas | `test_metric_normalization.py` | Validação na fronteira do adaptador; tradução por fornecedor e revalidação de dados já persistidos não implementadas. |
 | Regras e cenários sintéticos | `test_sentinel_rules.py`, `test_telemetry_scenarios.py` | Avaliação em memória; não cria incidentes nem executa regras periodicamente. |
 | Deduplicação e snooze | `test_sentinel_silencing.py` | Política em memória; sem persistência, integração ou notificações reais. |

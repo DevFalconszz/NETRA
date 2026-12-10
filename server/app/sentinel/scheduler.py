@@ -6,6 +6,8 @@ Não é iniciado pela aplicação, não persiste resultados nem coordena process
 import logging
 import random
 import threading
+from dataclasses import dataclass
+from datetime import datetime, timezone
 from uuid import UUID
 
 from app.adapters.contracts import AdapterAuthError, AdapterError
@@ -16,6 +18,19 @@ from app.sentinel.polling import PollingPolicy
 _logger = logging.getLogger("netra.sentinel")
 _registry_lock = threading.Lock()
 _registry: dict[UUID, "SyntheticScheduler"] = {}
+
+
+@dataclass(frozen=True)
+class CycleHealth:
+    """Snapshot local e volátil; não mede atraso das amostras."""
+
+    completed: int = 0
+    succeeded: int = 0
+    failed: int = 0
+    consecutive_failures: int = 0
+    last_error: str | None = None
+    last_completed_at: datetime | None = None
+    auth_paused: bool = False
 
 
 class SyntheticScheduler:
@@ -33,8 +48,28 @@ class SyntheticScheduler:
         self._runner = AdapterRunner(adapter)
         self._stop = threading.Event()
         self._lifecycle = threading.Lock()
+        self._health_lock = threading.Lock()
+        self._health = CycleHealth()
         self._thread: threading.Thread | None = None
         self._started = False
+
+    def health_snapshot(self) -> CycleHealth:
+        """Retorna cópia imutável dos ciclos concluídos nesta instância."""
+        with self._health_lock:
+            return self._health
+
+    def _record_cycle(self, error: str | None, *, auth_paused: bool = False) -> None:
+        with self._health_lock:
+            old = self._health
+            self._health = CycleHealth(
+                completed=old.completed + 1,
+                succeeded=old.succeeded + (error is None),
+                failed=old.failed + (error is not None),
+                consecutive_failures=old.consecutive_failures + 1 if error is not None else 0,
+                last_error=error,
+                last_completed_at=datetime.now(timezone.utc),
+                auth_paused=auth_paused,
+            )
 
     def start(self) -> None:
         """Reserva a fonte no processo e inicia o primeiro ciclo imediatamente."""
@@ -64,16 +99,20 @@ class SyntheticScheduler:
                 try:
                     self._runner.run("list_assets", timeout_seconds=self._policy.timeout_seconds)
                 except AdapterAuthError:
+                    self._record_cycle("auth", auth_paused=True)
                     _logger.warning("synthetic_cycle_auth_paused", extra={"event": "synthetic_cycle_auth_paused"})
                     break
-                except AdapterError:
+                except AdapterError as exc:
                     failures += 1
+                    self._record_cycle(exc.code if exc.code in {"unavailable", "timeout", "data", "unsupported"} else "data")
                     _logger.warning("synthetic_cycle_failed", extra={"event": "synthetic_cycle_failed"})
                 except Exception:
+                    self._record_cycle("internal")
                     _logger.error("synthetic_scheduler_failed", extra={"event": "synthetic_scheduler_failed"})
                     break
                 else:
                     failures = 0
+                    self._record_cycle(None)
                     _logger.info("synthetic_cycle_ok", extra={"event": "synthetic_cycle_ok"})
                 delay = self._policy.next_delay_seconds(consecutive_failures=failures, jitter_sample=random.random())
                 if self._stop.wait(delay):

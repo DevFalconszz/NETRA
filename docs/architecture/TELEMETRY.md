@@ -80,10 +80,11 @@ O scheduler só lê fixtures em memória e descarta o resultado; não alimenta o
 
 Regras:
 
-- Nome e unidade canônicos vêm do contrato; o adaptador traduz o formato do fornecedor (`ADP-07`).
+- O modelo `MetricSample` do adaptador valida os nomes e as unidades canônicas usando `app/core/metric_definitions.py`, rejeita valores não numéricos, booleanos, não finitos ou fora das faixas e normaliza timestamps com fuso para UTC. O `AdapterRunner` revalida cada amostra e rejeita a resposta inteira como `AdapterDataError` se alguma for inválida; não registra os dados recebidos. O mock usa o mesmo modelo ao carregar fixtures. Isso não revalida dados já armazenados no SQLite nem implementa ingestão periódica (`SENT-11`).
+- Nome e unidade canônicos vêm do contrato; tradução de formato e unidade de fornecedor permanece em `ADP-07`, ainda não implementada. Não há conversão automática de unidades.
 - Valor fora da faixa de validade é **rejeitado**, não aparado para o limite.
 - `uptime` é contador: queda indica reinício. Não é somado nem promediado.
-- `latency` e `packet_loss` exigem alvo documentado (`SENT-01`); sem alvo, a métrica não é coletada.
+- Sondas futuras de `latency` e `packet_loss` devem exigir alvo documentado antes de coletar. Não há sonda nem validação de alvo implementada; fixtures sintéticas já contêm essas métricas.
 - Ausência de amostra é `null`. **Nunca** preencher com `0` nem repetir o último valor.
 
 ### Estado do ativo derivado da telemetria
@@ -208,7 +209,7 @@ O Core expõe a saúde do coletor como telemetria interna, separada das métrica
 | Pendência | Tarefa |
 |:--|:--|
 | Integrar scheduler ao ciclo de vida do Core, persistir dados e coordenar processos antes de fontes reais | `SENT-11` |
-| Normalizar métricas por fornecedor | `SENT-03`, `ADP-07` |
+| Normalizar métricas por fornecedor | `ADP-07` |
 | Regras e deduplicação | `SENT-05`, `SENT-06` |
 | Fixtures normal/degradado/falha | `SENT-08` |
 | Testes de regra | `SENT-09` |

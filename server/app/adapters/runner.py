@@ -117,6 +117,13 @@ class AdapterRunner:
                     if not _valid_result(operation, result):
                         _logger.warning("adapter_data_error", extra={"event": "adapter_data_error"})
                         raise AdapterDataError()
+                    if operation == "read_metrics":
+                        try:
+                            # model_copy/model_construct podem contornar validadores.
+                            result = [MetricSample.model_validate(item.model_dump()) for item in result]
+                        except Exception:
+                            _logger.warning("adapter_data_error", extra={"event": "adapter_data_error"})
+                            raise AdapterDataError() from None
                     _logger.info("adapter_success", extra={"event": "adapter_success"})
                     return result
             raise AdapterUnavailable()

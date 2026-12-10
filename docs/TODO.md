@@ -32,7 +32,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `SEC-12` | SCA e dependências | Dependabot e verificação de dependências no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
-| 8 | `SENT-03` | Normalização de métricas | Validar nomes e unidades canônicos de telemetria. |
+| 8 | `SENT-08` | Fixtures de telemetria | Revisar cenários normal, degradado e falha. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
 | 10 | `QA-02` | Cobertura backend | Definir meta e medir o que já é testado. |
 
@@ -163,7 +163,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|:--|:--|
 | `SENT-01` | ✅ | Modelo de coleta | P0 | `ARCH-09` | Política pura validada de intervalo, timeout, jitter e backoff |
 | `SENT-02` | ✅ | Scheduler | P0 | `SENT-01` | Scheduler opt-in com mock, timeout e exclusão por UUID no processo; sem persistência, ativação automática ou lock entre processos |
-| `SENT-03` | ⬜ | Normalização de métricas | P0 | `CON-03` | Unidades e nomes canônicos |
+| `SENT-03` | ✅ | Normalização de métricas | P0 | `CON-03` | Nomes, unidades, faixas e UTC validados na fronteira do adaptador; tradução por fornecedor permanece em `ADP-07` |
 | `SENT-04` | ⬜ | Histórico e retenção | P1 | `CORE-09` | Consulta por janela e política |
 | `SENT-05` | ⬜ | Regras de alerta | P0 | `CON-04` | Limiar, duração e severidade |
 | `SENT-06` | ⬜ | Deduplicação e silenciamento | P1 | `SENT-05` | Sem spam e com snooze |
@@ -386,6 +386,7 @@ Todas as tarefas abaixo estão planejadas; registrar evidências por sistema e n
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-10 | `SENT-03`: métricas canônicas validadas por nome, unidade e faixa; timestamps normalizados para UTC e respostas de adaptador revalidadas. |
 | 2026-12-10 | `SENT-02`: scheduler opt-in de leitura mock, com reserva por UUID no processo, timeout, backoff e testes de concorrência; sem persistência ou coordenação entre processos. |
 | 2026-12-10 | `SENT-01`: política pura de polling com validação de intervalo/timeout, jitter e backoff testados. |
 | 2026-12-10 | `INFRA-01`: mapa do monorepo com responsabilidades funcionais, estado de cada área e revisão transversal; designação de pessoas permanece pendente. |

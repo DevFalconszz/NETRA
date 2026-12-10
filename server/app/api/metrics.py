@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.api.errors import ApiError
 from app.core.authorization import require_scope
 from app.core.logging import trace_id_var
+from app.core.metric_definitions import METRIC_UNITS
 from app.db import get_db
 from app.models import (
     Asset,
@@ -24,15 +25,6 @@ from app.models import (
 from app.repositories.metrics import latest_by_metric, list_series
 
 router = APIRouter(prefix="/assets/{asset_id}/metrics", tags=["Metrics"])
-
-_UNITS = {
-    MetricName.cpu: MetricUnit.percent,
-    MetricName.memory: MetricUnit.percent,
-    MetricName.uptime: MetricUnit.seconds,
-    MetricName.latency: MetricUnit.milliseconds,
-    MetricName.packet_loss: MetricUnit.percent,
-}
-
 
 def _utc(value: datetime) -> datetime:
     # SQLite guarda as datas do projeto em UTC sem fuso explícito.
@@ -108,7 +100,7 @@ def history(asset_id: UUID, metric: MetricName, date_from: datetime | None = Que
         raise ApiError(400, "invalid_request", "A janela deve ser ordenada e não exceder sete dias.")
     _require_asset(db, user, asset_id)
     rows = list_series(db, str(asset_id), metric, date_from=start, date_to=end, limit=limit)
-    result = MetricSeries(asset_id=asset_id, metric=metric, unit=_UNITS[metric], date_from=start, date_to=end,
+    result = MetricSeries(asset_id=asset_id, metric=metric, unit=METRIC_UNITS[metric], date_from=start, date_to=end,
                           samples=[MetricPoint(captured_at=_utc(row.captured_at), value=row.value) for row in rows])
     _audit(db, user, asset_id, AuditResult.success)
     return result

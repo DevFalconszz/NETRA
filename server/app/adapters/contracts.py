@@ -5,12 +5,13 @@ dados antes de retorná-los e respeitar o timeout de cada chamada.
 """
 
 from abc import ABC, abstractmethod
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from uuid import UUID
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from app.core.metric_definitions import METRIC_UNITS, PERCENT_METRICS
 from app.models import (
     AssetSource,
     AssetStatus,
@@ -72,6 +73,26 @@ class MetricSample(CanonicalModel):
     value: float = Field(allow_inf_nan=False)
     unit: MetricUnit
     captured_at: AwareDatetime
+
+    @field_validator("value", mode="before")
+    @classmethod
+    def numeric_value(cls, value):
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("Valor de métrica deve ser numérico.")
+        return value
+
+    @field_validator("captured_at")
+    @classmethod
+    def utc_capture(cls, value: datetime) -> datetime:
+        return value.astimezone(timezone.utc)
+
+    @model_validator(mode="after")
+    def canonical_metric(self):
+        if self.unit != METRIC_UNITS[self.metric] or self.value < 0:
+            raise ValueError("Métrica ou unidade canônica inválida.")
+        if self.metric in PERCENT_METRICS and self.value > 100:
+            raise ValueError("Percentual fora da faixa canônica.")
+        return self
 
 
 class Incident(CanonicalModel):

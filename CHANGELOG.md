@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `SENT-06` parcial: simulação local das decisões de deduplicação sobre transições do replay mock, sem silenciamento configurado ou envio de notificações.
 - `SENT-05`/`SENT-09` parciais: reprodução isolada de métricas mock no avaliador de regras, com testes de transições e duplicatas; não cria incidentes nem executa coleta.
 - `MOB-05`/`MOB-16` parciais: renovação de refresh opaco em memória com serialização e falha fechada em resposta ambígua; sem Keystore ou validação em dispositivo.
 - `MOB-07`/`MOB-08` parciais: busca por nome de ativo e navegação paginada de ativos e incidentes; testes de UI em dispositivo pendentes.

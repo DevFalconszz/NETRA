@@ -7,6 +7,7 @@ from app.adapters.contracts import MetricSample
 from app.adapters.mock import MockAdapter
 from app.models import IncidentSeverity, MetricName
 from app.sentinel.replay import replay_mock
+from app.sentinel.replay_notifications import simulate_notifications
 from app.sentinel.rules import Transition
 
 BASE = datetime(2026, 12, 7, tzinfo=timezone.utc)
@@ -35,6 +36,7 @@ def test_synthetic_transitions_are_ordered_and_isolated(monkeypatch):
     assert [event.transition for event in events] == [Transition.opened, Transition.resolved]
     assert all(event.asset_id == ASSET and event.severity == IncidentSeverity.high for event in events)
     assert replay_mock(adapter, BASE, BASE + timedelta(days=1)) == events
+    assert [decision.would_notify for decision in simulate_notifications(events)] == [True, False]
 
 
 def test_duplicate_sample_is_rejected_and_non_mock_is_denied(monkeypatch):

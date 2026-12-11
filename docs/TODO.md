@@ -166,7 +166,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SENT-03` | ✅ | Normalização de métricas | P0 | `CON-03` | Nomes, unidades, faixas e UTC validados na fronteira do adaptador; tradução por fornecedor permanece em `ADP-07` |
 | `SENT-04` | ✅ | Histórico e retenção | P1 | `CORE-09` | Consulta por janela e retenção SQLite manual com simulação, confirmação e auditoria; sem agendamento automático |
 | `SENT-05` | 🟡 | Regras de alerta | P0 | `CON-04` | Avaliador e reprodução opt-in de métricas mock integrados e testados; coleta ao vivo, incidentes e configuração persistente pendentes |
-| `SENT-06` | 🟡 | Deduplicação e silenciamento | P1 | `SENT-05` | Política pura e limites de snooze testados; persistência, autoria e integração ao envio pendentes |
+| `SENT-06` | 🟡 | Deduplicação e silenciamento | P1 | `SENT-05` | Política e simulação com replay mock testadas; persistência, autoria e integração ao envio pendentes |
 | `SENT-07` | ⬜ | Notificações | P2 | `SENT-05` | E-mail/webhook configurável |
 | `SENT-08` | ✅ | Fixtures de telemetria | P0 | `CON-08` | Cenários sintéticos normal, degradado, falha e ausência verificados pelo mock e testes |
 | `SENT-09` | 🟡 | Testes de regras | P0 | `QA-02` | Bordas do avaliador e reprodução mock cobertas; integração de coleta e persistência ainda pendentes |

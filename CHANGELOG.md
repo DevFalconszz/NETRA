@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-09` parcial: mensagens distintas para falhas comuns de rede, certificado e autorização; proteção contra mudança de página durante requisição. UI e offline ainda não validados em dispositivo.
 - `ADP-06`: escopo e limites de descoberta futura definidos, sem implementar varredura; pesquisa preliminar de integração pfSense/UniFi e Core local documentada.
 - `ADP-05`: avaliação offline de SNMP e teste de conversão sintética TimeTicks; adaptador real, acesso à rede e compatibilidade não implementados.
 - `SENT-06` parcial: simulação local das decisões de deduplicação sobre transições do replay mock, sem silenciamento configurado ou envio de notificações.

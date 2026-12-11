@@ -133,6 +133,7 @@ class MainActivity : Activity() {
                 content.addView(Button(this).apply {
                     text = "Buscar"
                     setOnClickListener {
+                        if (busy) return@setOnClickListener
                         assetSearch = search.text.toString().trim()
                         assetOffset = 0
                         loadList(false)
@@ -154,6 +155,7 @@ class MainActivity : Activity() {
             if (page.hasPrevious) content.addView(Button(this).apply {
                 text = "Página anterior"
                 setOnClickListener {
+                    if (busy) return@setOnClickListener
                     if (showIncidents) incidentOffset = page.previousOffset else assetOffset = page.previousOffset
                     loadList(showIncidents)
                 }
@@ -161,6 +163,7 @@ class MainActivity : Activity() {
             if (page.hasNext) content.addView(Button(this).apply {
                 text = "Próxima página"
                 setOnClickListener {
+                    if (busy) return@setOnClickListener
                     if (showIncidents) incidentOffset = page.nextOffset else assetOffset = page.nextOffset
                     loadList(showIncidents)
                 }
@@ -280,7 +283,7 @@ class MainActivity : Activity() {
                         status.text = "Autenticação inválida ou expirada. Entre novamente."
                     } else {
                         content.removeAllViews()
-                        status.text = "Não foi possível concluir. Confira conexão, certificado e disponibilidade do Core."
+                        status.text = RequestMessage.forFailure(error)
                     }
                 })
                 controls()

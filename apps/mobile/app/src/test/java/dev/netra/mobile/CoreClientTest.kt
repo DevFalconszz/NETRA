@@ -24,10 +24,16 @@ class CoreClientTest {
             HttpsURLConnection.setDefaultSSLSocketFactory(clientCertificates.sslSocketFactory())
             server.enqueue(MockResponse().setBody("""{"access_token":"token_sintetico","refresh_token":"nao_usado"}"""))
             server.enqueue(MockResponse().setBody("""{"data":[],"pagination":{"total":0}}"""))
+            server.enqueue(MockResponse().setBody("""{"data":[],"pagination":{"total":0}}"""))
+            server.enqueue(MockResponse().setBody("""{"data":[],"pagination":{"total":0}}"""))
             server.enqueue(MockResponse().setResponseCode(204))
             val client = CoreClient(server.url("/api/v1").toString())
             val token = client.login("operador.sintetico", "senha-sintetica")
             assertEquals(0, client.assets(token).getJSONArray("data").length())
+            client.assets(token, 50, "AP & salão")
+            client.incidents(token, 50)
+            assertThrows(IllegalArgumentException::class.java) { client.assets(token, -1) }
+            assertThrows(IllegalArgumentException::class.java) { client.assets(token, query = "x".repeat(121)) }
             client.logout(token)
             val login = server.takeRequest()
             assertEquals("/api/v1/auth/login", login.path)
@@ -35,6 +41,8 @@ class CoreClientTest {
             val read = server.takeRequest()
             assertEquals("Bearer token_sintetico", read.getHeader("Authorization"))
             assertEquals("/api/v1/assets?limit=50", read.path)
+            assertEquals("/api/v1/assets?limit=50&offset=50&q=AP+%26+sal%C3%A3o", server.takeRequest().path)
+            assertEquals("/api/v1/incidents?limit=50&offset=50", server.takeRequest().path)
             assertEquals("/api/v1/auth/logout", server.takeRequest().path)
         } finally {
             HttpsURLConnection.setDefaultSSLSocketFactory(previous)

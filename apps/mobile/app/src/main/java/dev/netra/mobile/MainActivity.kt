@@ -3,6 +3,7 @@ package dev.netra.mobile
 import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
+import android.text.InputFilter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -17,6 +18,9 @@ class MainActivity : Activity() {
     private var session: Session? = null
     private var busy = false
     private var generation = 0
+    private var assetOffset = 0
+    private var incidentOffset = 0
+    private var assetSearch = ""
     private lateinit var url: EditText
     private lateinit var username: EditText
     private lateinit var password: EditText
@@ -75,6 +79,7 @@ class MainActivity : Activity() {
             return
         }
         runRequest("Autenticando…", { client.login(user, secret) }) { token ->
+            resetPages()
             session = Session(client, token)
             content.removeAllViews()
             loadDashboard()
@@ -101,13 +106,35 @@ class MainActivity : Activity() {
 
     private fun loadList(showIncidents: Boolean) {
         val active = session ?: return
+        val offset = if (showIncidents) incidentOffset else assetOffset
         runRequest("Carregando…", {
-            if (showIncidents) active.client.incidents(active.token) else active.client.assets(active.token)
+            if (showIncidents) active.client.incidents(active.token, offset)
+            else active.client.assets(active.token, offset, assetSearch)
         }) { response ->
             content.removeAllViews()
             val items = response.getJSONArray("data")
-            val total = response.getJSONObject("pagination").getInt("total")
-            status.text = if (total == 0) "Nenhum item encontrado." else "Mostrando ${items.length()} de $total itens."
+            val page = PageWindow.from(response, offset)
+            status.text = if (page.total == 0) "Nenhum item encontrado."
+                else "Mostrando ${items.length()} itens a partir de ${page.offset} de ${page.total}."
+            if (!showIncidents) {
+                val search = EditText(this).apply {
+                    hint = "Buscar ativo por nome"
+                    setTextColor(Color.rgb(232, 244, 239))
+                    setHintTextColor(Color.rgb(168, 189, 181))
+                    filters = arrayOf(InputFilter.LengthFilter(120))
+                    setSingleLine(true)
+                    setText(assetSearch)
+                }
+                content.addView(search)
+                content.addView(Button(this).apply {
+                    text = "Buscar"
+                    setOnClickListener {
+                        assetSearch = search.text.toString().trim()
+                        assetOffset = 0
+                        loadList(false)
+                    }
+                })
+            }
             for (index in 0 until items.length()) {
                 val item = items.getJSONObject(index)
                 val id = item.getString("id")
@@ -120,6 +147,20 @@ class MainActivity : Activity() {
                 }
                 content.addView(button)
             }
+            if (page.hasPrevious) content.addView(Button(this).apply {
+                text = "Página anterior"
+                setOnClickListener {
+                    if (showIncidents) incidentOffset = page.previousOffset else assetOffset = page.previousOffset
+                    loadList(showIncidents)
+                }
+            })
+            if (page.hasNext) content.addView(Button(this).apply {
+                text = "Próxima página"
+                setOnClickListener {
+                    if (showIncidents) incidentOffset = page.nextOffset else assetOffset = page.nextOffset
+                    loadList(showIncidents)
+                }
+            })
         }
     }
 
@@ -196,12 +237,19 @@ class MainActivity : Activity() {
     private fun signOut() {
         val active = session ?: return
         session = null
+        resetPages()
         generation++
         content.removeAllViews()
         runRequest("Encerrando sessão…", { active.client.logout(active.token); true },
             onFailure = { status.text = "Sessão local encerrada; o servidor não confirmou a revogação." }) {
             status.text = "Sessão encerrada."
         }
+    }
+
+    private fun resetPages() {
+        assetOffset = 0
+        incidentOffset = 0
+        assetSearch = ""
     }
 
     private fun <T> runRequest(message: String, work: () -> T, onFailure: (() -> Unit)? = null, done: (T) -> Unit) {
@@ -221,6 +269,7 @@ class MainActivity : Activity() {
                     if (onFailure != null) onFailure()
                     else if (error is CoreClient.Failure && error.status == 401) {
                         session = null
+                        resetPages()
                         content.removeAllViews()
                         status.text = "Autenticação inválida ou expirada. Entre novamente."
                     } else {

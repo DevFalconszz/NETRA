@@ -4,7 +4,7 @@
 
 # NETRA · Status do projeto
 
-**Atualização manual: 10 de dezembro de 2026.** Este quadro resume o repositório; não é monitoramento em tempo real nem garantia de prontidão. O [backlog](TODO.md) contém as tarefas e dependências; os testes e workflows são a evidência executável.
+**Atualização manual: 11 de dezembro de 2026.** Este quadro resume o repositório; não é monitoramento em tempo real nem garantia de prontidão. O [backlog](TODO.md) contém as tarefas e dependências; os testes e workflows são a evidência executável.
 
 > [!WARNING]
 > NETRA é experimental e não está pronto para produção. O MVP previsto é single-tenant e somente leitura de equipamentos, com dados sintéticos. O Core Master é o servidor da instalação; o Android é um cliente experimental.
@@ -15,7 +15,7 @@
 | Contrato | OpenAPI 3.0.3, fixtures, verificações e avaliação de geração Kotlin; 12 de 13 operações implementadas. | SDK não adotado; `PATCH /incidents/{id}` não implementado e alterações de estado seguem fora do MVP. |
 | Adaptadores | Interface read-only, executor e mock sintético. | Integrações reais UniFi, pfSense e switches; validação em laboratório autorizado. |
 | Sentinel | Política de polling, scheduler opt-in de mock, validação de métricas, regras e snooze em memória e retenção manual com simulação. | Integração ao Core e persistência de regras/incidentes, notificações, coordenação entre processos e coleta real. O scheduler não inicia com a API. |
-| Android | Protótipo Kotlin de leitura por HTTPS, visão geral parcial e testes JVM com servidor mock e Core TLS sintético. | Testes em aparelho, vínculo de identidade, refresh/armazenamento seguro, paginação completa e uso offline. |
+| Android | Protótipo Kotlin de leitura por HTTPS, visão geral parcial, busca/paginação de listas e testes JVM com servidor mock e Core TLS sintético. | Testes em aparelho, vínculo de identidade, refresh/armazenamento seguro e uso offline. |
 | Infraestrutura | Imagem Docker e Compose local experimentais; CI de Core/contratos configurado; verificações locais de documentação adicionadas ao workflow. | TLS/proxy seguro, backup e restore, publicação de imagem e proteção de branch obrigatória; workflow novo ainda depende da execução no GitHub. |
 | Produto | Personas, requisitos e métricas de sucesso documentados. | Entrevistas e validação com participantes reais (`PROD-08`); não há evidência de adoção. |
 | IA e operações | Propostas documentadas com limites de segurança. | Módulo de IA e operações supervisionadas não implementados; IA não executa ações administrativas diretamente. |

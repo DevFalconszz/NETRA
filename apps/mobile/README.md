@@ -4,10 +4,10 @@
 
 # NETRA Mobile · cliente experimental
 
-Protótipo Android Kotlin com XML Views para testes sintéticos. Seleciona um Core por URL HTTPS, autentica, mostra uma visão geral e lista até 50 ativos ou incidentes com detalhes, métricas atuais e eventos. A visão geral consulta o total de ativos e incidentes abertos; contagens por estado e severidade abrangem somente os primeiros 200 itens de cada lista, com tamanho da amostra explícito. A resposta de saúde do processo não comprova saúde da rede; saúde geral e última coleta não são inferidas. Não escreve em equipamentos. O Core Master continua sendo o servidor; o Android nunca se conecta diretamente a equipamentos.
+Protótipo Android Kotlin com XML Views para testes sintéticos. Seleciona um Core por URL HTTPS, autentica, mostra uma visão geral e lista ativos ou incidentes em páginas de 50, com busca por nome de ativo, detalhes, métricas atuais e eventos. A visão geral consulta o total de ativos e incidentes abertos; contagens por estado e severidade abrangem somente os primeiros 200 itens de cada lista, com tamanho da amostra explícito. A resposta de saúde do processo não comprova saúde da rede; saúde geral e última coleta não são inferidas. Não escreve em equipamentos. O Core Master continua sendo o servidor; o Android nunca se conecta diretamente a equipamentos.
 
 > [!WARNING]
-> **Não usar em produção ou com credenciais reais.** Ainda faltam vínculo/identidade de instalação, renovação de refresh, armazenamento seguro de sessão, paginação completa, testes em dispositivo, acessibilidade e revisão de segurança. A sessão atual só fica em memória; após expirar ou fechar o app, é preciso entrar de novo. Se o app for encerrado sem logout, a sessão no servidor pode permanecer ativa até expirar.
+> **Não usar em produção ou com credenciais reais.** Ainda faltam vínculo/identidade de instalação, renovação de refresh, armazenamento seguro de sessão, testes em dispositivo, acessibilidade e revisão de segurança. A sessão atual só fica em memória; após expirar ou fechar o app, é preciso entrar de novo. Se o app for encerrado sem logout, a sessão no servidor pode permanecer ativa até expirar.
 
 O cliente exige HTTPS, verificação padrão de certificado e hostname e não segue redirects. A build **debug** também confia em CAs explicitamente instaladas pelo usuário no dispositivo de teste; a build release não inclui essa exceção. Não é aceite automático de certificado inválido nem prova de identidade da instalação. Nunca instale a CA de teste em dispositivo de uso pessoal ou de produção.
 

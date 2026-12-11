@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-07`/`MOB-08` parciais: busca por nome de ativo e navegação paginada de ativos e incidentes; testes de UI em dispositivo pendentes.
 - `MOB-06` parcial: visão geral de processo, contagem de ativos e incidentes abertos; estados limitados à primeira página, sem inferir saúde da rede.
 - Protótipo Android experimental com Views, login volátil, listas e detalhes somente leitura por HTTPS; builds debug/release não assinado e cliente Kotlin contra Core sintético na JVM testados, sem validação em dispositivo ou refresh seguro. Workflow Android adicionado, execução remota pendente.
 - `QA-13`: carga sintética de demonstração após setup, sem usuários de fixture, com teste de login e consultas autenticadas ao Core.

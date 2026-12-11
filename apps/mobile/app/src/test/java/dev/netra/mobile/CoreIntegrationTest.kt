@@ -23,7 +23,10 @@ class CoreIntegrationTest {
         assertEquals(1, dashboard.critical)
         assertEquals(1, dashboard.unknown)
         assertEquals(4, client.assets(token).getJSONObject("pagination").getInt("total"))
+        assertEquals(1, client.assets(token, query = "SW-CORE").getJSONObject("pagination").getInt("total"))
+        assertEquals(0, client.assets(token, offset = 50).getJSONArray("data").length())
         assertEquals(3, client.incidents(token).getJSONObject("pagination").getInt("total"))
+        assertEquals(1, client.incidents(token, offset = 2).getJSONArray("data").length())
         val id = "11111111-1111-4111-8111-111111111111"
         assertEquals(id, client.asset(token, id).getString("id"))
         assertEquals(true, client.latestMetrics(token, id).getJSONObject("metrics").length() > 0)

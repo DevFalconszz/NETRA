@@ -32,7 +32,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
 | 6 | `SEC-12` | SCA e dependências | Dependabot e verificação de dependências no CI. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
-| 8 | `SENT-08` | Fixtures de telemetria | Revisar cenários normal, degradado e falha. |
+| 8 | `MOB-07` | Ativos | Validar busca e paginação no cliente Android. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
 | 10 | `QA-02` | Cobertura backend | Definir meta e medir o que já é testado. |
 
@@ -199,8 +199,8 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `MOB-04` | 🟡 | Cliente HTTP | P0 | `CON-01` | Cliente `HttpsURLConnection` manual testado na JVM; decisão Retrofit/OkHttp e erros completos pendentes |
 | `MOB-05` | 🟡 | Auth e storage seguro | P0 | `CORE-11` | Login e logout em sessão volátil; refresh e Keystore pendentes |
 | `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Resumo de processo, ativos e incidentes abertos; contagens por estado e severidade limitadas à primeira página; validação em dispositivo pendente |
-| `MOB-07` | 🟡 | Ativos | P0 | `MOB-04` | Lista inicial de até 50 e detalhe; busca, paginação e testes de UI pendentes |
-| `MOB-08` | 🟡 | Incidentes | P0 | `MOB-04` | Lista e detalhe somente leitura iniciais; paginação e testes de UI pendentes |
+| `MOB-07` | 🟡 | Ativos | P0 | `MOB-04` | Lista paginada, busca e detalhe implementados; testes de UI em dispositivo pendentes |
+| `MOB-08` | 🟡 | Incidentes | P0 | `MOB-04` | Lista paginada e detalhe somente leitura implementados; testes de UI em dispositivo pendentes |
 | `MOB-09` | 🟡 | Offline, erro e loading | P1 | `MOB-04` | Mensagens iniciais e nova tentativa manual; comportamento offline e UI não validados |
 | `MOB-10` | ⬜ | Acessibilidade | P1 | `MOB-03` | Contraste, TalkBack e toque |
 | `MOB-11` | ⬜ | Performance, RAM e bateria | P1 | `MOB-06` | Orçamento medido |
@@ -389,6 +389,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-11 | `MOB-07` e `MOB-08` parciais: busca de ativos e paginação de listas no cliente; validação Android em dispositivo pendente. |
 | 2026-12-11 | `MOB-06` parcial: visão geral de ativos e incidentes com estados da página e saúde do processo; validação Android em dispositivo pendente. |
 | 2026-12-10 | `MOB-01`: builds debug e release não assinado locais; `MOB-02..05`, `MOB-07..09`, `MOB-12`, `ARCH-11` e `QA-05` parcialmente: protótipo Android e integração Kotlin JVM/Core TLS; validação em dispositivo e funções de sessão pendentes. |
 | 2026-12-10 | `QA-13`: carga sintética após setup, com login e leitura autenticada de ativos, métricas e incidentes testados; sem criar usuários. |

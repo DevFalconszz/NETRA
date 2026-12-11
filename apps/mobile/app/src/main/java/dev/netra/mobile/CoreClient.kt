@@ -3,6 +3,7 @@ package dev.netra.mobile
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.net.URL
+import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
 import java.util.UUID
 import javax.net.ssl.HttpsURLConnection
@@ -54,8 +55,17 @@ class CoreClient(baseUrl: String) {
         return token
     }
 
-    fun assets(token: String) = request("GET", "/assets?limit=50", token)
-    fun incidents(token: String) = request("GET", "/incidents?limit=50", token)
+    fun assets(token: String, offset: Int = 0, query: String = ""): JSONObject {
+        require(offset >= 0 && query.length <= 120) { "Filtro ou página inválidos." }
+        val page = if (offset == 0) "" else "&offset=$offset"
+        val filter = if (query.isEmpty()) "" else "&q=${URLEncoder.encode(query, "UTF-8")}"
+        return request("GET", "/assets?limit=50$page$filter", token)
+    }
+    fun incidents(token: String, offset: Int = 0): JSONObject {
+        require(offset >= 0) { "Página inválida." }
+        val page = if (offset == 0) "" else "&offset=$offset"
+        return request("GET", "/incidents?limit=50$page", token)
+    }
     fun dashboard(token: String): Dashboard {
         // Liveness é apenas o estado do processo, não a saúde da instalação.
         val responding = try { request("GET", "/health").optString("status") == "ok" } catch (_: Exception) { false }

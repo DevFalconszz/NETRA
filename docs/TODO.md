@@ -199,8 +199,8 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `MOB-04` | 🟡 | Cliente HTTP | P0 | `CON-01` | Cliente `HttpsURLConnection` manual testado na JVM; decisão Retrofit/OkHttp e erros completos pendentes |
 | `MOB-05` | 🟡 | Auth e storage seguro | P0 | `CORE-11` | Login, refresh rotativo serializado e logout em memória; Keystore e testes em dispositivo pendentes |
 | `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Resumo de processo, ativos e incidentes abertos; contagens por estado e severidade limitadas à primeira página; validação em dispositivo pendente |
-| `MOB-07` | 🟡 | Ativos | P0 | `MOB-04` | Lista paginada, busca e detalhe implementados; testes de UI em dispositivo pendentes |
-| `MOB-08` | 🟡 | Incidentes | P0 | `MOB-04` | Lista paginada e detalhe somente leitura implementados; testes de UI em dispositivo pendentes |
+| `MOB-07` | 🟡 | Ativos | P0 | `MOB-04` | Lista paginada, busca, detalhe e tradução de estados; testes de UI em dispositivo pendentes |
+| `MOB-08` | 🟡 | Incidentes | P0 | `MOB-04` | Lista paginada, detalhe somente leitura e tradução de severidade/estado; testes de UI em dispositivo pendentes |
 | `MOB-09` | 🟡 | Offline, erro e loading | P1 | `MOB-04` | Mensagens para falhas comuns testadas na JVM e navegação de página protegida durante requisição; offline e UI em dispositivo pendentes |
 | `MOB-10` | ⬜ | Acessibilidade | P1 | `MOB-03` | Contraste, TalkBack e toque |
 | `MOB-11` | ⬜ | Performance, RAM e bateria | P1 | `MOB-06` | Orçamento medido |

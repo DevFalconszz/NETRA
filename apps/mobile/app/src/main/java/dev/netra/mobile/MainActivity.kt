@@ -144,7 +144,8 @@ class MainActivity : Activity() {
                 val item = items.getJSONObject(index)
                 val id = item.getString("id")
                 val title = if (showIncidents) item.optString("title") else item.optString("name")
-                val label = if (showIncidents) item.optString("severity") else item.optString("status")
+                val label = if (showIncidents) DisplayLabels.severity(item.optString("severity"))
+                    else DisplayLabels.assetStatus(item.optString("status"))
                 val button = Button(this).apply {
                     text = "$title · $label"
                     isAllCaps = false
@@ -203,7 +204,7 @@ class MainActivity : Activity() {
     }
 
     private fun showAssetDetail(item: JSONObject, metrics: JSONObject?) {
-        text("${item.optString("name")} · ${item.optString("status")}")
+        text("${item.optString("name")} · ${DisplayLabels.assetStatus(item.optString("status"))}")
         text("Tipo: ${item.optString("type")} · Origem: ${item.optString("source")}")
         text("Última observação: ${if (item.isNull("last_seen_at")) "sem informação" else item.optString("last_seen_at")}")
         val interfaces = item.optJSONArray("interfaces")
@@ -233,8 +234,8 @@ class MainActivity : Activity() {
     }
 
     private fun showIncidentDetail(item: JSONObject) {
-        text("${item.optString("title")} · ${item.optString("severity")}")
-        text("Estado: ${item.optString("status")} · Abertura: ${item.optString("opened_at")}")
+        text("${item.optString("title")} · ${DisplayLabels.severity(item.optString("severity"))}")
+        text("Estado: ${DisplayLabels.incidentStatus(item.optString("status"))} · Abertura: ${item.optString("opened_at")}")
         val events = item.optJSONArray("events")
         if (events == null || events.length() == 0) text("Sem eventos disponíveis.")
         else for (i in 0 until events.length()) {

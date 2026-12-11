@@ -7,7 +7,9 @@
 Protótipo Android Kotlin com XML Views para testes sintéticos. Seleciona um Core por URL HTTPS, autentica, mostra uma visão geral e lista ativos ou incidentes em páginas de 50, com busca por nome de ativo, detalhes, métricas atuais e eventos. A visão geral consulta o total de ativos e incidentes abertos; contagens por estado e severidade abrangem somente os primeiros 200 itens de cada lista, com tamanho da amostra explícito. A resposta de saúde do processo não comprova saúde da rede; saúde geral e última coleta não são inferidas. Não escreve em equipamentos. O Core Master continua sendo o servidor; o Android nunca se conecta diretamente a equipamentos.
 
 > [!WARNING]
-> **Não usar em produção ou com credenciais reais.** Ainda faltam vínculo/identidade de instalação, renovação de refresh, armazenamento seguro de sessão, testes em dispositivo, acessibilidade e revisão de segurança. A sessão atual só fica em memória; após expirar ou fechar o app, é preciso entrar de novo. Se o app for encerrado sem logout, a sessão no servidor pode permanecer ativa até expirar.
+> **Não usar em produção ou com credenciais reais.** Ainda faltam vínculo/identidade de instalação, armazenamento seguro de sessão, testes em dispositivo, acessibilidade e revisão de segurança. A sessão atual fica somente em memória; fechar o app exige novo login. Se o app for encerrado sem logout, a sessão no servidor pode permanecer ativa até expirar.
+
+Ao receber `401` em uma leitura, o cliente tenta uma única renovação do refresh rotativo e repete a leitura uma vez. A renovação é serializada; se a resposta falhar ou for ambígua, o cliente descarta a sessão e exige novo login, sem reutilizar o refresh. O logout limpa o estado local mesmo quando a revogação não é confirmada. Nenhuma sessão é salva no dispositivo; integração com Keystore e testes em aparelho permanecem pendentes.
 
 O cliente exige HTTPS, verificação padrão de certificado e hostname e não segue redirects. A build **debug** também confia em CAs explicitamente instaladas pelo usuário no dispositivo de teste; a build release não inclui essa exceção. Não é aceite automático de certificado inválido nem prova de identidade da instalação. Nunca instale a CA de teste em dispositivo de uso pessoal ou de produção.
 
@@ -19,7 +21,7 @@ Requisitos: JDK completo, Android SDK com plataforma 36, build tools compatívei
 ./gradlew :app:assembleDebug :app:testDebugUnitTest
 ```
 
-O APK de teste é criado em `app/build/outputs/apk/debug/app-debug.apk`. O wrapper usa Gradle 8.14.3 com SHA-256 fixado; nenhum APK de release assinado é distribuído aqui. Testes JVM incluem validação de URL HTTPS, login/leitura/logout com servidor HTTPS mock e rejeição de certificado não confiável. O teste opt-in com o Core usa certificado temporário e verifica o cliente Kotlin na JVM, **não a interface Android**:
+O APK de teste é criado em `app/build/outputs/apk/debug/app-debug.apk`. O wrapper usa Gradle 8.14.3 com SHA-256 fixado; nenhum APK de release assinado é distribuído aqui. Testes JVM incluem validação de URL HTTPS, renovação rotativa serializada, login/leitura/logout com servidor HTTPS mock e rejeição de certificado não confiável. O teste opt-in com o Core usa certificado temporário e verifica o cliente Kotlin na JVM, **não a interface Android**:
 
 O workflow Android também foi adicionado para gerar um artefato debug experimental, mas sua execução no GitHub ainda não foi confirmada.
 

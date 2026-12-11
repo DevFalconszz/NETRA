@@ -53,7 +53,7 @@ flowchart TD
 - O Core experimental aplica limites em janela fixa de cinco minutos; atraso progressivo e proteção completa de proxy permanecem pendentes (`SEC-07`).
 - Sem rede, o login mostra erro e permite tentar novamente; não abre sessão falsa.
 - Logout limpa token local e tenta revogar no servidor; se falhar, avisa e mantém o usuário fora.
-- Access token opaco de 15 minutos e refresh rotativo de 30 dias conforme [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md); renovação falha leva ao login. Endpoints do Core são experimentais; app e provisionamento ainda não implementados.
+- Access token opaco de 15 minutos e refresh rotativo de 30 dias conforme [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md); renovação falha leva ao login. O protótipo Android mantém tokens apenas em memória e foi testado na JVM; armazenamento seguro, validação em aparelho e provisionamento completo seguem pendentes.
 
 ## Fluxo 2 — Dashboard
 

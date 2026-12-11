@@ -13,7 +13,8 @@ class CoreIntegrationTest {
         val password = System.getenv("NETRA_TEST_CORE_PASSWORD")
         assumeTrue(url != null && username != null && password != null)
         val client = CoreClient(url!!)
-        val token = client.login(username!!, password!!)
+        val initial = client.login(username!!, password!!)
+        val token = initial.accessToken
         val dashboard = client.dashboard(token)
         assertEquals(true, dashboard.coreResponding)
         assertEquals(4, dashboard.assetTotal)
@@ -31,8 +32,11 @@ class CoreIntegrationTest {
         assertEquals(id, client.asset(token, id).getString("id"))
         assertEquals(true, client.latestMetrics(token, id).getJSONObject("metrics").length() > 0)
         assertEquals(2, client.incident(token, "66666666-6666-4666-8666-666666666662").getJSONArray("events").length())
-        client.logout(token)
+        val rotated = client.refresh(initial.refreshToken)
         val failure = assertThrows(CoreClient.Failure::class.java) { client.assets(token) }
         assertEquals(401, failure.status)
+        assertEquals(4, client.assets(rotated.accessToken).getJSONObject("pagination").getInt("total"))
+        client.logout(rotated.accessToken)
+        assertEquals(401, assertThrows(CoreClient.Failure::class.java) { client.assets(rotated.accessToken) }.status)
     }
 }

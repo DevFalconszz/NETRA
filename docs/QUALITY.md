@@ -87,7 +87,7 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa 
 | Deduplicação e snooze | `test_sentinel_silencing.py` | Política em memória; sem persistência, integração ou notificações reais. |
 | Retenção de métricas | `test_metric_retention.py` | SQLite e execução manual; sem agendamento nem backup automático. |
 | Resiliência sintética | `test_resilience.py`, `test_adapter_runner.py` | Recuperação e retry locais; sem testes de rede real, isolamento de processo ou caos. |
-| Cliente Android experimental | Testes JVM de URL, HTTPS mock e integração `scripts/test_mobile_integration.py` contra Core TLS temporário. | Sem testes de UI ou execução em dispositivo; refresh, identidade da instalação e armazenamento seguro pendentes. |
+| Cliente Android experimental | Testes JVM de URL, HTTPS mock, refresh serializado e integração `scripts/test_mobile_integration.py` contra Core TLS temporário. | Sem testes de UI ou execução em dispositivo; identidade da instalação e armazenamento seguro pendentes. |
 | Container | Validação manual registrada no [runbook](../server/README.md) | Sem teste automatizado em CI. |
 
 Em 10/12/2026, `make coverage` executou 215 testes e mediu **91,23% agregado de linhas e ramos** em `server/app` no Python 3.10. Esse valor é um retrato local, não uma garantia para outros ambientes. O mínimo de 85% é provisório, não uma meta acordada; sua revisão permanece em `QA-02`. O relatório aponta lacunas, por exemplo, em comandos CLI e tratamento de erros. Scripts fora de `server/app`, Android, subprocessos e equipamentos reais não integram essa medição.

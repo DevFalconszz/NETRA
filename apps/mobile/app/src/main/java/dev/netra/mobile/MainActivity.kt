@@ -13,7 +13,9 @@ import java.util.concurrent.Executors
 
 /** Primeira interface experimental: sessão apenas em memória, sem escrita em equipamentos. */
 class MainActivity : Activity() {
-    private class Session(val client: CoreClient, val token: String)
+    private class Session(val client: CoreClient, tokens: SessionTokens) {
+        val auth = VolatileSession(tokens, client::refresh, client::logout)
+    }
     private val worker = Executors.newSingleThreadExecutor()
     private var session: Session? = null
     private var busy = false
@@ -78,9 +80,9 @@ class MainActivity : Activity() {
             status.text = "Informe usuário e senha."
             return
         }
-        runRequest("Autenticando…", { client.login(user, secret) }) { token ->
+        runRequest("Autenticando…", { client.login(user, secret) }) { tokens ->
             resetPages()
-            session = Session(client, token)
+            session = Session(client, tokens)
             content.removeAllViews()
             loadDashboard()
         }
@@ -88,7 +90,7 @@ class MainActivity : Activity() {
 
     private fun loadDashboard() {
         val active = session ?: return
-        runRequest("Carregando visão geral…", { active.client.dashboard(active.token) }) { summary ->
+        runRequest("Carregando visão geral…", { active.auth.read { active.client.dashboard(it) } }) { summary ->
             content.removeAllViews()
             status.text = "Visão geral · dados experimentais"
             text(if (summary.coreResponding) "Processo do Core: respondendo" else "Processo do Core: não confirmado")
@@ -108,8 +110,10 @@ class MainActivity : Activity() {
         val active = session ?: return
         val offset = if (showIncidents) incidentOffset else assetOffset
         runRequest("Carregando…", {
-            if (showIncidents) active.client.incidents(active.token, offset)
-            else active.client.assets(active.token, offset, assetSearch)
+            active.auth.read { token ->
+                if (showIncidents) active.client.incidents(token, offset)
+                else active.client.assets(token, offset, assetSearch)
+            }
         }) { response ->
             content.removeAllViews()
             val items = response.getJSONArray("data")
@@ -167,10 +171,12 @@ class MainActivity : Activity() {
     private fun loadDetail(showIncident: Boolean, id: String) {
         val active = session ?: return
         runRequest("Carregando detalhe…", {
-            if (showIncident) {
-                active.client.incident(active.token, id) to null
-            } else {
-                active.client.asset(active.token, id) to active.client.latestMetrics(active.token, id)
+            active.auth.read { token ->
+                if (showIncident) {
+                    active.client.incident(token, id) to null
+                } else {
+                    active.client.asset(token, id) to active.client.latestMetrics(token, id)
+                }
             }
         }) { (detail, metrics) ->
             content.removeAllViews()
@@ -240,7 +246,7 @@ class MainActivity : Activity() {
         resetPages()
         generation++
         content.removeAllViews()
-        runRequest("Encerrando sessão…", { active.client.logout(active.token); true },
+        runRequest("Encerrando sessão…", { active.auth.logout(); true },
             onFailure = { status.text = "Sessão local encerrada; o servidor não confirmou a revogação." }) {
             status.text = "Sessão encerrada."
         }
@@ -267,7 +273,7 @@ class MainActivity : Activity() {
                     try { done(it) } catch (_: Exception) { status.text = "Resposta do Core inválida." }
                 }, onFailure = { error ->
                     if (onFailure != null) onFailure()
-                    else if (error is CoreClient.Failure && error.status == 401) {
+                    else if (error is SessionExpired || (error is CoreClient.Failure && error.status == 401)) {
                         session = null
                         resetPages()
                         content.removeAllViews()

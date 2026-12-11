@@ -48,12 +48,21 @@ class CoreClient(baseUrl: String) {
         }
     }
 
-    fun login(username: String, password: String): String {
-        val response = request("POST", "/auth/login", body = JSONObject().put("username", username).put("password", password))
-        val token = response.getString("access_token")
-        require(token.matches(Regex("[A-Za-z0-9_-]{1,512}"))) { "Resposta de autenticação inválida." }
-        return token
+    private fun tokens(response: JSONObject): SessionTokens {
+        val access = response.getString("access_token")
+        val refresh = response.getString("refresh_token")
+        val pattern = Regex("[A-Za-z0-9_-]{1,512}")
+        require(access.matches(pattern) && refresh.matches(pattern) && access != refresh) { "Resposta de autenticação inválida." }
+        return SessionTokens(access, refresh)
     }
+
+    fun login(username: String, password: String): SessionTokens {
+        val response = request("POST", "/auth/login", body = JSONObject().put("username", username).put("password", password))
+        return tokens(response)
+    }
+
+    fun refresh(token: String): SessionTokens =
+        tokens(request("POST", "/auth/refresh", body = JSONObject().put("refresh_token", token)))
 
     fun assets(token: String, offset: Int = 0, query: String = ""): JSONObject {
         require(offset >= 0 && query.length <= 120) { "Filtro ou página inválidos." }

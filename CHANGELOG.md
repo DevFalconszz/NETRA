@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-05`/`MOB-16` parciais: renovação de refresh opaco em memória com serialização e falha fechada em resposta ambígua; sem Keystore ou validação em dispositivo.
 - `MOB-07`/`MOB-08` parciais: busca por nome de ativo e navegação paginada de ativos e incidentes; testes de UI em dispositivo pendentes.
 - `MOB-06` parcial: visão geral de processo, contagem de ativos e incidentes abertos; estados limitados à primeira página, sem inferir saúde da rede.
 - Protótipo Android experimental com Views, login volátil, listas e detalhes somente leitura por HTTPS; builds debug/release não assinado e cliente Kotlin contra Core sintético na JVM testados, sem validação em dispositivo ou refresh seguro. Workflow Android adicionado, execução remota pendente.

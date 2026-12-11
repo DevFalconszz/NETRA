@@ -165,11 +165,11 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SENT-02` | ✅ | Scheduler | P0 | `SENT-01` | Scheduler opt-in com mock, timeout e exclusão por UUID no processo; sem persistência, ativação automática ou lock entre processos |
 | `SENT-03` | ✅ | Normalização de métricas | P0 | `CON-03` | Nomes, unidades, faixas e UTC validados na fronteira do adaptador; tradução por fornecedor permanece em `ADP-07` |
 | `SENT-04` | ✅ | Histórico e retenção | P1 | `CORE-09` | Consulta por janela e retenção SQLite manual com simulação, confirmação e auditoria; sem agendamento automático |
-| `SENT-05` | 🟡 | Regras de alerta | P0 | `CON-04` | Avaliador puro de limiares, duração, severidade e histerese testado; integração, incidentes e configuração persistente pendentes |
+| `SENT-05` | 🟡 | Regras de alerta | P0 | `CON-04` | Avaliador e reprodução opt-in de métricas mock integrados e testados; coleta ao vivo, incidentes e configuração persistente pendentes |
 | `SENT-06` | 🟡 | Deduplicação e silenciamento | P1 | `SENT-05` | Política pura e limites de snooze testados; persistência, autoria e integração ao envio pendentes |
 | `SENT-07` | ⬜ | Notificações | P2 | `SENT-05` | E-mail/webhook configurável |
 | `SENT-08` | ✅ | Fixtures de telemetria | P0 | `CON-08` | Cenários sintéticos normal, degradado, falha e ausência verificados pelo mock e testes |
-| `SENT-09` | 🟡 | Testes de regras | P0 | `QA-02` | Bordas do avaliador puro cobertas; falta testar integração e persistência quando existirem |
+| `SENT-09` | 🟡 | Testes de regras | P0 | `QA-02` | Bordas do avaliador e reprodução mock cobertas; integração de coleta e persistência ainda pendentes |
 | `SENT-10` | 🟡 | Saúde do coletor | P1 | `SENT-02` | Contadores voláteis e último erro do scheduler mock testados; atraso de amostras, persistência e exposição operacional pendentes |
 | `SENT-11` | ⬜ | Integração segura do scheduler | P1 | `SENT-02`, `SENT-03`, `ADP-10` | Ciclo de vida no Core, persistência idempotente, identidade de fonte e exclusão entre processos validados antes de fontes reais |
 

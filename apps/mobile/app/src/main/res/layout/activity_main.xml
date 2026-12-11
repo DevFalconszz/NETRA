@@ -21,6 +21,8 @@
             android:textColor="#E8F4EF" android:textColorHint="#A8BDB5" />
         <Button android:id="@+id/login" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:text="@string/login" />
+        <Button android:id="@+id/dashboard" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/dashboard" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
             <Button android:id="@+id/assets" android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:text="@string/assets" />

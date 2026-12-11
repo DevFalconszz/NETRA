@@ -56,6 +56,13 @@ class CoreClient(baseUrl: String) {
 
     fun assets(token: String) = request("GET", "/assets?limit=50", token)
     fun incidents(token: String) = request("GET", "/incidents?limit=50", token)
+    fun dashboard(token: String): Dashboard {
+        // Liveness é apenas o estado do processo, não a saúde da instalação.
+        val responding = try { request("GET", "/health").optString("status") == "ok" } catch (_: Exception) { false }
+        val assets = request("GET", "/assets?limit=200", token)
+        val openIncidents = request("GET", "/incidents?limit=200&status=open", token)
+        return Dashboard.from(responding, assets, openIncidents)
+    }
     fun asset(token: String, id: String) = request("GET", "/assets/${UUID.fromString(id)}", token)
     fun latestMetrics(token: String, id: String) = request("GET", "/assets/${UUID.fromString(id)}/metrics/latest", token)
     fun incident(token: String, id: String) = request("GET", "/incidents/${UUID.fromString(id)}", token)

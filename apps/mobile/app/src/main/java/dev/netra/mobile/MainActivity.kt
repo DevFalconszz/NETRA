@@ -23,6 +23,7 @@ class MainActivity : Activity() {
     private lateinit var status: TextView
     private lateinit var content: LinearLayout
     private lateinit var login: Button
+    private lateinit var dashboard: Button
     private lateinit var assets: Button
     private lateinit var incidents: Button
     private lateinit var logout: Button
@@ -36,10 +37,12 @@ class MainActivity : Activity() {
         status = findViewById(R.id.status)
         content = findViewById(R.id.content)
         login = findViewById(R.id.login)
+        dashboard = findViewById(R.id.dashboard)
         assets = findViewById(R.id.assets)
         incidents = findViewById(R.id.incidents)
         logout = findViewById(R.id.logout)
         login.setOnClickListener { signIn() }
+        dashboard.setOnClickListener { loadDashboard() }
         assets.setOnClickListener { loadList(false) }
         incidents.setOnClickListener { loadList(true) }
         logout.setOnClickListener { signOut() }
@@ -50,6 +53,7 @@ class MainActivity : Activity() {
     private fun controls() {
         val authenticated = session != null
         login.isEnabled = !busy && !authenticated
+        dashboard.isEnabled = !busy && authenticated
         url.isEnabled = !busy && !authenticated
         username.isEnabled = !busy && !authenticated
         password.isEnabled = !busy && !authenticated
@@ -73,7 +77,25 @@ class MainActivity : Activity() {
         runRequest("Autenticando…", { client.login(user, secret) }) { token ->
             session = Session(client, token)
             content.removeAllViews()
-            status.text = "Conectado. Dados experimentais; selecione ativos ou incidentes."
+            loadDashboard()
+        }
+    }
+
+    private fun loadDashboard() {
+        val active = session ?: return
+        runRequest("Carregando visão geral…", { active.client.dashboard(active.token) }) { summary ->
+            content.removeAllViews()
+            status.text = "Visão geral · dados experimentais"
+            text(if (summary.coreResponding) "Processo do Core: respondendo" else "Processo do Core: não confirmado")
+            text("Ativos cadastrados: ${summary.assetTotal}")
+            text("Estados dos primeiros ${summary.sampled} de ${summary.assetTotal} ativos:")
+            text("Saudáveis: ${summary.healthy} · Degradados: ${summary.degraded} · Fora do ar: ${summary.down}")
+            text("Desconhecidos: ${summary.unknown} · Não reconhecidos: ${summary.unrecognized}")
+            text("Incidentes abertos: ${summary.openIncidents}")
+            text("Severidade dos primeiros ${summary.incidentSampled} de ${summary.openIncidents} incidentes abertos:")
+            text("Críticos: ${summary.critical} · Altos: ${summary.high} · Médios: ${summary.medium} · Baixos: ${summary.low} · Não reconhecidos: ${summary.unknownSeverity}")
+            text("Saúde geral: desconhecida. Última coleta: indisponível.")
+            text("A resposta do Core não comprova saúde da rede nem atualização recente das amostras.")
         }
     }
 

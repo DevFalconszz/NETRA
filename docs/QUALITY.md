@@ -28,7 +28,7 @@ Como o NETRA verifica o que afirma. O documento separa o que é **implementado e
 | Segurança | SAST/DAST e casos negativos ampliados. | A definir | ⬜ `SEC-13`, `QA-06` |
 | Desempenho | Listagem sequencial de 200 ativos sintéticos por TestClient. | `app.qa.benchmark` | 🟡 baseline local; carga concorrente pendente (`QA-07`) |
 
-A base é larga porque o produto ainda não tem cliente; a pirâmide será reequilibrada quando o Android e as integrações existirem. Não tratar a contagem atual como meta final.
+A base é larga porque o cliente Android ainda é experimental e não foi validado em dispositivo; a pirâmide será reequilibrada quando o app e as integrações reais forem testados. Não tratar a contagem atual como meta final.
 
 ## Ferramentas e isolamento
 

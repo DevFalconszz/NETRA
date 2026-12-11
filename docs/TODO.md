@@ -195,10 +195,10 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|:--|:--|
 | `MOB-01` | ✅ | Projeto Android Kotlin | P0 | `ARCH-11` | Builds debug e release não assinado executados localmente; assinatura e validação em dispositivo são tarefas separadas |
 | `MOB-02` | 🟡 | Tema/design system verde | P1 | `MOB-01` | Paleta aplicada às Views iniciais; sistema de componentes e acessibilidade pendentes |
-| `MOB-03` | 🟡 | Navegação | P0 | `MOB-01` | Listas e detalhes iniciais; dashboard e validação em dispositivo pendentes |
+| `MOB-03` | 🟡 | Navegação | P0 | `MOB-01` | Visão geral, listas e detalhes iniciais; validação em dispositivo pendente |
 | `MOB-04` | 🟡 | Cliente HTTP | P0 | `CON-01` | Cliente `HttpsURLConnection` manual testado na JVM; decisão Retrofit/OkHttp e erros completos pendentes |
 | `MOB-05` | 🟡 | Auth e storage seguro | P0 | `CORE-11` | Login e logout em sessão volátil; refresh e Keystore pendentes |
-| `MOB-06` | ⬜ | Dashboard | P0 | `MOB-04` | Saúde, contadores e alertas |
+| `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Resumo de processo, ativos e incidentes abertos; contagens por estado e severidade limitadas à primeira página; validação em dispositivo pendente |
 | `MOB-07` | 🟡 | Ativos | P0 | `MOB-04` | Lista inicial de até 50 e detalhe; busca, paginação e testes de UI pendentes |
 | `MOB-08` | 🟡 | Incidentes | P0 | `MOB-04` | Lista e detalhe somente leitura iniciais; paginação e testes de UI pendentes |
 | `MOB-09` | 🟡 | Offline, erro e loading | P1 | `MOB-04` | Mensagens iniciais e nova tentativa manual; comportamento offline e UI não validados |
@@ -389,6 +389,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-11 | `MOB-06` parcial: visão geral de ativos e incidentes com estados da página e saúde do processo; validação Android em dispositivo pendente. |
 | 2026-12-10 | `MOB-01`: builds debug e release não assinado locais; `MOB-02..05`, `MOB-07..09`, `MOB-12`, `ARCH-11` e `QA-05` parcialmente: protótipo Android e integração Kotlin JVM/Core TLS; validação em dispositivo e funções de sessão pendentes. |
 | 2026-12-10 | `QA-13`: carga sintética após setup, com login e leitura autenticada de ativos, métricas e incidentes testados; sem criar usuários. |
 | 2026-12-10 | `CON-11`: avaliação estática reproduzível de gerador Kotlin; adoção adiada até cliente Android e revisão de segurança. |

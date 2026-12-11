@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `ADP-05`: avaliação offline de SNMP e teste de conversão sintética TimeTicks; adaptador real, acesso à rede e compatibilidade não implementados.
 - `SENT-06` parcial: simulação local das decisões de deduplicação sobre transições do replay mock, sem silenciamento configurado ou envio de notificações.
 - `SENT-05`/`SENT-09` parciais: reprodução isolada de métricas mock no avaliador de regras, com testes de transições e duplicatas; não cria incidentes nem executa coleta.
 - `MOB-05`/`MOB-16` parciais: renovação de refresh opaco em memória com serialização e falha fechada em resposta ambígua; sem Keystore ou validação em dispositivo.

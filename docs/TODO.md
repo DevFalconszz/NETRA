@@ -182,7 +182,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `ADP-03` | ⬜ | pfSense read-only | P0 | `ADP-01`, `SEC-03` | Leituras autorizadas e testadas |
 | `ADP-04` | ⬜ | UniFi read-only | P0 | `ADP-01`, `SEC-03` | Leituras autorizadas e testadas |
 | `ADP-05` | ✅ | SNMP genérico — spike | P3 | `ADP-01` | [Avaliação offline e conversão sintética testada](architecture/SNMP-SPIKE.md); adaptador real não implementado |
-| `ADP-06` | ⬜ | Descoberta de equipamentos | P3 | `ADP-05` | Escopo e limites definidos |
+| `ADP-06` | ✅ | Descoberta de equipamentos — escopo | P3 | `ADP-05` | [Escopo e limites documentados](architecture/DESCOBERTA.md); descoberta automática não implementada |
 | `ADP-07` | ⬜ | Normalização por fornecedor | P0 | `ADP-03/04` | Modelo canônico único |
 | `ADP-08` | ✅ | Timeout, retry e erros | P0 | `ADP-01` | Executor testado por fonte com espera limitada, retry e logs; limites de threads documentados |
 | `ADP-09` | ⬜ | Fixtures de contrato | P0 | `ADP-03/04` | Testes sem equipamento |

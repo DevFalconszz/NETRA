@@ -1,6 +1,6 @@
 <div align="center">
 
-![NETRA — Identidade](assets/netra-banner.svg)
+![NETRA — Identidade](assets/netra-banner.png)
 
 # NETRA
 
@@ -29,7 +29,7 @@ NETRA é uma proposta de plataforma **modular e auto-hospedada**, com proposta d
 Na arquitetura **NETRA Master–Client**, cada instalação terá um **Core Master** em um computador Linux ou Windows e o **NETRA Mobile** como cliente Android. O Master deverá processar e armazenar dados, autenticar usuários e comunicar-se com equipamentos autorizados, mesmo com o app desconectado. O Android oferece a interface; o operador mantém as decisões. O app não acessará consoles diretamente nem receberá credenciais dos equipamentos. Suporte aos dois sistemas operacionais e funcionamento como serviço são planejados, ainda não validados.
 
 > [!IMPORTANT]
-> **Estado real, sem marketing:** a identidade visual, a documentação, o modelo de rede e a landing page estática estão publicados. Existe um **esqueleto do backend** com saúde, autenticação e APIs de inventário, métricas, incidentes e auditoria somente leitura experimentais; provisionamento completo, autorização por recurso e revisão de segurança ainda faltam. O aplicativo Android e as integrações operacionais **ainda não foram implementados**. Não é um produto pronto.
+> **Estado real, sem marketing:** a identidade visual, a documentação, o modelo de rede e a landing page estática estão publicados. Existe um **backend experimental** com saúde, autenticação e APIs de inventário, métricas, incidentes e auditoria somente leitura; provisionamento completo, autorização por recurso e revisão de segurança ainda faltam. Há um **protótipo Android experimental** para dados sintéticos, ainda sem validação em dispositivo. Integrações com equipamentos reais e acesso remoto seguem pendentes. Não é um produto pronto.
 
 ### O problema
 

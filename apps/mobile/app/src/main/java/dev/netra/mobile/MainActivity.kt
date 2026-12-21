@@ -4,6 +4,7 @@ import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
 import android.text.InputFilter
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -20,9 +21,8 @@ class MainActivity : Activity() {
     private var session: Session? = null
     private var busy = false
     private var generation = 0
-    private var assetOffset = 0
-    private var incidentOffset = 0
-    private var assetSearch = ""
+    private var assetSelection = ListSelection()
+    private var incidentSelection = ListSelection()
     private lateinit var url: EditText
     private lateinit var username: EditText
     private lateinit var password: EditText
@@ -33,6 +33,8 @@ class MainActivity : Activity() {
     private lateinit var assets: Button
     private lateinit var incidents: Button
     private lateinit var logout: Button
+    private lateinit var loginPanel: View
+    private lateinit var navigationPanel: View
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,6 +49,8 @@ class MainActivity : Activity() {
         assets = findViewById(R.id.assets)
         incidents = findViewById(R.id.incidents)
         logout = findViewById(R.id.logout)
+        loginPanel = findViewById(R.id.loginPanel)
+        navigationPanel = findViewById(R.id.navigationPanel)
         login.setOnClickListener { signIn() }
         dashboard.setOnClickListener { loadDashboard() }
         assets.setOnClickListener { loadList(false) }
@@ -58,6 +62,8 @@ class MainActivity : Activity() {
 
     private fun controls() {
         val authenticated = session != null
+        loginPanel.visibility = if (authenticated) View.GONE else View.VISIBLE
+        navigationPanel.visibility = if (authenticated) View.VISIBLE else View.GONE
         login.isEnabled = !busy && !authenticated
         dashboard.isEnabled = !busy && authenticated
         url.isEnabled = !busy && !authenticated
@@ -93,31 +99,38 @@ class MainActivity : Activity() {
         runRequest("Carregando visão geral…", { active.auth.read { active.client.dashboard(it) } }) { summary ->
             content.removeAllViews()
             status.text = "Visão geral · dados experimentais"
-            text(if (summary.coreResponding) "Processo do Core: respondendo" else "Processo do Core: não confirmado")
-            text("Ativos cadastrados: ${summary.assetTotal}")
-            text("Estados dos primeiros ${summary.sampled} de ${summary.assetTotal} ativos:")
-            text("Saudáveis: ${summary.healthy} · Degradados: ${summary.degraded} · Fora do ar: ${summary.down}")
-            text("Desconhecidos: ${summary.unknown} · Não reconhecidos: ${summary.unrecognized}")
-            text("Incidentes abertos: ${summary.openIncidents}")
-            text("Severidade dos primeiros ${summary.incidentSampled} de ${summary.openIncidents} incidentes abertos:")
-            text("Críticos: ${summary.critical} · Altos: ${summary.high} · Médios: ${summary.medium} · Baixos: ${summary.low} · Não reconhecidos: ${summary.unknownSeverity}")
-            text("Saúde geral: desconhecida. Última coleta: indisponível.")
-            text("A resposta do Core não comprova saúde da rede nem atualização recente das amostras.")
+            card("CONEXÃO", if (summary.coreResponding) "Processo do Core respondendo" else "Processo do Core não confirmado",
+                "A resposta não comprova a saúde da rede.")
+            card("ATIVOS", "${summary.assetTotal} cadastrados",
+                "Primeiros ${summary.sampled} de ${summary.assetTotal}: ${summary.healthy} saudáveis · ${summary.degraded} degradados · ${summary.down} fora do ar · ${summary.unknown} desconhecidos · ${summary.unrecognized} não reconhecidos")
+            card("INCIDENTES", "${summary.openIncidents} abertos",
+                "Primeiros ${summary.incidentSampled} de ${summary.openIncidents}: ${summary.critical} críticos · ${summary.high} altos · ${summary.medium} médios · ${summary.low} baixos · ${summary.unknownSeverity} não reconhecidos")
+            card("CONTEXTO", "Saúde geral desconhecida", "Última coleta indisponível. As amostras podem estar desatualizadas.")
         }
     }
 
-    private fun loadList(showIncidents: Boolean) {
+    private fun loadList(showIncidents: Boolean, selection: ListSelection =
+        if (showIncidents) incidentSelection else assetSelection) {
         val active = session ?: return
-        val offset = if (showIncidents) incidentOffset else assetOffset
+        val offset = selection.offset
         runRequest("Carregando…", {
             active.auth.read { token ->
                 if (showIncidents) active.client.incidents(token, offset)
-                else active.client.assets(token, offset, assetSearch)
+                else active.client.assets(token, offset, selection.query)
             }
         }) { response ->
-            content.removeAllViews()
             val items = response.getJSONArray("data")
             val page = PageWindow.from(response, offset)
+            val rows = (0 until items.length()).map { index ->
+                val item = items.getJSONObject(index)
+                val id = java.util.UUID.fromString(item.getString("id")).toString()
+                val title = if (showIncidents) item.getString("title") else item.getString("name")
+                val label = if (showIncidents) DisplayLabels.severity(item.optString("severity"))
+                    else DisplayLabels.assetStatus(item.optString("status"))
+                Triple(id, title, label)
+            }
+            if (showIncidents) incidentSelection = selection else assetSelection = selection
+            content.removeAllViews()
             status.text = if (page.total == 0) "Nenhum item encontrado."
                 else "Mostrando ${items.length()} itens a partir de ${page.offset} de ${page.total}."
             if (!showIncidents) {
@@ -127,47 +140,25 @@ class MainActivity : Activity() {
                     setHintTextColor(Color.rgb(168, 189, 181))
                     filters = arrayOf(InputFilter.LengthFilter(120))
                     setSingleLine(true)
-                    setText(assetSearch)
+                    setBackgroundResource(R.drawable.netra_field)
+                    setPadding(dp(16), 0, dp(16), 0)
+                    minHeight = dp(56)
+                    setText(selection.query)
                 }
                 content.addView(search)
-                content.addView(Button(this).apply {
-                    text = "Buscar"
-                    setOnClickListener {
-                        if (busy) return@setOnClickListener
-                        assetSearch = search.text.toString().trim()
-                        assetOffset = 0
-                        loadList(false)
-                    }
+                content.addView(secondaryButton("Buscar") {
+                        if (!busy) loadList(false, selection.search(search.text.toString()))
                 })
             }
-            for (index in 0 until items.length()) {
-                val item = items.getJSONObject(index)
-                val id = item.getString("id")
-                val title = if (showIncidents) item.optString("title") else item.optString("name")
-                val label = if (showIncidents) DisplayLabels.severity(item.optString("severity"))
-                    else DisplayLabels.assetStatus(item.optString("status"))
-                val button = Button(this).apply {
-                    text = "$title · $label"
-                    isAllCaps = false
-                    setOnClickListener { loadDetail(showIncidents, id) }
-                }
+            for ((id, title, label) in rows) {
+                val button = secondaryButton("$title · $label") { loadDetail(showIncidents, id) }
                 content.addView(button)
             }
-            if (page.hasPrevious) content.addView(Button(this).apply {
-                text = "Página anterior"
-                setOnClickListener {
-                    if (busy) return@setOnClickListener
-                    if (showIncidents) incidentOffset = page.previousOffset else assetOffset = page.previousOffset
-                    loadList(showIncidents)
-                }
+            if (page.hasPrevious) content.addView(secondaryButton("Página anterior") {
+                    if (!busy) loadList(showIncidents, selection.page(page.previousOffset))
             })
-            if (page.hasNext) content.addView(Button(this).apply {
-                text = "Próxima página"
-                setOnClickListener {
-                    if (busy) return@setOnClickListener
-                    if (showIncidents) incidentOffset = page.nextOffset else assetOffset = page.nextOffset
-                    loadList(showIncidents)
-                }
+            if (page.hasNext) content.addView(secondaryButton("Próxima página") {
+                    if (!busy) loadList(showIncidents, selection.page(page.nextOffset))
             })
         }
     }
@@ -186,10 +177,7 @@ class MainActivity : Activity() {
             content.removeAllViews()
             status.text = if (showIncident) "Detalhe do incidente" else "Detalhe do ativo"
             if (showIncident) showIncidentDetail(detail) else showAssetDetail(detail, metrics)
-            val back = Button(this).apply {
-                text = "Voltar à lista"
-                setOnClickListener { loadList(showIncident) }
-            }
+            val back = secondaryButton("Voltar à lista") { loadList(showIncident) }
             content.addView(back)
         }
     }
@@ -201,6 +189,37 @@ class MainActivity : Activity() {
             setTextColor(Color.rgb(232, 244, 239))
             setPadding(0, 8, 0, 8)
         })
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
+
+    private fun secondaryButton(label: String, action: View.OnClickListener): Button = Button(this).apply {
+        text = label
+        isAllCaps = false
+        setTextColor(Color.rgb(239, 250, 244))
+        setBackgroundResource(R.drawable.netra_secondary)
+        minHeight = dp(52)
+        layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) }
+        setOnClickListener(action)
+    }
+
+    private fun card(title: String, value: String, detail: String) {
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.netra_panel)
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) }
+        }
+        fun line(value: String, size: Float, color: Int) = TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+            setPadding(0, 0, 0, dp(8))
+        }
+        panel.addView(line(title, 11f, Color.rgb(99, 224, 163)))
+        panel.addView(line(value, 20f, Color.rgb(239, 250, 244)))
+        panel.addView(line(detail, 14f, Color.rgb(181, 207, 193)))
+        content.addView(panel)
     }
 
     private fun showAssetDetail(item: JSONObject, metrics: JSONObject?) {
@@ -257,9 +276,8 @@ class MainActivity : Activity() {
     }
 
     private fun resetPages() {
-        assetOffset = 0
-        incidentOffset = 0
-        assetSearch = ""
+        assetSelection = ListSelection()
+        incidentSelection = ListSelection()
     }
 
     private fun <T> runRequest(message: String, work: () -> T, onFailure: (() -> Unit)? = null, done: (T) -> Unit) {

@@ -10,6 +10,9 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- Identidade visual: banner fornecido com referência à licença ocultada, logo no cabeçalho e no ícone Android; `MOB-10` parcial adiciona rótulos persistentes aos campos de login, sem validação TalkBack.
+- `MOB-02`/`MOB-03` parciais: interface Android redesenhada, separação entre conexão e navegação autenticada e cartões de dados sintéticos; logo definitiva e validação visual pendentes.
+- `MOB-07`/`MOB-08` parciais: paginação e busca só confirmam a seleção após resposta válida, evitando mudança de estado após falha; validação de UI pendente.
 - `MOB-07`/`MOB-08` parciais: estados de ativos e severidade/estado de incidentes traduzidos, com testes para valores desconhecidos; validação visual pendente.
 - `MOB-09` parcial: mensagens distintas para falhas comuns de rede, certificado e autorização; proteção contra mudança de página durante requisição. UI e offline ainda não validados em dispositivo.
 - `ADP-06`: escopo e limites de descoberta futura definidos, sem implementar varredura; pesquisa preliminar de integração pfSense/UniFi e Core local documentada.

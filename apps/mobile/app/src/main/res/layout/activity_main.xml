@@ -1,39 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:fillViewport="true" android:background="#080F0D">
+    android:fillViewport="true" android:background="#07110E">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="20dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="56dp" android:layout_height="56dp"
+                android:src="@drawable/netra_logo" android:contentDescription="@null"
+                android:importantForAccessibility="no" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="12dp" android:text="NETRA" android:textColor="#45E0A1" android:textSize="28sp"
+                android:letterSpacing="0.12" android:textStyle="bold" />
+        </LinearLayout>
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/header" android:textColor="#45E0A1" android:textSize="24sp" android:textStyle="bold" />
+            android:text="REDE EM PERSPECTIVA" android:textColor="#A8C7B8" android:textSize="10sp"
+            android:letterSpacing="0.14" android:paddingTop="2dp" />
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/warning" android:textColor="#F6A623" android:paddingTop="8dp" android:paddingBottom="12dp" />
-        <EditText android:id="@+id/coreUrl" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:hint="@string/core_url" android:inputType="textUri" android:singleLine="true"
-            android:saveEnabled="false" android:importantForAutofill="no"
-            android:textColor="#E8F4EF" android:textColorHint="#A8BDB5" />
-        <EditText android:id="@+id/username" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:hint="@string/username" android:inputType="text" android:singleLine="true"
-            android:textColor="#E8F4EF" android:textColorHint="#A8BDB5" />
-        <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:hint="@string/password" android:inputType="textPassword" android:singleLine="true"
-            android:importantForAutofill="no" android:saveEnabled="false"
-            android:textColor="#E8F4EF" android:textColorHint="#A8BDB5" />
-        <Button android:id="@+id/login" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/login" />
-        <Button android:id="@+id/dashboard" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:text="@string/dashboard" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-            <Button android:id="@+id/assets" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="@string/assets" />
-            <Button android:id="@+id/incidents" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="@string/incidents" />
-            <Button android:id="@+id/logout" android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:text="@string/logout" />
+            android:text="@string/warning" android:textColor="#FFD28D" android:textSize="12sp"
+            android:paddingTop="16dp" android:paddingBottom="16dp" />
+
+        <LinearLayout android:id="@+id/loginPanel" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:background="@drawable/netra_panel" android:padding="20dp">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Conectar ao Core" android:textColor="#EFFAF4" android:textSize="21sp" android:textStyle="bold" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Acesse sua instalação experimental com uma conexão HTTPS confiável."
+                android:textColor="#B5CFC1" android:textSize="14sp" android:paddingTop="8dp" android:paddingBottom="6dp" />
+            <TextView style="@style/Netra.FieldLabel" android:labelFor="@id/coreUrl" android:text="@string/core_label" />
+            <EditText android:id="@+id/coreUrl" style="@style/Netra.Input"
+                android:hint="@string/core_url" android:inputType="textUri"
+                android:saveEnabled="false" android:importantForAutofill="no" />
+            <TextView style="@style/Netra.FieldLabel" android:labelFor="@id/username" android:text="@string/username" />
+            <EditText android:id="@+id/username" style="@style/Netra.Input"
+                android:hint="@string/username" android:inputType="text" />
+            <TextView style="@style/Netra.FieldLabel" android:labelFor="@id/password" android:text="@string/password" />
+            <EditText android:id="@+id/password" style="@style/Netra.Input"
+                android:hint="@string/password" android:inputType="textPassword"
+                android:importantForAutofill="no" android:saveEnabled="false" />
+            <Button android:id="@+id/login" style="@style/Netra.PrimaryButton" android:text="@string/login" />
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/navigationPanel" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+            <Button android:id="@+id/dashboard" style="@style/Netra.PrimaryButton" android:text="@string/dashboard" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <Button android:id="@+id/assets" style="@style/Netra.SecondaryButton"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="@string/assets" />
+                <Button android:id="@+id/incidents" style="@style/Netra.SecondaryButton"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="6dp" android:text="@string/incidents" />
+            </LinearLayout>
+            <Button android:id="@+id/logout" style="@style/Netra.SecondaryButton" android:text="@string/logout" />
         </LinearLayout>
         <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="#E8F4EF" android:textSize="16sp" android:paddingTop="12dp" />
+            android:textColor="#D9EDE2" android:textSize="14sp" android:paddingTop="20dp" android:paddingBottom="12dp"
+            android:accessibilityLiveRegion="polite" />
         <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" />
+            android:orientation="vertical" android:paddingBottom="24dp" />
     </LinearLayout>
 </ScrollView>

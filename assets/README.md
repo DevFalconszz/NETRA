@@ -8,7 +8,8 @@
 |---|---|---|
 | ![Marca NETRA](netra-logo.svg) | [netra-logo.svg](netra-logo.svg) | Logo horizontal |
 | ![Marca compacta NETRA](netra-mark.svg) | [netra-mark.svg](netra-mark.svg) | Monograma |
-| ![Banner NETRA](netra-banner.svg) | [netra-banner.svg](netra-banner.svg) | Header |
+| ![Banner NETRA](netra-banner.png) | [netra-banner.png](netra-banner.png) | Header |
+| ![Logo NETRA](netra-logo.png) | [netra-logo.png](netra-logo.png) | Logo fornecida para o aplicativo |
 | ![Diagrama NETRA](netra-architecture.svg) | [netra-architecture.svg](netra-architecture.svg) | Arquitetura conceitual |
 
 Todas as artes são SVG escaláveis. Confira a [identidade visual](../docs/branding/IDENTITY.md). Essas imagens representam o conceito; não são telas de um produto funcional.

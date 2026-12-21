@@ -60,7 +60,7 @@ curl -X PUT \
 - Arte pronta para upload: [docs/assets/cover.png](assets/cover.png) — 1200 × 630 px.
 - Vetor original: [docs/assets/cover.svg](assets/cover.svg).
 - Logo horizontal: [assets/netra-logo.svg](../assets/netra-logo.svg).
-- Banner: [assets/netra-banner.svg](../assets/netra-banner.svg).
+- Banner: [assets/netra-banner.png](../assets/netra-banner.png).
 
 **Passo manual:** exporte ou use o PNG acima em **Settings → General → Social preview → Edit → Upload an image**. A API do GitHub não expõe esse ajuste; ele precisa ser feito pelo painel.
 

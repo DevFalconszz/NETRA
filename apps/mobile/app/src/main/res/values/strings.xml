@@ -3,6 +3,7 @@
     <string name="header">NETRA · cliente experimental</string>
     <string name="warning">Somente testes sintéticos. Não usar em produção.</string>
     <string name="core_url">Endereço HTTPS do Core (inclua /api/v1)</string>
+    <string name="core_label">Endereço do Core</string>
     <string name="username">Usuário</string>
     <string name="password">Senha</string>
     <string name="login">Entrar</string>

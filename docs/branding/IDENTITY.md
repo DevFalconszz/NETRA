@@ -4,7 +4,7 @@
 
 # 🎨 NETRA · Identidade visual
 
-![NETRA banner](../../assets/netra-banner.svg)
+![NETRA banner](../../assets/netra-banner.png)
 
 > **Your infrastructure. One control point.**
 
@@ -44,7 +44,7 @@ Um símbolo de **N** em rede, com trajetória conectada e pontos de observação
 |---|---|---|
 | Marca horizontal | Cabeçalhos, apresentações, README | [netra-logo.svg](../../assets/netra-logo.svg) |
 | Símbolo | Avatar, favicon, ícone | [netra-mark.svg](../../assets/netra-mark.svg) |
-| Banner | Hero e cabeçalho visual | [netra-banner.svg](../../assets/netra-banner.svg) |
+| Banner | Cabeçalho visual | [netra-banner.png](../../assets/netra-banner.png) |
 | Arte de arquitetura | Explicação técnica conceitual | [netra-architecture.svg](../../assets/netra-architecture.svg) |
 | Social cover | Compartilhamento da landing page | [cover.svg](../assets/cover.svg) · [cover.png](../assets/cover.png) |
 

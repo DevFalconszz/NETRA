@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- Pré-release Android `0.1.2-experimental`: identidade visual atualizada e avanço parcial de acessibilidade; sem validação em dispositivo ou uso de produção.
 - Identidade visual: banner fornecido com referência à licença ocultada, logo no cabeçalho e no ícone Android; `MOB-10` parcial adiciona rótulos persistentes aos campos de login, sem validação TalkBack.
 - `MOB-02`/`MOB-03` parciais: interface Android redesenhada, separação entre conexão e navegação autenticada e cartões de dados sintéticos; logo definitiva e validação visual pendentes.
 - `MOB-07`/`MOB-08` parciais: paginação e busca só confirmam a seleção após resposta válida, evitando mudança de estado após falha; validação de UI pendente.

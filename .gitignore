@@ -36,6 +36,7 @@ local.properties
 .idea/
 .vscode/
 .DS_Store
+node_modules/
 
 # Dossiês preenchidos (não commitar)
 docs/network-sites/

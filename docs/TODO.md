@@ -264,7 +264,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|:--|:--|
 | `WEB-01` | ✅ | Landing page publicada | P0 | — | Site no ar |
 | `WEB-02` | ✅ | Documentação publicada | P0 | — | Docs no repositório |
-| `WEB-03` | 🟡 | Acessibilidade do site | P1 | `WEB-01` | Menu com teclado/Escape, foco visível, redução de movimento e navegação sem JavaScript; auditoria WCAG AA completa pendente |
+| `WEB-03` | 🟡 | Acessibilidade do site | P1 | `WEB-01` | Menu com teclado/Escape, foco visível e fallback sem movimento ou WebGL; auditoria WCAG AA completa pendente |
 | `WEB-04` | ✅ | SEO, sitemap e Open Graph | P1 | — | Metadados e sitemap |
 | `WEB-05` | ⬜ | Social preview do repositório | P2 | — | Upload manual da capa |
 | `WEB-06` | 🟡 | Status/roadmap no site | P2 | `PROD-04` | Estado experimental e pendências visíveis; revisão periódica de precisão e roadmap detalhado pendentes |

@@ -32,6 +32,7 @@
       <a class="nav-cta" href="https://github.com/DevFalconszz/NETRA">Explorar no GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 </header>
 <main id="conteudo">
   <section class="hero shell" aria-labelledby="hero-title">
@@ -47,7 +48,7 @@
       </div>
       <div class="hero-visual" aria-label="Representação conceitual dos componentes NETRA; não mostra dados reais">
         <div class="visual-top"><span>NETRA / SISTEMA</span><span>DIAGRAMA CONCEITUAL</span></div>
-        <div class="visual-grid" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="cross cross-a">+</div><div class="cross cross-b">+</div><div class="axis axis-h"></div><div class="axis axis-v"></div><div class="visual-core"><img src="assets/netra-logo.webp" alt="" width="180" height="180"><span>CORE MASTER</span></div><div class="node node-one"><b>01</b><span>MOBILE<br><small>ANDROID</small></span></div><div class="node node-two"><b>02</b><span>SENTINEL<br><small>TELEMETRIA</small></span></div><div class="node node-three"><b>03</b><span>FONTES<br><small>PLANEJADAS</small></span></div></div>
+        <div class="visual-grid" aria-hidden="true"><div id="netra-scene"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="cross cross-a">+</div><div class="cross cross-b">+</div><div class="axis axis-h"></div><div class="axis axis-v"></div><div class="visual-core"><img src="assets/netra-logo.webp" alt="" width="180" height="180"><span>CORE MASTER</span></div><div class="node node-one"><b>01</b><span>MOBILE<br><small>ANDROID</small></span></div><div class="node node-two"><b>02</b><span>SENTINEL<br><small>TELEMETRIA</small></span></div><div class="node node-three"><b>03</b><span>FONTES<br><small>PLANEJADAS</small></span></div></div>
         <div class="visual-bottom"><span>UMA INSTALAÇÃO. UMA VISÃO.</span><span>● DADOS SINTÉTICOS</span></div>
       </div>
     </div>
@@ -112,5 +113,6 @@
 </main>
 <footer><div class="shell footer-main"><a class="brand" href="#inicio"><img src="assets/netra-logo.webp" width="42" height="42" alt=""><span>NETRA<small>INFRASTRUCTURE / SYSTEMS</small></span></a><p>Seu ambiente. Seu contexto.<br>Seu ponto de controle.</p><div><a href="#projeto">Visão</a><a href="#status">Progresso</a><a href="https://github.com/DevFalconszz/NETRA">GitHub ↗</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> NETRA · PROJETO EXPERIMENTAL</span><span>LICENÇA A DEFINIR</span><a href="#inicio">VOLTAR AO TOPO ↑</a></div></footer>
 <script src="app.js" defer></script>
+<script type="module" src="assets/netra-motion.js"></script>
 </body>
 </html>

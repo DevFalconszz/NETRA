@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "docs/**"
+      - "web-motion/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -26,6 +27,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Configure Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web-motion/package-lock.json
+
+      - name: Build motion bundle
+        working-directory: web-motion
+        run: |
+          npm ci
+          npm run build
+          git diff --exit-code -- ../docs/assets/netra-motion.js ../docs/assets/netra-motion.js.LEGAL.txt
+
       - name: Validate static site
         run: |
           set -euo pipefail
@@ -35,6 +50,7 @@ jobs:
             docs/app.js \
             docs/404.html \
             docs/assets/netra-logo.webp \
+            docs/assets/netra-motion.js \
             docs/assets/favicon.svg \
             docs/assets/cover.svg; do
             test -s "$file" || { echo "::error file=$file::Arquivo ausente ou vazio"; exit 1; }

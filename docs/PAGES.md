@@ -12,8 +12,8 @@
 | Origem do build | **GitHub Actions** (`build_type: workflow`) |
 | Workflow | [deploy-pages.yml](../.github/workflows/deploy-pages.yml) |
 | Diretório publicado | `docs/` |
-| Build necessário | Não — HTML, CSS e JS estáticos |
-| Gatilho | push em `main` que altere `docs/**` ou o próprio workflow, além de execução manual |
+| Build necessário | Node 22 e `npm ci && npm run build` em `web-motion/` para regenerar o bundle 3D |
+| Gatilho | push em `main` que altere `docs/**`, `web-motion/**` ou o workflow, além de execução manual |
 
 O Pages foi habilitado via API com `build_type: workflow`. A primeira execução do workflow antigo falhava em **Configure Pages** com `Get Pages site failed ... Not Found`, porque o site ainda não existia nas configurações do repositório. O workflow agora usa `enablement: true`, então ele consegue habilitar o Pages sozinho na primeira execução.
 
@@ -39,7 +39,17 @@ push em docs/** (main)
 └─────────────────────┘
 ```
 
-O artefato publicado é o conteúdo de `docs/`, incluindo `.nojekyll`. Não há Jekyll, npm ou etapa de compilação.
+O artefato publicado é o conteúdo de `docs/`, incluindo `.nojekyll`. O código-fonte em `web-motion/` usa React Three Fiber, Three.js e GSAP; o workflow instala as versões do lockfile, regenera o bundle e verifica se ele coincide com o arquivo versionado. Para desenvolvimento local:
+
+```bash
+cd web-motion
+npm ci
+npm run build
+cd ..
+python3 -m http.server 8080 --directory docs
+```
+
+A cena é decorativa e não mostra dados reais. Sem JavaScript, WebGL, com economia de dados ou movimento reduzido, a ilustração estática e o conteúdo permanecem disponíveis. Testes em aparelho físico e auditoria de desempenho ainda são necessários.
 
 ## Verificar a publicação
 
@@ -58,6 +68,8 @@ O artefato publicado é o conteúdo de `docs/`, incluindo `.nojekyll`. Não há 
 - [ ] O workflow não tem execuções vermelhas recentes.
 
 O redesenho de dezembro de 2026 foi verificado localmente no Chromium em 320, 390, 768 e 1440 pixels: sem transbordamento horizontal, âncoras internas existentes, FAQ, menu mobile e fechamento por Escape. O conteúdo e a navegação também foram verificados sem JavaScript e com preferência por movimento reduzido. Isso não substitui auditoria WCAG completa ou testes em dispositivos físicos. A publicação do novo commit deve ser confirmada no workflow e no site.
+
+A cena 3D posterior foi verificada localmente no Chromium com renderização por software nos mesmos tamanhos: canvas inicializado, indicador de scroll atualizado e fallback estático disponível com WebGL bloqueado, movimento reduzido e JavaScript desativado. Isso não mede desempenho, autonomia de bateria ou compatibilidade em aparelhos físicos.
 
 ## Diagnóstico de falhas
 

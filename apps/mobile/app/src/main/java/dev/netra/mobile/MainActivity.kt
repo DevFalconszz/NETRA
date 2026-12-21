@@ -12,7 +12,7 @@ import android.widget.TextView
 import org.json.JSONObject
 import java.util.concurrent.Executors
 
-/** Primeira interface experimental: sessão apenas em memória, sem escrita em equipamentos. */
+/** Interface experimental, sem escrita em equipamentos. */
 class MainActivity : Activity() {
     private class Session(val client: CoreClient, tokens: SessionTokens, store: VaultSessionStore?, pin: SpkiPin?) {
         // Cada troca de tokens é persistida cifrada (com a identidade confirmada); perda da sessão apaga tudo.
@@ -145,13 +145,17 @@ class MainActivity : Activity() {
         val active = session ?: return
         runRequest("Carregando visão geral…", { active.auth.read { active.client.dashboard(it) } }, cacheKey = "dashboard") { summary ->
             content.removeAllViews()
+            selectNavigation(dashboard)
             status.text = "Visão geral · dados experimentais"
-            card("CONEXÃO", if (summary.coreResponding) "Processo do Core respondendo" else "Processo do Core não confirmado",
-                "A resposta não comprova a saúde da rede.")
-            card("ATIVOS", "${summary.assetTotal} cadastrados",
-                "Primeiros ${summary.sampled} de ${summary.assetTotal}: ${summary.healthy} saudáveis · ${summary.degraded} degradados · ${summary.down} fora do ar · ${summary.unknown} desconhecidos · ${summary.unrecognized} não reconhecidos")
-            card("INCIDENTES", "${summary.openIncidents} abertos",
-                "Primeiros ${summary.incidentSampled} de ${summary.openIncidents}: ${summary.critical} críticos · ${summary.high} altos · ${summary.medium} médios · ${summary.low} baixos · ${summary.unknownSeverity} não reconhecidos")
+            card("CENTRO DE OPERAÇÕES", "Sua infraestrutura em perspectiva", "Leitura experimental · sem comandos em equipamentos")
+            card("CORE", if (summary.coreResponding) "Processo respondendo" else "Resposta não confirmada",
+                "A resposta do Core não comprova a saúde da rede.")
+            metricShortcuts(summary)
+            sectionTitle("Resumo da observação")
+            card("ATIVOS · AMOSTRA", "${summary.sampled} de ${summary.assetTotal} ativos",
+                "${summary.healthy} saudáveis · ${summary.degraded} degradados · ${summary.down} fora do ar · ${summary.unknown} desconhecidos · ${summary.unrecognized} não reconhecidos")
+            card("INCIDENTES · AMOSTRA", "${summary.incidentSampled} de ${summary.openIncidents} abertos",
+                "${summary.critical} críticos · ${summary.high} altos · ${summary.medium} médios · ${summary.low} baixos · ${summary.unknownSeverity} não reconhecidos")
             card("CONTEXTO", "Saúde geral desconhecida", "Última coleta indisponível. As amostras podem estar desatualizadas.")
         }
     }
@@ -178,6 +182,7 @@ class MainActivity : Activity() {
             }
             if (showIncidents) incidentSelection = selection else assetSelection = selection
             content.removeAllViews()
+            selectNavigation(if (showIncidents) incidents else assets)
             status.text = if (page.total == 0) "Nenhum item encontrado."
                 else "Mostrando ${items.length()} itens a partir de ${page.offset} de ${page.total}."
             if (!showIncidents) {
@@ -246,6 +251,42 @@ class MainActivity : Activity() {
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
+
+    private fun selectNavigation(selected: Button) {
+        listOf(dashboard, assets, incidents).forEach { button ->
+            button.isSelected = button === selected
+        }
+    }
+
+    private fun sectionTitle(value: String) {
+        content.addView(TextView(this).apply {
+            text = value
+            textSize = 19f
+            setTextColor(Color.rgb(239, 250, 244))
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            setPadding(0, dp(12), 0, dp(12))
+            heading(this)
+        })
+    }
+
+    private fun metricShortcuts(summary: Dashboard) {
+        sectionTitle("Acessos rápidos")
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        fun shortcut(value: String, label: String, action: View.OnClickListener): Button = Button(this).apply {
+            text = "$value\n$label  ›"
+            contentDescription = "$label: $value. Abrir lista de $label."
+            isAllCaps = false
+            textSize = 15f
+            setTextColor(Color.rgb(239, 250, 244))
+            setBackgroundResource(R.drawable.netra_secondary)
+            minHeight = dp(84)
+            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(6); marginStart = dp(6) }
+            setOnClickListener(action)
+        }
+        row.addView(shortcut(summary.assetTotal.toString(), "Ativos") { loadList(false) })
+        row.addView(shortcut(summary.openIncidents.toString(), "Incidentes") { loadList(true) })
+        content.addView(row)
+    }
 
     private fun secondaryButton(label: String, action: View.OnClickListener): Button = Button(this).apply {
         text = label

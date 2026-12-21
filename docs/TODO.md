@@ -194,8 +194,8 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
 | `MOB-01` | ✅ | Projeto Android Kotlin | P0 | `ARCH-11` | Builds debug e release não assinado executados localmente; assinatura e validação em dispositivo são tarefas separadas |
-| `MOB-02` | 🟡 | Tema/design system verde | P1 | `MOB-01` | Interface redesenhada com logo fornecida, painéis, campos e botões; revisão visual e acessibilidade pendentes |
-| `MOB-03` | 🟡 | Navegação | P0 | `MOB-01` | Login e navegação autenticada separados; visão geral, listas e detalhes integrados ao cliente; validação em dispositivo pendente |
+| `MOB-02` | 🟡 | Tema/design system verde | P1 | `MOB-01` | Interface escura com painéis neon inspirados na referência fornecida; builds Android e contrastes testados na JVM; revisão visual e acessibilidade em dispositivo pendentes |
+| `MOB-03` | 🟡 | Navegação | P0 | `MOB-01` | Login e navegação autenticada separados; barra inferior fixa e atalhos para listas, preservando detalhes; build e testes JVM passam, validação em dispositivo pendente |
 | `MOB-04` | 🟡 | Cliente HTTP | P0 | `CON-01` | Cliente `HttpsURLConnection` manual testado na JVM; decisão Retrofit/OkHttp e erros completos pendentes |
 | `MOB-05` | 🟡 | Auth e storage seguro | P0 | `CORE-11` | Login, refresh rotativo serializado, logout e sessão cifrada (AES-GCM, chave no Keystore) com testes JVM de adulteração, chave trocada e conteúdo inválido; Keystore real e retomada em aparelho pendentes |
 | `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Resumo de processo, ativos e incidentes abertos; contagens por estado e severidade limitadas à primeira página; validação em dispositivo pendente |

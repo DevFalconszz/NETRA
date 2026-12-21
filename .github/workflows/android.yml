@@ -32,9 +32,13 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: android-actions/setup-android@v3
-      - name: Instalar SDK da plataforma
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      # O runner já inclui o Android SDK (ANDROID_HOME). Instalamos só o necessário e aceitamos
+      # as licenças de forma explícita; setup-android@v3 travava em um prompt de licença preview.
+      - name: Instalar plataforma e build-tools do Android SDK
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

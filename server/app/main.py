@@ -63,6 +63,27 @@ app.add_exception_handler(Exception, unhandled_exception_handler)
 
 
 @app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    """Cabeçalhos defensivos em toda resposta (SEC-06). HSTS só quando a requisição chegou por HTTPS.
+
+    Atrás de um proxy que termina TLS, o Core vê HTTP: o HSTS deve ser definido pelo proxy (ADR 0006).
+    A página interativa de documentação carrega recursos externos e por isso fica sem CSP restritiva.
+    """
+    response = await call_next(request)
+    headers = response.headers
+    headers.setdefault("X-Content-Type-Options", "nosniff")
+    headers.setdefault("Referrer-Policy", "no-referrer")
+    headers.setdefault("X-Frame-Options", "DENY")
+    headers.setdefault("Cache-Control", "no-store")
+    headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    if request.url.path != f"{settings.api_prefix}/docs":
+        headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+    if request.url.scheme == "https":
+        headers.setdefault("Strict-Transport-Security", "max-age=31536000")
+    return response
+
+
+@app.middleware("http")
 async def trace_id_middleware(request: Request, call_next):
     """Propaga um `trace_id` seguro e registra a requisição sem dados sensíveis."""
     incoming = request.headers.get("X-Request-ID", "")

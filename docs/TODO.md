@@ -108,11 +108,11 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SEC-03` | ✅ | Política de segredos | P1 | `SEC-02` | [Política de armazenamento, rotação e proibições](security/SECRETS.md); implementação de cofre permanece pendente |
 | `SEC-04` | ✅ | Design de AuthN/AuthZ | P0 | `ARCH-03` | Papéis, escopos e fluxos |
 | `SEC-05` | ✅ | Sessões, tokens e revogação | P1 | `SEC-04` | Expiração de access/refresh, rotação com reuso revogando a cadeia, logout e usuário desativado testados; revogação administrativa em massa não exposta |
-| `SEC-06` | ⬜ | TLS e headers de segurança | P1 | `GATE-02` | HSTS, CSP e TLS válido |
+| `SEC-06` | 🟡 | TLS e headers de segurança | P1 | `GATE-02` | Core envia `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Cache-Control: no-store`, CSP restritiva (exceto na página de docs) e HSTS só quando a requisição chega por HTTPS (`test_security_headers.py`); HSTS atrás de proxy, certificado público e revisão pendentes |
 | `SEC-07` | 🟡 | Rate limit e brute force | P1 | `GATE-03` | Contadores integrados ao login/refresh; proxy confiável e proteção completa pendentes |
 | `SEC-08` | ✅ | Auditoria e logs sem PII | P1 | `CORE-13` | Eventos consultáveis e sem senha/token/payload; logs JSON sem query, header, mensagem de exceção ou stack trace |
 | `SEC-09` | ⬜ | Privacidade e LGPD | P1 | `SEC-02` | Base legal, retenção e exclusão |
-| `SEC-10` | ⬜ | Checklist de hardening | P1 | `SEC-06` | Host, container e app revisados |
+| `SEC-10` | ⬜ | Checklist de hardening | P1 | `SEC-06` | 🟡 | TLS e headers de segurança | P1 | `GATE-02` | Core envia `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Cache-Control: no-store`, CSP restritiva (exceto na página de docs) e HSTS só quando a requisição chega por HTTPS (`test_security_headers.py`); HSTS atrás de proxy, certificado público e revisão pendentes |
 | `SEC-11` | ⬜ | Resposta a incidentes | P1 | `SEC-08` | Contatos, triagem e comunicação |
 | `SEC-12` | ⬜ | SCA e dependências | P1 | `INFRA-04` | Dependabot/SCA ativos |
 | `SEC-13` | ⬜ | SAST/DAST | P1 | `QA-06` | Pipeline e relatório |
@@ -235,7 +235,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `INFRA-06` | 🟡 | CI docs/links | P2 | `DOC-09` | Workflow verifica links locais comuns e estrutura básica do HTML; validação completa de HTML e links externos pendente |
 | `INFRA-07` | ⬜ | Staging | P2 | `INFRA-03` | Ambiente de validação |
 | `INFRA-08` | ⬜ | Versionamento de imagens | P1 | `INFRA-03` | Tags por commit/release |
-| `INFRA-09` | ⬜ | Backup e restore | P1 | `CORE-05` | Ensaio documentado |
+| `INFRA-09` | 🟡 | Backup e restore | P1 | `CORE-05` | `python -m app.backup` (cifra, manifesto, sem sobrescrita) com 7 testes e ensaio local sintético de ponta a ponta; agendamento, retenção, cópia externa e ensaio em host real pendentes |
 | `INFRA-10` | ⬜ | Observabilidade do ambiente | P1 | `CORE-15` | Logs, métricas e alertas |
 | `INFRA-11` | ⬜ | Hardening de containers | P1 | `CORE-16` | Non-root, limites e scan |
 | `INFRA-12` | ⬜ | Documentação de deploy | P1 | `INFRA-03` | Passo a passo reproduzível |
@@ -279,7 +279,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|:--|:--|
 | `OPS-01` | ⬜ | Runbook de instalação | P1 | `INFRA-12` | Instalação do zero |
 | `OPS-02` | ⬜ | Runbook de upgrade | P1 | `INFRA-08` | Upgrade e rollback |
-| `OPS-03` | ⬜ | Runbook de backup/restore | P1 | `INFRA-09` | Ensaio e evidência |
+| `OPS-03` | 🟡 | Runbook de backup/restore | P1 | `INFRA-09` | [Guia](operations/BACKUP.md) com comandos, garantias e limites; ensaio em host real e evidência periódica pendentes |
 | `OPS-04` | ⬜ | Runbook de incidentes | P1 | `SEC-11` | Triagem e comunicação |
 | `OPS-05` | ⬜ | Monitoramento do NETRA | P1 | `INFRA-10` | Sinais e alertas |
 | `OPS-06` | ⬜ | FAQ e suporte | P2 | — | Perguntas recorrentes |

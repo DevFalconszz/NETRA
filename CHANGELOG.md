@@ -10,6 +10,8 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `INFRA-09`/`OPS-03` parciais: `python -m app.backup` (create/verify/restore) com cifra AES-GCM/scrypt, manifesto SHA-256, recusa de sobrescrita e restauração com movimentação do conteúdo anterior; ensaio local sintético e guia. Sem ensaio em host real.
+- `SEC-06` parcial: cabeçalhos de segurança em todas as respostas do Core; HSTS apenas sobre HTTPS.
 - `MOB-02` parcial: segunda rodada visual do Android (cabeçalho, banner, cartão de status, indicadores e módulos com ícones, lista de incidentes com horário, barra inferior flutuante). Título de status limitado à amostra; testes JVM adicionados; visual em aparelho não validado.
 - Pré-release Android `0.1.7-experimental` com essa interface; sem validação em dispositivo.
 - Pré-release Android `0.1.6-experimental`: nova interface com radar, rosca e histórico em gráfico; sem validação em dispositivo.

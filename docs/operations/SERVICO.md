@@ -41,7 +41,7 @@ Rede: a unit escuta em `0.0.0.0:8443`. Libere a porta apenas para a rede local n
 
 **Upgrade e retorno:** pare o serviço, faça backup de `/var/lib/netra` e `/etc/netra`, atualize o código (`git pull && make install`) e inicie; as migrações rodam no início. Para voltar, restaure o backup e o commit anterior. Migrações não têm rebaixamento automático garantido.
 
-**Backup:** `/var/lib/netra/netra.db` (SQLite) e `/etc/netra/tls/netra-core.key`. Sem a chave, é preciso refazer o cadastro de identidade em todos os celulares. O backup contém dados da rede e deve ser protegido.
+**Backup:** use `python -m app.backup` ([guia](BACKUP.md)), que cifra o arquivo e valida a restauração. Sem a chave TLS, é preciso refazer o cadastro de identidade em todos os celulares. O backup contém dados da rede e deve ser protegido.
 
 ## Windows — OPS-12 (orientação, não validada)
 
@@ -54,4 +54,4 @@ Requisitos: Python 3.10+, `pip install -e "./server[tls]"` em um ambiente virtua
 
 ## O que falta
 
-Nome da instalação e recuperação de administrador (`SETUP-03/04`), integração com `systemd` para notificação de prontidão, rotação de logs, monitoramento do serviço (`OPS-05`), backup/restore ensaiado (`OPS-03`) e teste em Linux e Windows reais.
+Nome da instalação e recuperação de administrador (`SETUP-03/04`), integração com `systemd` para notificação de prontidão, rotação de logs, monitoramento do serviço (`OPS-05`), ensaio de backup/restore em host real (`OPS-03`) e teste em Linux e Windows reais.

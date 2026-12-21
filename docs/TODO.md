@@ -188,6 +188,12 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `ADP-09` | ⬜ | Fixtures de contrato | P0 | `ADP-03/04` | Testes sem equipamento |
 | `ADP-10` | ⬜ | Credenciais mínimas | P1 | `SEC-03` | Guia por fornecedor |
 | `ADP-11` | ⬜ | Matriz de compatibilidade | P1 | `ADP-03/04` | Versões suportadas |
+| `ADP-12` | ✅ | Pesquisa de integração pfSense e UniFi | P1 | `ADP-06` | [Pesquisa e proposta](architecture/INTEGRACAO-PFSENSE-UNIFI.md) com APIs, autenticação, painéis, atalhos por risco, login persistente e plano de teste; nada implementado nem testado em equipamento |
+| `ADP-13` | ⬜ | Conexão de teste somente leitura (pfSense e UniFi) | P0 | `ADP-10`, `ADP-11` | Chamadas de leitura do computador do Core com credenciais mínimas e TLS fixado; versões registradas em local privado |
+| `ADP-14` | ⬜ | Painéis móveis pfSense, UniFi e Link/WAN | P1 | `ADP-03`, `ADP-04`, `ADP-07` | Cartões alimentados pelo Core, com estados de falha e hora do dado; validação em aparelho |
+| `ADP-15` | ⬜ | Catálogo de atalhos e ações por camada de risco | P2 | `AUTO-01`, `ADP-14` | Allowlist T0–T3, T3 bloqueado por teste; nenhuma ação habilitada sem os controles da pesquisa |
+| `SEC-15` | ⬜ | Cofre de credenciais de integração | P0 | `SEC-03` | Chaves de leitura e de ação separadas, cifradas, revogáveis e fora do Git |
+| `MOB-17` | ⬜ | Biometria e confirmação reforçada (step-up) | P1 | `MOB-05` | Desbloqueio por biometria/PIN e reautenticação antes de ações T1+; validação em aparelho |
 
 ## MOB — Android
 
@@ -389,6 +395,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-21 | `ADP-12`: pesquisa de integração pfSense/UniFi publicada; novas tarefas `ADP-13..15`, `SEC-15` e `MOB-17`. |
 | 2026-12-11 | `MOB-05` e `MOB-16` parciais: refresh opaco rotativo serializado em memória, sem repetição após falha ambígua; Keystore e teste em dispositivo pendentes. |
 | 2026-12-11 | `MOB-07` e `MOB-08` parciais: busca de ativos e paginação de listas no cliente; validação Android em dispositivo pendente. |
 | 2026-12-11 | `MOB-06` parcial: visão geral de ativos e incidentes com estados da página e saúde do processo; validação Android em dispositivo pendente. |

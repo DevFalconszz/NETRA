@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `ADP-12`: pesquisa e proposta de integração com pfSense e UniFi Network (APIs, painéis móveis, atalhos por camada de risco, login persistente e plano de teste); nenhum acesso a equipamento. Índice da documentação atualizado com os guias de operação.
 - `MOB-13` parcial: perfil do Core (endereço e identidade confirmada, sem credenciais) guardado cifrado e separado da sessão; botão para esquecê-lo. Testado na JVM; Keystore em aparelho não validado.
 - `GATE-10` parcial: guia de acesso remoto por WireGuard e ADR 0010 (proposto). Não validado em rede real; Core nunca exposto à internet.
 - `MOB-13` parcial: build de release assinável por variáveis de ambiente (chave fora do repositório) e guia; comprovado com chave descartável. Não há chave de produção; as pré-releases seguem debug.

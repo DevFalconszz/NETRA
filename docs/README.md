@@ -53,6 +53,13 @@
 | [Classificação de dados](security/DATA-CLASSIFICATION.md) | O que pode ser armazenado, logado e compartilhado. |
 | [Master–Client](adr/0007-master-client.md) | Core Master, cliente Android e vínculo por instalação. |
 | [Política de segredos](security/SECRETS.md) | Armazenamento, rotação e resposta a vazamento planejados. |
+| [Integração pfSense e UniFi](architecture/INTEGRACAO-PFSENSE-UNIFI.md) | Pesquisa e proposta: APIs, painéis, atalhos por camada de risco, login persistente e plano de teste (não implementado). |
+| [Integrações futuras](architecture/INTEGRACOES-FUTURAS.md) | Pesquisa preliminar de fontes (pfSense, UniFi, computadores). |
+| [Core como serviço](operations/SERVICO.md) | Unit systemd e instalação (experimental, não validado em host real). |
+| [Backup e restauração](operations/BACKUP.md) | `python -m app.backup`: cifra, integridade e ensaio local. |
+| [Acesso remoto (WireGuard)](operations/ACESSO-REMOTO.md) | Guia não validado; Core nunca exposto à internet. |
+| [Assinatura do APK](operations/ASSINATURA-ANDROID.md) | Release assinado por variáveis de ambiente; sem chave de produção. |
+| [Primeiro provisionamento](security/PROVISIONAMENTO.md) | Assistente local, ameaças e interrupções. |
 | [Contribuição](../CONTRIBUTING.md) | Como propor mudanças. |
 | [ADRs](adr/README.md) | Decisões de arquitetura registradas. |
 | [Histórico](../CHANGELOG.md) | O que mudou e quando. |

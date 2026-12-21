@@ -2,6 +2,9 @@
 
 **Pesquisa em 11 de dezembro de 2026.** Plano genérico, sem topologia real, credenciais ou acesso à rede. A disponibilidade de recursos depende de edição, versão, implantação e permissões efetivas; não há adaptadores reais validados.
 
+> [!NOTE]
+> **Atualização de 21/12/2026:** a pesquisa detalhada, com APIs, painéis, atalhos por risco e plano de teste, está em [Integração pfSense e UniFi](INTEGRACAO-PFSENSE-UNIFI.md). Ela corrige um ponto desta página: o pacote REST de terceiros do pfSense entrou em modo de manutenção e a API nativa do pfSense 26.10 ainda não está documentada publicamente; por isso o primeiro passo recomendado para o pfSense é leitura por SNMP.
+
 ## Desenho pretendido
 
 O usuário pretende hospedar o Core neste computador. O Android será cliente autenticado por HTTPS do Core; o Core poderá consultar fontes autorizadas na rede de gerenciamento. Não se presume que o computador que abre o painel pfSense seja o firewall, nem que o servidor UniFi e o firewall sejam hosts distintos: isso precisa ser confirmado privadamente. O aplicativo não recebe credenciais dos equipamentos.

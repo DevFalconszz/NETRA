@@ -49,6 +49,8 @@ class MainActivity : Activity() {
     private lateinit var incidents: Button
     private lateinit var logout: Button
     private lateinit var loginPanel: View
+    private lateinit var bell: View
+    private lateinit var bellDot: View
     private lateinit var navigationPanel: View
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -66,6 +68,9 @@ class MainActivity : Activity() {
         incidents = findViewById(R.id.incidents)
         logout = findViewById(R.id.logout)
         loginPanel = findViewById(R.id.loginPanel)
+        bell = findViewById(R.id.bell)
+        bellDot = findViewById(R.id.bellDot)
+        bell.setOnClickListener { if (!busy) loadList(true) }
         navigationPanel = findViewById(R.id.navigationPanel)
         login.setOnClickListener { signIn() }
         verify.setOnClickListener { verifyIdentity() }
@@ -83,6 +88,8 @@ class MainActivity : Activity() {
         val authenticated = session != null
         loginPanel.visibility = if (authenticated) View.GONE else View.VISIBLE
         navigationPanel.visibility = if (authenticated) View.VISIBLE else View.GONE
+        bell.visibility = if (authenticated) View.VISIBLE else View.INVISIBLE
+        if (!authenticated) bellDot.visibility = View.GONE
         login.isEnabled = !busy && !authenticated
         verify.isEnabled = !busy && !authenticated
         dashboard.isEnabled = !busy && authenticated
@@ -156,27 +163,97 @@ class MainActivity : Activity() {
             content.removeAllViews()
             selectNavigation(dashboard)
             status.text = "Visão geral · dados experimentais"
+            bellDot.visibility = if (summary.openIncidents > 0) View.VISIBLE else View.GONE
             hero()
-            radarCard(summary)
-            donutCard(summary)
+            statusCard(summary)
             statTiles(summary)
-            sectionTitle("Módulos")
+            radarCard(summary)
+            sectionHeader("Módulos", null, null)
             moduleGrid()
-            sectionTitle("Incidentes abertos")
+            sectionHeader("Incidentes abertos", "Ver todos") { loadList(true) }
             if (summary.incidentBriefs.isEmpty()) text("Nenhum incidente aberto na amostra.")
-            summary.incidentBriefs.take(4).forEach { item ->
-                content.addView(listRow(item.title, DisplayLabels.severity(item.severity), Palette.severity(item.severity)) { loadDetail(true, item.id) })
+            else {
+                val card = panel()
+                summary.incidentBriefs.take(4).forEachIndexed { i, item ->
+                    if (i > 0) card.addView(View(this).apply { setBackgroundColor(Palette.grid); layoutParams = LinearLayout.LayoutParams(-1, dp(1)) })
+                    card.addView(eventRow(item))
+                }
+                content.addView(card)
             }
             chart(SampleChart.incidents(summary))
+            reveal()
         }
     }
 
+    /** Entrada escalonada dos blocos; o Android já ignora a duração se as animações estiverem desativadas. */
+    private fun reveal() {
+        for (i in 0 until content.childCount) {
+            val view = content.getChildAt(i)
+            view.alpha = 0f
+            view.translationY = dp(14).toFloat()
+            view.animate().alpha(1f).translationY(0f).setStartDelay(i * 45L).setDuration(260).start()
+        }
+    }
+
+    private fun icon(res: Int, size: Int = 24, color: Int = Palette.accent) = android.widget.ImageView(this).apply {
+        setImageResource(res)
+        imageTintList = android.content.res.ColorStateList.valueOf(color)
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        layoutParams = LinearLayout.LayoutParams(dp(size), dp(size))
+    }
+
     private fun hero() {
-        val card = panel()
-        card.addView(label("CENTRO DE OPERAÇÕES", 11f, Palette.accent))
-        card.addView(label("Visão geral da infraestrutura", 22f, Palette.text, bold = true).also { heading(it) })
-        card.addView(label("Leitura experimental · sem comandos em equipamentos", 13f, Palette.muted).apply { setPadding(0, dp(6), 0, 0) })
+        val card = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            setBackgroundResource(R.drawable.netra_hero)
+            setPadding(dp(18), dp(16), dp(14), dp(16))
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) }
+        }
+        val texts = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, -2, 1f) }
+        texts.addView(label("Centro de Operações", 21f, Palette.text, bold = true).also { heading(it) })
+        texts.addView(label("Visão geral da infraestrutura", 13f, Palette.muted).apply { setPadding(0, dp(4), 0, 0) })
+        card.addView(texts)
+        card.addView(android.widget.ImageView(this).apply {
+            setImageResource(R.drawable.netra_rack)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            layoutParams = LinearLayout.LayoutParams(dp(72), dp(54)).apply { marginEnd = dp(8) }
+        })
+        card.addView(android.widget.ImageView(this).apply {
+            setImageResource(R.drawable.ic_arrow)
+            imageTintList = android.content.res.ColorStateList.valueOf(Palette.accent)
+            setBackgroundResource(R.drawable.netra_chip)
+            setPadding(dp(11), dp(11), dp(11), dp(11))
+            contentDescription = "Abrir lista de ativos"
+            isClickable = true; isFocusable = true
+            layoutParams = LinearLayout.LayoutParams(dp(44), dp(44))
+            setOnClickListener { if (!busy) loadList(false) }
+        })
         content.addView(card)
+    }
+
+    private fun sectionHeader(title: String, actionLabel: String?, action: (() -> Unit)?) {
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(10), 0, dp(10)) }
+        row.addView(label(title, 19f, Palette.text, bold = true).apply { layoutParams = LinearLayout.LayoutParams(0, -2, 1f) }.also { heading(it) })
+        if (actionLabel != null && action != null) row.addView(label("$actionLabel ›", 14f, Palette.accent).apply {
+            minimumHeight = dp(44); gravity = Gravity.CENTER_VERTICAL; isClickable = true; isFocusable = true
+            contentDescription = "$actionLabel de $title"
+            setOnClickListener { if (!busy) action() }
+        })
+        content.addView(row)
+    }
+
+    private fun eventRow(item: IncidentBrief) = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+        minimumHeight = dp(56); setPadding(0, dp(8), 0, dp(8))
+        val texts = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL; layoutParams = LinearLayout.LayoutParams(0, -2, 1f) }
+        texts.addView(label(item.title.ifBlank { "Sem título" }, 15f, Palette.text, bold = true))
+        texts.addView(dot(DisplayLabels.severity(item.severity), Palette.severity(item.severity)).apply { textSize = 13f; setPadding(0, dp(2), 0, 0) })
+        addView(texts)
+        val time = TimeLabel.short(item.openedAt)
+        if (time.isNotEmpty()) addView(label(time, 12f, Palette.muted))
+        contentDescription = "${item.title}. Severidade ${DisplayLabels.severity(item.severity)}." + if (time.isNotEmpty()) " Aberto em $time." else ""
+        isClickable = true; isFocusable = true
+        setOnClickListener { if (!busy) loadDetail(true, item.id) }
     }
 
     private fun radarCard(summary: Dashboard) {
@@ -213,9 +290,10 @@ class MainActivity : Activity() {
         content.addView(card)
     }
 
-    private fun donutCard(summary: Dashboard) {
+    private fun statusCard(summary: Dashboard) {
+        val head = Headline.from(summary)
+        val color = when (head.level) { Level.OK -> Palette.accent; Level.WARN -> Palette.warn; Level.DANGER -> Palette.danger; Level.UNKNOWN -> Palette.unknown }
         val card = panel()
-        card.addView(label("ESTADO DOS ATIVOS", 11f, Palette.accent))
         val entries = listOf(
             Triple("Saudáveis", summary.healthy, Palette.status("healthy")), Triple("Degradados", summary.degraded, Palette.status("degraded")),
             Triple("Fora do ar", summary.down, Palette.status("down")),
@@ -225,46 +303,51 @@ class MainActivity : Activity() {
             show(entries.map { DonutView.Segment(it.second, it.third) }, "${summary.sampled}", "na amostra",
                 "Estado dos ativos: " + entries.joinToString(", ") { "${it.first} ${it.second}" })
         }
-        val legend = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(16) }
-            gravity = Gravity.CENTER_VERTICAL
+        val side = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(14) }
         }
-        entries.forEach { (name, count, color) -> legend.addView(dot("$name  $count", color)) }
-        card.addView(LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(12), 0, 0)
-            addView(donut); addView(legend)
-        })
-        card.addView(label("Sem dados na amostra não significa rede saudável.", 12f, Palette.muted).apply { setPadding(0, dp(10), 0, 0) })
+        side.addView(label("INFRAESTRUTURA", 11f, Palette.accent))
+        side.addView(label(head.title, 20f, color, bold = true).also { heading(it) })
+        side.addView(label("${summary.assetTotal} ativos · ${summary.openIncidents} incidentes", 13f, Palette.muted).apply { setPadding(0, dp(2), 0, dp(6)) })
+        entries.forEach { (name, count, c) -> side.addView(dot("$name  $count", c).apply { textSize = 12f; setPadding(0, dp(1), 0, dp(1)) }) }
+        card.addView(LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; addView(donut); addView(side) })
+        card.addView(label(head.detail, 12f, Palette.muted).apply { setPadding(0, dp(10), 0, 0) })
         content.addView(card)
     }
 
     private fun statTiles(summary: Dashboard) {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 0, 0, dp(12)) }
-        fun tile(value: String, name: String, color: Int, action: (() -> Unit)?) = LinearLayout(this).apply {
+        fun tile(res: Int, value: String, name: String, color: Int, description: String, action: (() -> Unit)?) = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
             setBackgroundResource(R.drawable.netra_panel)
-            setPadding(dp(6), dp(14), dp(6), dp(14))
-            minimumHeight = dp(84)
-            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(4); marginEnd = dp(4) }
-            contentDescription = "$name: $value" + if (action != null) ". Toque para abrir." else ""
-            addView(label(value, 22f, color, bold = true).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
-            addView(label(name, 12f, Palette.muted).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+            setPadding(dp(2), dp(12), dp(2), dp(12))
+            minimumHeight = dp(92)
+            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(3); marginEnd = dp(3) }
+            contentDescription = "$description: $value" + if (action != null) ". Toque para abrir." else ""
+            addView(icon(res).apply { (layoutParams as LinearLayout.LayoutParams).bottomMargin = dp(4) })
+            addView(label(value, 20f, color, bold = true).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+            addView(label(name, 11f, Palette.muted).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
             if (action != null) { isClickable = true; isFocusable = true; setOnClickListener { if (!busy) action() } }
         }
-        row.addView(tile("${summary.assetTotal}", "Ativos", Palette.text) { loadList(false) })
-        row.addView(tile("${summary.openIncidents}", "Incidentes", if (summary.openIncidents > 0) Palette.warn else Palette.text) { loadList(true) })
-        row.addView(tile(if (summary.coreResponding) "Online" else "—", "Core", if (summary.coreResponding) Palette.accent else Palette.unknown, null))
+        row.addView(tile(R.drawable.ic_assets, "${summary.assetTotal}", "Ativos", Palette.text, "Ativos cadastrados") { loadList(false) })
+        row.addView(tile(R.drawable.ic_incidents, "${summary.openIncidents}", "Incidentes",
+            if (summary.openIncidents > 0) Palette.warn else Palette.text, "Incidentes abertos") { loadList(true) })
+        row.addView(tile(R.drawable.ic_shield, "${summary.critical + summary.high}", "Graves", if (summary.critical + summary.high > 0) Palette.danger else Palette.text,
+            "Incidentes críticos ou altos na amostra") { loadList(true) })
+        row.addView(tile(R.drawable.ic_chip, if (summary.coreResponding) "Online" else "—", "Core",
+            if (summary.coreResponding) Palette.accent else Palette.unknown, "Processo do Core", null))
         content.addView(row)
     }
 
     /** Módulos do roteiro: só Ativos e Incidentes existem; os demais aparecem como planejados, sem ação. */
     private fun moduleGrid() {
-        class Module(val glyph: String, val name: String, val action: (() -> Unit)?)
+        class Module(val res: Int, val name: String, val action: (() -> Unit)?)
         val modules = listOf(
-            Module("▦", "Ativos") { loadList(false) }, Module("◉", "Incidentes") { loadList(true) },
-            Module("⌬", "Topologia", null), Module("▤", "Switches", null), Module("⛨", "Firewall", null), Module("≋", "Wi-Fi", null),
-            Module("∿", "Diagnóstico", null), Module("◎", "Sentinel", null))
+            Module(R.drawable.ic_assets, "Ativos") { loadList(false) }, Module(R.drawable.ic_incidents, "Incidentes") { loadList(true) },
+            Module(R.drawable.ic_topology, "Topologia", null), Module(R.drawable.ic_switch, "Switches", null),
+            Module(R.drawable.ic_shield, "Firewall", null), Module(R.drawable.ic_wifi, "Wi-Fi", null),
+            Module(R.drawable.ic_incidents, "Diagnóstico", null), Module(R.drawable.ic_target, "Sentinel", null))
         modules.chunked(4).forEach { group ->
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 0, 0, dp(8)) }
             group.forEach { m ->
@@ -273,10 +356,10 @@ class MainActivity : Activity() {
                     orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
                     setBackgroundResource(R.drawable.netra_panel)
                     setPadding(dp(2), dp(12), dp(2), dp(10))
-                    minimumHeight = dp(84)
-                    layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(4); marginEnd = dp(4) }
+                    minimumHeight = dp(88)
+                    layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(3); marginEnd = dp(3) }
                     contentDescription = if (enabled) "${m.name}. Abrir." else "${m.name}. Planejado, ainda indisponível."
-                    addView(label(m.glyph, 22f, if (enabled) Palette.accent else Palette.unknown).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+                    addView(icon(m.res, 26, if (enabled) Palette.accent else Palette.unknown).apply { (layoutParams as LinearLayout.LayoutParams).bottomMargin = dp(6) })
                     addView(label(m.name, 11f, if (enabled) Palette.text else Palette.muted).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
                     if (!enabled) addView(label("Planejado", 9f, Palette.unknown).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
                     if (enabled) { isClickable = true; isFocusable = true; setOnClickListener { if (!busy) m.action!!() } }

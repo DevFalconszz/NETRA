@@ -7,6 +7,12 @@ import org.junit.Test
 /** Pares de cor realmente usados em layouts, estilos e MainActivity (texto normal exige 4,5:1). */
 class ContrastTest {
     private val pairs = listOf(
+        Triple("#EFFAF4", "#0E3A2B", "título do banner"),
+        Triple("#B5CFC1", "#0E3A2B", "subtítulo do banner"),
+        Triple("#5CFFC0", "#1A6B50", "navegação selecionada (início do gradiente)"),
+        Triple("#33E9A6", "#06241A", "destaque sobre o fundo"),
+        Triple("#9FB9AE", "#06241A", "texto discreto sobre o fundo"),
+        Triple("#71DDB3", "#030B09", "marca"),
         Triple("#FF6B86", "#0B241B", "perigo no painel"),
         Triple("#FFD166", "#0B241B", "alerta no painel"),
         Triple("#8FAAA0", "#0B241B", "desconhecido e planejado no painel"),

@@ -10,6 +10,8 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-02` parcial: segunda rodada visual do Android (cabeçalho, banner, cartão de status, indicadores e módulos com ícones, lista de incidentes com horário, barra inferior flutuante). Título de status limitado à amostra; testes JVM adicionados; visual em aparelho não validado.
+- Pré-release Android `0.1.7-experimental` com essa interface; sem validação em dispositivo.
 - Pré-release Android `0.1.6-experimental`: nova interface com radar, rosca e histórico em gráfico; sem validação em dispositivo.
 - `MOB-02`/`MOB-06` parciais: interface Android refeita com radar tocável, rosca por estado, gráfico de linha do histórico real de métricas, cartões, chips e navegação com ícones; módulos sem implementação rotulados como planejados; somente leitura. Testes JVM da lógica; visual e desempenho em aparelho não validados.
 - `MOB-06`: preparação da pré-release Android `0.1.5-experimental` com gráficos das amostras; APK debug não validado em dispositivo e não destinado à produção.

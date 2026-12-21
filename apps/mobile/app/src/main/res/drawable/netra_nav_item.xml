@@ -1,6 +1,6 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_selected="true">
-        <shape><solid android:color="#124534" /><corners android:radius="14dp" /></shape>
+        <shape><gradient android:angle="270" android:startColor="#1A6B50" android:endColor="#124534" /><stroke android:width="1dp" android:color="#33E9A6" /><corners android:radius="20dp" /></shape>
     </item>
-    <item><shape><solid android:color="@android:color/transparent" /><corners android:radius="14dp" /></shape></item>
+    <item><shape><solid android:color="@android:color/transparent" /><corners android:radius="20dp" /></shape></item>
 </selector>

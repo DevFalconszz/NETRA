@@ -152,16 +152,49 @@ b.plan{color:#d6c691}b.future{color:#9db2a6}
   .chips li{transition:border-color 200ms ease,color 200ms ease}.chips li:hover{border-color:var(--green);color:var(--ink)}
 }
 
-/* Mobile */
+/* Mobile: palco de partículas na metade superior, texto entra por baixo */
 @media (max-width:899px){
-  .rail{display:none}
-  .col{max-width:100%}
-  .chapter{padding-block:14vh}
-  .cue{display:none}
-  html.gl .chapter:not(.hero) .wrap{padding:22px;border-radius:24px;background:linear-gradient(#050c0988,#050c0970);backdrop-filter:blur(3px)}
-  html.gl .hero .wrap{background:none;padding:0}
+  :root{--pad:20px}
+  .rail,.cue,.grain,.cursor{display:none}
+  .bar{padding:max(14px,env(safe-area-inset-top)) var(--pad) 14px;background:linear-gradient(#050c09ee,#050c0900)}
+  .logo{font-size:13px;gap:10px}.logo img{width:34px;height:34px}
+  .col{max-width:100%;margin:0}
+  .chapter{min-height:100svh;align-items:flex-end;padding:46svh var(--pad) max(7svh,env(safe-area-inset-bottom))}
+  .hero{padding-top:12svh;padding-bottom:max(6svh,env(safe-area-inset-bottom))}
+  .hero .wrap{margin-top:auto}
+  .hero .mono{text-shadow:0 1px 8px #050c09,0 0 3px #050c09}
+  .hero h1{font-size:clamp(72px,25vw,150px);margin:12px 0 8px -.03em}
+  .tagline{font-size:clamp(24px,7.4vw,38px)}
+  .sub{font-size:15px}
+  h2{font-size:clamp(34px,10.4vw,56px);margin-bottom:18px}
+  .body{font-size:16px}
+  .label{margin-bottom:14px}
+  .actions{flex-direction:column;align-items:stretch;gap:10px;margin-top:24px}
+  .btn{justify-content:space-between;min-height:54px;padding:0 22px}
+  .chip{margin-top:22px;font-size:10.5px;line-height:1.5;align-items:flex-start}.chip i{margin-top:5px;flex:none}
+  .marquee span{font-size:44px;padding:10px 26px}
+  html.gl .chapter:not(.hero) .wrap{padding:22px 20px;border-radius:24px;background:linear-gradient(#050c09c4,#050c09a8)}
+  html:not(.gl) .chapter .wrap{padding:0}
+  .flow li{padding:18px}
+  .flow b{position:static;display:block;margin-top:10px}
+  .facts div{flex-direction:column;gap:4px}
+  .rules b{font-size:18px}
+  .note{font-size:13.5px}
+  /* Módulos: carrossel com “espiada” do próximo cartão */
+  .modules{padding:8svh 0 10svh;min-height:auto}
+  .modules-head{margin-bottom:22px}
+  .modules-head h2{margin-bottom:6px}
+  .modules-track{gap:12px;padding:6px var(--pad) 18px;scroll-padding-inline:var(--pad);-webkit-overflow-scrolling:touch}
+  .module-card{flex-basis:78vw;min-height:300px;padding:22px;border-radius:22px;background:linear-gradient(160deg,#0b1d14f2,#060f0af0);backdrop-filter:none}
+  .module-card h3{font-size:40px}
+  .modules-head::after{content:"Deslize para ver as seis peças →";display:block;margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .path li{padding-bottom:24px}
+  .faq summary{padding:20px 34px 20px 0}
+  .foot{flex-direction:column;padding-bottom:max(30px,env(safe-area-inset-bottom))}
 }
-@media (max-width:540px){.bar-link{display:none}}
+@media (max-width:899px) and (max-height:640px){.chapter{padding-top:40svh}}
+@media (max-width:360px){.hero h1{font-size:70px}h2{font-size:32px}}
+@media (hover:none){.module-card:active{border-color:#5fcf93}}
 
 /* Sem movimento: conteúdo estático e legível, sem camadas decorativas. */
 @media (prefers-reduced-motion:reduce){

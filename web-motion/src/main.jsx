@@ -54,7 +54,7 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 9
   let reactRoot = null;
   if (mount && !navigator.connection?.saveData && hasWebGL()) {
     reactRoot = createRoot(mount);
-    reactRoot.render(<Scene count={window.innerWidth < 760 ? 5500 : 11000} />);
+    reactRoot.render(<Scene count={window.innerWidth < 900 ? 6500 : 11000} />);
     gsap.to(sceneState, { intro: 1, duration: 2.8, ease: 'expo.out', delay: 0.15 });
     const move = (e) => {
       sceneState.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -79,7 +79,7 @@ mm.add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 9
   });
   $$('[data-reveal]').forEach((el) => {
     gsap.from(el, { opacity: 0, y: 26, duration: 1, ease: 'power3.out', delay: el.closest('#inicio') ? 0.9 : 0,
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+      scrollTrigger: { trigger: el, start: 'top 99%', once: true } });
   });
   $$('[data-stagger]').forEach((group) => {
     gsap.from(group.children, { opacity: 0, y: 30, duration: 0.9, stagger: 0.1, ease: 'power3.out',

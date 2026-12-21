@@ -29,13 +29,14 @@ function Particles({ count }) {
     // Converte o ponteiro (-1..1) para o plano do mundo, onde as partículas vivem.
     u.uPointer.value.set(
       smooth.current.x * state.viewport.width * 0.5 - (wide ? 2.4 : 0),
-      smooth.current.y * state.viewport.height * 0.5,
+      smooth.current.y * state.viewport.height * 0.5 - (wide ? 0 : state.viewport.height * 0.2),
     );
-    u.uOpacity.value = wide ? 1 : 0.8;
+    u.uOpacity.value = wide ? 1 : 0.95;
     if (group.current) {
       group.current.position.x = wide ? 2.4 : 0;
-      const s = wide ? 1 : 0.72;
-      group.current.scale.setScalar(s);
+      group.current.position.y = wide ? 0 : state.viewport.height * 0.2;
+      // Em retrato, a escala acompanha a largura para a forma nunca vazar da tela.
+      group.current.scale.setScalar(wide ? 1 : Math.min(0.62, state.viewport.width / 8.2));
     }
   });
 
@@ -64,7 +65,7 @@ export class SceneBoundary extends Component {
 export default function Scene({ count }) {
   return (
     <SceneBoundary>
-      <Canvas camera={{ position: [0, 0, 9], fov: 45 }} dpr={[1, 1.5]}
+      <Canvas camera={{ position: [0, 0, 9], fov: 45 }} dpr={[1, 1.75]}
         gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
         onCreated={({ gl }) => {
           gl.domElement.addEventListener('webglcontextlost', () => document.documentElement.classList.remove('gl'), { once: true });

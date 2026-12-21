@@ -25,6 +25,7 @@ from app.api.errors import (
 )
 from app.api.health import router as health_router
 from app.api.incidents import router as incidents_router
+from app.api.integrations import router as integrations_router
 from app.api.metrics import router as metrics_router
 from app.core.config import get_settings
 from app.core.logging import configure_logging, get_logger, trace_id_var
@@ -56,6 +57,7 @@ app.include_router(assets_router, prefix=settings.api_prefix)
 app.include_router(metrics_router, prefix=settings.api_prefix)
 app.include_router(incidents_router, prefix=settings.api_prefix)
 app.include_router(audit_router, prefix=settings.api_prefix)
+app.include_router(integrations_router, prefix=settings.api_prefix)
 app.add_exception_handler(ApiError, api_error_handler)
 app.add_exception_handler(StarletteHTTPException, http_exception_handler)
 app.add_exception_handler(RequestValidationError, validation_exception_handler)

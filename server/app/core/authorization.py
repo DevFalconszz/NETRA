@@ -13,8 +13,8 @@ from app.core.sessions import get_user_for_access
 from app.db import get_db
 from app.models import User, UserRole
 
-_VIEWER = frozenset({"assets:read", "metrics:read", "incidents:read"})
-_ADMIN = _VIEWER | frozenset({"incidents:write", "audit:read", "config:read", "config:write", "sessions:revoke", "users:manage"})
+_VIEWER = frozenset({"assets:read", "metrics:read", "incidents:read", "integrations:read"})
+_ADMIN = _VIEWER | frozenset({"incidents:write", "audit:read", "config:read", "config:write", "sessions:revoke", "users:manage", "clients:read"})
 _ROLE_SCOPES = {UserRole.viewer: _VIEWER, UserRole.admin: _ADMIN}
 _bearer = HTTPBearer(auto_error=False)
 

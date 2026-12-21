@@ -54,6 +54,7 @@
 | [Master–Client](adr/0007-master-client.md) | Core Master, cliente Android e vínculo por instalação. |
 | [Política de segredos](security/SECRETS.md) | Armazenamento, rotação e resposta a vazamento planejados. |
 | [Integração pfSense e UniFi](architecture/INTEGRACAO-PFSENSE-UNIFI.md) | Pesquisa e proposta: APIs, painéis, atalhos por camada de risco, login persistente e plano de teste (não implementado). |
+| [Configurar pfSense e UniFi](operations/INTEGRACOES.md) | Passo a passo no computador do Core (cofre, identidade fixada, somente leitura); só testado com servidores falsos. |
 | [Integrações futuras](architecture/INTEGRACOES-FUTURAS.md) | Pesquisa preliminar de fontes (pfSense, UniFi, computadores). |
 | [Core como serviço](operations/SERVICO.md) | Unit systemd e instalação (experimental, não validado em host real). |
 | [Backup e restauração](operations/BACKUP.md) | `python -m app.backup`: cifra, integridade e ensaio local. |

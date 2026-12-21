@@ -36,6 +36,8 @@ O design está **parcialmente implementado**: endpoints experimentais de login, 
 | Escopo | Ações | `viewer` | `admin` |
 |:--|:--|:--:|:--:|
 | `assets:read` | Listar e detalhar ativos. | ✅ | ✅ |
+| `integrations:read` | Estado e visões do pfSense e UniFi lidas pelo Core (sem dados pessoais). | ✅ | ✅ |
+| `clients:read` | Lista de clientes conectados (dados pessoais; sem MAC). | ❌ | ✅ |
 | `metrics:read` | Ler métricas atuais e histórico. | ✅ | ✅ |
 | `incidents:read` | Listar e detalhar incidentes. | ✅ | ✅ |
 | `incidents:write` | Reconhecer/resolver incidente. | ❌ | ✅ |

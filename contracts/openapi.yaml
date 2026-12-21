@@ -36,6 +36,8 @@ tags:
     description: Incidentes e linha do tempo.
   - name: Audit
     description: Auditoria de leitura e acesso.
+  - name: Integrations
+    description: Leitura de pfSense e UniFi feita pelo Core; o app não acessa os equipamentos nem recebe suas credenciais.
 security:
   - bearerAuth: []
 paths:
@@ -495,6 +497,96 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '422':
           $ref: '#/components/responses/UnprocessableEntity'
+  /integrations:
+    get:
+      tags: [Integrations]
+      operationId: listIntegrations
+      summary: Estado das integrações
+      description: Estado de cada integração configurada no computador do Core. Nunca retorna credenciais, URLs internas ou impressões digitais.
+      responses:
+        '200':
+          description: Resultado, inclusive quando a integração não está conectada (veja `state`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IntegrationStatusList'
+              example: {data: [{name: unifi, state: connected, version: 10.1.78, checked_at: '2026-12-21T12:00:00Z'}, {name: pfsense, state: not_configured, version: null, checked_at: '2026-12-21T12:00:00Z'}]}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /integrations/link:
+    get:
+      tags: [Integrations]
+      operationId: getLinkStatus
+      summary: Estado do link de saída (WAN)
+      description: Estado, latência e perda dos gateways de saída lidos do pfSense. Sem integração conectada, `overall` é `unknown`; ausência de dado nunca é tratada como link saudável.
+      responses:
+        '200':
+          description: Resultado, inclusive quando a integração não está conectada (veja `state`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LinkStatus'
+              example: {state: connected, overall: ok, gateways: [{name: WAN_EXEMPLO, status: online, latency_ms: 16.2, loss_percent: 0, jitter_ms: 0.4}], retrieved_at: '2026-12-21T12:00:00Z'}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /integrations/pfsense:
+    get:
+      tags: [Integrations]
+      operationId: getPfSenseOverview
+      summary: Visão geral do pfSense
+      description: Sistema, gateways, interfaces e serviços do pfSense, somente leitura. Campos que o equipamento não informa são `null`.
+      responses:
+        '200':
+          description: Resultado, inclusive quando a integração não está conectada (veja `state`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PfSenseResponse'
+              example: {state: not_configured, version: null, retrieved_at: '2026-12-21T12:00:00Z', data: null}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /integrations/unifi:
+    get:
+      tags: [Integrations]
+      operationId: getUnifiOverview
+      summary: Visão geral do UniFi Network
+      description: Dispositivos (estado, firmware, uptime, CPU, memória) e totais de clientes do site, somente leitura. Sem endereços MAC.
+      responses:
+        '200':
+          description: Resultado, inclusive quando a integração não está conectada (veja `state`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiResponse'
+              example: {state: not_configured, version: null, retrieved_at: '2026-12-21T12:00:00Z', data: null}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /integrations/unifi/clients:
+    get:
+      tags: [Integrations]
+      operationId: listUnifiClients
+      summary: Clientes conectados ao UniFi
+      description: Exclusivo para `admin` (dados pessoais). Nome, tipo, endereço IP e dispositivo de acesso; sem endereços MAC.
+      responses:
+        '200':
+          description: Resultado, inclusive quando a integração não está conectada (veja `state`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnifiClientsResponse'
+              example: {state: not_configured, version: null, retrieved_at: '2026-12-21T12:00:00Z', data: null}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
 components:
   securitySchemes:
     bearerAuth:
@@ -1063,3 +1155,150 @@ components:
         refresh_expires_in:
           type: integer
           example: 2592000
+    IntegrationState:
+      type: string
+      enum: [connected, not_configured, credential_rejected, identity_changed, unsupported_version, unreachable, bad_response, vault_error]
+    IntegrationStatus:
+      type: object
+      required: [name, state, version, checked_at]
+      properties:
+        name: {type: string, enum: [unifi, pfsense]}
+        state: {$ref: '#/components/schemas/IntegrationState'}
+        version: {type: string, nullable: true}
+        checked_at: {type: string, format: date-time}
+    IntegrationStatusList:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items: {$ref: '#/components/schemas/IntegrationStatus'}
+    Gateway:
+      type: object
+      required: [name, status, latency_ms, loss_percent, jitter_ms]
+      properties:
+        name: {type: string}
+        status: {type: string, enum: [online, down, degraded, unknown]}
+        latency_ms: {type: number, nullable: true}
+        loss_percent: {type: number, nullable: true}
+        jitter_ms: {type: number, nullable: true}
+    LinkStatus:
+      type: object
+      required: [state, overall, gateways, retrieved_at]
+      properties:
+        state: {$ref: '#/components/schemas/IntegrationState'}
+        overall: {type: string, enum: [ok, degraded, down, unknown]}
+        gateways:
+          type: array
+          items: {$ref: '#/components/schemas/Gateway'}
+        retrieved_at: {type: string, format: date-time}
+    PfSenseOverview:
+      type: object
+      nullable: true
+      required: [system, gateways, interfaces, services, retrieved_at]
+      properties:
+        system:
+          type: object
+          required: [platform, cpu_percent, load_average, memory_percent, disk_percent, temperature_c, uptime_seconds]
+          properties:
+            platform: {type: string, nullable: true}
+            cpu_percent: {type: number, nullable: true}
+            load_average: {type: number, nullable: true}
+            memory_percent: {type: number, nullable: true}
+            disk_percent: {type: number, nullable: true}
+            temperature_c: {type: number, nullable: true}
+            uptime_seconds: {type: number, nullable: true}
+        gateways:
+          type: array
+          items: {$ref: '#/components/schemas/Gateway'}
+        interfaces:
+          type: array
+          items:
+            type: object
+            required: [name, status, in_bytes, out_bytes, errors]
+            properties:
+              name: {type: string}
+              status: {type: string, enum: [up, down]}
+              in_bytes: {type: number, nullable: true}
+              out_bytes: {type: number, nullable: true}
+              errors: {type: number, nullable: true}
+        services:
+          type: array
+          items:
+            type: object
+            required: [name, enabled, running]
+            properties:
+              name: {type: string}
+              enabled: {type: boolean, nullable: true}
+              running: {type: boolean, nullable: true}
+        retrieved_at: {type: string, format: date-time}
+    PfSenseResponse:
+      type: object
+      required: [state, version, retrieved_at, data]
+      properties:
+        state: {$ref: '#/components/schemas/IntegrationState'}
+        version: {type: string, nullable: true}
+        retrieved_at: {type: string, format: date-time}
+        data:
+          $ref: '#/components/schemas/PfSenseOverview'
+    UnifiDevice:
+      type: object
+      required: [id, name, model, state, firmware, firmware_updatable, uptime_seconds, cpu_percent, memory_percent]
+      properties:
+        id: {type: string, nullable: true}
+        name: {type: string}
+        model: {type: string, nullable: true}
+        state: {type: string, enum: [online, offline, other, unknown]}
+        firmware: {type: string, nullable: true}
+        firmware_updatable: {type: boolean, nullable: true}
+        uptime_seconds: {type: number, nullable: true}
+        cpu_percent: {type: number, nullable: true}
+        memory_percent: {type: number, nullable: true}
+    UnifiOverview:
+      type: object
+      nullable: true
+      required: [site_name, devices, devices_total, clients, retrieved_at]
+      properties:
+        site_name: {type: string}
+        devices:
+          type: array
+          items: {$ref: '#/components/schemas/UnifiDevice'}
+        devices_total: {type: integer, minimum: 0}
+        clients:
+          type: object
+          required: [total, wired, wireless, other]
+          properties:
+            total: {type: integer, minimum: 0}
+            wired: {type: integer, minimum: 0}
+            wireless: {type: integer, minimum: 0}
+            other: {type: integer, minimum: 0}
+        retrieved_at: {type: string, format: date-time}
+    UnifiResponse:
+      type: object
+      required: [state, version, retrieved_at, data]
+      properties:
+        state: {$ref: '#/components/schemas/IntegrationState'}
+        version: {type: string, nullable: true}
+        retrieved_at: {type: string, format: date-time}
+        data:
+          $ref: '#/components/schemas/UnifiOverview'
+    UnifiClient:
+      type: object
+      required: [name, type, ip_address, connected_at, uplink]
+      properties:
+        name: {type: string}
+        type: {type: string, enum: [wired, wireless, other]}
+        ip_address: {type: string, nullable: true}
+        connected_at: {type: string, nullable: true}
+        uplink: {type: string, nullable: true}
+    UnifiClientsResponse:
+      type: object
+      required: [state, version, retrieved_at, data]
+      properties:
+        state: {$ref: '#/components/schemas/IntegrationState'}
+        version: {type: string, nullable: true}
+        retrieved_at: {type: string, format: date-time}
+        data:
+          type: array
+          nullable: true
+          items: {$ref: '#/components/schemas/UnifiClient'}

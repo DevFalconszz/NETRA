@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `ADP-03/04/13`, `SEC-15` parciais: integração **somente leitura** do Core com pfSense (API pfrest) e UniFi Network (Integration API): cofre cifrado de credenciais, cliente HTTPS `GET`-only com identidade fixada antes de enviar a chave, adaptadores tolerantes, cache com cache negativo, CLI `python -m app.integrations` e rotas `/integrations` (escopos `integrations:read` e `clients:read`, auditadas, sem MAC). Testado com servidores falsos; equipamentos reais não testados.
 - `ADP-12`: pesquisa e proposta de integração com pfSense e UniFi Network (APIs, painéis móveis, atalhos por camada de risco, login persistente e plano de teste); nenhum acesso a equipamento. Índice da documentação atualizado com os guias de operação.
 - `MOB-13` parcial: perfil do Core (endereço e identidade confirmada, sem credenciais) guardado cifrado e separado da sessão; botão para esquecê-lo. Testado na JVM; Keystore em aparelho não validado.
 - `GATE-10` parcial: guia de acesso remoto por WireGuard e ADR 0010 (proposto). Não validado em rede real; Core nunca exposto à internet.

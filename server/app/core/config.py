@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./data/netra.db"
     log_level: str = "INFO"
     audit_retention_days: int = Field(default=90, ge=30, le=3650)
+    # Integrações (pfSense, UniFi): credenciais cifradas e leitura periódica com cache curto.
+    integrations_dir: str = "./data/integrations"
+    integrations_timeout_seconds: float = Field(default=6.0, ge=1, le=30)
+    integrations_cache_seconds: float = Field(default=20.0, ge=0, le=300)
 
 
 @lru_cache

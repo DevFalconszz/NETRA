@@ -15,9 +15,9 @@ Especificação do que o assistente `python -m app.setup` faz e do que ele **nã
 ## Sequência e interrupções
 
 1. Verifica que o par chave/certificado está completo ou ausente (par incompleto aborta, sem alterar nada).
-2. Protege o banco: diretório `0700` e arquivo `0600` (POSIX).
+2. Exige diretório privado para o banco e protege o arquivo em `0600` (POSIX); não altera permissões de diretórios existentes.
 3. Aplica migrações (idempotente).
-4. Gera o certificado **somente se ausente**; caso exista, preserva-o. A identidade do Core (impressão digital) nunca muda por reexecução.
+4. Gera o certificado **somente se ausente e a instalação ainda não estiver inicializada**; caso exista, preserva-o e verifica sua correspondência com a chave. Se a identidade de uma instalação inicializada estiver ausente, interrompe e pede restauração do backup.
 5. Se a instalação já foi inicializada, encerra sem pedir administrador.
 6. Cria o administrador e grava o marcador de conclusão **na mesma transação**, por último.
 

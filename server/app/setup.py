@@ -7,6 +7,7 @@ endpoint HTTP de provisionamento: o assistente só roda no terminal do computado
 
 import argparse
 import os
+import ssl
 import subprocess
 import sys
 from collections.abc import Callable
@@ -39,7 +40,8 @@ def _protect_database(database: Engine) -> None:
     file = Path(path)
     file.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     if os.name == "posix":
-        file.parent.chmod(0o700)
+        if file.parent.stat().st_mode & 0o077:
+            raise PermissionError(f"Diretório do banco deve ser privado (0700): {file.parent}")
         if file.exists():
             file.chmod(0o600)
 
@@ -59,9 +61,14 @@ def run_setup(*, tls_dir: Path, names: list[str], database: Engine, migrate: Cal
     _protect_database(database)
     migrate()
     _protect_database(database)
+    initialized = _initialized(database)
+    if initialized and not cert.exists():
+        raise FileNotFoundError("Identidade TLS ausente em instalação inicializada; restaure a chave e o certificado do backup.")
     created = not cert.exists()
     certificate = generate(tls_dir, names) if created else show(tls_dir)
-    if _initialized(database):
+    # Verifica que o certificado exibido corresponde à chave que o servidor usará.
+    ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER).load_cert_chain(cert, key)
+    if initialized:
         return SetupReport(created, fingerprint(certificate), admin_created=False, already_initialized=True)
     username, password = ask_admin()
     provision_first_admin(database, username, password)
@@ -69,7 +76,8 @@ def run_setup(*, tls_dir: Path, names: list[str], database: Engine, migrate: Cal
 
 
 def _migrate_with_alembic() -> None:
-    subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=SERVER_DIR, check=True,
+    # Preserve o diretório corrente: URLs SQLite relativas e .env devem apontar ao mesmo banco.
+    subprocess.run([sys.executable, "-m", "alembic", "-c", str(SERVER_DIR / "alembic.ini"), "upgrade", "head"], check=True,
                    stdout=subprocess.DEVNULL)
 
 

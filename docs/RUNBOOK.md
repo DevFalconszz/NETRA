@@ -136,7 +136,15 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) roda lin
 
 ## Primeiro uso e HTTPS com identidade do Core
 
-Para configurar banco, certificado e administrador de uma vez: `python -m app.setup --tls-dir ~/netra-tls --name <nome ou IP>` ([especificação](security/PROVISIONAMENTO.md)). Os comandos abaixo fazem as etapas isoladamente.
+Para configurar banco, certificado e administrador de uma vez, instale as dependências conforme o passo 1 acima e execute a partir de `server/` (use um banco novo, sem seed de usuários):
+
+```bash
+../.venv/bin/python -m app.setup --tls-dir "$HOME/netra-tls" --name <IP-privado-do-PC>
+../.venv/bin/python -m app.demo_dataset
+../.venv/bin/python -m app.serve --tls-dir "$HOME/netra-tls" --host 0.0.0.0 --port 8443
+```
+
+Substitua `<IP-privado-do-PC>` pelo endereço da interface local, sem os sinais `< >`. A carga é apenas sintética e exige ambiente de desenvolvimento e inventário vazio. O endereço acessado pelo app deve constar no certificado. Use a mesma pasta `server/` para manter o mesmo banco SQLite relativo. Veja a [especificação](security/PROVISIONAMENTO.md). Os comandos abaixo fazem as etapas isoladamente.
 
 Para o app confiar no seu Core sem instalar CA no celular ([ADR 0009](adr/0009-identidade-core-fixacao-chave.md)). Requer o extra `tls` (já incluso em `make install`; fora dele: `pip install -e './server[tls]'`).
 
@@ -166,10 +174,10 @@ Para executar o Core como serviço no boot, veja [Core como serviço](operations
 
 ## O que este roteiro não cobre
 
-- Instalação como serviço, inicialização automática, atualização e recuperação.
-- TLS, proxy reverso, WireGuard ou acesso remoto.
+- Instalação validada como serviço, inicialização automática, atualização e recuperação.
+- Proxy reverso, WireGuard ou acesso remoto validado.
 - Coleta real de UniFi, pfSense ou switches.
-- Aplicativo Android, notificações e uso offline.
+- Validação em aparelho do aplicativo Android, notificações e uso offline.
 - Qualquer operação de escrita em equipamento.
 
 Esses itens estão no [backlog](TODO.md), com estado explícito. Se um comando deste roteiro divergir da realidade, o roteiro está errado: corrija-o junto com o código.

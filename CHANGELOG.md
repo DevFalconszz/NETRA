@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `SETUP-03` e `OPS-11` parciais: assistente recusa identidade TLS ausente em instalação inicializada e pares incompatíveis, não muda permissões de diretórios existentes e mantém o mesmo diretório de trabalho para migrações; guia e permissões do serviço ajustados. Serviço segue sem validação real.
 - Pré-release Android `0.1.3-experimental`: sessão cifrada, verificação de identidade do Core, última leitura sem rede e acessibilidade; sem validação em aparelho.
 - `SETUP-01` concluída e `SETUP-03/04` parciais: `python -m app.setup` configura banco (0700/0600), certificado e administrador de forma idempotente e retomável, sem rota HTTP; especificação em `docs/security/PROVISIONAMENTO.md`.
 - `OPS-11` parcial: unit systemd endurecida para o Core, exemplo de ambiente e guia de instalação/upgrade/backup; orientação preliminar para Windows. Sem validação em host real.

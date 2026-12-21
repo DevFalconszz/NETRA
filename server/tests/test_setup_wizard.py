@@ -87,11 +87,55 @@ def test_database_file_and_directory_are_private(tmp_path):
     if os.name != "posix":
         pytest.skip("Permissões POSIX")
     engine = create_engine(f"sqlite:///{tmp_path / 'dados' / 'netra.db'}")
-    (tmp_path / "dados").mkdir()
+    (tmp_path / "dados").mkdir(mode=0o700)
     (tmp_path / "dados" / "netra.db").write_bytes(b"")
     setup._protect_database(engine)
     assert (tmp_path / "dados").stat().st_mode & 0o777 == 0o700
     assert (tmp_path / "dados" / "netra.db").stat().st_mode & 0o777 == 0o600
+
+
+def test_existing_shared_directory_is_not_modified(tmp_path):
+    from sqlalchemy import create_engine
+
+    if os.name != "posix":
+        pytest.skip("Permissões POSIX")
+    directory = tmp_path / "shared"
+    directory.mkdir(mode=0o755)
+    directory.chmod(0o755)
+    engine = create_engine(f"sqlite:///{directory / 'netra.db'}")
+    with pytest.raises(PermissionError, match="privado"):
+        setup._protect_database(engine)
+    assert directory.stat().st_mode & 0o777 == 0o755
+
+
+def test_initialized_installation_does_not_replace_missing_identity(tmp_path, migrated_engine):
+    run(tmp_path, migrated_engine)
+    (tmp_path / "tls" / tls_setup.KEY_NAME).unlink()
+    (tmp_path / "tls" / tls_setup.CERT_NAME).unlink()
+    with pytest.raises(FileNotFoundError, match="Identidade TLS ausente"):
+        run(tmp_path, migrated_engine)
+    assert not (tmp_path / "tls" / tls_setup.KEY_NAME).exists()
+
+
+def test_mismatched_key_and_certificate_are_rejected(tmp_path, migrated_engine):
+    import ssl
+
+    tls_setup.generate(tmp_path / "tls", ["core.local"])
+    tls_setup.generate(tmp_path / "other", ["core.local"])
+    (tmp_path / "tls" / tls_setup.CERT_NAME).write_bytes((tmp_path / "other" / tls_setup.CERT_NAME).read_bytes())
+    with pytest.raises(ssl.SSLError):
+        run(tmp_path, migrated_engine)
+    with Session(migrated_engine) as db:
+        assert db.get(InstallationSetup, 1) is None
+
+
+def test_migration_preserves_working_directory(monkeypatch):
+    calls = []
+    monkeypatch.setattr(setup.subprocess, "run", lambda args, **kwargs: calls.append((args, kwargs)))
+    setup._migrate_with_alembic()
+    args, kwargs = calls[0]
+    assert args[args.index("-c") + 1] == str(setup.SERVER_DIR / "alembic.ini")
+    assert "cwd" not in kwargs
 
 
 def test_no_http_route_exposes_provisioning():

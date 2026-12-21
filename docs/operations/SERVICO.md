@@ -22,7 +22,8 @@ cd /opt/netra && sudo make install            # cria .venv e instala o Core
 # 2. Configuração (0640 root:netra) e diretório de estado
 sudo install -d -m 0750 -o root -g netra /etc/netra
 sudo install -m 0640 -o root -g netra infrastructure/linux/core.env.example /etc/netra/core.env
-sudo install -d -m 0750 -o netra -g netra /var/lib/netra
+sudo install -d -m 0700 -o netra -g netra /var/lib/netra
+sudo install -d -m 0700 -o netra -g netra /etc/netra/tls
 
 # 3. Banco, certificado e administrador (um só assistente, interativo; sem senha padrão)
 cd /opt/netra/server

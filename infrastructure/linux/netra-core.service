@@ -21,6 +21,7 @@ TimeoutStopSec=20
 
 # Estado e configuração em diretórios próprios; o resto do sistema fica somente leitura.
 StateDirectory=netra
+StateDirectoryMode=0700
 ConfigurationDirectory=netra
 ReadWritePaths=/var/lib/netra
 ProtectSystem=strict

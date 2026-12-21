@@ -4,7 +4,7 @@
 
 # ADR 0009 — Identidade do Core por fixação da chave pública
 
-- **Status:** Aceito; implementação parcial (Core e cliente testados na JVM; fluxo no aparelho pendente).
+- **Status:** Aceito; implementado no Core e no app e verificado de ponta a ponta na JVM; fluxo no aparelho pendente.
 - **Decisão relacionada:** `ARCH-13`, `MOB-13`, [ADR 0007](0007-master-client.md).
 
 ## Contexto

@@ -13,6 +13,8 @@ A interface e o ícone do aplicativo usam a logo fornecida pelo mantenedor. O la
 
 Ao receber `401` em uma leitura, o cliente tenta uma única renovação do refresh rotativo e repete a leitura uma vez. A renovação é serializada; se a resposta falhar ou for ambígua, o cliente descarta a sessão e exige novo login, sem reutilizar o refresh. O logout limpa o estado local mesmo quando a revogação não é confirmada. Os tokens salvos nunca ficam em texto claro nem entram em backup (`allowBackup=false`); uma sessão salva que não puder ser decifrada é descartada sem nova tentativa.
 
+**Identidade do Core.** Para um Core com certificado autoassinado, use *Verificar identidade do Core*: o app faz só o handshake (sem enviar usuário nem senha), mostra a impressão digital SHA-256 da chave e você a compara com a exibida por `python -m app.tls_setup --show` no computador do Core ([ADR 0009](../../docs/adr/0009-identidade-core-fixacao-chave.md), [RUNBOOK](../../docs/RUNBOOK.md)). Confirmada, ela é guardada cifrada com a sessão e só essa chave é aceita depois; se mudar, o app recusa a conexão. A fixação é salva com a sessão: ao sair, é preciso verificar de novo. **Testado na JVM e contra um Core local; fluxo na tela ainda não validado em aparelho.**
+
 O cliente exige HTTPS, verificação padrão de certificado e hostname e não segue redirects. A build **debug** também confia em CAs explicitamente instaladas pelo usuário no dispositivo de teste; a build release não inclui essa exceção. Não é aceite automático de certificado inválido nem prova de identidade da instalação. Nunca instale a CA de teste em dispositivo de uso pessoal ou de produção.
 
 ## Build e testes locais
@@ -32,7 +34,7 @@ O workflow Android também foi adicionado para gerar um artefato debug experimen
 .venv/bin/python scripts/test_mobile_integration.py
 ```
 
-Ele requer `JAVA_HOME`, `ANDROID_HOME`, OpenSSL e `keytool`; inicia o Core em `127.0.0.1` com banco, certificado e credenciais **descartáveis**, roda Gradle offline e encerra o processo criado. Não altera o banco configurado do operador.
+Ele requer `JAVA_HOME`, `ANDROID_HOME` e `keytool`; gera o certificado com `python -m app.tls_setup` e confere que a impressão digital do Python coincide com a lida pelo app e que o login fixado funciona; inicia o Core em `127.0.0.1` com banco, certificado e credenciais **descartáveis**, roda Gradle offline e encerra o processo criado. Não altera o banco configurado do operador.
 
 ## Roteiro de teste manual em dispositivo descartável
 

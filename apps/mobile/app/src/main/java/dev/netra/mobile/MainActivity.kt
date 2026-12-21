@@ -14,12 +14,14 @@ import java.util.concurrent.Executors
 
 /** Primeira interface experimental: sessão apenas em memória, sem escrita em equipamentos. */
 class MainActivity : Activity() {
-    private class Session(val client: CoreClient, tokens: SessionTokens, store: VaultSessionStore?) {
-        // Cada troca de tokens é persistida cifrada; perda da sessão apaga o que foi salvo.
+    private class Session(val client: CoreClient, tokens: SessionTokens, store: VaultSessionStore?, pin: SpkiPin?) {
+        // Cada troca de tokens é persistida cifrada (com a identidade confirmada); perda da sessão apaga tudo.
         val auth = VolatileSession(tokens, client::refresh, client::logout) { current ->
-            if (current == null) store?.clear() else runCatching { store?.save(client.baseUrl, current) }.onFailure { store?.clear() }
+            if (current == null) store?.clear() else runCatching { store?.save(client.baseUrl, current, pin) }.onFailure { store?.clear() }
         }
     }
+    /** Identidade confirmada pelo operador para o endereço digitado; vale só para ele. */
+    private var confirmedPin: Pair<String, SpkiPin>? = null
     private var store: VaultSessionStore? = null
     private val worker = Executors.newSingleThreadExecutor()
     private var session: Session? = null
@@ -33,6 +35,7 @@ class MainActivity : Activity() {
     private lateinit var status: TextView
     private lateinit var content: LinearLayout
     private lateinit var login: Button
+    private lateinit var verify: Button
     private lateinit var dashboard: Button
     private lateinit var assets: Button
     private lateinit var incidents: Button
@@ -49,6 +52,7 @@ class MainActivity : Activity() {
         status = findViewById(R.id.status)
         content = findViewById(R.id.content)
         login = findViewById(R.id.login)
+        verify = findViewById(R.id.verify)
         dashboard = findViewById(R.id.dashboard)
         assets = findViewById(R.id.assets)
         incidents = findViewById(R.id.incidents)
@@ -56,6 +60,7 @@ class MainActivity : Activity() {
         loginPanel = findViewById(R.id.loginPanel)
         navigationPanel = findViewById(R.id.navigationPanel)
         login.setOnClickListener { signIn() }
+        verify.setOnClickListener { verifyIdentity() }
         dashboard.setOnClickListener { loadDashboard() }
         assets.setOnClickListener { loadList(false) }
         incidents.setOnClickListener { loadList(true) }
@@ -71,6 +76,7 @@ class MainActivity : Activity() {
         loginPanel.visibility = if (authenticated) View.GONE else View.VISIBLE
         navigationPanel.visibility = if (authenticated) View.VISIBLE else View.GONE
         login.isEnabled = !busy && !authenticated
+        verify.isEnabled = !busy && !authenticated
         dashboard.isEnabled = !busy && authenticated
         url.isEnabled = !busy && !authenticated
         username.isEnabled = !busy && !authenticated
@@ -83,14 +89,38 @@ class MainActivity : Activity() {
     /** Retoma a sessão cifrada, se houver. Se o servidor recusar, o fluxo de refresh decide. */
     private fun restoreSession() {
         val saved = store?.load() ?: return
-        val client = runCatching { CoreClient(saved.url) }.getOrNull() ?: run { store?.clear(); return }
+        val client = runCatching { CoreClient(saved.url, saved.pin) }.getOrNull() ?: run { store?.clear(); return }
         url.setText(saved.url)
-        session = Session(client, saved.tokens, store)
+        session = Session(client, saved.tokens, store, saved.pin)
         loadDashboard()
     }
 
+    /** Lê a impressão digital só pelo handshake e pede ao operador que a compare com a do computador do Core. */
+    private fun verifyIdentity() {
+        val address = try { CoreUrl.validate(url.text.toString()) } catch (_: Exception) {
+            status.text = "Endereço inválido. Use HTTPS e termine em /api/v1."
+            return
+        }
+        runRequest("Lendo a identidade do Core…", { FingerprintProbe.fetch(address) }) { found ->
+            confirmedPin = null
+            content.removeAllViews()
+            status.text = "Compare com o computador do Core"
+            text("Impressão digital (SHA-256) apresentada por $address:")
+            text(found.display().split(":").chunked(8).joinToString("\n") { it.joinToString(":") })
+            text("No computador do Core, execute  python -m app.tls_setup --dir <pasta> --show  e confira se o valor é exatamente o mesmo. Se diferir, não confirme: pode ser outro servidor.")
+            content.addView(secondaryButton("Confirmo: é igual à do meu Core") {
+                confirmedPin = address to found
+                content.removeAllViews()
+                status.text = "Identidade confirmada. Informe usuário e senha e toque em Entrar."
+            })
+            content.addView(secondaryButton("Cancelar") { content.removeAllViews(); status.text = "Verificação cancelada." })
+        }
+    }
+
     private fun signIn() {
-        val client = try { CoreClient(url.text.toString()) } catch (_: Exception) {
+        val typed = url.text.toString()
+        val pin = confirmedPin?.takeIf { it.first == runCatching { CoreUrl.validate(typed) }.getOrNull() }?.second
+        val client = try { CoreClient(typed, pin) } catch (_: Exception) {
             status.text = "Endereço inválido. Use HTTPS e termine em /api/v1."
             return
         }
@@ -103,8 +133,8 @@ class MainActivity : Activity() {
         }
         runRequest("Autenticando…", { client.login(user, secret) }) { tokens ->
             resetPages()
-            session = Session(client, tokens, store)
-            store?.let { runCatching { it.save(client.baseUrl, tokens) } }
+            session = Session(client, tokens, store, pin)
+            store?.let { runCatching { it.save(client.baseUrl, tokens, pin) } }
             content.removeAllViews()
             loadDashboard()
         }

@@ -35,9 +35,12 @@ def main() -> int:
         env = os.environ.copy()
         env.update({"NETRA_ENV": "development", "NETRA_DATABASE_URL": f"sqlite:///{temporary / 'netra.db'}",
                     "NETRA_API_PREFIX": "/api/v1", "NETRA_LOG_LEVEL": "WARNING"})
-        run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", str(key),
-             "-out", str(certificate), "-days", "1", "-subj", "/CN=localhost",
-             "-addext", "subjectAltName=DNS:localhost"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        # Certificado gerado pela mesma ferramenta que o operador usa (ADR 0009).
+        tls_dir = temporary / "tls"
+        printed = subprocess.run([sys.executable, "-m", "app.tls_setup", "--dir", str(tls_dir), "--name", "localhost"],
+                                 cwd=SERVER, env=env, check=True, capture_output=True, text=True).stdout.splitlines()
+        pin = next(line for line in printed if line.count(":") == 31)
+        certificate, key = tls_dir / "netra-core.crt", tls_dir / "netra-core.key"
         run([str(Path(java_home) / "bin/keytool"), "-importcert", "-noprompt", "-alias", "netra-synthetic",
              "-file", str(certificate), "-keystore", str(store), "-storetype", "PKCS12", "-storepass", "changeit"],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -69,14 +72,16 @@ def main() -> int:
                         raise RuntimeError("Core de teste não ficou pronto.") from None
                     time.sleep(0.1)
             env.update({"NETRA_TEST_CORE_URL": url, "NETRA_TEST_CORE_USER": USER,
-                        "NETRA_TEST_CORE_PASSWORD": PASSWORD,
+                        "NETRA_TEST_CORE_PASSWORD": PASSWORD, "NETRA_TEST_CORE_PIN": pin,
                         "JAVA_TOOL_OPTIONS": f"-Djavax.net.ssl.trustStore={store} -Djavax.net.ssl.trustStorePassword=changeit"})
             run([str(MOBILE / "gradlew"), "--offline", "--no-daemon", ":app:testDebugUnitTest",
-                 "--tests", "dev.netra.mobile.CoreIntegrationTest", "--rerun-tasks"], cwd=MOBILE, env=env)
-            report = MOBILE / "app/build/test-results/testDebugUnitTest/TEST-dev.netra.mobile.CoreIntegrationTest.xml"
-            result = ET.parse(report).getroot()
-            if result.get("tests") != "1" or result.get("skipped") != "0" or result.get("failures") != "0" or result.get("errors") != "0":
-                raise RuntimeError("Teste de integração não executou com sucesso.")
+                 "--tests", "dev.netra.mobile.CoreIntegrationTest", "--tests", "dev.netra.mobile.CorePinIntegrationTest",
+                 "--rerun-tasks"], cwd=MOBILE, env=env)
+            for name in ("CoreIntegrationTest", "CorePinIntegrationTest"):
+                report = MOBILE / f"app/build/test-results/testDebugUnitTest/TEST-dev.netra.mobile.{name}.xml"
+                result = ET.parse(report).getroot()
+                if result.get("tests") != "1" or result.get("skipped") != "0" or result.get("failures") != "0" or result.get("errors") != "0":
+                    raise RuntimeError(f"Teste de integração {name} não executou com sucesso.")
         finally:
             process.terminate()
             try:
@@ -84,7 +89,7 @@ def main() -> int:
             except subprocess.TimeoutExpired:
                 process.kill()
                 process.wait()
-    print("Cliente Kotlin e Core local TLS: fluxo sintético validado (JVM, não dispositivo Android).")
+    print("Cliente Kotlin e Core local TLS: fluxo sintético e identidade por impressão digital validados (JVM, não dispositivo Android).")
     return 0
 
 

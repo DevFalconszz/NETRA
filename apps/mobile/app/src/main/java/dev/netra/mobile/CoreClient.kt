@@ -9,8 +9,10 @@ import java.util.UUID
 import javax.net.ssl.HttpsURLConnection
 
 /** Cliente somente leitura. TLS padrão do Android; sem bypass de certificado. */
-class CoreClient(baseUrl: String) {
+class CoreClient(baseUrl: String, private val pin: SpkiPin? = null) {
     private val base = CoreUrl.validate(baseUrl)
+
+    private val pinnedFactory by lazy { pin?.let(PinnedTls::socketFactory) }
 
     /** Endereço normalizado e validado. */
     val baseUrl: String get() = base
@@ -23,6 +25,8 @@ class CoreClient(baseUrl: String) {
             connectTimeout = 10_000
             readTimeout = 10_000
             instanceFollowRedirects = false
+            // Com identidade fixada, só a chave confirmada vale; sem ela, valida pela CA do sistema.
+            pinnedFactory?.let { sslSocketFactory = it; hostnameVerifier = PinnedTls.hostnameVerifier }
             setRequestProperty("Accept", "application/json")
             if (token != null) setRequestProperty("Authorization", "Bearer $token")
             if (body != null) {

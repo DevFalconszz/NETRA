@@ -41,6 +41,7 @@
                 android:hint="@string/password" android:inputType="textPassword"
                 android:importantForAutofill="no" android:saveEnabled="false" />
             <Button android:id="@+id/login" style="@style/Netra.PrimaryButton" android:text="@string/login" />
+            <Button android:id="@+id/verify" style="@style/Netra.SecondaryButton" android:text="@string/verify_identity" />
         </LinearLayout>
 
         <LinearLayout android:id="@+id/navigationPanel" android:layout_width="match_parent"

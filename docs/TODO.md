@@ -317,12 +317,12 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `ARCH-13` | 🟡 | Identidade da instalação e Core | P0 | `ARCH-03` | [ADR 0009](adr/0009-identidade-core-fixacao-chave.md) define fixação da chave pública; gerador no Core testado; revisão de segurança e troca/recuperação em aparelho pendentes |
+| `ARCH-13` | 🟡 | Identidade da instalação e Core | P0 | `ARCH-03` | [ADR 0009](adr/0009-identidade-core-fixacao-chave.md) implementado no Core (`tls_setup`) e no app e verificado de ponta a ponta na JVM; revisão de segurança, recuperação em aparelho e troca de chave em campo pendentes |
 | `SETUP-01` | ⬜ | Especificar primeiro provisionamento | P0 | `ARCH-13`, `SEC-04` | Acesso local, ameaças, interrupção e concorrência especificados |
 | `SETUP-02` | 🟡 | Criar primeiro admin sem senha padrão | P0 | `SETUP-01`, `CORE-11` | Comando experimental atômico e testes; proteção do host, recuperação e revisão de segurança pendentes |
 | `SETUP-03` | ⬜ | Configurar nome, diretórios e TLS | P1 | `SETUP-01` | Persistência protegida e identidade verificável; falhas testadas |
 | `SETUP-04` | ⬜ | Finalizar e bloquear assistente | P0 | `SETUP-02`, `SETUP-03` | Após conclusão não é acessível; interrupções e tentativas remotas testadas |
-| `MOB-13` | 🟡 | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | URL HTTPS manual e rejeição de certificado não confiável testadas na JVM; identidade da instalação e dispositivo pendentes |
+| `MOB-13` | 🟡 | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | URL HTTPS manual, rejeição de certificado não confiável e fixação da chave pública (ADR 0009) com sonda sem credenciais testadas na JVM e contra o Core local; perfil persistente sem sessão, QR e validação em aparelho pendentes |
 | `MOB-14` | ⬜ | Descoberta e QR opcionais | P2 | `MOB-13` | Escopo autorizado; não cria confiança automaticamente |
 | `MOB-15` | ⬜ | Perfis isolados por Core | P1 | `MOB-13`, `MOB-05` | Contas, tokens e dados não cruzam instalações; testes |
 | `MOB-16` | 🟡 | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login, refresh, logout e retomada de sessão testados na JVM; offline e dispositivo pendentes |

@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-13`/`ARCH-13` parciais: o app verifica e fixa a identidade do Core pela impressão digital da chave (sonda só de handshake, confirmação do operador, pin cifrado com a sessão, recusa se a chave mudar); impressão digital do Core e do app verificada de ponta a ponta. Fluxo na tela não validado em aparelho.
 - `ARCH-13` parcial: ADR 0009 (identidade do Core por fixação da chave pública) e `python -m app.tls_setup`, que gera certificado local e imprime a impressão digital; extra opcional `tls` (`cryptography`).
 - `MOB-05`/`MOB-16` parciais: sessão Android cifrada (AES-256-GCM, chave no Keystore), retomada ao abrir e limpeza no logout ou falha de renovação; testada na JVM, ainda sem validação do Keystore em aparelho.
 - `MOB-10` parcial: teste automatizado de contraste WCAG AA para a paleta do app, cabeçalhos para TalkBack e descrição do campo de busca; sem validação com TalkBack em aparelho.

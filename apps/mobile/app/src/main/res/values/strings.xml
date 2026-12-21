@@ -7,6 +7,7 @@
     <string name="username">Usuário</string>
     <string name="password">Senha</string>
     <string name="login">Entrar</string>
+    <string name="verify_identity">Verificar identidade do Core</string>
     <string name="dashboard">Visão geral</string>
     <string name="assets">Ativos</string>
     <string name="incidents">Incidentes</string>

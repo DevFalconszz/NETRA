@@ -77,9 +77,27 @@ class SessionVaultTest {
         assertThrows(IllegalArgumentException::class.java) { SessionCodec.encode("http://core.local/api/v1", tokens) }
         assertThrows(IllegalArgumentException::class.java) { SessionCodec.encode(url, SessionTokens("com espaço", "ok_token")) }
         fun raw(json: String) = json.toByteArray()
-        assertThrows(Exception::class.java) { SessionCodec.decode(raw("""{"v":2,"url":"$url","access":"a","refresh":"b"}""")) }
+        assertThrows(Exception::class.java) { SessionCodec.decode(raw("""{"v":3,"url":"$url","access":"a","refresh":"b"}""")) }
         assertThrows(Exception::class.java) { SessionCodec.decode(raw("""{"v":1,"url":"http://x/api/v1","access":"a","refresh":"b"}""")) }
         assertThrows(Exception::class.java) { SessionCodec.decode(raw("""{"v":1,"url":"$url","access":"igual","refresh":"igual"}""")) }
         assertTrue(SessionCodec.decode(SessionCodec.encode(url, tokens)).url == url)
+    }
+
+    @Test fun pinIsStoredEncryptedAndRestored() {
+        val k = key(); val storage = MemoryStorage()
+        val store = VaultSessionStore(AesGcmVault({ k }), storage)
+        val pin = SpkiPin.parse("AB".repeat(32))
+        store.save(url, tokens, pin)
+        assertFalse(String(storage.blob!!, Charsets.ISO_8859_1).contains("AB:AB"))
+        assertEquals(pin, store.load()!!.pin)
+        store.save(url, tokens)
+        assertNull(store.load()!!.pin)
+    }
+
+    @Test fun codecAcceptsLegacyV1AndRejectsBadPin() {
+        val legacy = """{"v":1,"url":"$url","access":"acesso_a","refresh":"refresh_b"}""".toByteArray()
+        assertNull(SessionCodec.decode(legacy).pin)
+        val bad = """{"v":2,"url":"$url","access":"acesso_a","refresh":"refresh_b","pin":"nao-e-hex"}""".toByteArray()
+        assertThrows(Exception::class.java) { SessionCodec.decode(bad) }
     }
 }

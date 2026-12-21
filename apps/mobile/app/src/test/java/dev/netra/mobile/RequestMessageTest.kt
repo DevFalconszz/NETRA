@@ -30,4 +30,11 @@ class RequestMessageTest {
         assertEquals("Não foi possível concluir a operação. Tente novamente.",
             RequestMessage.forFailure(CoreClient.Failure(404)))
     }
+
+    @Test fun changedIdentityGetsExplicitWarningEvenWhenWrapped() {
+        val wrapped = SSLHandshakeException("x").apply { initCause(PinMismatchException()) }
+        val message = RequestMessage.forFailure(wrapped)
+        assertTrue(message.contains("identidade"))
+        assertTrue(message.contains("Não entre"))
+    }
 }

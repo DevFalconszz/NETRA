@@ -46,12 +46,12 @@ interface BlobStorage {
     fun delete()
 }
 
-class StoredSession(val url: String, val tokens: SessionTokens)
+class StoredSession(val url: String, val tokens: SessionTokens, val pin: SpkiPin? = null)
 
 /** Persistência da sessão: nada em claro; qualquer falha de leitura descarta o que estava salvo. */
 class VaultSessionStore(private val vault: Vault, private val storage: BlobStorage) {
-    fun save(url: String, tokens: SessionTokens) {
-        val plain = SessionCodec.encode(url, tokens)
+    fun save(url: String, tokens: SessionTokens, pin: SpkiPin? = null) {
+        val plain = SessionCodec.encode(url, tokens, pin)
         try { storage.write(vault.seal(plain)) } finally { plain.fill(0) }
     }
 

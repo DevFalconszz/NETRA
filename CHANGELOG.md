@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-06` parcial: gráficos de barras para a distribuição da amostra de ativos e incidentes abertos, com valores textuais e tratamento de dados ausentes; não representam histórico nem saúde global. Validação visual em aparelho pendente.
 - `MOB-02/03`: preparação da pré-release Android `0.1.4-experimental` com a interface reorganizada; APK debug não validado em dispositivo e não destinado à produção.
 - `MOB-02/03` parciais: interface Android escura inspirada na referência visual, navegação inferior fixa e atalhos de ativos e incidentes; dados e módulos indisponíveis não são simulados. Validação visual e acessibilidade em aparelho pendentes.
 - `SETUP-03` e `OPS-11` parciais: assistente recusa identidade TLS ausente em instalação inicializada e pares incompatíveis, não muda permissões de diretórios existentes e mantém o mesmo diretório de trabalho para migrações; guia e permissões do serviço ajustados. Serviço segue sem validação real.

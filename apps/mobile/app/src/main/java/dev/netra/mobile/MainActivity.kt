@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import org.json.JSONObject
 import java.util.concurrent.Executors
@@ -152,10 +153,8 @@ class MainActivity : Activity() {
                 "A resposta do Core não comprova a saúde da rede.")
             metricShortcuts(summary)
             sectionTitle("Resumo da observação")
-            card("ATIVOS · AMOSTRA", "${summary.sampled} de ${summary.assetTotal} ativos",
-                "${summary.healthy} saudáveis · ${summary.degraded} degradados · ${summary.down} fora do ar · ${summary.unknown} desconhecidos · ${summary.unrecognized} não reconhecidos")
-            card("INCIDENTES · AMOSTRA", "${summary.incidentSampled} de ${summary.openIncidents} abertos",
-                "${summary.critical} críticos · ${summary.high} altos · ${summary.medium} médios · ${summary.low} baixos · ${summary.unknownSeverity} não reconhecidos")
+            chart(SampleChart.assets(summary))
+            chart(SampleChart.incidents(summary))
             card("CONTEXTO", "Saúde geral desconhecida", "Última coleta indisponível. As amostras podem estar desatualizadas.")
         }
     }
@@ -185,6 +184,7 @@ class MainActivity : Activity() {
             selectNavigation(if (showIncidents) incidents else assets)
             status.text = if (page.total == 0) "Nenhum item encontrado."
                 else "Mostrando ${items.length()} itens a partir de ${page.offset} de ${page.total}."
+            sectionTitle(if (showIncidents) "Incidentes" else "Ativos")
             if (!showIncidents) {
                 val search = EditText(this).apply {
                     hint = "Buscar ativo por nome"
@@ -204,9 +204,10 @@ class MainActivity : Activity() {
                 })
             }
             for ((id, title, label) in rows) {
-                val button = secondaryButton("$title · $label") { loadDetail(showIncidents, id) }
+                val button = secondaryButton("$title\n$label  ›") { loadDetail(showIncidents, id) }
                 content.addView(button)
             }
+            if (rows.isEmpty()) text("Não há itens para esta seleção.")
             if (page.hasPrevious) content.addView(secondaryButton("Página anterior") {
                     if (!busy) loadList(showIncidents, selection.page(page.previousOffset))
             })
@@ -286,6 +287,41 @@ class MainActivity : Activity() {
         row.addView(shortcut(summary.assetTotal.toString(), "Ativos") { loadList(false) })
         row.addView(shortcut(summary.openIncidents.toString(), "Incidentes") { loadList(true) })
         content.addView(row)
+    }
+
+    /** As barras usam exclusivamente a contagem da amostra; rótulos expõem os valores ao TalkBack. */
+    private fun chart(data: SampleChart) {
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundResource(R.drawable.netra_panel)
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) }
+        }
+        fun label(value: String, size: Float, color: Int) = TextView(this).apply {
+            text = value
+            textSize = size
+            setTextColor(color)
+        }
+        panel.addView(label(data.title, 18f, Color.rgb(239, 250, 244)).also { heading(it) })
+        panel.addView(label("Amostra: ${data.sampleSize} de ${data.total} · não é histórico", 13f,
+            Color.rgb(181, 207, 193)).apply { setPadding(0, dp(6), 0, dp(12)) })
+        if (data.sampleSize == 0) {
+            panel.addView(label("Sem dados na amostra.", 14f, Color.rgb(181, 207, 193)))
+        } else {
+            data.rows.forEach { row ->
+                panel.addView(label("${row.label}: ${row.count} de ${data.sampleSize}", 14f,
+                    Color.rgb(232, 244, 239)).apply { setPadding(0, dp(8), 0, dp(4)) })
+                panel.addView(ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
+                    max = data.sampleSize
+                    progress = row.count
+                    progressTintList = android.content.res.ColorStateList.valueOf(Color.rgb(51, 233, 166))
+                    progressBackgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(28, 58, 47))
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                    layoutParams = LinearLayout.LayoutParams(-1, dp(8))
+                })
+            }
+        }
+        content.addView(panel)
     }
 
     private fun secondaryButton(label: String, action: View.OnClickListener): Button = Button(this).apply {

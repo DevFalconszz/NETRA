@@ -8,6 +8,8 @@ Protótipo Android Kotlin com XML Views para testes sintéticos. Seleciona um Co
 
 A interface usa a logo fornecida pelo mantenedor e uma linguagem escura com destaques verdes inspirada na referência visual. A navegação inferior dá acesso a início, ativos, incidentes e saída; o dashboard também oferece atalhos para as duas listas. A interface exibe somente dados e módulos realmente disponíveis: saúde geral e última coleta permanecem desconhecidas. O layout ainda precisa de revisão visual, testes de acessibilidade e validação em dispositivo.
 
+O dashboard apresenta barras de distribuição por estado de ativos e severidade dos incidentes abertos, com valores textuais e tamanho da amostra. Não são gráficos históricos: apenas representam os itens recebidos, até 200 por lista, e podem estar desatualizados. Amostras vazias não são interpretadas como rede saudável.
+
 > [!WARNING]
 > **Não usar em produção ou com credenciais reais.** Ainda faltam vínculo/identidade de instalação, validação em aparelho do armazenamento seguro de sessão, testes em dispositivo, acessibilidade e revisão de segurança. A sessão é salva cifrada (AES-256-GCM, chave não exportável no Android Keystore) e retomada ao abrir o app; o logout e qualquer falha de renovação a apagam. **Esse armazenamento foi testado apenas na JVM** (cifra, adulteração, chave trocada, conteúdo inválido); o Keystore real ainda não foi validado em aparelho. Se o app for encerrado sem logout, a sessão no servidor pode permanecer ativa até expirar.
 

@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-10` parcial: teste automatizado de contraste WCAG AA para a paleta do app, cabeçalhos para TalkBack e descrição do campo de busca; sem validação com TalkBack em aparelho.
 - Site otimizado para celular: partículas na metade superior da tela, texto entrando por baixo, módulos em carrossel, botões de 54 px, área segura e menos efeitos pesados. Testado em emulação 390×844 e 360×740; aparelho físico não validado.
 - Site reconstruído como experiência imersiva: partículas GLSL em R3F que mudam de forma a cada capítulo, rolagem suave, revelações GSAP e módulos em rolagem horizontal; fontes locais e fallbacks para movimento reduzido, sem JavaScript e sem WebGL. Desempenho em aparelhos físicos não validado.
 - Site experimental com cena decorativa React Three Fiber, shader GLSL e transições GSAP ligadas ao scroll; fallback estático para movimento reduzido ou WebGL indisponível. Desempenho em aparelhos físicos ainda não validado.

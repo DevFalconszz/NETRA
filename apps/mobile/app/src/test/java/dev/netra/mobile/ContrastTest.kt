@@ -1,0 +1,36 @@
+package dev.netra.mobile
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Pares de cor realmente usados em layouts, estilos e MainActivity (texto normal exige 4,5:1). */
+class ContrastTest {
+    private val pairs = listOf(
+        Triple("#EFFAF4", "#07110E", "texto principal no fundo"),
+        Triple("#EFFAF4", "#101F1B", "texto em painel"),
+        Triple("#EFFAF4", "#091410", "texto em campo"),
+        Triple("#D9EDE2", "#07110E", "status"),
+        Triple("#B5CFC1", "#101F1B", "texto secundário em painel"),
+        Triple("#A8BDB5", "#091410", "dica de campo"),
+        Triple("#A8C7B8", "#07110E", "subtítulo"),
+        Triple("#63E0A3", "#101F1B", "rótulo de cartão"),
+        Triple("#45E0A1", "#07110E", "destaque no fundo"),
+        Triple("#FFD28D", "#07110E", "aviso"),
+        Triple("#061710", "#45E0A1", "botão primário"),
+        Triple("#061710", "#78F2BD", "botão primário pressionado"),
+        Triple("#EFFAF4", "#1B332A", "botão secundário"),
+        Triple("#EFFAF4", "#35594B", "botão secundário pressionado"),
+    )
+
+    @Test fun textPairsMeetWcagAa() {
+        val failures = pairs.filter { Contrast.ratio(it.first, it.second) < 4.5 }
+            .map { "${it.third}: %.2f".format(Contrast.ratio(it.first, it.second)) }
+        assertTrue("Contraste abaixo de 4,5:1 — $failures", failures.isEmpty())
+    }
+
+    @Test fun knownRatios() {
+        assertEquals(21.0, Contrast.ratio("#FFFFFF", "#000000"), 0.01)
+        assertEquals(1.0, Contrast.ratio("#123456", "#123456"), 0.001)
+    }
+}

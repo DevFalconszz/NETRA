@@ -136,6 +136,7 @@ class MainActivity : Activity() {
             if (!showIncidents) {
                 val search = EditText(this).apply {
                     hint = "Buscar ativo por nome"
+                    contentDescription = "Buscar ativo por nome"
                     setTextColor(Color.rgb(232, 244, 239))
                     setHintTextColor(Color.rgb(168, 189, 181))
                     filters = arrayOf(InputFilter.LengthFilter(120))
@@ -182,13 +183,19 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun text(value: String) {
+    private fun text(value: String, title: Boolean = false) {
         content.addView(TextView(this).apply {
+            if (title) heading(this)
             text = value
             textSize = 16f
             setTextColor(Color.rgb(232, 244, 239))
             setPadding(0, 8, 0, 8)
         })
+    }
+
+    /** Permite navegar por títulos no TalkBack (API 28+); em versões anteriores não tem efeito. */
+    private fun heading(view: View) {
+        if (android.os.Build.VERSION.SDK_INT >= 28) view.isAccessibilityHeading = true
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
@@ -217,13 +224,13 @@ class MainActivity : Activity() {
             setPadding(0, 0, 0, dp(8))
         }
         panel.addView(line(title, 11f, Color.rgb(99, 224, 163)))
-        panel.addView(line(value, 20f, Color.rgb(239, 250, 244)))
+        panel.addView(line(value, 20f, Color.rgb(239, 250, 244)).also { heading(it) })
         panel.addView(line(detail, 14f, Color.rgb(181, 207, 193)))
         content.addView(panel)
     }
 
     private fun showAssetDetail(item: JSONObject, metrics: JSONObject?) {
-        text("${item.optString("name")} · ${DisplayLabels.assetStatus(item.optString("status"))}")
+        text("${item.optString("name")} · ${DisplayLabels.assetStatus(item.optString("status"))}", title = true)
         text("Tipo: ${item.optString("type")} · Origem: ${item.optString("source")}")
         text("Última observação: ${if (item.isNull("last_seen_at")) "sem informação" else item.optString("last_seen_at")}")
         val interfaces = item.optJSONArray("interfaces")
@@ -253,7 +260,7 @@ class MainActivity : Activity() {
     }
 
     private fun showIncidentDetail(item: JSONObject) {
-        text("${item.optString("title")} · ${DisplayLabels.severity(item.optString("severity"))}")
+        text("${item.optString("title")} · ${DisplayLabels.severity(item.optString("severity"))}", title = true)
         text("Estado: ${DisplayLabels.incidentStatus(item.optString("status"))} · Abertura: ${item.optString("opened_at")}")
         val events = item.optJSONArray("events")
         if (events == null || events.length() == 0) text("Sem eventos disponíveis.")

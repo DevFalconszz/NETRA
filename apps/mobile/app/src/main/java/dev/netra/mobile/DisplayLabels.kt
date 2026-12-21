@@ -24,4 +24,13 @@ object DisplayLabels {
         "resolved" -> "Resolvido"
         else -> "Não reconhecido"
     }
+
+    fun metric(value: String): String = when (value) {
+        "cpu" -> "CPU"
+        "memory" -> "Memória"
+        "latency" -> "Latência"
+        "packet_loss" -> "Perda de pacotes"
+        "uptime" -> "Tempo ativo"
+        else -> value
+    }
 }

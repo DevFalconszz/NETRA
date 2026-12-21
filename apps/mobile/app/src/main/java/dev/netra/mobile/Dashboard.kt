@@ -1,6 +1,12 @@
 package dev.netra.mobile
 
 import org.json.JSONObject
+import java.util.UUID
+
+class AssetBrief(val id: String, val name: String, val status: String)
+class IncidentBrief(val id: String, val title: String, val severity: String, val openedAt: String)
+
+private fun validId(value: String) = runCatching { UUID.fromString(value).toString() }.getOrNull()
 
 /** Resumo apenas da página recebida; não infere saúde de rede. */
 data class Dashboard(
@@ -19,6 +25,8 @@ data class Dashboard(
     val medium: Int,
     val low: Int,
     val unknownSeverity: Int,
+    val assetBriefs: List<AssetBrief> = emptyList(),
+    val incidentBriefs: List<IncidentBrief> = emptyList(),
 ) {
     companion object {
         fun from(coreResponding: Boolean, assets: JSONObject, incidents: JSONObject): Dashboard {
@@ -55,8 +63,18 @@ data class Dashboard(
                     else -> unknownSeverity++
                 }
             }
+            val assetBriefs = (0 until items.length()).mapNotNull {
+                val item = items.getJSONObject(it)
+                validId(item.optString("id"))?.let { id -> AssetBrief(id, item.optString("name"), item.optString("status")) }
+            }
+            val incidentBriefs = (0 until incidentItems.length()).mapNotNull {
+                val item = incidentItems.getJSONObject(it)
+                validId(item.optString("id"))?.let { id ->
+                    IncidentBrief(id, item.optString("title"), item.optString("severity"), item.optString("opened_at"))
+                }
+            }
             return Dashboard(coreResponding, total, items.length(), healthy, degraded, down, unknown, unrecognized,
-                open, incidentItems.length(), critical, high, medium, low, unknownSeverity)
+                open, incidentItems.length(), critical, high, medium, low, unknownSeverity, assetBriefs, incidentBriefs)
         }
     }
 }

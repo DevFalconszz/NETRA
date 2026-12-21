@@ -3,7 +3,13 @@ package dev.netra.mobile
 import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
+import android.graphics.Typeface
 import android.text.InputFilter
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.view.Gravity
+import android.widget.HorizontalScrollView
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -142,22 +148,145 @@ class MainActivity : Activity() {
         }
     }
 
+    // ---------- Visão geral ----------
+
     private fun loadDashboard() {
         val active = session ?: return
         runRequest("Carregando visão geral…", { active.auth.read { active.client.dashboard(it) } }, cacheKey = "dashboard") { summary ->
             content.removeAllViews()
             selectNavigation(dashboard)
             status.text = "Visão geral · dados experimentais"
-            card("CENTRO DE OPERAÇÕES", "Sua infraestrutura em perspectiva", "Leitura experimental · sem comandos em equipamentos")
-            card("CORE", if (summary.coreResponding) "Processo respondendo" else "Resposta não confirmada",
-                "A resposta do Core não comprova a saúde da rede.")
-            metricShortcuts(summary)
-            sectionTitle("Resumo da observação")
-            chart(SampleChart.assets(summary))
+            hero()
+            radarCard(summary)
+            donutCard(summary)
+            statTiles(summary)
+            sectionTitle("Módulos")
+            moduleGrid()
+            sectionTitle("Incidentes abertos")
+            if (summary.incidentBriefs.isEmpty()) text("Nenhum incidente aberto na amostra.")
+            summary.incidentBriefs.take(4).forEach { item ->
+                content.addView(listRow(item.title, DisplayLabels.severity(item.severity), Palette.severity(item.severity)) { loadDetail(true, item.id) })
+            }
             chart(SampleChart.incidents(summary))
-            card("CONTEXTO", "Saúde geral desconhecida", "Última coleta indisponível. As amostras podem estar desatualizadas.")
         }
     }
+
+    private fun hero() {
+        val card = panel()
+        card.addView(label("CENTRO DE OPERAÇÕES", 11f, Palette.accent))
+        card.addView(label("Visão geral da infraestrutura", 22f, Palette.text, bold = true).also { heading(it) })
+        card.addView(label("Leitura experimental · sem comandos em equipamentos", 13f, Palette.muted).apply { setPadding(0, dp(6), 0, 0) })
+        content.addView(card)
+    }
+
+    private fun radarCard(summary: Dashboard) {
+        val card = panel()
+        card.addView(label("RADAR DE ATIVOS", 11f, Palette.accent))
+        val radar = RadarView(this).apply { layoutParams = LinearLayout.LayoutParams(-1, dp(300)); show(summary.assetBriefs) }
+        val selected = label("Toque em um ponto para selecionar um ativo.", 14f, Palette.muted).apply { setPadding(0, dp(10), 0, dp(4)) }
+        val open = secondaryButton("Abrir ativo selecionado") {}.apply { visibility = View.GONE }
+        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val options = listOf<Pair<String?, String>>(null to "Todos", "down" to "Fora do ar", "degraded" to "Degradados", "healthy" to "Saudáveis")
+        val buttons = mutableListOf<Button>()
+        options.forEach { (key, name) ->
+            val button = chip(name) {}
+            button.isSelected = key == null
+            button.setOnClickListener {
+                radar.filter = key
+                buttons.forEach { it.isSelected = it === button }
+                open.visibility = View.GONE
+                selected.text = "Filtro: $name · toque em um ponto para selecionar."
+            }
+            buttons.add(button); chips.addView(button)
+        }
+        radar.onSelect = { item ->
+            selected.text = "${item.name.ifBlank { "Ativo sem nome" }} · ${DisplayLabels.assetStatus(item.status)}"
+            open.visibility = View.VISIBLE
+            open.setOnClickListener { if (!busy) loadDetail(false, item.id) }
+        }
+        card.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(chips) })
+        card.addView(radar)
+        card.addView(selected)
+        card.addView(open)
+        card.addView(label("Amostra de ${summary.sampled} de ${summary.assetTotal} ativos. Anéis internos indicam maior atenção; " +
+            "a posição angular é ilustrativa e não representa a topologia.", 12f, Palette.muted).apply { setPadding(0, dp(10), 0, 0) })
+        content.addView(card)
+    }
+
+    private fun donutCard(summary: Dashboard) {
+        val card = panel()
+        card.addView(label("ESTADO DOS ATIVOS", 11f, Palette.accent))
+        val entries = listOf(
+            Triple("Saudáveis", summary.healthy, Palette.status("healthy")), Triple("Degradados", summary.degraded, Palette.status("degraded")),
+            Triple("Fora do ar", summary.down, Palette.status("down")),
+            Triple("Desconhecidos", summary.unknown + summary.unrecognized, Palette.status("unknown")))
+        val donut = DonutView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(136), dp(136))
+            show(entries.map { DonutView.Segment(it.second, it.third) }, "${summary.sampled}", "na amostra",
+                "Estado dos ativos: " + entries.joinToString(", ") { "${it.first} ${it.second}" })
+        }
+        val legend = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(16) }
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        entries.forEach { (name, count, color) -> legend.addView(dot("$name  $count", color)) }
+        card.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(0, dp(12), 0, 0)
+            addView(donut); addView(legend)
+        })
+        card.addView(label("Sem dados na amostra não significa rede saudável.", 12f, Palette.muted).apply { setPadding(0, dp(10), 0, 0) })
+        content.addView(card)
+    }
+
+    private fun statTiles(summary: Dashboard) {
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 0, 0, dp(12)) }
+        fun tile(value: String, name: String, color: Int, action: (() -> Unit)?) = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+            setBackgroundResource(R.drawable.netra_panel)
+            setPadding(dp(6), dp(14), dp(6), dp(14))
+            minimumHeight = dp(84)
+            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(4); marginEnd = dp(4) }
+            contentDescription = "$name: $value" + if (action != null) ". Toque para abrir." else ""
+            addView(label(value, 22f, color, bold = true).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+            addView(label(name, 12f, Palette.muted).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+            if (action != null) { isClickable = true; isFocusable = true; setOnClickListener { if (!busy) action() } }
+        }
+        row.addView(tile("${summary.assetTotal}", "Ativos", Palette.text) { loadList(false) })
+        row.addView(tile("${summary.openIncidents}", "Incidentes", if (summary.openIncidents > 0) Palette.warn else Palette.text) { loadList(true) })
+        row.addView(tile(if (summary.coreResponding) "Online" else "—", "Core", if (summary.coreResponding) Palette.accent else Palette.unknown, null))
+        content.addView(row)
+    }
+
+    /** Módulos do roteiro: só Ativos e Incidentes existem; os demais aparecem como planejados, sem ação. */
+    private fun moduleGrid() {
+        class Module(val glyph: String, val name: String, val action: (() -> Unit)?)
+        val modules = listOf(
+            Module("▦", "Ativos") { loadList(false) }, Module("◉", "Incidentes") { loadList(true) },
+            Module("⌬", "Topologia", null), Module("▤", "Switches", null), Module("⛨", "Firewall", null), Module("≋", "Wi-Fi", null),
+            Module("∿", "Diagnóstico", null), Module("◎", "Sentinel", null))
+        modules.chunked(4).forEach { group ->
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 0, 0, dp(8)) }
+            group.forEach { m ->
+                val enabled = m.action != null
+                row.addView(LinearLayout(this).apply {
+                    orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+                    setBackgroundResource(R.drawable.netra_panel)
+                    setPadding(dp(2), dp(12), dp(2), dp(10))
+                    minimumHeight = dp(84)
+                    layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(4); marginEnd = dp(4) }
+                    contentDescription = if (enabled) "${m.name}. Abrir." else "${m.name}. Planejado, ainda indisponível."
+                    addView(label(m.glyph, 22f, if (enabled) Palette.accent else Palette.unknown).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+                    addView(label(m.name, 11f, if (enabled) Palette.text else Palette.muted).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+                    if (!enabled) addView(label("Planejado", 9f, Palette.unknown).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+                    if (enabled) { isClickable = true; isFocusable = true; setOnClickListener { if (!busy) m.action!!() } }
+                })
+            }
+            content.addView(row)
+        }
+    }
+
+    // ---------- Listas ----------
 
     private fun loadList(showIncidents: Boolean, selection: ListSelection =
         if (showIncidents) incidentSelection else assetSelection) {
@@ -174,10 +303,8 @@ class MainActivity : Activity() {
             val rows = (0 until items.length()).map { index ->
                 val item = items.getJSONObject(index)
                 val id = java.util.UUID.fromString(item.getString("id")).toString()
-                val title = if (showIncidents) item.getString("title") else item.getString("name")
-                val label = if (showIncidents) DisplayLabels.severity(item.optString("severity"))
-                    else DisplayLabels.assetStatus(item.optString("status"))
-                Triple(id, title, label)
+                if (showIncidents) Triple(id, item.getString("title"), item.optString("severity"))
+                else Triple(id, item.getString("name"), item.optString("status"))
             }
             if (showIncidents) incidentSelection = selection else assetSelection = selection
             content.removeAllViews()
@@ -200,22 +327,25 @@ class MainActivity : Activity() {
                 }
                 content.addView(search)
                 content.addView(secondaryButton("Buscar") {
-                        if (!busy) loadList(false, selection.search(search.text.toString()))
+                    if (!busy) loadList(false, selection.search(search.text.toString()))
                 })
             }
-            for ((id, title, label) in rows) {
-                val button = secondaryButton("$title\n$label  ›") { loadDetail(showIncidents, id) }
-                content.addView(button)
+            for ((id, title, raw) in rows) {
+                val stateLabel = if (showIncidents) DisplayLabels.severity(raw) else DisplayLabels.assetStatus(raw)
+                val color = if (showIncidents) Palette.severity(raw) else Palette.status(raw)
+                content.addView(listRow(title, stateLabel, color) { loadDetail(showIncidents, id) })
             }
             if (rows.isEmpty()) text("Não há itens para esta seleção.")
             if (page.hasPrevious) content.addView(secondaryButton("Página anterior") {
-                    if (!busy) loadList(showIncidents, selection.page(page.previousOffset))
+                if (!busy) loadList(showIncidents, selection.page(page.previousOffset))
             })
             if (page.hasNext) content.addView(secondaryButton("Próxima página") {
-                    if (!busy) loadList(showIncidents, selection.page(page.nextOffset))
+                if (!busy) loadList(showIncidents, selection.page(page.nextOffset))
             })
         }
     }
+
+    // ---------- Detalhe ----------
 
     private fun loadDetail(showIncident: Boolean, id: String) {
         val active = session ?: return
@@ -230,14 +360,167 @@ class MainActivity : Activity() {
         }, cacheKey = "detail:$showIncident:$id") { (detail, metrics) ->
             content.removeAllViews()
             status.text = if (showIncident) "Detalhe do incidente" else "Detalhe do ativo"
-            if (showIncident) showIncidentDetail(detail) else showAssetDetail(detail, metrics)
-            val back = secondaryButton("Voltar à lista") { loadList(showIncident) }
-            content.addView(back)
+            if (showIncident) showIncidentDetail(detail) else showAssetDetail(id, detail, metrics)
+            content.addView(secondaryButton("Voltar") { loadList(showIncident) })
         }
     }
 
-    private fun text(value: String, title: Boolean = false) {
-        content.addView(TextView(this).apply {
+    private fun showAssetDetail(id: String, item: JSONObject, metrics: JSONObject?) {
+        val state = item.optString("status")
+        val head = panel()
+        head.addView(label(item.optString("name"), 22f, Palette.text, bold = true).also { heading(it) })
+        head.addView(dot(DisplayLabels.assetStatus(state), Palette.status(state)).apply { setPadding(0, dp(8), 0, dp(4)) })
+        head.addView(label("Tipo: ${item.optString("type")} · Origem: ${item.optString("source")}", 13f, Palette.muted))
+        head.addView(label("Última observação: ${if (item.isNull("last_seen_at")) "sem informação" else item.optString("last_seen_at")}", 13f, Palette.muted))
+        content.addView(head)
+
+        val values = metrics?.optJSONObject("metrics")
+        val names = MetricSeries.KNOWN.filter { values?.has(it) == true }
+        if (values == null || names.isEmpty()) {
+            val card = panel(); card.addView(label("Sem métricas disponíveis.", 14f, Palette.muted)); content.addView(card)
+        } else {
+            sectionTitle("Métricas atuais")
+            names.chunked(2).forEach { pair ->
+                val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 0, 0, dp(8)) }
+                pair.forEach { name ->
+                    val v = values.getJSONObject(name)
+                    row.addView(LinearLayout(this).apply {
+                        orientation = LinearLayout.VERTICAL; setBackgroundResource(R.drawable.netra_panel); setPadding(dp(14), dp(12), dp(14), dp(12))
+                        layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(4); marginEnd = dp(4) }
+                        addView(label(DisplayLabels.metric(name), 12f, Palette.muted))
+                        addView(label(ChartMath.format(v.getDouble("value"), v.optString("unit")), 20f, Palette.text, bold = true))
+                    })
+                }
+                content.addView(row)
+            }
+            if (!metrics.isNull("captured_at")) text("Captura: ${metrics.optString("captured_at")} (dados sintéticos podem estar antigos)")
+            historyCard(id, names)
+        }
+
+        val interfaces = item.optJSONArray("interfaces")
+        sectionTitle("Interfaces${if (interfaces == null) "" else " · ${interfaces.length()}"}")
+        if (interfaces == null || interfaces.length() == 0) text("Sem informação.")
+        else for (i in 0 until interfaces.length()) {
+            val port = interfaces.getJSONObject(i)
+            content.addView(listRow(port.optString("name"), port.optString("status"), Palette.unknown, null))
+        }
+        val services = item.optJSONArray("services")
+        sectionTitle("Serviços${if (services == null) "" else " · ${services.length()}"}")
+        if (services == null || services.length() == 0) text("Sem informação.")
+        else for (i in 0 until services.length()) {
+            val service = services.getJSONObject(i)
+            content.addView(listRow(service.optString("name"), service.optString("state"), Palette.unknown, null))
+        }
+    }
+
+    /** Histórico real da métrica escolhida; arraste o dedo no gráfico para ler cada amostra. */
+    private fun historyCard(id: String, names: List<String>) {
+        sectionTitle("Histórico")
+        val card = panel()
+        val holder = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; minimumHeight = dp(210) }
+        var metric = names.first()
+        var hours = 24
+        fun reload() = loadSeries(id, metric, hours, holder)
+        fun group(entries: List<Pair<String, () -> Unit>>, firstSelected: Int): HorizontalScrollView {
+            val buttons = mutableListOf<Button>()
+            val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            entries.forEachIndexed { index, (name, pick) ->
+                val button = chip(name) {}
+                button.isSelected = index == firstSelected
+                button.setOnClickListener {
+                    if (busy) return@setOnClickListener
+                    pick(); buttons.forEach { it.isSelected = it === button }; reload()
+                }
+                buttons.add(button); line.addView(button)
+            }
+            return HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(line) }
+        }
+        card.addView(group(names.map { n -> DisplayLabels.metric(n) to { metric = n } }, 0))
+        card.addView(group(listOf("1 h" to { hours = 1 }, "24 h" to { hours = 24 }, "7 dias" to { hours = 168 }), 1))
+        card.addView(holder)
+        card.addView(label("Arraste no gráfico para ler cada amostra.", 12f, Palette.muted))
+        content.addView(card)
+        reload()
+    }
+
+    private fun loadSeries(id: String, metric: String, hours: Int, holder: LinearLayout) {
+        val active = session ?: return
+        runRequest("Carregando histórico…", { active.auth.read { active.client.metricSeries(it, id, metric, hours) } },
+            cacheKey = "series:$id:$metric:$hours", keepContent = true) { series ->
+            holder.removeAllViews()
+            status.text = "Detalhe do ativo"
+            if (series.isEmpty) text("Sem amostras nesta janela de tempo.", holder)
+            else holder.addView(LineChartView(this).apply {
+                layoutParams = LinearLayout.LayoutParams(-1, dp(210))
+                show(series, DisplayLabels.metric(metric))
+            })
+        }
+    }
+
+    private fun showIncidentDetail(item: JSONObject) {
+        val severity = item.optString("severity")
+        val head = panel()
+        head.addView(label(item.optString("title"), 22f, Palette.text, bold = true).also { heading(it) })
+        head.addView(dot("Severidade ${DisplayLabels.severity(severity)}", Palette.severity(severity)).apply { setPadding(0, dp(8), 0, dp(4)) })
+        head.addView(label("Estado: ${DisplayLabels.incidentStatus(item.optString("status"))} · Abertura: ${item.optString("opened_at")}", 13f, Palette.muted))
+        content.addView(head)
+        sectionTitle("Linha do tempo")
+        val events = item.optJSONArray("events")
+        if (events == null || events.length() == 0) text("Sem eventos disponíveis.")
+        else for (i in 0 until events.length()) {
+            val event = events.getJSONObject(i)
+            val card = panel(8)
+            card.addView(label(event.optString("created_at") + " · " + event.optString("type"), 12f, Palette.accent))
+            card.addView(label(event.optString("message"), 14f, Palette.text).apply { setPadding(0, dp(4), 0, 0) })
+            content.addView(card)
+        }
+    }
+
+    // ---------- Componentes visuais ----------
+
+    private fun label(value: String, size: Float, color: Int, bold: Boolean = false) = TextView(this).apply {
+        text = value; textSize = size; setTextColor(color)
+        if (bold) setTypeface(null, Typeface.BOLD)
+    }
+
+    private fun panel(bottom: Int = 12) = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setBackgroundResource(R.drawable.netra_panel)
+        setPadding(dp(18), dp(16), dp(18), dp(16))
+        layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(bottom) }
+    }
+
+    /** Texto com marcador colorido; a cor nunca é a única informação (o estado vem em texto). */
+    private fun dot(value: String, color: Int) = TextView(this).apply {
+        textSize = 14f; setTextColor(Palette.text)
+        text = SpannableString("● $value").apply { setSpan(ForegroundColorSpan(color), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
+        setPadding(0, dp(4), 0, dp(4))
+    }
+
+    private fun chip(name: String, action: View.OnClickListener) = Button(this).apply {
+        text = name; isAllCaps = false; textSize = 12f; minWidth = 0; minimumWidth = 0; minHeight = dp(44); minimumHeight = dp(44)
+        setPadding(dp(14), 0, dp(14), 0)
+        setTextColor(resources.getColorStateList(R.color.netra_nav_text, theme))
+        setBackgroundResource(R.drawable.netra_chip)
+        layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8); topMargin = dp(8); bottomMargin = dp(4) }
+        setOnClickListener(action)
+    }
+
+    /** Linha de lista: título, estado em texto e marcador colorido; clicável quando [action] existe. */
+    private fun listRow(title: String, state: String, color: Int, action: (() -> Unit)?) = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setBackgroundResource(R.drawable.netra_panel)
+        setPadding(dp(16), dp(12), dp(16), dp(12))
+        minimumHeight = dp(56)
+        layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) }
+        addView(label(title.ifBlank { "Sem nome" }, 16f, Palette.text, bold = true))
+        addView(dot(state, color).apply { setPadding(0, dp(2), 0, 0); textSize = 13f })
+        contentDescription = "$title. $state." + if (action != null) " Toque para abrir." else ""
+        if (action != null) { isClickable = true; isFocusable = true; setOnClickListener { if (!busy) action() } }
+    }
+
+    private fun text(value: String, parent: LinearLayout = content, title: Boolean = false) {
+        parent.addView(TextView(this).apply {
             if (title) heading(this)
             text = value
             textSize = 16f
@@ -268,25 +551,6 @@ class MainActivity : Activity() {
             setPadding(0, dp(12), 0, dp(12))
             heading(this)
         })
-    }
-
-    private fun metricShortcuts(summary: Dashboard) {
-        sectionTitle("Acessos rápidos")
-        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        fun shortcut(value: String, label: String, action: View.OnClickListener): Button = Button(this).apply {
-            text = "$value\n$label  ›"
-            contentDescription = "$label: $value. Abrir lista de $label."
-            isAllCaps = false
-            textSize = 15f
-            setTextColor(Color.rgb(239, 250, 244))
-            setBackgroundResource(R.drawable.netra_secondary)
-            minHeight = dp(84)
-            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(6); marginStart = dp(6) }
-            setOnClickListener(action)
-        }
-        row.addView(shortcut(summary.assetTotal.toString(), "Ativos") { loadList(false) })
-        row.addView(shortcut(summary.openIncidents.toString(), "Incidentes") { loadList(true) })
-        content.addView(row)
     }
 
     /** As barras usam exclusivamente a contagem da amostra; rótulos expõem os valores ao TalkBack. */
@@ -334,66 +598,6 @@ class MainActivity : Activity() {
         setOnClickListener(action)
     }
 
-    private fun card(title: String, value: String, detail: String) {
-        val panel = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setBackgroundResource(R.drawable.netra_panel)
-            setPadding(dp(18), dp(18), dp(18), dp(18))
-            layoutParams = LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) }
-        }
-        fun line(value: String, size: Float, color: Int) = TextView(this).apply {
-            text = value
-            textSize = size
-            setTextColor(color)
-            setPadding(0, 0, 0, dp(8))
-        }
-        panel.addView(line(title, 11f, Color.rgb(99, 224, 163)))
-        panel.addView(line(value, 20f, Color.rgb(239, 250, 244)).also { heading(it) })
-        panel.addView(line(detail, 14f, Color.rgb(181, 207, 193)))
-        content.addView(panel)
-    }
-
-    private fun showAssetDetail(item: JSONObject, metrics: JSONObject?) {
-        text("${item.optString("name")} · ${DisplayLabels.assetStatus(item.optString("status"))}", title = true)
-        text("Tipo: ${item.optString("type")} · Origem: ${item.optString("source")}")
-        text("Última observação: ${if (item.isNull("last_seen_at")) "sem informação" else item.optString("last_seen_at")}")
-        val interfaces = item.optJSONArray("interfaces")
-        text(if (interfaces == null) "Interfaces: sem informação" else "Interfaces: ${interfaces.length()}")
-        if (interfaces != null) for (i in 0 until interfaces.length()) {
-            val port = interfaces.getJSONObject(i)
-            text("  ${port.optString("name")} · ${port.optString("status")}")
-        }
-        val services = item.optJSONArray("services")
-        text(if (services == null) "Serviços: sem informação" else "Serviços: ${services.length()}")
-        if (services != null) for (i in 0 until services.length()) {
-            val service = services.getJSONObject(i)
-            text("  ${service.optString("name")} · ${service.optString("state")}")
-        }
-        val values = metrics?.optJSONObject("metrics")
-        if (values == null || values.length() == 0) text("Sem métricas disponíveis.")
-        else {
-            text("Métricas (horários sintéticos podem estar desatualizados):")
-            metrics?.let { if (!it.isNull("captured_at")) text("  Captura: ${it.optString("captured_at")}") }
-            val keys = values.keys()
-            while (keys.hasNext()) {
-                val name = keys.next()
-                val value = values.getJSONObject(name)
-                text("  $name: ${value.optString("value")} ${value.optString("unit")}")
-            }
-        }
-    }
-
-    private fun showIncidentDetail(item: JSONObject) {
-        text("${item.optString("title")} · ${DisplayLabels.severity(item.optString("severity"))}", title = true)
-        text("Estado: ${DisplayLabels.incidentStatus(item.optString("status"))} · Abertura: ${item.optString("opened_at")}")
-        val events = item.optJSONArray("events")
-        if (events == null || events.length() == 0) text("Sem eventos disponíveis.")
-        else for (i in 0 until events.length()) {
-            val event = events.getJSONObject(i)
-            text("${event.optString("created_at")} · ${event.optString("type")}\n${event.optString("message")}")
-        }
-    }
-
     private fun signOut() {
         val active = session ?: return
         session = null
@@ -419,7 +623,7 @@ class MainActivity : Activity() {
      */
     @Suppress("UNCHECKED_CAST")
     private fun <T : Any> runRequest(message: String, work: () -> T, onFailure: (() -> Unit)? = null,
-                                     cacheKey: String? = null, done: (T) -> Unit) {
+                                     cacheKey: String? = null, keepContent: Boolean = false, done: (T) -> Unit) {
         if (busy) return
         busy = true
         controls()
@@ -453,7 +657,7 @@ class MainActivity : Activity() {
                         content.removeAllViews()
                         status.text = "Autenticação inválida ou expirada. Entre novamente."
                     } else {
-                        content.removeAllViews()
+                        if (!keepContent) content.removeAllViews()
                         status.text = RequestMessage.forFailure(error)
                     }
                 })

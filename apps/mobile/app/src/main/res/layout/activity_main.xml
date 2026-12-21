@@ -68,9 +68,9 @@
         android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone"
         android:background="@drawable/netra_navigation" android:paddingStart="6dp" android:paddingEnd="6dp"
         android:paddingTop="6dp" android:paddingBottom="6dp">
-        <Button android:id="@+id/dashboard" style="@style/Netra.NavigationButton" android:text="Início" />
-        <Button android:id="@+id/assets" style="@style/Netra.NavigationButton" android:text="@string/assets" />
-        <Button android:id="@+id/incidents" style="@style/Netra.NavigationButton" android:text="@string/incidents" />
-        <Button android:id="@+id/logout" style="@style/Netra.NavigationButton" android:text="@string/logout" />
+        <Button android:id="@+id/dashboard" style="@style/Netra.NavigationButton" android:drawableTop="@drawable/ic_home" android:text="Início" />
+        <Button android:id="@+id/assets" style="@style/Netra.NavigationButton" android:drawableTop="@drawable/ic_assets" android:text="@string/assets" />
+        <Button android:id="@+id/incidents" style="@style/Netra.NavigationButton" android:drawableTop="@drawable/ic_incidents" android:text="@string/incidents" />
+        <Button android:id="@+id/logout" style="@style/Netra.NavigationButton" android:drawableTop="@drawable/ic_exit" android:text="@string/logout" />
     </LinearLayout>
 </LinearLayout>

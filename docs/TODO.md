@@ -194,16 +194,16 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
 | `MOB-01` | ✅ | Projeto Android Kotlin | P0 | `ARCH-11` | Builds debug e release não assinado executados localmente; assinatura e validação em dispositivo são tarefas separadas |
-| `MOB-02` | 🟡 | Tema/design system verde | P1 | `MOB-01` | Interface escura com painéis neon inspirados na referência fornecida; builds Android e contrastes testados na JVM; revisão visual e acessibilidade em dispositivo pendentes |
+| `MOB-02` | 🟡 | Tema/design system verde | P1 | `MOB-01` | Interface refeita com Palette única, views próprias (radar, rosca, gráfico de linha), cartões, chips e navegação com ícones; contrastes testados na JVM; revisão visual e acessibilidade em aparelho pendentes |
 | `MOB-03` | 🟡 | Navegação | P0 | `MOB-01` | Login e navegação autenticada separados; barra inferior fixa e atalhos para listas, preservando detalhes; build e testes JVM passam, validação em dispositivo pendente |
 | `MOB-04` | 🟡 | Cliente HTTP | P0 | `CON-01` | Cliente `HttpsURLConnection` manual testado na JVM; decisão Retrofit/OkHttp e erros completos pendentes |
 | `MOB-05` | 🟡 | Auth e storage seguro | P0 | `CORE-11` | Login, refresh rotativo serializado, logout e sessão cifrada (AES-GCM, chave no Keystore) com testes JVM de adulteração, chave trocada e conteúdo inválido; Keystore real e retomada em aparelho pendentes |
-| `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Barras por estado e severidade com valores textuais e tamanho da amostra; modelo testado com dados vazios, parciais e desconhecidos em `SampleChartTest`; histórico e validação em dispositivo pendentes |
+| `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Radar tocável com filtro por estado, rosca por estado, atalhos, módulos planejados rotulados, incidentes abertos e barras por severidade; histórico real por métrica (1 h/24 h/7 dias) no detalhe do ativo com leitura por toque. Lógica testada na JVM (`ChartLogicTest`, `MetricSeriesRequestTest`); desenho, desempenho e TalkBack em aparelho pendentes |
 | `MOB-07` | 🟡 | Ativos | P0 | `MOB-04` | Lista paginada, busca, detalhe e tradução de estados; seleção confirmada após resposta válida; testes de UI em dispositivo pendentes |
 | `MOB-08` | 🟡 | Incidentes | P0 | `MOB-04` | Lista paginada e detalhe somente leitura; seleção confirmada após resposta válida; testes de UI em dispositivo pendentes |
 | `MOB-09` | 🟡 | Offline, erro e loading | P1 | `MOB-04` | Mensagens por tipo de falha, navegação protegida durante requisição e última leitura boa reexibida só em memória (6 h, com horário e aviso) apenas em perda de rede, nunca em erro de identidade/autenticação, testadas na JVM; comportamento em aparelho sem rede pendente |
 | `MOB-10` | 🟡 | Acessibilidade | P1 | `MOB-03` | Contraste WCAG AA (4,5:1) dos pares de cor usados verificado em teste JVM; rótulos persistentes, títulos para TalkBack e alvos de toque ≥ 52 dp implementados; TalkBack e toque em aparelho pendentes |
-| `MOB-11` | ⬜ | Performance, RAM e bateria | P1 | `MOB-06` | Orçamento medido |
+| `MOB-11` | ⬜ | Performance, RAM e bateria | P1 | `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Radar tocável com filtro por estado, rosca por estado, atalhos, módulos planejados rotulados, incidentes abertos e barras por severidade; histórico real por métrica (1 h/24 h/7 dias) no detalhe do ativo com leitura por toque. Lógica testada na JVM (`ChartLogicTest`, `MetricSeriesRequestTest`); desenho, desempenho e TalkBack em aparelho pendentes |
 | `MOB-12` | 🟡 | Testes unitários/UI | P0 | `QA-01` | URL, HTTPS mock e integração JVM/Core testados; testes Android de UI pendentes |
 | `MOB-13` | ⬜ | Build de release/assinatura | P1 | `MOB-01` | APK/AAB assinado |
 | `MOB-14` | ⬜ | Documentação de instalação | P1 | `MOB-13` | Requisitos e passo a passo |
@@ -248,7 +248,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `QA-02` | 🟡 | Testes unitários backend | P0 | `CORE-17` | Cobertura de linhas/ramos medida e CI com mínimo provisório de 85%; meta definitiva depende de acordo |
 | `QA-03` | ✅ | Integração com mocks | P0 | `ADP-02` | Fluxo Core→mock→banco→API autenticada testado sem rede; rollback e preservação de dados |
 | `QA-04` | ✅ | Contract tests | P0 | `CON-09` | OpenAPI, exemplos, fixtures e paridade validados por `check_contracts.py` no CI |
-| `QA-05` | 🟡 | E2E mobile/backend | P0 | `MOB-06` | Cliente Kotlin JVM → Core TLS sintético testado; fluxo em dispositivo Android e dashboard pendentes |
+| `QA-05` | 🟡 | E2E mobile/backend | P0 | `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Radar tocável com filtro por estado, rosca por estado, atalhos, módulos planejados rotulados, incidentes abertos e barras por severidade; histórico real por métrica (1 h/24 h/7 dias) no detalhe do ativo com leitura por toque. Lógica testada na JVM (`ChartLogicTest`, `MetricSeriesRequestTest`); desenho, desempenho e TalkBack em aparelho pendentes |
 | `QA-06` | ⬜ | Testes de segurança | P1 | `SEC-13` | SAST/DAST e revisão |
 | `QA-07` | 🟡 | Performance e carga | P2 | `CORE-09` | Baseline de 200 ativos sintéticos e p95 sequencial registrado; concorrência, rede e carga ampla pendentes |
 | `QA-08` | ⬜ | Acessibilidade | P1 | `MOB-10` | Checklist WCAG |

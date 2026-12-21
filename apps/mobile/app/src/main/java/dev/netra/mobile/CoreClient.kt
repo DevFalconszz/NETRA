@@ -91,6 +91,13 @@ class CoreClient(baseUrl: String, private val pin: SpkiPin? = null) {
     }
     fun asset(token: String, id: String) = request("GET", "/assets/${UUID.fromString(id)}", token)
     fun latestMetrics(token: String, id: String) = request("GET", "/assets/${UUID.fromString(id)}/metrics/latest", token)
+    fun metricSeries(token: String, id: String, metric: String, hours: Int): MetricSeries {
+        require(metric in MetricSeries.KNOWN && hours in 1..168) { "Métrica ou janela inválidas." }
+        val end = java.time.Instant.now()
+        fun stamp(value: java.time.Instant) = URLEncoder.encode(value.toString(), "UTF-8")
+        val query = "metric=$metric&from=${stamp(end.minusSeconds(hours * 3600L))}&to=${stamp(end)}&limit=240"
+        return MetricSeries.parse(request("GET", "/assets/${UUID.fromString(id)}/metrics?$query", token))
+    }
     fun incident(token: String, id: String) = request("GET", "/incidents/${UUID.fromString(id)}", token)
     fun logout(token: String) { request("POST", "/auth/logout", token) }
 }

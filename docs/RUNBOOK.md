@@ -143,12 +143,11 @@ Para o app confiar no seu Core sem instalar CA no celular ([ADR 0009](adr/0009-i
 .venv/bin/python -m app.tls_setup --dir ~/netra-tls --name core.local --name 192.168.0.10
 # Exibe de novo a impressão digital a qualquer momento:
 .venv/bin/python -m app.tls_setup --dir ~/netra-tls --show
-# Sobe o Core com HTTPS (em `server/`):
-../.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8443 --no-access-log \
-  --ssl-keyfile ~/netra-tls/netra-core.key --ssl-certfile ~/netra-tls/netra-core.crt
+# Sobe o Core com HTTPS (a partir da raiz; recusa chave legível por outros usuários):
+.venv/bin/python -m app.serve --tls-dir ~/netra-tls --host 0.0.0.0 --port 8443
 ```
 
-Compare a impressão digital exibida com a mostrada pelo app antes de confirmar. Renovar com `--renew` mantém a chave e a identidade; apagar a chave exige novo cadastro nos celulares. Guarde `netra-core.key` com acesso restrito (no Windows, ajuste a ACL do diretório) e não a versione. Ligar `--host 0.0.0.0` expõe o Core na rede local: só faça em rede confiável e nunca na internet. Fluxo de cadastro no aparelho ainda não validado.
+Compare a impressão digital exibida com a mostrada pelo app antes de confirmar. Renovar com `--renew` mantém a chave e a identidade; apagar a chave exige novo cadastro nos celulares. Guarde `netra-core.key` com acesso restrito (no Windows, ajuste a ACL do diretório) e não a versione. `--check` valida sem iniciar. Ligar `--host 0.0.0.0` expõe o Core na rede local: só faça em rede confiável e nunca na internet. Fluxo de cadastro no aparelho ainda não validado.
 
 ## Problemas comuns
 

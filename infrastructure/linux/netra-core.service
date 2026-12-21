@@ -1,0 +1,41 @@
+# NETRA Core — unit systemd EXPERIMENTAL (docs/operations/SERVICO.md).
+# Não validada em instalação real. Ajuste caminhos e rede antes de usar.
+[Unit]
+Description=NETRA Core (experimental)
+Documentation=https://github.com/DevFalconszz/NETRA/blob/main/docs/operations/SERVICO.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=netra
+Group=netra
+WorkingDirectory=/opt/netra/server
+EnvironmentFile=/etc/netra/core.env
+# Migrações antes de aceitar tráfego; se falharem, o serviço não sobe.
+ExecStartPre=/opt/netra/.venv/bin/alembic upgrade head
+ExecStart=/opt/netra/.venv/bin/python -m app.serve --tls-dir /etc/netra/tls --host 0.0.0.0 --port 8443
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+
+# Estado e configuração em diretórios próprios; o resto do sistema fica somente leitura.
+StateDirectory=netra
+ConfigurationDirectory=netra
+ReadWritePaths=/var/lib/netra
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+NoNewPrivileges=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

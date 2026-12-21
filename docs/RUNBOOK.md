@@ -149,6 +149,8 @@ Para o app confiar no seu Core sem instalar CA no celular ([ADR 0009](adr/0009-i
 
 Compare a impressão digital exibida com a mostrada pelo app antes de confirmar. Renovar com `--renew` mantém a chave e a identidade; apagar a chave exige novo cadastro nos celulares. Guarde `netra-core.key` com acesso restrito (no Windows, ajuste a ACL do diretório) e não a versione. `--check` valida sem iniciar. Ligar `--host 0.0.0.0` expõe o Core na rede local: só faça em rede confiável e nunca na internet. Fluxo de cadastro no aparelho ainda não validado.
 
+Para executar o Core como serviço no boot, veja [Core como serviço](operations/SERVICO.md) (experimental).
+
 ## Problemas comuns
 
 | Sintoma | Causa provável | Ação |

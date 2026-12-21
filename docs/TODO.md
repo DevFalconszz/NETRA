@@ -326,8 +326,8 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 | `MOB-14` | ⬜ | Descoberta e QR opcionais | P2 | `MOB-13` | Escopo autorizado; não cria confiança automaticamente |
 | `MOB-15` | ⬜ | Perfis isolados por Core | P1 | `MOB-13`, `MOB-05` | Contas, tokens e dados não cruzam instalações; testes |
 | `MOB-16` | 🟡 | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login, refresh, logout e retomada de sessão testados na JVM; offline e dispositivo pendentes |
-| `OPS-11` | ⬜ | Serviço e instalação Linux | P1 | `SETUP-04` | Instalação, inicialização, rede, upgrade e recuperação testados |
-| `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Instalação, serviço, diretórios, rede, upgrade e recuperação testados |
+| `OPS-11` | 🟡 | Serviço e instalação Linux | P1 | `SETUP-04` | [Unit systemd endurecida e guia](operations/SERVICO.md) com `systemd-analyze verify` sem apontamentos; instalação, reinício, upgrade e recuperação em host real pendentes |
+| `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Apenas orientação em [SERVICO.md](operations/SERVICO.md); nada validado |
 
 ## AUTO — Automação supervisionada
 

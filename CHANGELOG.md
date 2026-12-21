@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `OPS-11` parcial: unit systemd endurecida para o Core, exemplo de ambiente e guia de instalação/upgrade/backup; orientação preliminar para Windows. Sem validação em host real.
 - `MOB-09` parcial: sem rede, o app reexibe a última leitura da tela (só em memória, até 6 h, com horário e aviso); nunca em erro de identidade ou autenticação. Testado na JVM; sem validação offline em aparelho.
 - `CORE`/`OPS`: `python -m app.serve --tls-dir …` inicia o Core em HTTPS e recusa certificado ausente, chave legível por outros usuários e porta inválida; testado. Execução como serviço do sistema ainda não implementada.
 - `MOB-13`/`ARCH-13` parciais: o app verifica e fixa a identidade do Core pela impressão digital da chave (sonda só de handshake, confirmação do operador, pin cifrado com a sessão, recusa se a chave mudar); impressão digital do Core e do app verificada de ponta a ponta. Fluxo na tela não validado em aparelho.

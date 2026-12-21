@@ -14,9 +14,26 @@ android {
         versionCode = 8
         versionName = "0.1.7-experimental"
     }
+    // Assinatura de release: só se as quatro variáveis existirem (nunca versionar chave ou senha).
+    // Sem elas, o release continua sem assinatura, como antes. Veja docs/operations/ASSINATURA-ANDROID.md.
+    val releaseKeystore = System.getenv("NETRA_KEYSTORE_FILE")
+    val releaseKeystorePassword = System.getenv("NETRA_KEYSTORE_PASSWORD")
+    val releaseKeyAlias = System.getenv("NETRA_KEY_ALIAS")
+    val releaseKeyPassword = System.getenv("NETRA_KEY_PASSWORD")
+    val canSignRelease = listOf(releaseKeystore, releaseKeystorePassword, releaseKeyAlias, releaseKeyPassword)
+        .all { !it.isNullOrEmpty() }
+    signingConfigs {
+        if (canSignRelease) create("release") {
+            storeFile = file(releaseKeystore!!)
+            storePassword = releaseKeystorePassword
+            keyAlias = releaseKeyAlias
+            keyPassword = releaseKeyPassword
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (canSignRelease) signingConfig = signingConfigs.getByName("release")
         }
     }
     compileOptions {

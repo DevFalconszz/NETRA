@@ -205,8 +205,8 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `MOB-10` | 🟡 | Acessibilidade | P1 | `MOB-03` | Contraste WCAG AA (4,5:1) dos pares de cor usados verificado em teste JVM; rótulos persistentes, títulos para TalkBack e alvos de toque ≥ 52 dp implementados; TalkBack e toque em aparelho pendentes |
 | `MOB-11` | ⬜ | Performance, RAM e bateria | P1 | `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Radar tocável com filtro por estado, rosca por estado, atalhos, módulos planejados rotulados, incidentes abertos e barras por severidade; histórico real por métrica (1 h/24 h/7 dias) no detalhe do ativo com leitura por toque. Lógica testada na JVM (`ChartLogicTest`, `MetricSeriesRequestTest`); desenho, desempenho e TalkBack em aparelho pendentes |
 | `MOB-12` | 🟡 | Testes unitários/UI | P0 | `QA-01` | URL, HTTPS mock e integração JVM/Core testados; testes Android de UI pendentes |
-| `MOB-13` | ⬜ | Build de release/assinatura | P1 | `MOB-01` | APK/AAB assinado |
-| `MOB-14` | ⬜ | Documentação de instalação | P1 | `MOB-13` | Requisitos e passo a passo |
+| `MOB-13` | 🟡 | Build de release/assinatura | P1 | `MOB-01` | Gradle assina o release com chave fornecida por variáveis de ambiente; verificado com `apksigner` usando chave descartável e sem assinatura quando as variáveis faltam ([guia](operations/ASSINATURA-ANDROID.md)); chave de produção, AAB e pipeline pendentes |
+| `MOB-14` | 🟡 | Documentação de instalação | P1 | `MOB-13` | Roteiro de teste em README do app, RUNBOOK e guia de assinatura; instalação do release assinado em aparelho não validada |
 
 ## GATE — Gateway e acesso remoto
 

@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-13` parcial: build de release assinável por variáveis de ambiente (chave fora do repositório) e guia; comprovado com chave descartável. Não há chave de produção; as pré-releases seguem debug.
 - `INFRA-09`/`OPS-03` parciais: `python -m app.backup` (create/verify/restore) com cifra AES-GCM/scrypt, manifesto SHA-256, recusa de sobrescrita e restauração com movimentação do conteúdo anterior; ensaio local sintético e guia. Sem ensaio em host real.
 - `SEC-06` parcial: cabeçalhos de segurança em todas as respostas do Core; HSTS apenas sobre HTTPS.
 - `MOB-02` parcial: segunda rodada visual do Android (cabeçalho, banner, cartão de status, indicadores e módulos com ícones, lista de incidentes com horário, barra inferior flutuante). Título de status limitado à amostra; testes JVM adicionados; visual em aparelho não validado.

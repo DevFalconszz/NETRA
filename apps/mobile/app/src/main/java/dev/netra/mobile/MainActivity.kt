@@ -49,6 +49,7 @@ class MainActivity : Activity() {
     private lateinit var forget: Button
     private lateinit var dashboard: Button
     private lateinit var assets: Button
+    private lateinit var network: Button
     private lateinit var incidents: Button
     private lateinit var logout: Button
     private lateinit var loginPanel: View
@@ -69,6 +70,7 @@ class MainActivity : Activity() {
         forget = findViewById(R.id.forget)
         dashboard = findViewById(R.id.dashboard)
         assets = findViewById(R.id.assets)
+        network = findViewById(R.id.network)
         incidents = findViewById(R.id.incidents)
         logout = findViewById(R.id.logout)
         loginPanel = findViewById(R.id.loginPanel)
@@ -81,6 +83,7 @@ class MainActivity : Activity() {
         forget.setOnClickListener { forgetProfile() }
         dashboard.setOnClickListener { loadDashboard() }
         assets.setOnClickListener { loadList(false) }
+        network.setOnClickListener { loadNetwork() }
         incidents.setOnClickListener { loadList(true) }
         logout.setOnClickListener { signOut() }
         status.text = "Informe um Core HTTPS confiável."
@@ -130,6 +133,7 @@ class MainActivity : Activity() {
         username.isEnabled = !busy && !authenticated
         password.isEnabled = !busy && !authenticated
         assets.isEnabled = !busy && authenticated
+        network.isEnabled = !busy && authenticated
         incidents.isEnabled = !busy && authenticated
         logout.isEnabled = !busy && authenticated
     }
@@ -204,7 +208,7 @@ class MainActivity : Activity() {
             statTiles(summary)
             radarCard(summary)
             sectionHeader("Módulos", null, null)
-            moduleGrid()
+            moduleGrid(summary)
             sectionHeader("Incidentes abertos", "Ver todos") { loadList(true) }
             if (summary.incidentBriefs.isEmpty()) text("Nenhum incidente aberto na amostra.")
             else {
@@ -375,14 +379,17 @@ class MainActivity : Activity() {
         content.addView(row)
     }
 
-    /** Módulos do roteiro: só Ativos e Incidentes existem; os demais aparecem como planejados, sem ação. */
-    private fun moduleGrid() {
-        class Module(val res: Int, val name: String, val action: (() -> Unit)?)
+    /** Módulos do roteiro: Firewall, Switches e Wi-Fi abrem a aba Rede (estado real da integração); os demais são planejados. */
+    private fun moduleGrid(summary: Dashboard) {
+        class Module(val res: Int, val name: String, val action: (() -> Unit)?, val hint: String? = null)
+        fun integration(key: String): String? = if (summary.integrations[key] == "connected") null else "Configurar no Core"
         val modules = listOf(
-            Module(R.drawable.ic_assets, "Ativos") { loadList(false) }, Module(R.drawable.ic_incidents, "Incidentes") { loadList(true) },
-            Module(R.drawable.ic_topology, "Topologia", null), Module(R.drawable.ic_switch, "Switches", null),
-            Module(R.drawable.ic_shield, "Firewall", null), Module(R.drawable.ic_wifi, "Wi-Fi", null),
-            Module(R.drawable.ic_incidents, "Diagnóstico", null), Module(R.drawable.ic_target, "Sentinel", null))
+            Module(R.drawable.ic_assets, "Ativos", { loadList(false) }), Module(R.drawable.ic_incidents, "Incidentes", { loadList(true) }),
+            Module(R.drawable.ic_topology, "Topologia", null, "Planejado"),
+            Module(R.drawable.ic_switch, "Switches", { loadNetwork() }, integration("unifi")),
+            Module(R.drawable.ic_shield, "Firewall", { loadNetwork() }, integration("pfsense")),
+            Module(R.drawable.ic_wifi, "Wi-Fi", { loadNetwork() }, integration("unifi")),
+            Module(R.drawable.ic_incidents, "Diagnóstico", null, "Planejado"), Module(R.drawable.ic_target, "Sentinel", null, "Planejado"))
         modules.chunked(4).forEach { group ->
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 0, 0, dp(8)) }
             group.forEach { m ->
@@ -393,14 +400,149 @@ class MainActivity : Activity() {
                     setPadding(dp(2), dp(12), dp(2), dp(10))
                     minimumHeight = dp(88)
                     layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(3); marginEnd = dp(3) }
-                    contentDescription = if (enabled) "${m.name}. Abrir." else "${m.name}. Planejado, ainda indisponível."
+                    contentDescription = if (!enabled) "${m.name}. Planejado, ainda indisponível." else "${m.name}. Abrir." + (m.hint?.let { " $it." } ?: "")
                     addView(icon(m.res, 26, if (enabled) Palette.accent else Palette.unknown).apply { (layoutParams as LinearLayout.LayoutParams).bottomMargin = dp(6) })
                     addView(label(m.name, 11f, if (enabled) Palette.text else Palette.muted).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
-                    if (!enabled) addView(label("Planejado", 9f, Palette.unknown).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+                    m.hint?.let { addView(label(it, 9f, Palette.unknown).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }) }
                     if (enabled) { isClickable = true; isFocusable = true; setOnClickListener { if (!busy) m.action!!() } }
                 })
             }
             content.addView(row)
+        }
+    }
+
+    // ---------- Rede (pfSense e UniFi, lidos pelo Core) ----------
+
+    private fun stateColor(state: String?) = when (state) {
+        "connected" -> Palette.accent
+        "not_configured", null -> Palette.unknown
+        "credential_rejected", "identity_changed" -> Palette.danger
+        else -> Palette.warn
+    }
+
+    private fun gatewayColor(status: String) = when (status) {
+        "online" -> Palette.status("healthy"); "down" -> Palette.status("down"); "degraded" -> Palette.status("degraded"); else -> Palette.unknown
+    }
+
+    private fun deviceColor(state: String) = when (state) {
+        "online" -> Palette.status("healthy"); "offline" -> Palette.status("down"); "other" -> Palette.status("degraded"); else -> Palette.unknown
+    }
+
+    private fun loadNetwork() {
+        val active = session ?: return
+        runRequest("Consultando as integrações pelo Core…", { active.auth.read { active.client.networkSnapshot(it) } }, cacheKey = "network") { snap ->
+            content.removeAllViews()
+            selectNavigation(network)
+            status.text = "Rede · lida pelo Core, somente leitura"
+            val head = panel()
+            head.addView(label("REDE", 11f, Palette.accent))
+            head.addView(label("pfSense e UniFi", 22f, Palette.text, bold = true).also { heading(it) })
+            head.addView(label("O Core consulta os equipamentos; este app só exibe o resultado e não guarda credenciais deles.", 13f, Palette.muted)
+                .apply { setPadding(0, dp(6), 0, 0) })
+            content.addView(head)
+            connectionsCard(snap)
+            linkCard(snap)
+            snap.pfsense?.let { pfSenseCard(it) }
+            snap.unifi?.let { unifiCard(it) }
+            reveal()
+        }
+    }
+
+    private fun connectionsCard(snap: NetworkSnapshot) {
+        sectionHeader("Conexões", null, null)
+        val names = listOf("pfsense" to "pfSense", "unifi" to "UniFi Network")
+        names.forEach { (key, title) ->
+            val state = snap.states[key]
+            content.addView(listRow(title, NetworkLabels.state(state), stateColor(state), null))
+        }
+        if (names.any { snap.states[it.first] != "connected" }) {
+            text("Configure no computador do Core: python -m app.integrations add pfsense (ou unifi). Veja docs/operations/INTEGRACOES.md.")
+        }
+    }
+
+    private fun linkCard(snap: NetworkSnapshot) {
+        sectionHeader("Link / WAN", null, null)
+        val card = panel()
+        val color = when (snap.linkOverall) { "ok" -> Palette.accent; "degraded" -> Palette.warn; "down" -> Palette.danger; else -> Palette.unknown }
+        card.addView(label(NetworkLabels.overall(snap.linkOverall), 20f, color, bold = true).also { heading(it) })
+        if (snap.linkState != "connected") {
+            card.addView(label("pfSense: ${NetworkLabels.state(snap.linkState)}.", 13f, Palette.muted).apply { setPadding(0, dp(6), 0, 0) })
+        } else if (snap.gateways.isEmpty()) {
+            card.addView(label("O pfSense não informou gateways.", 13f, Palette.muted).apply { setPadding(0, dp(6), 0, 0) })
+        } else snap.gateways.forEach { g ->
+            card.addView(dot("${g.name} — ${NetworkLabels.gateway(g.status)}", gatewayColor(g.status)).apply { setPadding(0, dp(10), 0, 0) })
+            card.addView(label("${NetworkLabels.latency(g.latencyMs)} · ${NetworkLabels.loss(g.lossPercent)}", 13f, Palette.muted))
+        }
+        card.addView(label("Mostra os gateways do pfSense; não identifica a operadora nem comprova a qualidade da internet fora do firewall.", 12f, Palette.muted)
+            .apply { setPadding(0, dp(10), 0, 0) })
+        content.addView(card)
+    }
+
+    private fun pfSenseCard(view: PfSenseView) {
+        sectionHeader("pfSense${view.version?.let { " · $it" } ?: ""}", null, null)
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 0, 0, dp(8)) }
+        fun tile(name: String, value: String) = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+            setBackgroundResource(R.drawable.netra_panel); setPadding(dp(2), dp(12), dp(2), dp(12))
+            layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginStart = dp(3); marginEnd = dp(3) }
+            contentDescription = "$name: $value"
+            addView(label(value, 17f, Palette.text, bold = true).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+            addView(label(name, 11f, Palette.muted).apply { gravity = Gravity.CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+        }
+        row.addView(tile("CPU", NetworkLabels.percent(view.cpu)))
+        row.addView(tile("Memória", NetworkLabels.percent(view.memory)))
+        row.addView(tile("Temp.", view.temperature?.let { String.format(java.util.Locale.forLanguageTag("pt-BR"), "%.0f °C", it) } ?: "—"))
+        row.addView(tile("Ativo há", NetworkLabels.uptime(view.uptimeSeconds)))
+        content.addView(row)
+        val card = panel()
+        card.addView(label("INTERFACES", 11f, Palette.accent))
+        if (view.interfaces.isEmpty()) card.addView(label("Sem informação.", 13f, Palette.muted))
+        view.interfaces.forEach { card.addView(dot("${it.name} — ${if (it.up) "ativa" else "inativa"}", if (it.up) Palette.accent else Palette.warn)) }
+        val stopped = view.services.filter { it.enabled == true && it.running == false }
+        card.addView(label("SERVIÇOS", 11f, Palette.accent).apply { setPadding(0, dp(12), 0, 0) })
+        card.addView(label(if (view.services.isEmpty()) "Sem informação." else if (stopped.isEmpty()) "Nenhum serviço habilitado está parado."
+            else "Parados: " + stopped.joinToString(", ") { it.name }, 14f, if (stopped.isEmpty()) Palette.muted else Palette.warn))
+        content.addView(card)
+    }
+
+    private fun unifiCard(view: UnifiView) {
+        sectionHeader("UniFi · ${view.site}${view.version?.let { " · $it" } ?: ""}", null, null)
+        val card = panel()
+        card.addView(label("CLIENTES", 11f, Palette.accent))
+        card.addView(label("${view.clientsTotal} conectados · ${view.wired} com fio · ${view.wireless} sem fio", 15f, Palette.text).apply { setPadding(0, dp(4), 0, dp(8)) })
+        card.addView(label("DISPOSITIVOS · ${view.devicesTotal}", 11f, Palette.accent))
+        if (view.devices.isEmpty()) card.addView(label("Nenhum dispositivo informado.", 13f, Palette.muted))
+        view.devices.take(20).forEach { d ->
+            card.addView(dot("${d.name} — ${NetworkLabels.device(d.state)}", deviceColor(d.state)).apply { setPadding(0, dp(8), 0, 0) })
+            val details = listOfNotNull(d.model, d.firmware?.let { "fw $it" }, if (d.updatable == true) "atualização disponível" else null,
+                d.cpu?.let { "CPU ${NetworkLabels.percent(it)}" }, d.memory?.let { "mem ${NetworkLabels.percent(it)}" })
+            if (details.isNotEmpty()) card.addView(label(details.joinToString(" · "), 12f, Palette.muted))
+        }
+        if (view.devices.size > 20) card.addView(label("e mais ${view.devices.size - 20} dispositivos.", 12f, Palette.muted).apply { setPadding(0, dp(6), 0, 0) })
+        card.addView(secondaryButton("Ver clientes conectados") { if (!busy) loadUnifiClients() })
+        content.addView(card)
+    }
+
+    private fun loadUnifiClients() {
+        val active = session ?: return
+        runRequest("Carregando clientes…", { active.auth.read { active.client.unifiClients(it) } }, cacheKey = "unifi-clients", keepContent = false) { response ->
+            content.removeAllViews()
+            selectNavigation(network)
+            status.text = "Clientes do UniFi · lidos pelo Core"
+            sectionHeader("Clientes conectados", null, null)
+            val rows = response.optJSONArray("data")
+            if (response.optString("state") != "connected" || rows == null) text("UniFi: ${NetworkLabels.state(response.optString("state"))}.")
+            else if (rows.length() == 0) text("Nenhum cliente conectado.")
+            else for (i in 0 until minOf(rows.length(), 100)) {
+                val c = rows.getJSONObject(i)
+                val kind = when (c.optString("type")) { "wired" -> "com fio"; "wireless" -> "sem fio"; else -> "outro" }
+                val since = TimeLabel.short(c.optString("connected_at")).ifEmpty { null }
+                val details = listOfNotNull(kind, c.optString("ip_address").takeIf { it.isNotEmpty() && it != "null" },
+                    c.optString("uplink").takeIf { it.isNotEmpty() && it != "null" }?.let { "via $it" }, since?.let { "desde $it" })
+                content.addView(listRow(c.optString("name").ifBlank { "Sem nome" }, details.joinToString(" · "), Palette.unknown, null))
+            }
+            if ((rows?.length() ?: 0) > 100) text("Mostrando os primeiros 100.")
+            content.addView(secondaryButton("Voltar à rede") { loadNetwork() })
         }
     }
 
@@ -655,7 +797,7 @@ class MainActivity : Activity() {
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density + 0.5f).toInt()
 
     private fun selectNavigation(selected: Button) {
-        listOf(dashboard, assets, incidents).forEach { button ->
+        listOf(dashboard, assets, network, incidents).forEach { button ->
             button.isSelected = button === selected
         }
     }

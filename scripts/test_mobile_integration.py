@@ -34,7 +34,9 @@ def main() -> int:
         certificate, key, store = temporary / "cert.pem", temporary / "key.pem", temporary / "trust.p12"
         env = os.environ.copy()
         env.update({"NETRA_ENV": "development", "NETRA_DATABASE_URL": f"sqlite:///{temporary / 'netra.db'}",
-                    "NETRA_API_PREFIX": "/api/v1", "NETRA_LOG_LEVEL": "WARNING"})
+                    "NETRA_API_PREFIX": "/api/v1", "NETRA_LOG_LEVEL": "WARNING",
+                    # Nunca tocar no cofre de integrações do operador: usa um diretório vazio e descartável.
+                    "NETRA_INTEGRATIONS_DIR": str(temporary / "integrations")})
         # Certificado gerado pela mesma ferramenta que o operador usa (ADR 0009).
         tls_dir = temporary / "tls"
         printed = subprocess.run([sys.executable, "-m", "app.tls_setup", "--dir", str(tls_dir), "--name", "localhost"],

@@ -23,6 +23,12 @@ class CoreIntegrationTest {
         assertEquals(1, dashboard.incidentSampled)
         assertEquals(1, dashboard.critical)
         assertEquals(1, dashboard.unknown)
+        // Integrações sem configuração: estado explícito, nunca "saudável".
+        assertEquals(mapOf("unifi" to "not_configured", "pfsense" to "not_configured"), dashboard.integrations)
+        val network = client.networkSnapshot(token)
+        assertEquals("unknown", network.linkOverall)
+        assertEquals(true, network.gateways.isEmpty() && network.pfsense == null && network.unifi == null)
+        assertEquals("not_configured", client.unifiClients(token).getString("state"))
         assertEquals(4, client.assets(token).getJSONObject("pagination").getInt("total"))
         assertEquals(1, client.assets(token, query = "SW-CORE").getJSONObject("pagination").getInt("total"))
         assertEquals(0, client.assets(token, offset = 50).getJSONArray("data").length())

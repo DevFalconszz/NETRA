@@ -87,8 +87,16 @@ class CoreClient(baseUrl: String, private val pin: SpkiPin? = null) {
         val responding = try { request("GET", "/health").optString("status") == "ok" } catch (_: Exception) { false }
         val assets = request("GET", "/assets?limit=200", token)
         val openIncidents = request("GET", "/incidents?limit=200&status=open", token)
-        return Dashboard.from(responding, assets, openIncidents)
+        // Estado das integrações é opcional: sua falha não impede a visão geral.
+        val integrations = try { NetworkSnapshot.states(request("GET", "/integrations", token)) } catch (_: Failure) { emptyMap() }
+        return Dashboard.from(responding, assets, openIncidents).copy(integrations = integrations)
     }
+    // Leitura do que o Core obtém de pfSense e UniFi; o app nunca fala com os equipamentos.
+    fun networkSnapshot(token: String): NetworkSnapshot = NetworkSnapshot.from(
+        request("GET", "/integrations", token), request("GET", "/integrations/link", token),
+        request("GET", "/integrations/pfsense", token), request("GET", "/integrations/unifi", token))
+    fun unifiClients(token: String) = request("GET", "/integrations/unifi/clients", token)
+    fun integrationStates(token: String): Map<String, String> = NetworkSnapshot.states(request("GET", "/integrations", token))
     fun asset(token: String, id: String) = request("GET", "/assets/${UUID.fromString(id)}", token)
     fun latestMetrics(token: String, id: String) = request("GET", "/assets/${UUID.fromString(id)}/metrics/latest", token)
     fun metricSeries(token: String, id: String, metric: String, hours: Int): MetricSeries {

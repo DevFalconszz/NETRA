@@ -27,6 +27,7 @@ data class Dashboard(
     val unknownSeverity: Int,
     val assetBriefs: List<AssetBrief> = emptyList(),
     val incidentBriefs: List<IncidentBrief> = emptyList(),
+    val integrations: Map<String, String> = emptyMap(),
 ) {
     companion object {
         fun from(coreResponding: Boolean, assets: JSONObject, incidents: JSONObject): Dashboard {

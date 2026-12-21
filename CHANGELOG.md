@@ -10,6 +10,8 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-13` parcial: perfil do Core (endereço e identidade confirmada, sem credenciais) guardado cifrado e separado da sessão; botão para esquecê-lo. Testado na JVM; Keystore em aparelho não validado.
+- `GATE-10` parcial: guia de acesso remoto por WireGuard e ADR 0010 (proposto). Não validado em rede real; Core nunca exposto à internet.
 - `MOB-13` parcial: build de release assinável por variáveis de ambiente (chave fora do repositório) e guia; comprovado com chave descartável. Não há chave de produção; as pré-releases seguem debug.
 - `INFRA-09`/`OPS-03` parciais: `python -m app.backup` (create/verify/restore) com cifra AES-GCM/scrypt, manifesto SHA-256, recusa de sobrescrita e restauração com movimentação do conteúdo anterior; ensaio local sintético e guia. Sem ensaio em host real.
 - `SEC-06` parcial: cabeçalhos de segurança em todas as respostas do Core; HSTS apenas sobre HTTPS.

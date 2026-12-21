@@ -14,11 +14,15 @@ interface Vault {
 }
 
 /** AES-256-GCM com IV aleatório de 12 bytes: formato `versão(1) || iv(12) || cifrado+tag`. */
-class AesGcmVault(private val key: () -> SecretKey, private val random: SecureRandom = SecureRandom()) : Vault {
+class AesGcmVault(
+    private val key: () -> SecretKey,
+    private val random: SecureRandom = SecureRandom(),
+    private val aad: ByteArray = "netra.session.v1".toByteArray(),
+) : Vault {
     override fun seal(plain: ByteArray): ByteArray {
         val iv = ByteArray(IV_BYTES).also(random::nextBytes)
         val cipher = Cipher.getInstance(TRANSFORMATION).apply { init(Cipher.ENCRYPT_MODE, key(), GCMParameterSpec(TAG_BITS, iv)) }
-        cipher.updateAAD(AAD)
+        cipher.updateAAD(aad)
         return byteArrayOf(VERSION) + iv + cipher.doFinal(plain)
     }
 
@@ -26,7 +30,7 @@ class AesGcmVault(private val key: () -> SecretKey, private val random: SecureRa
         if (blob.size < 1 + IV_BYTES + TAG_BITS / 8 || blob[0] != VERSION) throw GeneralSecurityException("Formato inválido.")
         val iv = blob.copyOfRange(1, 1 + IV_BYTES)
         val cipher = Cipher.getInstance(TRANSFORMATION).apply { init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(TAG_BITS, iv)) }
-        cipher.updateAAD(AAD)
+        cipher.updateAAD(aad)
         return cipher.doFinal(blob, 1 + IV_BYTES, blob.size - 1 - IV_BYTES)
     }
 
@@ -35,7 +39,6 @@ class AesGcmVault(private val key: () -> SecretKey, private val random: SecureRa
         const val IV_BYTES = 12
         const val TAG_BITS = 128
         const val TRANSFORMATION = "AES/GCM/NoPadding"
-        val AAD = "netra.session.v1".toByteArray()
     }
 }
 

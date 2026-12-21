@@ -32,11 +32,15 @@ object KeystoreVault {
     }
 
     fun store(context: Context): VaultSessionStore = VaultSessionStore(vault(), PrefsBlobStorage(context))
+
+    /** Perfil do Core (endereço e identidade confirmada): mesma chave, contexto de cifra distinto. */
+    fun profileStore(context: Context): VaultProfileStore =
+        VaultProfileStore(AesGcmVault(::key, aad = "netra.profile.v1".toByteArray()), PrefsBlobStorage(context, "netra_profile"))
 }
 
 /** Armazena o blob cifrado em SharedPreferences privadas, sem backup (allowBackup=false). */
-class PrefsBlobStorage(context: Context) : BlobStorage {
-    private val prefs = context.applicationContext.getSharedPreferences("netra_session", Context.MODE_PRIVATE)
+class PrefsBlobStorage(context: Context, name: String = "netra_session") : BlobStorage {
+    private val prefs = context.applicationContext.getSharedPreferences(name, Context.MODE_PRIVATE)
     override fun read(): ByteArray? = prefs.getString("blob", null)?.let { android.util.Base64.decode(it, android.util.Base64.NO_WRAP) }
     override fun write(blob: ByteArray) { check(prefs.edit().putString("blob", android.util.Base64.encodeToString(blob, android.util.Base64.NO_WRAP)).commit()) }
     override fun delete() { prefs.edit().clear().commit() }

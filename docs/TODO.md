@@ -221,7 +221,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `GATE-07` | ⬜ | Auditoria de acesso | P1 | `SEC-08` | Logs de conexão e auth |
 | `GATE-08` | ⬜ | Teste de penetração interno | P1 | `QA-06` | Relatório e correções |
 | `GATE-09` | ⬜ | Runbook de exposição/rollback | P1 | `OPS-04` | Passos e reversão |
-| `GATE-10` | ⬜ | Documentação de rede | P1 | `GATE-01` | Portas, fluxos e firewall |
+| `GATE-10` | 🟡 | Documentação de rede | P1 | `GATE-01` | [Guia WireGuard](operations/ACESSO-REMOTO.md) com portas, fluxos e firewall e [ADR 0010](adr/0010-wireguard-acesso-remoto-operador-unico.md) proposto; nada executado em rede real; gateway reverso do ADR 0006 não documentado em detalhe |
 
 ## INFRA — Infraestrutura e DevOps
 
@@ -322,7 +322,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 | `SETUP-02` | 🟡 | Criar primeiro admin sem senha padrão | P0 | `SETUP-01`, `CORE-11` | Comando experimental atômico e testes; proteção do host, recuperação e revisão de segurança pendentes |
 | `SETUP-03` | 🟡 | Configurar nome, diretórios e TLS | P1 | `SETUP-01` | Assistente exige diretório privado sem alterar diretórios existentes, recusa identidade ausente após inicialização e par incompatível; testes em `test_setup_wizard.py`; nome da instalação, Windows e revisão independente pendentes |
 | `SETUP-04` | 🟡 | Finalizar e bloquear assistente | P0 | `SETUP-02`, `SETUP-03` | Após a conclusão o assistente não pede nem cria administrador, não há rota HTTP de provisionamento e interrupções foram testadas; revisão de segurança e teste em host real pendentes |
-| `MOB-13` | 🟡 | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | URL HTTPS manual, rejeição de certificado não confiável e fixação da chave pública (ADR 0009) com sonda sem credenciais testadas na JVM e contra o Core local; perfil persistente sem sessão, QR e validação em aparelho pendentes |
+| `MOB-13` | 🟡 | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | URL HTTPS manual, rejeição de certificado não confiável e fixação da chave pública (ADR 0009) com sonda sem credenciais testadas na JVM e contra o Core local; perfil persistente (endereço + identidade, cifrado, sem credenciais) testado na JVM; QR, múltiplos perfis (`MOB-15`) e validação em aparelho pendentes |
 | `MOB-14` | ⬜ | Descoberta e QR opcionais | P2 | `MOB-13` | Escopo autorizado; não cria confiança automaticamente |
 | `MOB-15` | ⬜ | Perfis isolados por Core | P1 | `MOB-13`, `MOB-05` | Contas, tokens e dados não cruzam instalações; testes |
 | `MOB-16` | 🟡 | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login, refresh, logout e retomada de sessão testados na JVM; offline e dispositivo pendentes |

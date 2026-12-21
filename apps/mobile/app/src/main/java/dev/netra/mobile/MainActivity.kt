@@ -30,6 +30,8 @@ class MainActivity : Activity() {
     /** Identidade confirmada pelo operador para o endereço digitado; vale só para ele. */
     private var confirmedPin: Pair<String, SpkiPin>? = null
     private var store: VaultSessionStore? = null
+    private var profiles: VaultProfileStore? = null
+    private var hasProfile = false
     private val cache = ResponseCache()
     private val worker = Executors.newSingleThreadExecutor()
     private var session: Session? = null
@@ -44,6 +46,7 @@ class MainActivity : Activity() {
     private lateinit var content: LinearLayout
     private lateinit var login: Button
     private lateinit var verify: Button
+    private lateinit var forget: Button
     private lateinit var dashboard: Button
     private lateinit var assets: Button
     private lateinit var incidents: Button
@@ -63,6 +66,7 @@ class MainActivity : Activity() {
         content = findViewById(R.id.content)
         login = findViewById(R.id.login)
         verify = findViewById(R.id.verify)
+        forget = findViewById(R.id.forget)
         dashboard = findViewById(R.id.dashboard)
         assets = findViewById(R.id.assets)
         incidents = findViewById(R.id.incidents)
@@ -74,13 +78,40 @@ class MainActivity : Activity() {
         navigationPanel = findViewById(R.id.navigationPanel)
         login.setOnClickListener { signIn() }
         verify.setOnClickListener { verifyIdentity() }
+        forget.setOnClickListener { forgetProfile() }
         dashboard.setOnClickListener { loadDashboard() }
         assets.setOnClickListener { loadList(false) }
         incidents.setOnClickListener { loadList(true) }
         logout.setOnClickListener { signOut() }
         status.text = "Informe um Core HTTPS confiável."
         store = runCatching { KeystoreVault.store(this) }.getOrNull()
+        profiles = runCatching { KeystoreVault.profileStore(this) }.getOrNull()
         restoreSession()
+        if (session == null) restoreProfile()
+        controls()
+    }
+
+    /** Sem sessão salva: reaproveita o Core já conhecido (endereço e identidade confirmada), nunca credenciais. */
+    private fun restoreProfile() {
+        val saved = profiles?.load() ?: return
+        hasProfile = true
+        url.setText(saved.url)
+        confirmedPin = saved.pin?.let { saved.url to it }
+        status.text = if (saved.pin != null) "Core salvo carregado. A identidade já foi confirmada; informe usuário e senha."
+            else "Core salvo carregado. Verifique a identidade antes de entrar."
+    }
+
+    private fun rememberProfile(address: String, pin: SpkiPin?) {
+        profiles?.let { hasProfile = runCatching { it.save(CoreProfile(address, pin)) }.isSuccess }
+    }
+
+    private fun forgetProfile() {
+        profiles?.clear()
+        hasProfile = false
+        confirmedPin = null
+        url.setText("")
+        content.removeAllViews()
+        status.text = "Core salvo esquecido. Informe um Core HTTPS confiável."
         controls()
     }
 
@@ -92,6 +123,8 @@ class MainActivity : Activity() {
         if (!authenticated) bellDot.visibility = View.GONE
         login.isEnabled = !busy && !authenticated
         verify.isEnabled = !busy && !authenticated
+        forget.visibility = if (!authenticated && hasProfile) View.VISIBLE else View.GONE
+        forget.isEnabled = !busy && !authenticated
         dashboard.isEnabled = !busy && authenticated
         url.isEnabled = !busy && !authenticated
         username.isEnabled = !busy && !authenticated
@@ -125,6 +158,7 @@ class MainActivity : Activity() {
             text("No computador do Core, execute  python -m app.tls_setup --dir <pasta> --show  e confira se o valor é exatamente o mesmo. Se diferir, não confirme: pode ser outro servidor.")
             content.addView(secondaryButton("Confirmo: é igual à do meu Core") {
                 confirmedPin = address to found
+                rememberProfile(address, found)
                 content.removeAllViews()
                 status.text = "Identidade confirmada. Informe usuário e senha e toque em Entrar."
             })
@@ -150,6 +184,7 @@ class MainActivity : Activity() {
             resetPages()
             session = Session(client, tokens, store, pin)
             store?.let { runCatching { it.save(client.baseUrl, tokens, pin) } }
+            rememberProfile(client.baseUrl, pin)
             content.removeAllViews()
             loadDashboard()
         }

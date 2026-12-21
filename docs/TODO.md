@@ -231,7 +231,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `INFRA-02` | ✅ | Makefile/tasks | P1 | `INFRA-01` | Comandos locais padronizados e testados; responsabilidades funcionais em `docs/MONOREPO.md` |
 | `INFRA-03` | ✅ | Docker Compose local | P1 | `CORE-16` | Core e volume sobem com `docker compose`; porta local e volume validados |
 | `INFRA-04` | ✅ | CI lint + testes backend | P0 | `CORE-17` | `ruff` (regras em `ruff.toml`) e suíte rodam no workflow de contratos; proteção de `main` exigindo o check ainda pendente |
-| `INFRA-05` | 🟡 | CI Android | P1 | `MOB-01` | Workflow de build debug, testes JVM e integração TLS adicionado; execução no GitHub ainda não confirmada |
+| `INFRA-05` | ✅ | CI Android | P1 | `MOB-01` | Workflow [android.yml](../.github/workflows/android.yml) (build debug, testes JVM, integração JVM/Core TLS, APK debug como artefato) executado com sucesso no GitHub nos commits `f63d579`, `8d56541` e `06e831e`; não valida o app em dispositivo |
 | `INFRA-06` | 🟡 | CI docs/links | P2 | `DOC-09` | Workflow verifica links locais comuns e estrutura básica do HTML; validação completa de HTML e links externos pendente |
 | `INFRA-07` | ⬜ | Staging | P2 | `INFRA-03` | Ambiente de validação |
 | `INFRA-08` | ⬜ | Versionamento de imagens | P1 | `INFRA-03` | Tags por commit/release |

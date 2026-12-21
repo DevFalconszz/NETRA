@@ -35,7 +35,7 @@ Requisitos: JDK completo, Android SDK com plataforma 36, build tools compatívei
 
 O APK de teste é criado em `app/build/outputs/apk/debug/app-debug.apk`. O wrapper usa Gradle 8.14.3 com SHA-256 fixado; nenhum APK de release assinado é distribuído aqui. Testes JVM incluem validação de URL HTTPS, renovação rotativa serializada, login/leitura/logout com servidor HTTPS mock e rejeição de certificado não confiável. O teste opt-in com o Core usa certificado temporário e verifica o cliente Kotlin na JVM, **não a interface Android**:
 
-O workflow Android também foi adicionado para gerar um artefato debug experimental, mas sua execução no GitHub ainda não foi confirmada.
+O workflow Android gera um artefato debug experimental e roda os testes JVM e a integração com o Core; ele foi executado com sucesso no GitHub (ver `INFRA-05` no backlog). Isso não valida o app em dispositivo.
 
 ```bash
 # Na raiz, após make install e após baixar as dependências Gradle acima:

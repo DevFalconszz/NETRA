@@ -157,7 +157,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
-- Publicação ativa no GitHub Pages em https://devfalconszz.github.io/netra/.
+- Publicação ativa no GitHub Pages em https://devfalconszz.github.io/NETRA/.
 - Workflow de deploy dividido em `build` e `deploy`, com validação de arquivos estáticos e `enablement: true`.
 - Imagem de compartilhamento `docs/assets/cover.png` (1200 × 630) e metadados Open Graph/Twitter.
 - Seções de status, princípios, quickstart e mapa de documentação no README.

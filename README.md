@@ -8,7 +8,7 @@
 
 *Your infrastructure. One control point.*
 
-[![Website](https://img.shields.io/badge/website-online-00C896?style=flat-square&logo=githubpages&logoColor=white)](https://devfalconszz.github.io/netra/)
+[![Website](https://img.shields.io/badge/website-online-00C896?style=flat-square&logo=githubpages&logoColor=white)](https://devfalconszz.github.io/NETRA/)
 [![Pages](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/deploy-pages.yml?label=deploy&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/deploy-pages.yml)
 [![Testes](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/contracts.yml?label=testes&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/contracts.yml)
 [![Estado](https://img.shields.io/badge/estado-conceito-F6A623?style=flat-square)](ROADMAP.md)
@@ -20,7 +20,7 @@
 
 > [!NOTE]
 > **NETRA · Navegação principal**  
-> [🏠 Visão geral](README.md) · [📚 Documentação](docs/README.md) · [🗺️ Plano](docs/PLAN.md) · [✅ Backlog](docs/TODO.md) · [🏗️ Arquitetura](docs/PROJECT.md) · [🧭 Redes locais](docs/network-site-template/README.md) · [🎯 Pitch](docs/PITCH.md) · [🛡️ Segurança](SECURITY.md) · [🌐 Website](https://devfalconszz.github.io/netra/)
+> [🏠 Visão geral](README.md) · [📚 Documentação](docs/README.md) · [🗺️ Plano](docs/PLAN.md) · [✅ Backlog](docs/TODO.md) · [🏗️ Arquitetura](docs/PROJECT.md) · [🧭 Redes locais](docs/network-site-template/README.md) · [🎯 Pitch](docs/PITCH.md) · [🛡️ Segurança](SECURITY.md) · [🌐 Website](https://devfalconszz.github.io/NETRA/)
 
 ## O que é o NETRA?
 
@@ -68,7 +68,7 @@ A expansão para os módulos de infraestrutura, observabilidade e operações es
 |:--|:--|:--|
 | Documentação e identidade | ✅ Publicadas | [docs/](docs/README.md) · [assets/](assets/README.md) |
 | Plano e backlog | ✅ Publicados | [PLAN](docs/PLAN.md) · [TODO](docs/TODO.md) |
-| Landing page estática | ✅ Publicada | [devfalconszz.github.io/netra](https://devfalconszz.github.io/netra/) |
+| Landing page estática | ✅ Publicada | [devfalconszz.github.io/NETRA](https://devfalconszz.github.io/NETRA/) |
 | Deploy contínuo (GitHub Pages) | ✅ Ativo | [workflow](.github/workflows/deploy-pages.yml) |
 | CI de contrato e testes | ✅ Ativo | [workflow](.github/workflows/contracts.yml) |
 | Modelo de documentação de redes | ✅ Disponível | [network-site-template](docs/network-site-template/README.md) |
@@ -133,7 +133,7 @@ O [mapa do monorepo](docs/MONOREPO.md) distingue pastas documentais de código i
 
 | Quero... | Começar aqui |
 |:--|:--|
-| **Ver o site publicado** | [devfalconszz.github.io/netra](https://devfalconszz.github.io/netra/) |
+| **Ver o site publicado** | [devfalconszz.github.io/NETRA](https://devfalconszz.github.io/NETRA/) |
 | **Apresentar o NETRA em um pitch** | [Roteiro de pitch](docs/PITCH.md) |
 | **Entender o projeto e a arquitetura** | [Projeto técnico](docs/PROJECT.md) · [Roadmap](ROADMAP.md) |
 | **Consultar o estado dos componentes** | [Status do projeto](docs/STATUS.md) · [Backlog](docs/TODO.md) |
@@ -184,6 +184,6 @@ A licença ainda não foi definida; repositório público **não significa autom
 ---
 
 **NETRA** · Visibilidade. Contexto. Operação responsável.  
-[Documentação](docs/README.md) · [Pitch](docs/PITCH.md) · [Roadmap](ROADMAP.md) · [Segurança](SECURITY.md) · [Website](https://devfalconszz.github.io/netra/)
+[Documentação](docs/README.md) · [Pitch](docs/PITCH.md) · [Roadmap](ROADMAP.md) · [Segurança](SECURITY.md) · [Website](https://devfalconszz.github.io/NETRA/)
 
 </div>

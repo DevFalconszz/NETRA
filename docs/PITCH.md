@@ -33,7 +33,7 @@ Buscar feedback técnico sobre problemas de observabilidade e documentação, va
 |---|---|
 | README e documentação | Publicados |
 | Identidade SVG e página estática | Publicadas |
-| GitHub Pages no domínio público | ✅ Ativo em https://devfalconszz.github.io/netra/ |
+| GitHub Pages no domínio público | ✅ Ativo em https://devfalconszz.github.io/NETRA/ |
 | Metadados do repositório (About/topics) | ✅ Configurados |
 | Core e Android | Protótipos experimentais; cliente Kotlin integrado ao Core na JVM com dados sintéticos, sem validação em dispositivo |
 | Adaptadores e automações | Mock sintético implementado; integrações reais e automações planejadas |

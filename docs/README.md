@@ -13,7 +13,7 @@
 
 | Se você é... | Leia nesta ordem |
 |:--|:--|
-| **Curioso / visitante** | [README](../README.md) → [Pitch](PITCH.md) → [Website](https://devfalconszz.github.io/netra/) |
+| **Curioso / visitante** | [README](../README.md) → [Pitch](PITCH.md) → [Website](https://devfalconszz.github.io/NETRA/) |
 | **Quero executar o projeto** | [Plano mestre](PLAN.md) → [Backlog](TODO.md) → [Roadmap](../ROADMAP.md) |
 | **Engenheiro de redes** | [Modelo de rede local](network-site-template/README.md) → [Topologia](network-site-template/TOPOLOGY.md) → [WAN/LAN](network-site-template/WAN-LAN.md) |
 | **Desenvolvedor** | [Projeto técnico](PROJECT.md) → [Backlog](TODO.md) → [Roteiro de execução](RUNBOOK.md) → [Contratos](../contracts/README.md) → [Exemplos da API](API.md) → [AGENTS](../AGENTS.md) → [Contribuição](../CONTRIBUTING.md) |
@@ -106,4 +106,4 @@ Abra `http://localhost:8080`. Não há dependências, build ou banco de dados.
 
 O deploy é automático a cada alteração em `docs/` na branch `main`. Veja [PAGES.md](PAGES.md) para o fluxo completo e a lista de verificação.
 
-**URL publicada:** https://devfalconszz.github.io/netra/
+**URL publicada:** https://devfalconszz.github.io/NETRA/

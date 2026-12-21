@@ -78,7 +78,7 @@ def check_files(root: Path, paths: list[Path]) -> list[str]:
             if url.scheme or url.netloc or target.startswith("//"):
                 continue
             decoded = unquote(url.path)
-            if decoded.startswith("/netra/"):
+            if decoded.startswith(("/netra/", "/NETRA/")):
                 destination = root / "docs" / decoded[len("/netra/"):]
             elif decoded.startswith("/"):
                 errors.append(f"{path.relative_to(root)}:{line}: caminho absoluto não suportado: {target}")

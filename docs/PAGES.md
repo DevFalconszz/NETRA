@@ -8,7 +8,7 @@
 
 | Item | Valor |
 |:--|:--|
-| Site publicado | https://devfalconszz.github.io/netra/ |
+| Site publicado | https://devfalconszz.github.io/NETRA/ |
 | Origem do build | **GitHub Actions** (`build_type: workflow`) |
 | Workflow | [deploy-pages.yml](../.github/workflows/deploy-pages.yml) |
 | Diretório publicado | `docs/` |
@@ -61,10 +61,10 @@ A cena é decorativa e não mostra dados reais. Sem JavaScript, WebGL, com econo
 
 ### Checklist rápido
 
-- [ ] `https://devfalconszz.github.io/netra/` responde 200.
+- [ ] `https://devfalconszz.github.io/NETRA/` responde 200.
 - [ ] `styles.css`, `app.js` e `assets/netra-logo.webp` carregam sem 404.
 - [ ] O menu mobile abre e fecha.
-- [ ] `https://devfalconszz.github.io/netra/rota-inexistente` mostra a página 404.
+- [ ] `https://devfalconszz.github.io/NETRA/rota-inexistente` mostra a página 404.
 - [ ] O workflow não tem execuções vermelhas recentes.
 
 O redesenho de dezembro de 2026 foi verificado localmente no Chromium em 320, 390, 768 e 1440 pixels: sem transbordamento horizontal, âncoras internas existentes, FAQ, menu mobile e fechamento por Escape. O conteúdo e a navegação também foram verificados sem JavaScript e com preferência por movimento reduzido. Isso não substitui auditoria WCAG completa ou testes em dispositivos físicos. A publicação do novo commit deve ser confirmada no workflow e no site.

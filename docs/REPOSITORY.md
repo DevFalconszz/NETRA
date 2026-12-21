@@ -11,7 +11,7 @@ Este documento registra a **personalização aplicada** ao repositório no GitHu
 | Campo | Valor aplicado |
 |:--|:--|
 | **Description** | `NETRA — Mobile-first, self-hosted network observability, documentation and secure operations platform. Concept in progress.` |
-| **Website** | https://devfalconszz.github.io/netra/ |
+| **Website** | https://devfalconszz.github.io/NETRA/ |
 | **Topics** | 16 tópicos (lista abaixo) |
 | **Social preview** | Ainda manual — use `docs/assets/cover.png` |
 
@@ -35,7 +35,7 @@ Via GitHub CLI:
 ```bash
 gh repo edit DevFalconszz/netra \
   --description "NETRA — Mobile-first, self-hosted network observability, documentation and secure operations platform. Concept in progress." \
-  --homepage "https://devfalconszz.github.io/netra/" \
+  --homepage "https://devfalconszz.github.io/NETRA/" \
   --add-topic netra,network-monitoring,network-observability
 ```
 
@@ -46,7 +46,7 @@ curl -X PATCH \
   -H "Authorization: Bearer $GITHUB_TOKEN" \
   -H "Accept: application/vnd.github+json" \
   https://api.github.com/repos/DevFalconszz/netra \
-  -d '{"description":"...","homepage":"https://devfalconszz.github.io/netra/"}'
+  -d '{"description":"...","homepage":"https://devfalconszz.github.io/NETRA/"}'
 
 curl -X PUT \
   -H "Authorization: Bearer $GITHUB_TOKEN" \
@@ -77,7 +77,7 @@ curl -X PUT \
 O Pages está **habilitado** com origem em **GitHub Actions** (`build_type: workflow`). O deploy é automático a cada push em `main` que altere `docs/**`.
 
 - Workflow: [deploy-pages.yml](../.github/workflows/deploy-pages.yml)
-- URL: https://devfalconszz.github.io/netra/
+- URL: https://devfalconszz.github.io/NETRA/
 - Diagnóstico: [PAGES.md](PAGES.md)
 
 ## Limitações da API

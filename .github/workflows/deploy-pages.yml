@@ -34,6 +34,7 @@ jobs:
             docs/styles.css \
             docs/app.js \
             docs/404.html \
+            docs/assets/netra-logo.webp \
             docs/assets/favicon.svg \
             docs/assets/cover.svg; do
             test -s "$file" || { echo "::error file=$file::Arquivo ausente ou vazio"; exit 1; }

@@ -1,1 +1,23 @@
-const navButton=document.querySelector('.nav-toggle');const nav=document.querySelector('#navigation');if(navButton&&nav){navButton.addEventListener('click',()=>{const active=nav.classList.toggle('open');navButton.setAttribute('aria-expanded',String(active));navButton.setAttribute('aria-label',active?'Fechar menu':'Abrir menu')});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');navButton.setAttribute('aria-expanded','false');navButton.setAttribute('aria-label','Abrir menu')}))}const reveal=document.querySelectorAll('[data-reveal]');if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}})},{threshold:.08,rootMargin:'0px 0px -25px 0px'});reveal.forEach(el=>observer.observe(el))}else{reveal.forEach(el=>el.classList.add('visible'))}const year=document.querySelector('#year');if(year)year.textContent=String(new Date().getFullYear());
+(() => {
+  const button = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('#navigation');
+  if (button && nav) {
+    document.documentElement.classList.add('js');
+    const setOpen = (open) => {
+      nav.classList.toggle('open', open);
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    };
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', (event) => { if (event.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', (event) => { if (event.matches) setOpen(false); });
+  }
+  const year = document.querySelector('#year');
+  if (year) year.textContent = String(new Date().getFullYear());
+})();

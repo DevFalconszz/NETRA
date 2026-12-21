@@ -52,10 +52,12 @@ O artefato publicado é o conteúdo de `docs/`, incluindo `.nojekyll`. Não há 
 ### Checklist rápido
 
 - [ ] `https://devfalconszz.github.io/netra/` responde 200.
-- [ ] `styles.css`, `app.js` e `assets/favicon.svg` carregam sem 404.
+- [ ] `styles.css`, `app.js` e `assets/netra-logo.webp` carregam sem 404.
 - [ ] O menu mobile abre e fecha.
 - [ ] `https://devfalconszz.github.io/netra/rota-inexistente` mostra a página 404.
 - [ ] O workflow não tem execuções vermelhas recentes.
+
+O redesenho de dezembro de 2026 foi verificado localmente no Chromium em 320, 390, 768 e 1440 pixels: sem transbordamento horizontal, âncoras internas existentes, FAQ, menu mobile e fechamento por Escape. O conteúdo e a navegação também foram verificados sem JavaScript e com preferência por movimento reduzido. Isso não substitui auditoria WCAG completa ou testes em dispositivos físicos. A publicação do novo commit deve ser confirmada no workflow e no site.
 
 ## Diagnóstico de falhas
 

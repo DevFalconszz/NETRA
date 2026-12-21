@@ -1,92 +1,116 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080F0D">
-<meta name="description" content="NETRA: Core Master auto-hospedado em Linux ou Windows e cliente Android para infraestrutura autorizada. Arquitetura planejada.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="NETRA">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:url" content="https://devfalconszz.github.io/netra/">
-<meta property="og:title" content="NETRA — Your infrastructure. One control point.">
-<meta property="og:description" content="Uma visão modular para observar, entender e gerenciar infraestruturas de rede com segurança. Projeto em planejamento.">
-<meta property="og:image" content="https://devfalconszz.github.io/netra/assets/cover.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NETRA — Your infrastructure. One control point.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NETRA — Your infrastructure. One control point.">
-<meta name="twitter:description" content="Core Master auto-hospedado e cliente Android para observabilidade de redes autorizadas; projeto em desenvolvimento.">
-<meta name="twitter:image" content="https://devfalconszz.github.io/netra/assets/cover.png">
-<link rel="canonical" href="https://devfalconszz.github.io/netra/">
-<title>NETRA — Your infrastructure. One control point.</title>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NETRA","applicationCategory":"NetworkApplication","operatingSystem":"Android, Linux, Windows (planejados)","description":"Core Master auto-hospedado e cliente Android planejados para redes autorizadas.","url":"https://devfalconszz.github.io/netra/","codeRepository":"https://github.com/DevFalconszz/netra"}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08100d">
+  <meta name="description" content="NETRA é um projeto experimental de observabilidade de infraestrutura com Core auto-hospedado e cliente Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="NETRA">
+  <meta property="og:url" content="https://devfalconszz.github.io/netra/">
+  <meta property="og:title" content="NETRA — Clareza para sua infraestrutura">
+  <meta property="og:description" content="Um projeto experimental para observar redes autorizadas com mais contexto.">
+  <meta property="og:image" content="https://devfalconszz.github.io/netra/assets/cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NETRA — Clareza para sua infraestrutura">
+  <meta name="twitter:description" content="Um projeto experimental para observar redes autorizadas com mais contexto.">
+  <meta name="twitter:image" content="https://devfalconszz.github.io/netra/assets/cover.png">
+  <link rel="canonical" href="https://devfalconszz.github.io/netra/">
+  <link rel="icon" href="assets/netra-logo.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css">
+  <title>NETRA — Clareza para sua infraestrutura</title>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para conteúdo</a>
-<div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="topbar" id="inicio">
-  <div class="shell nav-wrap"><a class="brand" href="#inicio" aria-label="NETRA, início"><img src="assets/favicon.svg" alt="" width="39" height="39"><strong>NETRA<span class="brand-dot">.</span></strong></a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menu">☰</button>
-  <nav id="navigation" aria-label="Menu principal"><a href="#status">Status</a><a href="#projeto">Projeto</a><a href="#arquitetura">Arquitetura</a><a href="#modulos">Módulos</a><a href="#documentacao">Documentação</a><a href="#roadmap">Roadmap</a><a class="nav-cta" href="https://github.com/DevFalconszz/netra" rel="noopener noreferrer" target="_blank">GitHub ↗</a></nav></div>
+  <div class="shell nav-wrap">
+    <a class="brand" href="#inicio" aria-label="NETRA, início"><img src="assets/netra-logo.webp" width="42" height="42" alt=""><span>NETRA<small>INFRASTRUCTURE / SYSTEMS</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Abrir menu"><span></span><span></span></button>
+    <nav id="navigation" aria-label="Navegação principal">
+      <a href="#projeto">Visão</a><a href="#arquitetura">Arquitetura</a><a href="#modulos">Módulos</a><a href="#status">Progresso</a>
+      <a class="nav-cta" href="https://github.com/DevFalconszz/NETRA">Explorar no GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
 </header>
 <main id="conteudo">
-<section class="hero shell">
- <div class="hero-copy" data-reveal>
-  <p class="eyebrow"><span class="signal"></span> NETRA / PROJECT FOUNDATION <span class="pill muted">v0.4.0-dev · definição + esqueleto</span></p>
-  <h1>Sua infraestrutura.<br><span class="gradient-text">Uma visão completa.</span></h1>
-  <p class="lead">Um Core Master auto-hospedado em Linux ou Windows, com cliente Android, para observabilidade e operações supervisionadas em redes autorizadas. Arquitetura planejada.</p>
-  <p class="hero-note">Your infrastructure. One control point.</p>
-  <div class="actions"><a href="#projeto" class="button primary">Conhecer o projeto <span>↗</span></a><a href="#documentacao" class="button secondary">Explorar documentação ↓</a></div>
-  <div class="trust-row"><span>◈ Mobile-first</span><span>◈ Self-hosted</span><span>◈ Modular</span><span>◈ Segurança por design</span></div>
- </div>
- <div class="hero-art" data-reveal aria-label="Ilustração conceitual de um núcleo central conectado a módulos e dispositivos">
-  <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-  <div class="satellite s1">◉ <small>SENTINEL</small></div><div class="satellite s2">▤ <small>MOBILE</small></div><div class="satellite s3">⬡ <small>MODULES</small></div><div class="satellite s4">⌁ <small>GATEWAY</small></div>
-  <div class="core-box"><div class="core-icon"><img src="assets/favicon.svg" alt="" width="82" height="82"></div><strong>NETRA CORE</strong><span>OBSERVE · UNDERSTAND · CONTROL</span><div class="core-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-  <div class="art-tag tag-top"><span class="dot emerald"></span> TELEMETRIA <b>DEFAULT</b></div><div class="art-tag tag-bottom"><span class="dot terminal"></span> INFRAESTRUTURA <b>SIMULADA</b></div>
- </div>
-</section>
-<section class="strip"><div class="shell strip-grid"><div><span class="strip-num">01</span><span>Plataforma unificada</span></div><div><span class="strip-num">02</span><span>Integrações desacopladas</span></div><div><span class="strip-num">03</span><span>Documentação reutilizável</span></div><div><span class="strip-num">04</span><span>Operação segura por etapas</span></div></div></section>
-<section id="status" class="section shell"><div class="section-head" data-reveal><p class="kicker">00 / STATUS ABERTO</p><h2>O que existe hoje.<br><span class="gradient-text">Sem promessas vagas.</span></h2><p>Transparência faz parte do produto: cada item tem um estado explícito e uma evidência verificável. Nada aqui é apresentado como funcional sem prova.</p></div>
-<div class="status-grid">
-<article class="card status-card done" data-reveal><div class="status-top"><span class="status-badge">✅ PUBLICADO</span><span class="status-icon">📚</span></div><h3>Documentação</h3><p>Visão, arquitetura, segurança, identidade e modelo de rede versionados no repositório.</p><a href="https://github.com/DevFalconszz/netra/tree/main/docs">Explorar docs ↗</a></article>
-<article class="card status-card done" data-reveal><div class="status-top"><span class="status-badge">✅ NO AR</span><span class="status-icon">🌐</span></div><h3>Website</h3><p>Landing page responsiva, página 404 e metadados sociais publicados no GitHub Pages.</p><a href="https://devfalconszz.github.io/netra/">Abrir o site ↗</a></article>
-<article class="card status-card done" data-reveal><div class="status-top"><span class="status-badge">✅ AUTOMÁTICO</span><span class="status-icon">⚙️</span></div><h3>Deploy e CI</h3><p>Workflow publica o site e valida contrato OpenAPI, fixtures e testes do Core em cada mudança.</p><a href="https://github.com/DevFalconszz/netra/actions/workflows/contracts.yml">Ver execuções ↗</a></article>
-<article class="card status-card planned" data-reveal><div class="status-top"><span class="status-badge">🟡 EM PARTE</span><span class="status-icon">⬡</span></div><h3>Core e Mobile</h3><p>Core e cliente Android experimentais com leitura sintética; testes em dispositivo ainda pendentes.</p><a href="https://github.com/DevFalconszz/netra/blob/main/server/README.md">Ver o Core ↗</a></article>
-<article class="card status-card planned" data-reveal><div class="status-top"><span class="status-badge">⏳ PLANEJADO</span><span class="status-icon">⌁</span></div><h3>Integrações</h3><p>Adaptadores autorizados para pfSense, UniFi e outros, com testes e auditoria — Fase 2.</p><a href="https://github.com/DevFalconszz/netra/tree/main/modules">Ver módulos ↗</a></article>
-<article class="card status-card future" data-reveal><div class="status-top"><span class="status-badge">⛔ FUTURO</span><span class="status-icon">◇</span></div><h3>Automação</h3><p>Operações supervisionadas com aprovação, limites, cooldown e rollback — Fase 4.</p><a href="https://github.com/DevFalconszz/netra/blob/main/SECURITY.md">Ver diretrizes ↗</a></article>
-</div></section>
-<section id="projeto" class="section shell"><div class="section-head" data-reveal><p class="kicker">01 / O PROJETO</p><h2>Infraestrutura não precisa<br>ser <span class="gradient-text">uma caixa-preta.</span></h2><p>Em vez de navegar por painéis isolados, o NETRA propõe um ponto central de visibilidade, com histórico, alertas, inventário e documentação conectada.</p></div>
-<div class="feature-grid"><article class="card feature" data-reveal><span class="icon">⌁</span><h3>Observabilidade</h3><p>Disponibilidade, estado dos ativos, telemetria e incidentes em um fluxo coerente.</p><span class="card-tag">FASE PLANEJADA</span></article><article class="card feature" data-reveal><span class="icon">▦</span><h3>Inventário vivo</h3><p>Relações entre local, equipamentos, portas, redes, serviços e dependências.</p><span class="card-tag">DOCUMENTAÇÃO BASE</span></article><article class="card feature" data-reveal><span class="icon">◇</span><h3>Controle responsável</h3><p>Automação futura com autorização granular, trilha de auditoria, limites e revisão humana.</p><span class="card-tag">FASE FUTURA</span></article></div>
-</section>
-<section id="arquitetura" class="section alt"><div class="shell"><div class="section-head" data-reveal><p class="kicker">02 / ARQUITETURA</p><h2>Um núcleo.<br><span class="gradient-text">Múltiplas perspectivas.</span></h2><p>O Core Master deverá operar no computador da instalação mesmo com o Android desconectado. O cliente Android apresenta dados e solicitações autorizadas; o operador mantém o controle. O desenho é conceitual.</p></div>
-<div class="architecture card" data-reveal><div class="arch-row"><div class="arch-node"><span>▣</span><strong>NETRA Mobile</strong><small>Android · Kotlin</small></div><div class="arch-connector"><span>HTTPS + identidade →</span></div><div class="arch-node highlight"><span>⬡</span><strong>NETRA Core Master</strong><small>Linux / Windows · FastAPI</small></div><div class="arch-connector"><span>contratos →</span></div><div class="arch-node"><span>◎</span><strong>Network Providers</strong><small>pfSense · UniFi · outros</small></div></div><div class="arch-below"><span>◉ Sentinel · métricas e alertas</span><span>⌁ Gateway · limite de confiança</span><span>▦ Inventário · documentação</span><span>◇ Automation · futura e supervisionada</span></div><p class="caption">Gateway: HTTPS no Core ou proxy local; acesso remoto exige proteção adicional. O Android não acessa consoles nem recebe credenciais de equipamentos. Linux e Windows ainda não estão validados.</p></div>
-</div></section>
-<section id="modulos" class="section shell"><div class="section-head" data-reveal><p class="kicker">03 / ECOSSISTEMA</p><h2>Projetado para <span class="gradient-text">evoluir sem amarras.</span></h2><p>Peças independentes para diferentes etapas da operação — hoje uma especificação, amanhã um produto verificável.</p></div><div class="module-grid">
-<article class="card module" data-reveal><span class="module-id">01 / MOBILE</span><h3>NETRA Mobile</h3><p>Dashboard leve, visualização de incidentes e experiência Android.</p><a href="https://github.com/DevFalconszz/netra/tree/main/apps/mobile">Ver módulo ↗</a></article>
-<article class="card module" data-reveal><span class="module-id">02 / CORE</span><h3>NETRA Core</h3><p>API, inventário, identidade, autorização e auditoria.</p><a href="https://github.com/DevFalconszz/netra/tree/main/server">Ver módulo ↗</a></article>
-<article class="card module" data-reveal><span class="module-id">03 / SENTINEL</span><h3>NETRA Sentinel</h3><p>Coleta, métricas, incidentes e mecanismos de alerta planejados.</p><a href="https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md">Ler especificação ↗</a></article>
-<article class="card module" data-reveal><span class="module-id">04 / MODULES</span><h3>Integrações</h3><p>Adaptadores desacoplados para ambientes e fornecedores autorizados.</p><a href="https://github.com/DevFalconszz/netra/tree/main/modules">Ver módulo ↗</a></article>
-<article class="card module" data-reveal><span class="module-id">05 / GATEWAY</span><h3>Gateway seguro</h3><p>Fronteira autenticada e criptografada para acesso remoto controlado.</p><a href="https://github.com/DevFalconszz/netra/blob/main/SECURITY.md">Diretrizes ↗</a></article>
-<article class="card module" data-reveal><span class="module-id">06 / AUTOMATION</span><h3>Automação</h3><p>Runbooks e recuperação supervisionada; fora do MVP inicial.</p><a href="https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md">Ver roadmap ↗</a></article>
-</div></section>
-<section id="documentacao" class="section alt"><div class="shell"><div class="section-head" data-reveal><p class="kicker">04 / DOCUMENTAÇÃO</p><h2>Da internet à estação.<br><span class="gradient-text">Tudo documentado.</span></h2><p>Modelo reutilizável de topologia com valores DEFAULT — pronto para ser copiado e preenchido com informações verificadas em um ambiente privado.</p></div>
-<div class="doc-highlight card" data-reveal><div class="doc-graphic"><span class="net-device cloud">☁ <small>INTERNET</small></span><span class="flow-line"></span><span class="net-device">⬡ <small>FIREWALL</small></span><span class="flow-line"></span><span class="net-device">▦ <small>SWITCH</small></span><span class="flow-line"></span><span class="net-device">▣ <small>CLIENTES</small></span></div><div class="doc-text"><span class="pill">DOCUMENTAÇÃO DE REDES</span><h3>Um mapa claro do ambiente</h3><p>Inventário, portas, VLANs, WAN/LAN, DHCP, DNS, serviços, dependências e diagnóstico — conectados em arquivos simples e versionáveis.</p><div class="doc-links"><a href="https://github.com/DevFalconszz/netra/tree/main/docs/network-site-template">Abrir o modelo ↗</a><a href="https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/TOPOLOGY.md">Visualizar topologia ↗</a><a href="https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/INVENTORY.csv">Inventário CSV ↗</a></div></div></div>
-<div class="doc-cards"><a class="small-card" href="https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md"><span>◇</span><strong>Visão técnica</strong><small>Arquitetura e escopo</small></a><a class="small-card" href="https://github.com/DevFalconszz/netra/blob/main/AGENTS.md"><span>✳</span><strong>Guia de agentes</strong><small>Regras para IA e código</small></a><a class="small-card" href="https://github.com/DevFalconszz/netra/blob/main/SECURITY.md"><span>⬡</span><strong>Segurança</strong><small>Controles e limites</small></a><a class="small-card" href="https://github.com/DevFalconszz/netra/blob/main/docs/PLAN.md"><span>🗺</span><strong>Plano mestre</strong><small>Marcos, riscos e DoD</small></a><a class="small-card" href="https://github.com/DevFalconszz/netra/blob/main/docs/TODO.md"><span>✓</span><strong>Backlog completo</strong><small>Tarefas e prioridades</small></a><a class="small-card" href="https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md"><span>↗</span><strong>Roadmap</strong><small>Próximas entregas</small></a></div>
-</div></section>
-<section id="roadmap" class="section shell"><div class="section-head" data-reveal><p class="kicker">05 / ROADMAP</p><h2>Do conceito à <span class="gradient-text">operação real.</span></h2><p>Marcos transparentes, sem confundir intenção com software funcional.</p></div><div class="timeline"><div class="milestone done" data-reveal><span class="step">00</span><div><span class="stage">DOCUMENTAÇÃO INICIAL</span><h3>Fundação</h3><p>Visão do produto, arquitetura, segurança, identidade e modelo de rede.</p></div><span class="status">BASE DOCUMENTAL</span></div><div class="milestone" data-reveal><span class="step">01</span><div><span class="stage">PRÓXIMA FASE</span><h3>Protótipo read-only</h3><p>FastAPI, contratos REST, dados simulados e dashboard Android.</p></div><span class="status">PLANEJADO</span></div><div class="milestone" data-reveal><span class="step">02</span><div><span class="stage">OBSERVABILIDADE</span><h3>Integrações e alertas</h3><p>Adaptadores verificados, histórico, telemetria e incidentes.</p></div><span class="status">PLANEJADO</span></div><div class="milestone" data-reveal><span class="step">03</span><div><span class="stage">SEGURANÇA</span><h3>Gateway seguro</h3><p>Autenticação, autorização, TLS, revisão e auditoria.</p></div><span class="status">PLANEJADO</span></div><div class="milestone" data-reveal><span class="step">04</span><div><span class="stage">EVOLUÇÃO</span><h3>Operações supervisionadas</h3><p>Workflows aprovados com proteções e procedimentos de recuperação.</p></div><span class="status">FUTURO</span></div></div></section>
-<section class="section pitch alt" id="pitch"><div class="shell pitch-grid"><div data-reveal><p class="kicker">06 / O PITCH</p><h2>Uma camada de clareza<br>sobre <span class="gradient-text">infraestruturas complexas.</span></h2><p>NETRA propõe transformar dados dispersos em contexto operacional: identificar ativos, compreender dependências, perceber incidentes mais cedo e apoiar decisões responsáveis em uma experiência acessível.</p><p class="disclaimer">Este é um conceito de produto em fase de fundação. Não há clientes, métricas de impacto, integrações operacionais nem desempenho comprovado a apresentar.</p></div><div class="pitch-stack" data-reveal><div><strong>Problema</strong><span>Ferramentas, informações e documentação dispersas.</span></div><div><strong>Abordagem</strong><span>Cliente leve + backend modular + modelo de documentação.</span></div><div><strong>Proposta de valor</strong><span>Visibilidade, contexto e governança em um único ponto de controle.</span></div><div><strong>Primeira validação</strong><span>Protótipo monitor-only com dados sintéticos e testes.</span></div></div></div></section>
-<section class="section shell faq" id="perguntas"><div class="section-head" data-reveal><p class="kicker">07 / PERGUNTAS FREQUENTES</p><h2>Sem promessas <span class="gradient-text">vagas.</span></h2></div><details><summary>O NETRA já está funcionando?</summary><p>Ainda não como produto. Há um esqueleto de backend testado; autenticação HTTP, app Android e integrações continuam em desenvolvimento ou planejados.</p></details><details><summary>Precisa de VPN no celular?</summary><p>A intenção é permitir acesso por um gateway HTTPS protegido. A arquitetura e os controles de segurança ainda devem ser projetados e validados antes de qualquer exposição externa.</p></details><details><summary>Posso documentar a minha rede aqui?</summary><p>Use o modelo com DEFAULT como ponto de partida, mas mantenha a versão preenchida com dados reais em um repositório privado e com acesso restrito.</p></details><details><summary>O projeto é open source?</summary><p>O repositório é público e há proposta de distribuição open source, mas a licença ainda depende da escolha do mantenedor. Não presuma permissões até a publicação de LICENSE.</p></details></section>
-<section id="comecar" class="section shell"><div class="quickstart card" data-reveal><div class="quickstart-copy"><p class="kicker">08 / COMECE AGORA</p><h2>Do clone ao navegador<br><span class="gradient-text">em dois minutos.</span></h2><p>O site é estático: sem npm, sem build, sem banco de dados. Copie o repositório, suba um servidor local e explore a documentação.</p><div class="doc-links"><a href="https://github.com/DevFalconszz/netra">Clonar repositório ↗</a><a href="https://github.com/DevFalconszz/netra/blob/main/docs/README.md">Central de docs ↗</a><a href="https://github.com/DevFalconszz/netra/blob/main/docs/PAGES.md">Como publicar ↗</a></div></div><pre class="code-block"><code>git clone https://github.com/DevFalconszz/netra.git
-cd netra
-python3 -m http.server 8080 --directory docs
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-topline"><span><i></i> PROJETO EM DESENVOLVIMENTO</span><span>01 — VISÃO GERAL</span></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">NETWORK ENGINEERING · TELEMETRY · RECOVERY</p>
+        <h1 id="hero-title">Enxergue<br>o <em>todo.</em></h1>
+        <p class="hero-lead">Sua infraestrutura merece mais do que painéis isolados.</p>
+        <p class="hero-description">A NETRA propõe reunir observabilidade, contexto e documentação em um único lugar — com um Core auto-hospedado e um cliente Android.</p>
+        <div class="actions"><a class="button primary" href="#projeto">Conheça a NETRA <span aria-hidden="true">↗</span></a><a class="button text-button" href="https://github.com/DevFalconszz/NETRA">Ver repositório <span aria-hidden="true">↗</span></a></div>
+        <p class="hero-warning"><span>●</span> Protótipo experimental · Não utilizar em produção</p>
+      </div>
+      <div class="hero-visual" aria-label="Representação conceitual dos componentes NETRA; não mostra dados reais">
+        <div class="visual-top"><span>NETRA / SISTEMA</span><span>DIAGRAMA CONCEITUAL</span></div>
+        <div class="visual-grid" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="cross cross-a">+</div><div class="cross cross-b">+</div><div class="axis axis-h"></div><div class="axis axis-v"></div><div class="visual-core"><img src="assets/netra-logo.webp" alt="" width="180" height="180"><span>CORE MASTER</span></div><div class="node node-one"><b>01</b><span>MOBILE<br><small>ANDROID</small></span></div><div class="node node-two"><b>02</b><span>SENTINEL<br><small>TELEMETRIA</small></span></div><div class="node node-three"><b>03</b><span>FONTES<br><small>PLANEJADAS</small></span></div></div>
+        <div class="visual-bottom"><span>UMA INSTALAÇÃO. UMA VISÃO.</span><span>● DADOS SINTÉTICOS</span></div>
+      </div>
+    </div>
+    <div class="hero-foot"><span>YOUR INFRASTRUCTURE. ONE CONTROL POINT.</span><a href="#projeto">EXPLORAR O PROJETO <span aria-hidden="true">↓</span></a></div>
+  </section>
 
-# abra http://localhost:8080</code></pre></div></section>
-<section class="final-cta shell" data-reveal><div><span class="kicker">PRÓXIMO CAPÍTULO</span><h2>Observe. Entenda.<br><span class="gradient-text">Construa com intenção.</span></h2><p>Acompanhe a evolução, explore a documentação e conheça a proposta técnica do NETRA.</p></div><div class="actions"><a class="button primary" href="https://github.com/DevFalconszz/netra" target="_blank" rel="noopener noreferrer">Explorar no GitHub ↗</a><a class="button secondary" href="https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md">Ver roadmap →</a></div></section>
+  <section id="projeto" class="section shell intro-section">
+    <div class="section-index"><span>01 / A PROPOSTA</span><span>CONTEXTO ANTES DE CONTROLE</span></div>
+    <div class="intro-grid"><h2>Menos ruído.<br><em>Mais contexto.</em></h2><div><p class="large-copy">Uma camada de clareza para entender o que acontece entre os equipamentos, serviços e pessoas da sua rede.</p><p class="muted-copy">O objetivo é aproximar informações que hoje vivem em ferramentas diferentes. Primeiro, com leitura e dados sintéticos; integrações reais e operações supervisionadas virão depois.</p><a class="inline-link" href="https://github.com/DevFalconszz/NETRA/blob/main/docs/PROJECT.md">Conhecer a visão técnica <span aria-hidden="true">↗</span></a></div></div>
+    <div class="principles"><article><span>01 / OBSERVAR</span><h3>Veja o estado.</h3><p>Ativos, métricas e incidentes em uma visão coerente.</p></article><article><span>02 / ENTENDER</span><h3>Encontre contexto.</h3><p>Documentação e relações para além dos indicadores.</p></article><article><span>03 / EVOLUIR</span><h3>Construa confiança.</h3><p>Integrações graduais, autorização e decisões humanas.</p></article></div>
+  </section>
+
+  <section id="arquitetura" class="section architecture-section"><div class="shell">
+    <div class="section-index"><span>02 / ARQUITETURA</span><span>MASTER — CLIENT</span></div>
+    <div class="section-heading"><div><p class="eyebrow">UM NÚCLEO. VÁRIAS PERSPECTIVAS.</p><h2>O centro fica<br><em>com você.</em></h2></div><p>O Core Master é projetado para ficar na instalação. O aplicativo se conecta ao Core, sem receber credenciais dos equipamentos.</p></div>
+    <div class="flow" aria-label="Fluxo conceitual entre aplicativo, Core e fontes autorizadas">
+      <article class="flow-node"><span class="flow-number">01 / CLIENTE</span><h3>NETRA<br>Mobile</h3><p>Interface Android para acompanhar a instalação.</p><span class="flow-state">PROTÓTIPO EXPERIMENTAL</span></article>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <article class="flow-node featured"><span class="flow-number">02 / NÚCLEO</span><h3>NETRA<br>Core Master</h3><p>API, autenticação e dados da instalação.</p><span class="flow-state">PROTÓTIPO EXPERIMENTAL</span></article>
+      <div class="flow-arrow" aria-hidden="true">→</div>
+      <article class="flow-node"><span class="flow-number">03 / FONTES</span><h3>Rede<br>autorizada</h3><p>pfSense, UniFi e outras fontes previstas.</p><span class="flow-state">INTEGRAÇÕES PLANEJADAS</span></article>
+    </div>
+    <p class="section-note"><span>NOTA</span> Diagrama conceitual. Acesso remoto, identidade da instalação e integrações com equipamentos ainda não foram validados.</p>
+  </div></section>
+
+  <section id="modulos" class="section shell modules-section">
+    <div class="section-index"><span>03 / ECOSSISTEMA</span><span>PEÇAS QUE EVOLUEM JUNTAS</span></div>
+    <div class="section-heading"><div><p class="eyebrow">DESENHADA PARA CRESCER</p><h2>Um sistema.<br><em>Múltiplas camadas.</em></h2></div><p>Do inventário à telemetria, cada componente tem uma responsabilidade e um estado de desenvolvimento explícitos.</p></div>
+    <div class="module-list">
+      <a href="https://github.com/DevFalconszz/NETRA/tree/main/apps/mobile"><span class="module-num">01</span><div><h3>Mobile</h3><p>Uma janela Android para os dados do Core.</p></div><span class="module-state">EXPERIMENTAL</span><span class="module-arrow" aria-hidden="true">↗</span></a>
+      <a href="https://github.com/DevFalconszz/NETRA/tree/main/server"><span class="module-num">02</span><div><h3>Core</h3><p>O centro de dados e autenticação da instalação.</p></div><span class="module-state">EXPERIMENTAL</span><span class="module-arrow" aria-hidden="true">↗</span></a>
+      <a href="https://github.com/DevFalconszz/NETRA/blob/main/docs/PROJECT.md"><span class="module-num">03</span><div><h3>Sentinel</h3><p>Telemetria, histórico e regras em evolução.</p></div><span class="module-state">PARCIAL</span><span class="module-arrow" aria-hidden="true">↗</span></a>
+      <a href="https://github.com/DevFalconszz/NETRA/blob/main/docs/architecture/INTEGRACOES-FUTURAS.md"><span class="module-num">04</span><div><h3>Integrações</h3><p>Fontes autorizadas, conectadas com cuidado.</p></div><span class="module-state">PLANEJADO</span><span class="module-arrow" aria-hidden="true">↗</span></a>
+      <a href="https://github.com/DevFalconszz/NETRA/blob/main/SECURITY.md"><span class="module-num">05</span><div><h3>Gateway &amp; operações</h3><p>Acesso remoto e ações supervisionadas.</p></div><span class="module-state">FUTURO</span><span class="module-arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section id="status" class="section status-section"><div class="shell">
+    <div class="section-index"><span>04 / PROGRESSO</span><span>ESTADO REAL, NÃO UMA PROMESSA</span></div>
+    <div class="section-heading"><div><p class="eyebrow">TRANSPARÊNCIA POR PADRÃO</p><h2>Construindo<br><em>em aberto.</em></h2></div><p>O projeto é público e experimental. O que foi feito e o que ainda falta devem ser fáceis de distinguir.</p></div>
+    <div class="status-cards"><article><span class="state-dot"></span><p class="status-label">EXISTE HOJE</p><h3>Base experimental</h3><p>Core e cliente Android com fluxos de leitura e dados sintéticos. Builds e testes JVM locais executados.</p></article><article><span class="state-dot muted"></span><p class="status-label">PRÓXIMAS ETAPAS</p><h3>Validar primeiro</h3><p>Dispositivo Android, identidade do Core, armazenamento seguro e integração com equipamentos autorizados.</p></article><article><span class="state-dot muted"></span><p class="status-label">ETAPA FUTURA</p><h3>Operar com segurança</h3><p>Acesso remoto e controle administrativo exigem implementação, revisão e validação separadas.</p></article></div>
+    <a class="inline-link" href="https://github.com/DevFalconszz/NETRA/blob/main/docs/TODO.md">Acompanhar o backlog <span aria-hidden="true">↗</span></a>
+  </div></section>
+
+  <section id="documentacao" class="section shell docs-section">
+    <div class="section-index"><span>05 / DOCUMENTAÇÃO</span><span>O CONHECIMENTO É PARTE DO SISTEMA</span></div>
+    <div class="docs-layout"><div><p class="eyebrow">MAPEAR PARA COMPREENDER</p><h2>Uma rede melhor<br><em>documentada.</em></h2><p>Modelos, arquitetura e decisões técnicas para construir contexto sem expor informações sensíveis.</p><a class="button primary" href="https://github.com/DevFalconszz/NETRA/tree/main/docs">Explorar documentação <span aria-hidden="true">↗</span></a></div><div class="doc-links"><a href="https://github.com/DevFalconszz/NETRA/blob/main/docs/PROJECT.md"><span>01</span> Visão e arquitetura <b>↗</b></a><a href="https://github.com/DevFalconszz/NETRA/blob/main/SECURITY.md"><span>02</span> Segurança <b>↗</b></a><a href="https://github.com/DevFalconszz/NETRA/tree/main/docs/network-site-template"><span>03</span> Modelo de rede <b>↗</b></a><a href="https://github.com/DevFalconszz/NETRA/blob/main/ROADMAP.md"><span>04</span> Roadmap <b>↗</b></a></div></div>
+  </section>
+
+  <section id="roadmap" class="section shell roadmap-section">
+    <div class="section-index"><span>06 / CAMINHO</span><span>UMA ETAPA DE CADA VEZ</span></div>
+    <div class="section-heading"><div><p class="eyebrow">DO PROTÓTIPO À OPERAÇÃO</p><h2>Construir.<br><em>Validar. Evoluir.</em></h2></div><p>Cada etapa depende de evidências e revisão. A sequência não é uma promessa de prazo ou de recursos concluídos.</p></div>
+    <div class="roadmap-list"><div><span>01</span><h3>Base experimental</h3><p>Core e Android com dados sintéticos.</p><b>EM ANDAMENTO</b></div><div><span>02</span><h3>Integrações autorizadas</h3><p>Leitura de equipamentos e validação em laboratório.</p><b>PLANEJADO</b></div><div><span>03</span><h3>Acesso remoto seguro</h3><p>Gateway e controles antes de qualquer exposição.</p><b>PLANEJADO</b></div><div><span>04</span><h3>Operações supervisionadas</h3><p>Permissões, aprovação, auditoria e recuperação.</p><b>FUTURO</b></div></div>
+  </section>
+
+  <section id="perguntas" class="section faq-section"><div class="shell">
+    <div class="section-index"><span>07 / PERGUNTAS</span><span>CLAREZA SOBRE O QUE EXISTE</span></div>
+    <div class="faq-layout"><div><p class="eyebrow">SEM ATALHOS</p><h2>O essencial,<br><em>sem ruído.</em></h2></div><div class="faq-list"><details><summary>O NETRA já está pronto para uso?</summary><p>Não. O Core e o aplicativo são experimentais; os fluxos foram testados com dados sintéticos e a interface Android ainda precisa de validação em dispositivo.</p></details><details><summary>Posso acessar fora da rede local?</summary><p>Esse é um objetivo do projeto, mas o gateway e os controles de acesso remoto ainda não foram implementados ou validados. Não exponha o protótipo à internet.</p></details><details><summary>Já posso integrar pfSense ou UniFi?</summary><p>As integrações reais estão planejadas e precisam de implementação e testes em equipamentos expressamente autorizados.</p></details><details><summary>O NETRA é open source?</summary><p>O repositório é público, mas a licença ainda não foi escolhida. Não presuma permissões até que uma licença seja publicada.</p></details></div></div>
+  </div></section>
+
+  <section class="closing"><div class="shell closing-inner"><p class="eyebrow">NETRA / O PRÓXIMO CAPÍTULO</p><h2>Clareza é o começo<br><em>de tudo.</em></h2><p>Acompanhe a construção de uma visão mais completa da infraestrutura.</p><div class="actions"><a class="button primary" href="https://github.com/DevFalconszz/NETRA">Explorar no GitHub <span aria-hidden="true">↗</span></a><a class="button text-button" href="https://github.com/DevFalconszz/NETRA/releases">Ver pré-releases <span aria-hidden="true">↗</span></a></div></div></section>
 </main>
-<footer><div class="shell footer-grid"><div><a class="brand" href="#inicio"><img src="assets/favicon.svg" width="31" height="31" alt=""><strong>NETRA<span class="brand-dot">.</span></strong></a><p>Your infrastructure. One control point.</p></div><div><strong>Projeto</strong><a href="#status">Status</a><a href="#projeto">Visão</a><a href="#arquitetura">Arquitetura</a><a href="#modulos">Módulos</a></div><div><strong>Recursos</strong><a href="#documentacao">Documentação</a><a href="#roadmap">Roadmap</a><a href="https://github.com/DevFalconszz/netra/blob/main/docs/README.md">Central de docs</a><a href="https://github.com/DevFalconszz/netra">GitHub</a></div></div><div class="shell footnote"><span>© <span id="year">2026</span> NETRA · Conceito em desenvolvimento · publicado via GitHub Actions</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+<footer><div class="shell footer-main"><a class="brand" href="#inicio"><img src="assets/netra-logo.webp" width="42" height="42" alt=""><span>NETRA<small>INFRASTRUCTURE / SYSTEMS</small></span></a><p>Seu ambiente. Seu contexto.<br>Seu ponto de controle.</p><div><a href="#projeto">Visão</a><a href="#status">Progresso</a><a href="https://github.com/DevFalconszz/NETRA">GitHub ↗</a></div></div><div class="shell footer-bottom"><span>© <span id="year">2026</span> NETRA · PROJETO EXPERIMENTAL</span><span>LICENÇA A DEFINIR</span><a href="#inicio">VOLTAR AO TOPO ↑</a></div></footer>
 <script src="app.js" defer></script>
-</body></html>
+</body>
+</html>

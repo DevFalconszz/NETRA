@@ -18,6 +18,7 @@ Registro curto das decisões que moldam o projeto. Cada ADR descreve contexto, d
 | [0006](0006-gateway-acesso-remoto.md) | Gateway reverso com TLS e auth da aplicação | Aceito |
 | [0007](0007-master-client.md) | Arquitetura Master–Client e implantação | Aceito como direção; implementação pendente |
 | [0008](0008-versionamento-api.md) | Versionamento e compatibilidade da API | Aceito; gate básico em pull requests |
+| [0009](0009-identidade-core-fixacao-chave.md) | Identidade do Core por fixação da chave pública | Aceito; implementação parcial |
 
 ## Quando criar um ADR
 

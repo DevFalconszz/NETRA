@@ -112,6 +112,7 @@ Termos usados no projeto, na documentação e no backlog. As definições são *
 | **Trunk** | Link que transporta várias VLANs marcadas. |
 | **PoE** | Power over Ethernet: energia e dados pelo mesmo cabo. |
 | **SNMP** | Protocolo clássico de leitura e monitoramento de equipamentos de rede. |
+| **Impressão digital (SPKI)** | SHA-256 da chave pública do Core, conferida pelo operador para fixar a identidade da instalação ([ADR 0009](adr/0009-identidade-core-fixacao-chave.md)). |
 | **Polling** | Coleta periódica de dados por consulta ativa. |
 | **Syslog** | Padrão de envio de logs de equipamentos para um coletor central. |
 | **Ping / ICMP** | Teste básico de alcance e latência entre hosts. |

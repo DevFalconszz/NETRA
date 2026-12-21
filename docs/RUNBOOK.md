@@ -134,6 +134,22 @@ cd server
 
 O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) roda lint, contrato, fixtures, compatibilidade e a suíte. Estratégia e lacunas estão em [QUALITY.md](QUALITY.md).
 
+## HTTPS com certificado local e identidade do Core
+
+Para o app confiar no seu Core sem instalar CA no celular ([ADR 0009](adr/0009-identidade-core-fixacao-chave.md)). Requer o extra `tls` (já incluso em `make install`; fora dele: `pip install -e './server[tls]'`).
+
+```bash
+# Gera chave (0600) e certificado; use o nome DNS e/ou IP pelo qual o celular acessará o Core.
+.venv/bin/python -m app.tls_setup --dir ~/netra-tls --name core.local --name 192.168.0.10
+# Exibe de novo a impressão digital a qualquer momento:
+.venv/bin/python -m app.tls_setup --dir ~/netra-tls --show
+# Sobe o Core com HTTPS (em `server/`):
+../.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8443 --no-access-log \
+  --ssl-keyfile ~/netra-tls/netra-core.key --ssl-certfile ~/netra-tls/netra-core.crt
+```
+
+Compare a impressão digital exibida com a mostrada pelo app antes de confirmar. Renovar com `--renew` mantém a chave e a identidade; apagar a chave exige novo cadastro nos celulares. Guarde `netra-core.key` com acesso restrito (no Windows, ajuste a ACL do diretório) e não a versione. Ligar `--host 0.0.0.0` expõe o Core na rede local: só faça em rede confiável e nunca na internet. Fluxo de cadastro no aparelho ainda não validado.
+
 ## Problemas comuns
 
 | Sintoma | Causa provável | Ação |

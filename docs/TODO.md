@@ -317,7 +317,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `ARCH-13` | ⬜ | Identidade da instalação e Core | P0 | `ARCH-03` | Contrato de identidade e política de troca/recuperação de confiança revisados |
+| `ARCH-13` | 🟡 | Identidade da instalação e Core | P0 | `ARCH-03` | [ADR 0009](adr/0009-identidade-core-fixacao-chave.md) define fixação da chave pública; gerador no Core testado; revisão de segurança e troca/recuperação em aparelho pendentes |
 | `SETUP-01` | ⬜ | Especificar primeiro provisionamento | P0 | `ARCH-13`, `SEC-04` | Acesso local, ameaças, interrupção e concorrência especificados |
 | `SETUP-02` | 🟡 | Criar primeiro admin sem senha padrão | P0 | `SETUP-01`, `CORE-11` | Comando experimental atômico e testes; proteção do host, recuperação e revisão de segurança pendentes |
 | `SETUP-03` | ⬜ | Configurar nome, diretórios e TLS | P1 | `SETUP-01` | Persistência protegida e identidade verificável; falhas testadas |

@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- Site reconstruído como experiência imersiva: partículas GLSL em R3F que mudam de forma a cada capítulo, rolagem suave, revelações GSAP e módulos em rolagem horizontal; fontes locais e fallbacks para movimento reduzido, sem JavaScript e sem WebGL. Desempenho em aparelhos físicos não validado.
 - Site experimental com cena decorativa React Three Fiber, shader GLSL e transições GSAP ligadas ao scroll; fallback estático para movimento reduzido ou WebGL indisponível. Desempenho em aparelhos físicos ainda não validado.
 - `WEB-03`/`WEB-06` parciais: site redesenhado com logo atual, estado experimental explícito, navegação acessível sem JavaScript e animações discretas com suporte a movimento reduzido; auditoria WCAG completa pendente.
 - Pré-release Android `0.1.2-experimental`: identidade visual atualizada e avanço parcial de acessibilidade; sem validação em dispositivo ou uso de produção.

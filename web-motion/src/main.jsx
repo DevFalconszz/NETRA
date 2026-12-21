@@ -1,117 +1,16 @@
-import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { Canvas, useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import Lenis from 'lenis';
+import Scene, { sceneState } from './Scene.jsx';
 
-// É uma representação artística, nunca um indicador de saúde real.
-const scroll = { progress: 0 };
-const pointer = { x: 0, y: 0 };
-const vertexShader = `
-  uniform float uTime;
-  varying vec3 vNormal;
-  varying vec3 vPosition;
-  varying float vWave;
-  void main() {
-    float wave = sin(position.y * 4.2 + uTime * 0.38) * cos(position.x * 3.5 - uTime * 0.27);
-    vec3 displaced = position + normal * wave * 0.075;
-    vWave = wave;
-    vPosition = displaced;
-    vNormal = normalize(normalMatrix * normal);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
-  }
-`;
-const fragmentShader = `
-  varying vec3 vNormal;
-  varying vec3 vPosition;
-  varying float vWave;
-  void main() {
-    float rim = pow(1.0 - abs(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0))), 2.2);
-    float bands = smoothstep(0.87, 0.98, sin(vPosition.y * 19.0 + vWave * 0.7));
-    vec3 base = mix(vec3(0.015, 0.065, 0.044), vec3(0.07, 0.40, 0.22), rim);
-    vec3 color = base + vec3(0.22, 0.9, 0.48) * (rim * 0.7 + bands * 0.08);
-    gl_FragColor = vec4(color, 1.0);
-  }
-`;
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
-function Core() {
-  const group = useRef();
-  const globe = useRef();
-  const uniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
-  const particles = useMemo(() => {
-    const points = new Float32Array(420 * 3);
-    // Distribuição determinística, sem uso de dados de rede.
-    for (let i = 0; i < 420; i++) {
-      const angle = i * 2.399963;
-      const y = 1 - (i / 419) * 2;
-      const radius = Math.sqrt(Math.max(0, 1 - y * y));
-      const distance = 2.05 + (i % 13) * 0.025;
-      points[i * 3] = Math.cos(angle) * radius * distance;
-      points[i * 3 + 1] = y * distance;
-      points[i * 3 + 2] = Math.sin(angle) * radius * distance;
-    }
-    return points;
-  }, []);
-  useFrame((state, delta) => {
-    uniforms.uTime.value = state.clock.elapsedTime;
-    if (group.current) {
-      group.current.rotation.y = THREE.MathUtils.lerp(group.current.rotation.y,
-        state.clock.elapsedTime * 0.08 + pointer.x * 0.35 + scroll.progress * 0.7, Math.min(delta * 3, 1));
-      group.current.rotation.x = THREE.MathUtils.lerp(group.current.rotation.x, scroll.progress * 0.9 + pointer.y * 0.22, 0.05);
-      group.current.position.y = THREE.MathUtils.lerp(group.current.position.y, -scroll.progress * 0.45, 0.05);
-    }
-    if (globe.current) globe.current.rotation.z = scroll.progress * 0.5;
-  });
-  return <group ref={group} rotation={[0.2, 0.1, 0]}>
-    <mesh ref={globe}>
-      <sphereGeometry args={[1.12, 64, 48]} />
-      <shaderMaterial uniforms={uniforms} vertexShader={vertexShader} fragmentShader={fragmentShader} />
-    </mesh>
-    <mesh rotation={[Math.PI / 2.6, 0.35, 0]}>
-      <torusGeometry args={[1.65, 0.007, 8, 192]} />
-      <meshBasicMaterial color="#a9ffd0" transparent opacity={0.65} />
-    </mesh>
-    <mesh rotation={[0.35, 1.15, 0.3]}>
-      <torusGeometry args={[1.82, 0.005, 8, 192]} />
-      <meshBasicMaterial color="#4fcf89" transparent opacity={0.45} />
-    </mesh>
-    <mesh rotation={[1.25, 0.25, 0.75]}>
-      <torusGeometry args={[2.03, 0.004, 8, 192]} />
-      <meshBasicMaterial color="#b4ffd0" transparent opacity={0.25} />
-    </mesh>
-    <points>
-      <bufferGeometry><bufferAttribute attach="attributes-position" args={[particles, 3]} /></bufferGeometry>
-      <pointsMaterial color="#9dffbe" size={0.022} transparent opacity={0.72} sizeAttenuation />
-    </points>
-  </group>;
-}
-
-class SceneBoundary extends Component {
-  constructor(props) { super(props); this.state = { failed: false }; }
-  static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch() { document.documentElement.classList.remove('scene-ready'); }
-  render() { return this.state.failed ? null : this.props.children; }
-}
-
-function Scene() {
-  const [visible, setVisible] = useState(true);
-  useEffect(() => {
-    const el = document.querySelector('.hero-visual');
-    if (!el || !('IntersectionObserver' in window)) return undefined;
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-  return <SceneBoundary><Canvas camera={{ position: [0, 0, 5.7], fov: 45 }} dpr={[1, 1.35]}
-    frameloop={visible ? 'always' : 'never'} gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
-    onCreated={({ gl }) => {
-      gl.domElement.addEventListener('webglcontextlost', () => document.documentElement.classList.remove('scene-ready'), { once: true });
-      document.documentElement.classList.add('scene-ready');
-    }}>
-    <Suspense fallback={null}><Core /></Suspense>
-  </Canvas></SceneBoundary>;
-}
+const root = document.documentElement;
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
 function hasWebGL() {
   try {
@@ -123,43 +22,130 @@ function hasWebGL() {
   } catch (_) { return false; }
 }
 
-gsap.registerPlugin(ScrollTrigger);
 const mm = gsap.matchMedia();
-mm.add('(prefers-reduced-motion: no-preference)', () => {
-  const scene = document.getElementById('netra-scene');
-  let root;
-  if (scene && !navigator.connection?.saveData && hasWebGL()) {
-    root = createRoot(scene);
-    root.render(<Scene />);
-  }
-  const hero = document.querySelector('.hero');
-  const visual = document.querySelector('.hero-visual');
-  const move = (event) => {
-    const rect = visual.getBoundingClientRect();
-    pointer.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-    pointer.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+
+mm.add({ motion: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 900px)', fine: '(hover: hover) and (pointer: fine)' }, (ctx) => {
+  const { motion, wide, fine } = ctx.conditions;
+  if (!motion) return undefined;
+  const cleanups = [];
+
+  // ── Rolagem suave sincronizada com ScrollTrigger ──────────────────────────
+  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+  lenis.on('scroll', ScrollTrigger.update);
+  const tick = (time) => lenis.raf(time * 1000);
+  gsap.ticker.add(tick);
+  gsap.ticker.lagSmoothing(0);
+  cleanups.push(() => { gsap.ticker.remove(tick); lenis.destroy(); });
+
+  const anchorClick = (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    const target = $(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    lenis.scrollTo(target, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    history.replaceState(null, '', link.getAttribute('href'));
   };
-  const reset = () => { pointer.x = 0; pointer.y = 0; };
-  if (visual && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    visual.addEventListener('pointermove', move);
-    visual.addEventListener('pointerleave', reset);
+  document.addEventListener('click', anchorClick);
+  cleanups.push(() => document.removeEventListener('click', anchorClick));
+
+  // ── Palco 3D (partículas GLSL) ────────────────────────────────────────────
+  const mount = $('#netra-canvas');
+  let reactRoot = null;
+  if (mount && !navigator.connection?.saveData && hasWebGL()) {
+    reactRoot = createRoot(mount);
+    reactRoot.render(<Scene count={window.innerWidth < 760 ? 5500 : 11000} />);
+    gsap.to(sceneState, { intro: 1, duration: 2.8, ease: 'expo.out', delay: 0.15 });
+    const move = (e) => {
+      sceneState.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+      sceneState.pointerY = -((e.clientY / window.innerHeight) * 2 - 1);
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    cleanups.push(() => window.removeEventListener('pointermove', move));
   }
-  if (hero) gsap.to(scroll, { progress: 1, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 1 } });
-  gsap.from('.hero-copy > *', { opacity: 0, y: 20, duration: 0.7, stagger: 0.07, ease: 'power3.out' });
-  gsap.to('.scroll-progress', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.3 } });
-  const elements = gsap.utils.toArray('.intro-grid > *, .section-heading > *, .principles article, .flow-node, .module-list > a, .status-cards article, .roadmap-list > div, .docs-layout > *');
-  elements.forEach((element) => {
-    gsap.fromTo(element, { opacity: 0.35, y: 28 }, {
-      opacity: 1, y: 0, duration: 0.8, ease: 'power3.out',
-      scrollTrigger: { trigger: element, start: 'top 92%', once: true },
+  cleanups.push(() => { reactRoot?.unmount(); root.classList.remove('gl'); sceneState.stage = 0; sceneState.intro = 0; });
+
+  // ── Texto: máscara por linhas ─────────────────────────────────────────────
+  $$('[data-split]').forEach((el) => {
+    const hero = el.hasAttribute('data-hero');
+    SplitText.create(el, {
+      type: hero ? 'lines,chars' : 'lines', mask: 'lines', autoSplit: true,
+      onSplit: (self) => gsap.from(hero ? self.chars : self.lines, {
+        yPercent: 115, duration: hero ? 1.5 : 1.1, stagger: hero ? 0.07 : 0.09, ease: 'expo.out',
+        delay: hero ? 0.35 : 0,
+        scrollTrigger: hero ? undefined : { trigger: el, start: 'top 88%', once: true },
+      }),
     });
   });
-  return () => {
-    root?.unmount();
-    visual?.removeEventListener('pointermove', move);
-    visual?.removeEventListener('pointerleave', reset);
-    document.documentElement.classList.remove('scene-ready');
-    scroll.progress = 0;
-    reset();
-  };
+  $$('[data-reveal]').forEach((el) => {
+    gsap.from(el, { opacity: 0, y: 26, duration: 1, ease: 'power3.out', delay: el.closest('#inicio') ? 0.9 : 0,
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+  });
+  $$('[data-stagger]').forEach((group) => {
+    gsap.from(group.children, { opacity: 0, y: 30, duration: 0.9, stagger: 0.1, ease: 'power3.out',
+      scrollTrigger: { trigger: group, start: 'top 85%', once: true } });
+  });
+
+  // ── Capítulos controlam a formação das partículas ─────────────────────────
+  const setStage = (n) => gsap.to(sceneState, { stage: n, duration: 2.1, ease: 'power3.inOut', overwrite: 'auto' });
+  const chapters = $$('[data-stage]');
+  const rail = $$('.rail a');
+
+  // ── Módulos: rolagem horizontal fixada em telas largas ────────────────────
+  const modules = $('.modules');
+  const track = $('.modules-track');
+  if (modules && track && wide) {
+    modules.classList.add('is-pinned');
+    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth + window.innerWidth * 0.08);
+    gsap.to(track, { x: () => -distance(), ease: 'none',
+      scrollTrigger: { trigger: modules, start: 'top top', end: () => '+=' + distance(), pin: true, scrub: 0.7,
+        invalidateOnRefresh: true, anticipatePin: 1 } });
+    $$('.module-card', track).forEach((card) => {
+      gsap.from(card, { opacity: 0.25, scale: 0.94, ease: 'none',
+        scrollTrigger: { trigger: card, containerAnimation: gsap.getTweensOf(track)[0], start: 'left 95%', end: 'left 60%', scrub: true } });
+    });
+    cleanups.push(() => modules.classList.remove('is-pinned'));
+  }
+
+  chapters.forEach((section, index) => {
+    ScrollTrigger.create({ trigger: section, start: 'top 55%', end: 'bottom 55%',
+      onToggle: (self) => {
+        if (!self.isActive) return;
+        setStage(Number(section.dataset.stage));
+        rail.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + section.id));
+      } });
+  });
+
+  // ── Linha do caminho + barra de progresso ─────────────────────────────────
+  const line = $('.path-line');
+  if (line) gsap.fromTo(line, { scaleY: 0 }, { scaleY: 1, ease: 'none',
+    scrollTrigger: { trigger: '.path', start: 'top 70%', end: 'bottom 60%', scrub: 0.5 } });
+  gsap.to('.progress i', { scaleX: 1, ease: 'none',
+    scrollTrigger: { trigger: root, start: 'top top', end: 'bottom bottom', scrub: 0.2 } });
+
+  // ── Cursor próprio (apenas ponteiro fino) ─────────────────────────────────
+  if (fine) {
+    const cursor = $('.cursor');
+    if (cursor) {
+      root.classList.add('has-cursor');
+      const x = gsap.quickTo(cursor, 'x', { duration: 0.35, ease: 'power3' });
+      const y = gsap.quickTo(cursor, 'y', { duration: 0.35, ease: 'power3' });
+      const move = (e) => { x(e.clientX); y(e.clientY); };
+      const over = (e) => cursor.classList.toggle('hot', !!e.target.closest('a,button,summary'));
+      window.addEventListener('pointermove', move, { passive: true });
+      document.addEventListener('pointerover', over);
+      cleanups.push(() => {
+        window.removeEventListener('pointermove', move);
+        document.removeEventListener('pointerover', over);
+        root.classList.remove('has-cursor');
+      });
+    }
+  }
+
+  window.__netraReady = true;
+  root.classList.add('ready');
+  requestAnimationFrame(() => ScrollTrigger.refresh());
+  return () => { cleanups.forEach((fn) => fn()); root.classList.remove('ready'); };
 });
+
+window.__netraReady = true;

@@ -118,3 +118,10 @@ curl -X POST \
 - O workflow usa permissões mínimas: `contents: read`, `pages: write`, `id-token: write`.
 - Nenhum segredo é necessário para publicar este site estático.
 - Conteúdo real de instalações deve ficar em repositório privado, nunca em `docs/`.
+
+
+## Site imersivo (reconstrução de dezembro de 2026)
+
+O site foi reconstruído do zero: HTML semântico em `docs/index.html`, CSS em `docs/styles.css` e experiência em `web-motion/src` — palco fixo de partículas em **React Three Fiber** com shaders **GLSL** (`shaders.js`), formações por capítulo (`shapes.js`), rolagem suave com **Lenis**, textos e capítulos animados com **GSAP** (ScrollTrigger e SplitText) e módulos em rolagem horizontal fixada. As fontes (Space Grotesk, JetBrains Mono, Instrument Serif) são servidas localmente de `docs/assets/fonts` (`npm run fonts`). As partículas são arte conceitual, não dados reais.
+
+Fallbacks verificados no Chromium: movimento reduzido (sem canvas, Lenis ou animações), JavaScript desativado e WebGL indisponível mantêm todo o conteúdo legível. A verificação foi feita com renderização por software em 320, 390, 768 e 1440 px; desempenho em GPU e aparelhos físicos, bateria e auditoria WCAG completa continuam pendentes. Se `netra-motion.js` não carregar em 4,5 s, os estados iniciais de animação são removidos.

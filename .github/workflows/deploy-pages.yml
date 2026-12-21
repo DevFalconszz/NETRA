@@ -47,10 +47,10 @@ jobs:
           for file in \
             docs/index.html \
             docs/styles.css \
-            docs/app.js \
             docs/404.html \
             docs/assets/netra-logo.webp \
             docs/assets/netra-motion.js \
+            docs/assets/fonts/space-grotesk-latin-wght-normal.woff2 \
             docs/assets/favicon.svg \
             docs/assets/cover.svg; do
             test -s "$file" || { echo "::error file=$file::Arquivo ausente ou vazio"; exit 1; }

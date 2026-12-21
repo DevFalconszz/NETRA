@@ -134,7 +134,9 @@ cd server
 
 O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) roda lint, contrato, fixtures, compatibilidade e a suíte. Estratégia e lacunas estão em [QUALITY.md](QUALITY.md).
 
-## HTTPS com certificado local e identidade do Core
+## Primeiro uso e HTTPS com identidade do Core
+
+Para configurar banco, certificado e administrador de uma vez: `python -m app.setup --tls-dir ~/netra-tls --name <nome ou IP>` ([especificação](security/PROVISIONAMENTO.md)). Os comandos abaixo fazem as etapas isoladamente.
 
 Para o app confiar no seu Core sem instalar CA no celular ([ADR 0009](adr/0009-identidade-core-fixacao-chave.md)). Requer o extra `tls` (já incluso em `make install`; fora dele: `pip install -e './server[tls]'`).
 

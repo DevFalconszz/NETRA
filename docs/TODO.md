@@ -318,16 +318,16 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
 | `ARCH-13` | 🟡 | Identidade da instalação e Core | P0 | `ARCH-03` | [ADR 0009](adr/0009-identidade-core-fixacao-chave.md) implementado no Core (`tls_setup`) e no app e verificado de ponta a ponta na JVM; revisão de segurança, recuperação em aparelho e troca de chave em campo pendentes |
-| `SETUP-01` | ⬜ | Especificar primeiro provisionamento | P0 | `ARCH-13`, `SEC-04` | Acesso local, ameaças, interrupção e concorrência especificados |
+| `SETUP-01` | ✅ | Especificar primeiro provisionamento | P0 | `ARCH-13`, `SEC-04` | [Especificação](security/PROVISIONAMENTO.md): acesso local, ameaças, interrupção e concorrência, com testes do assistente; não é revisão de segurança independente |
 | `SETUP-02` | 🟡 | Criar primeiro admin sem senha padrão | P0 | `SETUP-01`, `CORE-11` | Comando experimental atômico e testes; proteção do host, recuperação e revisão de segurança pendentes |
-| `SETUP-03` | ⬜ | Configurar nome, diretórios e TLS | P1 | `SETUP-01` | Persistência protegida e identidade verificável; falhas testadas |
-| `SETUP-04` | ⬜ | Finalizar e bloquear assistente | P0 | `SETUP-02`, `SETUP-03` | Após conclusão não é acessível; interrupções e tentativas remotas testadas |
+| `SETUP-03` | 🟡 | Configurar nome, diretórios e TLS | P1 | `SETUP-01` | `python -m app.setup` protege diretório/banco (0700/0600) e gera/preserva certificado com identidade verificável; falhas e reexecução testadas; nome da instalação e Windows pendentes |
+| `SETUP-04` | 🟡 | Finalizar e bloquear assistente | P0 | `SETUP-02`, `SETUP-03` | Após a conclusão o assistente não pede nem cria administrador, não há rota HTTP de provisionamento e interrupções foram testadas; revisão de segurança e teste em host real pendentes |
 | `MOB-13` | 🟡 | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | URL HTTPS manual, rejeição de certificado não confiável e fixação da chave pública (ADR 0009) com sonda sem credenciais testadas na JVM e contra o Core local; perfil persistente sem sessão, QR e validação em aparelho pendentes |
 | `MOB-14` | ⬜ | Descoberta e QR opcionais | P2 | `MOB-13` | Escopo autorizado; não cria confiança automaticamente |
 | `MOB-15` | ⬜ | Perfis isolados por Core | P1 | `MOB-13`, `MOB-05` | Contas, tokens e dados não cruzam instalações; testes |
 | `MOB-16` | 🟡 | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login, refresh, logout e retomada de sessão testados na JVM; offline e dispositivo pendentes |
-| `OPS-11` | 🟡 | Serviço e instalação Linux | P1 | `SETUP-04` | [Unit systemd endurecida e guia](operations/SERVICO.md) com `systemd-analyze verify` sem apontamentos; instalação, reinício, upgrade e recuperação em host real pendentes |
-| `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Apenas orientação em [SERVICO.md](operations/SERVICO.md); nada validado |
+| `OPS-11` | 🟡 | Serviço e instalação Linux | P1 | `SETUP-04` | 🟡 | Finalizar e bloquear assistente | P0 | `SETUP-02`, `SETUP-03` | Após a conclusão o assistente não pede nem cria administrador, não há rota HTTP de provisionamento e interrupções foram testadas; revisão de segurança e teste em host real pendentes |
+| `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | 🟡 | Finalizar e bloquear assistente | P0 | `SETUP-02`, `SETUP-03` | Após a conclusão o assistente não pede nem cria administrador, não há rota HTTP de provisionamento e interrupções foram testadas; revisão de segurança e teste em host real pendentes |
 
 ## AUTO — Automação supervisionada
 

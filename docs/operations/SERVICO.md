@@ -24,16 +24,13 @@ sudo install -d -m 0750 -o root -g netra /etc/netra
 sudo install -m 0640 -o root -g netra infrastructure/linux/core.env.example /etc/netra/core.env
 sudo install -d -m 0750 -o netra -g netra /var/lib/netra
 
-# 3. Certificado e impressão digital (guarde-a para conferir no app)
-sudo install -d -m 0700 -o netra -g netra /etc/netra/tls
-sudo -u netra /opt/netra/.venv/bin/python -m app.tls_setup --dir /etc/netra/tls --name <nome-ou-IP-do-core>
-
-# 4. Migrar e criar o primeiro administrador (interativo; sem senha padrão)
+# 3. Banco, certificado e administrador (um só assistente, interativo; sem senha padrão)
 cd /opt/netra/server
-sudo -u netra env $(grep -v '^#' /etc/netra/core.env | xargs) /opt/netra/.venv/bin/alembic upgrade head
-sudo -u netra env $(grep -v '^#' /etc/netra/core.env | xargs) /opt/netra/.venv/bin/python -m app.setup_admin
+sudo -u netra env $(grep -v '^#' /etc/netra/core.env | xargs) \
+  /opt/netra/.venv/bin/python -m app.setup --tls-dir /etc/netra/tls --name <nome-ou-IP-do-core>
+# Anote a impressão digital exibida: o app pedirá que você a confira.
 
-# 5. Instalar e iniciar
+# 4. Instalar e iniciar
 sudo install -m 0644 /opt/netra/infrastructure/linux/netra-core.service /etc/systemd/system/
 sudo systemctl daemon-reload && sudo systemctl enable --now netra-core
 sudo systemctl status netra-core --no-pager && journalctl -u netra-core -n 50 --no-pager
@@ -56,4 +53,4 @@ Requisitos: Python 3.10+, `pip install -e "./server[tls]"` em um ambiente virtua
 
 ## O que falta
 
-Assistente de primeiro provisionamento (`SETUP-01..04`), integração com `systemd` para notificação de prontidão, rotação de logs, monitoramento do serviço (`OPS-05`), backup/restore ensaiado (`OPS-03`) e teste em Linux e Windows reais.
+Nome da instalação e recuperação de administrador (`SETUP-03/04`), integração com `systemd` para notificação de prontidão, rotação de logs, monitoramento do serviço (`OPS-05`), backup/restore ensaiado (`OPS-03`) e teste em Linux e Windows reais.

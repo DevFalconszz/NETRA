@@ -197,7 +197,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `MOB-02` | 🟡 | Tema/design system verde | P1 | `MOB-01` | Interface redesenhada com logo fornecida, painéis, campos e botões; revisão visual e acessibilidade pendentes |
 | `MOB-03` | 🟡 | Navegação | P0 | `MOB-01` | Login e navegação autenticada separados; visão geral, listas e detalhes integrados ao cliente; validação em dispositivo pendente |
 | `MOB-04` | 🟡 | Cliente HTTP | P0 | `CON-01` | Cliente `HttpsURLConnection` manual testado na JVM; decisão Retrofit/OkHttp e erros completos pendentes |
-| `MOB-05` | 🟡 | Auth e storage seguro | P0 | `CORE-11` | Login, refresh rotativo serializado e logout em memória; Keystore e testes em dispositivo pendentes |
+| `MOB-05` | 🟡 | Auth e storage seguro | P0 | `CORE-11` | Login, refresh rotativo serializado, logout e sessão cifrada (AES-GCM, chave no Keystore) com testes JVM de adulteração, chave trocada e conteúdo inválido; Keystore real e retomada em aparelho pendentes |
 | `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Resumo de processo, ativos e incidentes abertos; contagens por estado e severidade limitadas à primeira página; validação em dispositivo pendente |
 | `MOB-07` | 🟡 | Ativos | P0 | `MOB-04` | Lista paginada, busca, detalhe e tradução de estados; seleção confirmada após resposta válida; testes de UI em dispositivo pendentes |
 | `MOB-08` | 🟡 | Incidentes | P0 | `MOB-04` | Lista paginada e detalhe somente leitura; seleção confirmada após resposta válida; testes de UI em dispositivo pendentes |
@@ -325,7 +325,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 | `MOB-13` | 🟡 | Cadastro de Core e validação TLS | P0 | `ARCH-13`, `MOB-01` | URL HTTPS manual e rejeição de certificado não confiável testadas na JVM; identidade da instalação e dispositivo pendentes |
 | `MOB-14` | ⬜ | Descoberta e QR opcionais | P2 | `MOB-13` | Escopo autorizado; não cria confiança automaticamente |
 | `MOB-15` | ⬜ | Perfis isolados por Core | P1 | `MOB-13`, `MOB-05` | Contas, tokens e dados não cruzam instalações; testes |
-| `MOB-16` | 🟡 | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login, refresh e logout voláteis testados na JVM; offline e dispositivo pendentes |
+| `MOB-16` | 🟡 | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login, refresh, logout e retomada de sessão testados na JVM; offline e dispositivo pendentes |
 | `OPS-11` | ⬜ | Serviço e instalação Linux | P1 | `SETUP-04` | Instalação, inicialização, rede, upgrade e recuperação testados |
 | `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Instalação, serviço, diretórios, rede, upgrade e recuperação testados |
 

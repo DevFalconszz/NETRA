@@ -14,9 +14,13 @@ import java.util.concurrent.Executors
 
 /** Primeira interface experimental: sessão apenas em memória, sem escrita em equipamentos. */
 class MainActivity : Activity() {
-    private class Session(val client: CoreClient, tokens: SessionTokens) {
-        val auth = VolatileSession(tokens, client::refresh, client::logout)
+    private class Session(val client: CoreClient, tokens: SessionTokens, store: VaultSessionStore?) {
+        // Cada troca de tokens é persistida cifrada; perda da sessão apaga o que foi salvo.
+        val auth = VolatileSession(tokens, client::refresh, client::logout) { current ->
+            if (current == null) store?.clear() else runCatching { store?.save(client.baseUrl, current) }.onFailure { store?.clear() }
+        }
     }
+    private var store: VaultSessionStore? = null
     private val worker = Executors.newSingleThreadExecutor()
     private var session: Session? = null
     private var busy = false
@@ -56,7 +60,9 @@ class MainActivity : Activity() {
         assets.setOnClickListener { loadList(false) }
         incidents.setOnClickListener { loadList(true) }
         logout.setOnClickListener { signOut() }
-        status.text = "Informe um Core HTTPS confiável. A sessão fica apenas em memória."
+        status.text = "Informe um Core HTTPS confiável."
+        store = runCatching { KeystoreVault.store(this) }.getOrNull()
+        restoreSession()
         controls()
     }
 
@@ -74,6 +80,15 @@ class MainActivity : Activity() {
         logout.isEnabled = !busy && authenticated
     }
 
+    /** Retoma a sessão cifrada, se houver. Se o servidor recusar, o fluxo de refresh decide. */
+    private fun restoreSession() {
+        val saved = store?.load() ?: return
+        val client = runCatching { CoreClient(saved.url) }.getOrNull() ?: run { store?.clear(); return }
+        url.setText(saved.url)
+        session = Session(client, saved.tokens, store)
+        loadDashboard()
+    }
+
     private fun signIn() {
         val client = try { CoreClient(url.text.toString()) } catch (_: Exception) {
             status.text = "Endereço inválido. Use HTTPS e termine em /api/v1."
@@ -88,7 +103,8 @@ class MainActivity : Activity() {
         }
         runRequest("Autenticando…", { client.login(user, secret) }) { tokens ->
             resetPages()
-            session = Session(client, tokens)
+            session = Session(client, tokens, store)
+            store?.let { runCatching { it.save(client.baseUrl, tokens) } }
             content.removeAllViews()
             loadDashboard()
         }
@@ -273,6 +289,7 @@ class MainActivity : Activity() {
     private fun signOut() {
         val active = session ?: return
         session = null
+        store?.clear()
         resetPages()
         generation++
         content.removeAllViews()

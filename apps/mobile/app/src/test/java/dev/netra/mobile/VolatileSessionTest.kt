@@ -114,4 +114,24 @@ class VolatileSessionTest {
         assertThrows(IOException::class.java) { session.logout() }
         assertThrows(SessionExpired::class.java) { session.read { it } }
     }
+
+    @Test fun onChangeReportsRotationAndLoss() {
+        val events = mutableListOf<String?>()
+        val session = VolatileSession(tokens("a1", "r1"), { tokens("a2", "r2") }, {}, { events.add(it?.accessToken) })
+        session.read { if (it == "a1") throw CoreClient.Failure(401) else it }
+        assertEquals(listOf<String?>("a2"), events)
+        assertThrows(SessionExpired::class.java) { session.read { throw CoreClient.Failure(401) } }
+        assertEquals(listOf<String?>("a2", null), events)
+    }
+
+    @Test fun onChangeClearsOnLogoutAndAmbiguousRefresh() {
+        val events = mutableListOf<String?>()
+        VolatileSession(tokens("a1", "r1"), { throw IOException() }, {}, { events.add(it?.accessToken) }).also {
+            assertThrows(SessionExpired::class.java) { it.read { throw CoreClient.Failure(401) } }
+        }
+        assertEquals(listOf<String?>(null), events)
+        val out = mutableListOf<String?>()
+        VolatileSession(tokens("a1", "r1"), { tokens("a2", "r2") }, {}, { out.add(it?.accessToken) }).logout()
+        assertEquals(listOf<String?>(null), out)
+    }
 }

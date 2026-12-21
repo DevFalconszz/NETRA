@@ -12,8 +12,15 @@ class VolatileSession(
     initial: SessionTokens,
     private val refresh: (String) -> SessionTokens,
     private val revoke: (String) -> Unit,
+    /** Chamado a cada troca de tokens (novo par) ou perda da sessão (null), para persistência segura. */
+    private val onChange: (SessionTokens?) -> Unit = {},
 ) {
     private var current: SessionTokens? = initial
+
+    private fun update(tokens: SessionTokens?) {
+        current = tokens
+        onChange(tokens)
+    }
 
     @Synchronized
     fun <T> read(operation: (String) -> T): T {
@@ -29,15 +36,15 @@ class VolatileSession(
             }
         } catch (_: Exception) {
             // A resposta pode ter se perdido após a rotação no servidor.
-            current = null
+            update(null)
             throw SessionExpired()
         }
-        current = rotated
+        update(rotated)
         try {
             return operation(rotated.accessToken)
         } catch (failure: CoreClient.Failure) {
             if (failure.status != 401) throw failure
-            current = null
+            update(null)
             throw SessionExpired()
         }
     }
@@ -46,7 +53,7 @@ class VolatileSession(
     fun logout() {
         val existing = current ?: return
         // O cliente fica desconectado mesmo que o servidor esteja indisponível.
-        current = null
+        update(null)
         try {
             revoke(existing.accessToken)
         } catch (failure: CoreClient.Failure) {

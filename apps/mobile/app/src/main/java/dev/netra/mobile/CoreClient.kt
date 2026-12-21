@@ -12,6 +12,9 @@ import javax.net.ssl.HttpsURLConnection
 class CoreClient(baseUrl: String) {
     private val base = CoreUrl.validate(baseUrl)
 
+    /** Endereço normalizado e validado. */
+    val baseUrl: String get() = base
+
     class Failure(val status: Int) : Exception()
 
     private fun request(method: String, path: String, token: String? = null, body: JSONObject? = null): JSONObject {

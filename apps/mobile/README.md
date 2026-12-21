@@ -15,6 +15,8 @@ Ao receber `401` em uma leitura, o cliente tenta uma única renovação do refre
 
 **Identidade do Core.** Para um Core com certificado autoassinado, use *Verificar identidade do Core*: o app faz só o handshake (sem enviar usuário nem senha), mostra a impressão digital SHA-256 da chave e você a compara com a exibida por `python -m app.tls_setup --show` no computador do Core ([ADR 0009](../../docs/adr/0009-identidade-core-fixacao-chave.md), [RUNBOOK](../../docs/RUNBOOK.md)). Confirmada, ela é guardada cifrada com a sessão e só essa chave é aceita depois; se mudar, o app recusa a conexão. A fixação é salva com a sessão: ao sair, é preciso verificar de novo. **Testado na JVM e contra um Core local; fluxo na tela ainda não validado em aparelho.**
 
+**Sem rede.** Se uma leitura falhar por perda de conexão, o app reexibe a última leitura bem-sucedida da mesma tela, guardada **apenas em memória** (até 6 h, apagada ao sair), com o horário e o aviso de que pode estar desatualizada. Erros de certificado, identidade alterada, autenticação ou resposta inválida nunca usam esses dados. Não há cache em disco.
+
 O cliente exige HTTPS, verificação padrão de certificado e hostname e não segue redirects. A build **debug** também confia em CAs explicitamente instaladas pelo usuário no dispositivo de teste; a build release não inclui essa exceção. Não é aceite automático de certificado inválido nem prova de identidade da instalação. Nunca instale a CA de teste em dispositivo de uso pessoal ou de produção.
 
 ## Build e testes locais

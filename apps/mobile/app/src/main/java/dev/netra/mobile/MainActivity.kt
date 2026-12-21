@@ -23,6 +23,7 @@ class MainActivity : Activity() {
     /** Identidade confirmada pelo operador para o endereço digitado; vale só para ele. */
     private var confirmedPin: Pair<String, SpkiPin>? = null
     private var store: VaultSessionStore? = null
+    private val cache = ResponseCache()
     private val worker = Executors.newSingleThreadExecutor()
     private var session: Session? = null
     private var busy = false
@@ -142,7 +143,7 @@ class MainActivity : Activity() {
 
     private fun loadDashboard() {
         val active = session ?: return
-        runRequest("Carregando visão geral…", { active.auth.read { active.client.dashboard(it) } }) { summary ->
+        runRequest("Carregando visão geral…", { active.auth.read { active.client.dashboard(it) } }, cacheKey = "dashboard") { summary ->
             content.removeAllViews()
             status.text = "Visão geral · dados experimentais"
             card("CONEXÃO", if (summary.coreResponding) "Processo do Core respondendo" else "Processo do Core não confirmado",
@@ -164,7 +165,7 @@ class MainActivity : Activity() {
                 if (showIncidents) active.client.incidents(token, offset)
                 else active.client.assets(token, offset, selection.query)
             }
-        }) { response ->
+        }, cacheKey = "list:$showIncidents:$offset:${selection.query}") { response ->
             val items = response.getJSONArray("data")
             val page = PageWindow.from(response, offset)
             val rows = (0 until items.length()).map { index ->
@@ -220,7 +221,7 @@ class MainActivity : Activity() {
                     active.client.asset(token, id) to active.client.latestMetrics(token, id)
                 }
             }
-        }) { (detail, metrics) ->
+        }, cacheKey = "detail:$showIncident:$id") { (detail, metrics) ->
             content.removeAllViews()
             status.text = if (showIncident) "Detalhe do incidente" else "Detalhe do ativo"
             if (showIncident) showIncidentDetail(detail) else showAssetDetail(detail, metrics)
@@ -320,6 +321,7 @@ class MainActivity : Activity() {
         val active = session ?: return
         session = null
         store?.clear()
+        cache.clear()
         resetPages()
         generation++
         content.removeAllViews()
@@ -334,7 +336,13 @@ class MainActivity : Activity() {
         incidentSelection = ListSelection()
     }
 
-    private fun <T> runRequest(message: String, work: () -> T, onFailure: (() -> Unit)? = null, done: (T) -> Unit) {
+    /**
+     * [cacheKey] liga a tela à última leitura boa: em sucesso ela é guardada (memória); sem rede,
+     * é reexibida com aviso. Falhas de identidade, autenticação ou resposta nunca usam o cache.
+     */
+    @Suppress("UNCHECKED_CAST")
+    private fun <T : Any> runRequest(message: String, work: () -> T, onFailure: (() -> Unit)? = null,
+                                     cacheKey: String? = null, done: (T) -> Unit) {
         if (busy) return
         busy = true
         controls()
@@ -342,15 +350,28 @@ class MainActivity : Activity() {
         val current = generation
         worker.execute {
             val result = runCatching(work)
+            result.getOrNull()?.let { if (cacheKey != null) cache.put(cacheKey, it, System.currentTimeMillis()) }
+            val stale = if (result.isFailure && cacheKey != null && ResponseCache.mayServeStale(result.exceptionOrNull()!!))
+                cache.get(cacheKey, System.currentTimeMillis()) else null
             runOnUiThread {
                 if (current != generation || isFinishing || isDestroyed) return@runOnUiThread
                 busy = false
+                if (stale != null) {
+                    try {
+                        done(stale.value as T)
+                        val time = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(stale.savedAt))
+                        status.text = "Sem conexão · dados de $time, podem estar desatualizados.\n${status.text}"
+                    } catch (_: Exception) { status.text = "Resposta do Core inválida." }
+                    controls()
+                    return@runOnUiThread
+                }
                 result.fold(onSuccess = {
                     try { done(it) } catch (_: Exception) { status.text = "Resposta do Core inválida." }
                 }, onFailure = { error ->
                     if (onFailure != null) onFailure()
                     else if (error is SessionExpired || (error is CoreClient.Failure && error.status == 401)) {
                         session = null
+                        cache.clear()
                         resetPages()
                         content.removeAllViews()
                         status.text = "Autenticação inválida ou expirada. Entre novamente."

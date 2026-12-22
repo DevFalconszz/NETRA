@@ -12,6 +12,17 @@ updates:
     schedule: { interval: weekly }
     groups:
       android-deps: { patterns: ["*"] }
+    # Saltos de versão maior da cadeia de build quebram o app juntos (AGP 9, Kotlin 2.5, Gradle 9, OkHttp 5): migração
+    # planejada em `MOB-20`, não por PR automático. Patches e minors seguem chegando normalmente.
+    ignore:
+      - dependency-name: "com.android.application"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.jetbrains.kotlin.android"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "com.squareup.okhttp3:*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "gradle"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
   - package-ecosystem: npm
     directory: /web-motion

@@ -179,7 +179,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 |:--|:--|:--|:--|:--|:--|
 | `ADP-01` | ✅ | Interface de adaptador | P0 | `ARCH-06` | [Contrato de leitura, tipos e erros](../server/app/adapters/contracts.py), testado sem equipamento |
 | `ADP-02` | ✅ | Mock adapter | P0 | `ADP-01` | [Snapshot sintético determinístico](../server/app/adapters/mock.py), testado sem rede |
-| `ADP-03` | 🟡 | pfSense read-only | P0 | `ADP-01`, `SEC-03` | Adaptador (API REST pfrest) somente leitura com cliente `GET`-only, identidade fixada e leitura tolerante, testado contra servidor falso sintético; **não** testado no pfSense real e campos podem precisar de ajuste |
+| `ADP-03` | 🟡 | pfSense read-only | P0 | `ADP-01`, `SEC-03` | Adaptador (API REST pfrest) somente leitura com cliente `GET`-only, identidade fixada e leitura tolerante, testado contra servidor falso sintético; **primeira validação real (2026-12-22):** pfSense CE 2.7.2 com pfrest 2.4.3 via HTTPS, chave de leitura com privilégios mínimos (5 endpoints `GET`), identidade conferida no equipamento; Link/WAN, sistema, interfaces e serviços lidos. Ações (escrita), horários de pico e demais campos seguem não validados |
 | `ADP-04` | 🟡 | UniFi read-only | P0 | `ADP-01`, `SEC-03` | Adaptador da Integration API oficial (detecção de prefixo, paginação, dispositivos, estatísticas, clientes sem MAC) testado contra servidor falso; **não** testado no UniFi real |
 | `ADP-05` | ✅ | SNMP genérico — spike | P3 | `ADP-01` | [Avaliação offline e conversão sintética testada](architecture/SNMP-SPIKE.md); adaptador real não implementado |
 | `ADP-06` | ✅ | Descoberta de equipamentos — escopo | P3 | `ADP-05` | [Escopo e limites documentados](architecture/DESCOBERTA.md); descoberta automática não implementada |
@@ -336,6 +336,9 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 | `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Apenas orientação no [guia](operations/SERVICO.md); instalação não validada |
 | `OPS-13` | 🟡 | Central de Comando (PC) | P1 | `SETUP-04`, `ADP-13` | [Central local](operations/CENTRAL.md): primeiro uso, Core, celular, conexão pfSense/UniFi em 2 passos, relatório de compatibilidade, logs e backup; console só em loopback com token, `Host`/`Origin` e CSP testados (`test_console.py`); autoteste do executável passa no Linux; uso com equipamentos reais e Windows interativo pendentes |
 | `OPS-14` | 🟡 | Empacotamento e instalação de 1 clique | P1 | `OPS-13` | Executável PyInstaller, instalador Linux (`install.sh`, SHA-256, sem root) testado localmente, instalador Windows (Inno Setup) e [workflow](../.github/workflows/desktop.yml) que constrói e testa os dois no CI; [guia](operations/INSTALAR.md); pacotes não assinados, sem macOS/ARM/serviço no boot |
+| `CLI-01` | ⬜ | Menu ASCII colorido com atalhos de teclado (`netra`) | P0 | `OPS-13` | Entrada principal do NETRA no terminal; abre o painel web visual só quando escolhido; compatível com as principais distribuições Linux (sem dependências além do Python/terminal; fallback sem cor) |
+| `CLI-02` | ⬜ | Comandos completos e categorizados (`netra <categoria> <ação>`) | P0 | `CLI-01` | Mesmas funções do painel: Core, integrações, modo de interação, ações, atualização, backup, logs, relatório; saída legível e `--json` para scripts |
+| `CLI-03` | ⬜ | Compatibilidade multi-distro e testes do terminal | P1 | `CLI-01` | Teste em Debian/Ubuntu, Fedora, Arch e Alpine (contêineres) e terminais sem cor/UTF-8; critérios no ADR |
 | `OPS-15` | 🟡 | Atualização automática da Central (PC) | P1 | `OPS-14` | [Atualizador](../server/app/updater.py): consulta o GitHub oficial (6 h, desligável), identifica versão mais nova com pacote e soma completos, confere SHA-256 e tamanho, recusa durante ação em equipamento; Linux troca a pasta com reversão e Windows roda o instalador silencioso e reabre; cartão na Central e `netra-central update`; testes (`test_updater.py`, `test_console.py`), **ponta a ponta com o executável real no Linux** e contra o GitHub real; Windows validado só pelo CI; sem assinatura de código (`SEC-16`) |
 | `MOB-18` | 🟡 | Atualização automática do app Android | P1 | `MOB-05` | Verificador (só versão mais nova, só URLs do repositório oficial), faixa na tela inicial com resultado guardado, download com SHA-256 e instalação pelo `PackageInstaller` (confirmação do sistema, mesma assinatura); testes JVM e verificação contra o GitHub real; permissão, instalador e interface **não validados em aparelho** |
 | `SEC-16` | ⬜ | Assinatura de releases e artefatos | P1 | `OPS-15` | Assinar os pacotes (Authenticode no Windows, assinatura dos checksums) e verificar no atualizador, eliminando a dependência exclusiva do canal do GitHub |
@@ -389,7 +392,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Dependência | Usada em | Risco | Plano |
 |:--|:--|:--|:--|
-| API pfSense | `ADP-03` | 🟡 | pfSense read-only | P0 | `ADP-01`, `SEC-03` | Adaptador (API REST pfrest) somente leitura com cliente `GET`-only, identidade fixada e leitura tolerante, testado contra servidor falso sintético; **não** testado no pfSense real e campos podem precisar de ajuste |
+| API pfSense | `ADP-03` | 🟡 | pfSense read-only | P0 | `ADP-01`, `SEC-03` | Adaptador (API REST pfrest) somente leitura com cliente `GET`-only, identidade fixada e leitura tolerante, testado contra servidor falso sintético; **primeira validação real (2026-12-22):** pfSense CE 2.7.2 com pfrest 2.4.3 via HTTPS, chave de leitura com privilégios mínimos (5 endpoints `GET`), identidade conferida no equipamento; Link/WAN, sistema, interfaces e serviços lidos. Ações (escrita), horários de pico e demais campos seguem não validados |
 | API UniFi | `ADP-04` | 🟡 | UniFi read-only | P0 | `ADP-01`, `SEC-03` | Adaptador da Integration API oficial (detecção de prefixo, paginação, dispositivos, estatísticas, clientes sem MAC) testado contra servidor falso; **não** testado no UniFi real |
 | Android SDK | `MOB` | Requisitos de build | Versões fixadas no CI |
 | GitHub Actions | `INFRA` | Limites e mudanças | Workflows versionados |
@@ -400,6 +403,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-22 | `ADP-03`: primeira validação em pfSense real (somente leitura); `CLI-01..03` registradas (NETRA priorizando terminal com painel ASCII). |
 | 2026-12-23 | `OPS-15`, `MOB-18`: atualização automática (identificação e instalação guiada) na Central e no app, versão 0.2.1; `SEC-16` registrada (assinatura de pacotes). |
 | 2026-12-22 | `AUTO-01..09`, `ADP-15`: motor de ações e modo de interação (somente testados contra equipamentos falsos); `SEC-12/13/14`, `REL-08`, `OPS-01/02/06/09`, `DOC-07/08`, `REL-02..06` concluídas ou avançadas com evidência. |
 | 2026-12-22 | `OPS-13/14`: Central de Comando e empacotamento (Linux/Windows) parciais; autoteste do executável no Linux; Windows validado só pelo CI. |

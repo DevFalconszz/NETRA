@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `ADP-03` **validado em pfSense real** (somente leitura): pfSense CE 2.7.2 + pfrest 2.4.3 via HTTPS, chave dedicada de leitura (5 endpoints). Nota: pfrest 2.4.3 é a última v2 com pacote para pfSense 2.7.2.
 - **Central com novo visual** (vidro líquido, estilo macOS, futurista): fonte maior, grade alinhada de dois cartões, barra superior translúcida, botões e campos redesenhados. Corrige estilos inline que a CSP já bloqueava (caixas de seleção ocupavam a linha inteira). Só CSS/HTML; sem mudança de comportamento. Validado por captura de tela no Firefox; não testado no Windows.
 - `OPS-15`, `MOB-18` **atualização automática** na Central (PC) e no app Android (0.2.1): procuram sozinhos uma versão nova no GitHub oficial quando há internet, a identificam na tela (com notas) e instalam **por pedido do operador**, conferindo SHA-256 e tamanho; só versões mais novas, só o repositório oficial, recusa durante ação em equipamento; Linux troca a pasta com reversão, Windows usa o instalador silencioso e reabre a Central, Android usa o instalador do sistema (com confirmação). Verificação desligável; `netra-central update`. Testado na JVM/Python, com o executável real no Linux (feed local) e contra o GitHub real; Windows pelo CI; Android sem aparelho; sem assinatura de código (`SEC-16`).
 - Pré-release `0.2.0-experimental`: modo de interação e motor de ações, atalhos no app e atualização segura de instalações existentes.

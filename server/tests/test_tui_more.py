@@ -94,7 +94,10 @@ def test_read_key_without_terminal_reads_lines(monkeypatch):
 
 def test_read_key_in_a_real_pty_handles_arrows_letters_and_enter():
     pty = pytest.importorskip("pty")
+    import tty
+
     master, slave = pty.openpty()
+    tty.setcbreak(slave)                      # entrada disponível na hora: evita corrida entre escrever e ler
     saved = sys.stdin
     try:
         sys.stdin = os.fdopen(slave, "r", closefd=False)

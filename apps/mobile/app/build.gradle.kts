@@ -11,8 +11,8 @@ android {
         applicationId = "dev.netra.mobile"
         minSdk = 26
         targetSdk = 36
-        versionCode = 15
-        versionName = "0.2.4-experimental"
+        versionCode = 16
+        versionName = "0.2.5-experimental"
     }
     // Assinatura de release: só se as quatro variáveis existirem (nunca versionar chave ou senha).
     // Sem elas, o release continua sem assinatura, como antes. Veja docs/operations/ASSINATURA-ANDROID.md.

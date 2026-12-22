@@ -38,6 +38,20 @@ class MainActivity : Activity() {
     private var session: Session? = null
     private var busy = false
     private var generation = 0
+    private enum class Live { NONE, DASHBOARD, NETWORK }
+    private var liveScreen = Live.NONE
+    private var liveSeconds = LiveRefresh.DEFAULT
+    private var liveFailures = 0
+    private var liveLast = 0L
+    private var liveHold = false          // resultado de uma ação na tela: não reconstruir até o operador navegar
+    private var openDialogs = 0
+    private var inForeground = false
+    private var quietRefresh = false
+    private val liveHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private val liveTick = Runnable { liveRun() }
+    private lateinit var liveToggle: Button
+    private lateinit var scroll: ScrollView
+    private val livePrefs get() = getSharedPreferences("netra_live", MODE_PRIVATE)
     private var assetSelection = ListSelection()
     private var incidentSelection = ListSelection()
     private lateinit var url: EditText
@@ -81,6 +95,18 @@ class MainActivity : Activity() {
         bell = findViewById(R.id.bell)
         updateBanner = findViewById(R.id.updateBanner)
         updateAuto = findViewById(R.id.updateAuto)
+        scroll = findViewById(R.id.scroll)
+        liveToggle = findViewById(R.id.liveToggle)
+        liveSeconds = LiveRefresh.normalize(livePrefs.getInt("seconds", LiveRefresh.DEFAULT))
+        liveToggle.text = LiveRefresh.label(liveSeconds)
+        liveToggle.setOnClickListener {
+            liveSeconds = LiveRefresh.next(liveSeconds)
+            livePrefs.edit().putInt("seconds", liveSeconds).apply()
+            liveToggle.text = LiveRefresh.label(liveSeconds)
+            liveFailures = 0
+            if (liveScreen != Live.NONE) stampLive()
+            liveSchedule()
+        }
         checkUpdate = findViewById(R.id.checkUpdate)
         findViewById<TextView>(R.id.versionLabel).text = "EXPERIMENTAL · v${installedVersion()}"
         updateAuto.isChecked = updatePrefs.getBoolean("enabled", true)
@@ -150,6 +176,7 @@ class MainActivity : Activity() {
         network.isEnabled = !busy && authenticated
         incidents.isEnabled = !busy && authenticated
         logout.isEnabled = !busy && authenticated
+        liveToggle.visibility = if (authenticated) View.VISIBLE else View.GONE
     }
 
     /** Retoma a sessão cifrada, se houver. Se o servidor recusar, o fluxo de refresh decide. */
@@ -315,9 +342,9 @@ class MainActivity : Activity() {
 
     // ---------- Visão geral ----------
 
-    private fun loadDashboard() {
+    private fun loadDashboard(quiet: Boolean = false) {
         val active = session ?: return
-        runRequest("Carregando visão geral…", { active.auth.read { active.client.dashboard(it) } }, cacheKey = "dashboard") { summary ->
+        runRequest("Carregando visão geral…", { active.auth.read { active.client.dashboard(it) } }, cacheKey = "dashboard", quiet = quiet, live = Live.DASHBOARD) { summary ->
             content.removeAllViews()
             selectNavigation(dashboard)
             status.text = "Visão geral · dados experimentais"
@@ -345,6 +372,7 @@ class MainActivity : Activity() {
 
     /** Entrada escalonada dos blocos; o Android já ignora a duração se as animações estiverem desativadas. */
     private fun reveal() {
+        if (quietRefresh) return          // atualização automática: sem piscar
         for (i in 0 until content.childCount) {
             val view = content.getChildAt(i)
             view.alpha = 0f
@@ -547,9 +575,9 @@ class MainActivity : Activity() {
         "online" -> Palette.status("healthy"); "offline" -> Palette.status("down"); "other" -> Palette.status("degraded"); else -> Palette.unknown
     }
 
-    private fun loadNetwork() {
+    private fun loadNetwork(quiet: Boolean = false) {
         val active = session ?: return
-        runRequest("Consultando as integrações pelo Core…", { active.auth.read { active.client.networkSnapshot(it) } }, cacheKey = "network") { snap ->
+        runRequest("Consultando as integrações pelo Core…", { active.auth.read { active.client.networkSnapshot(it) } }, cacheKey = "network", quiet = quiet, live = Live.NETWORK) { snap ->
             content.removeAllViews()
             selectNavigation(network)
             status.text = "Rede · lida pelo Core, somente leitura"
@@ -778,6 +806,7 @@ class MainActivity : Activity() {
         if (preview.ok && preview.previewId != null) builder.setPositiveButton("Executar", null)
         val dialog = builder.create()
         dialog.show()
+        trackDialog(dialog)
         dialog.window?.setBackgroundDrawableResource(R.drawable.netra_panel)
         val idempotencyKey = java.util.UUID.randomUUID().toString()   // reenvio após falha de rede não duplica a ação
         dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE)?.setOnClickListener { button ->
@@ -800,6 +829,7 @@ class MainActivity : Activity() {
 
     /** Mostra o resultado no topo da tela e acompanha a verificação feita pelo Core. */
     private fun watchExecution(info: ActionInfo, first: ExecutionView) {
+        liveHold = true                      // o resultado da ação fica na tela até o operador navegar
         val card = panel()
         val title = label(first.title, 16f, Palette.text, true)
         val state = label("", 14f, Palette.muted)
@@ -857,6 +887,7 @@ class MainActivity : Activity() {
                 if (port == null || port !in 1..128) status.text = "Porta inválida (1 a 128)." else startAction(info, mapOf("device_id" to deviceId, "port" to port))
             }.create()
         dialog.show()
+        trackDialog(dialog)
     }
 
     // ---------- Listas ----------
@@ -1178,6 +1209,8 @@ class MainActivity : Activity() {
         cache.clear()
         resetPages()
         generation++
+        liveScreen = Live.NONE
+        liveHandler.removeCallbacks(liveTick)
         content.removeAllViews()
         runRequest("Encerrando sessão…", { active.auth.logout(); true },
             onFailure = { status.text = "Sessão local encerrada; o servidor não confirmou a revogação." }) {
@@ -1196,50 +1229,130 @@ class MainActivity : Activity() {
      */
     @Suppress("UNCHECKED_CAST")
     private fun <T : Any> runRequest(message: String, work: () -> T, onFailure: (() -> Unit)? = null,
-                                     cacheKey: String? = null, keepContent: Boolean = false, done: (T) -> Unit) {
+                                     cacheKey: String? = null, keepContent: Boolean = false, quiet: Boolean = false,
+                                     live: Live = Live.NONE, done: (T) -> Unit) {
         if (busy) return
         busy = true
         controls()
-        status.text = message
+        if (!quiet) {
+            status.text = message
+            if (!keepContent) { liveScreen = live; liveHold = false; liveFailures = 0 }
+        }
         val current = generation
         worker.execute {
             val result = runCatching(work)
             result.getOrNull()?.let { if (cacheKey != null) cache.put(cacheKey, it, System.currentTimeMillis()) }
-            val stale = if (result.isFailure && cacheKey != null && ResponseCache.mayServeStale(result.exceptionOrNull()!!))
+            val stale = if (!quiet && result.isFailure && cacheKey != null && ResponseCache.mayServeStale(result.exceptionOrNull()!!))
                 cache.get(cacheKey, System.currentTimeMillis()) else null
             runOnUiThread {
                 if (current != generation || isFinishing || isDestroyed) return@runOnUiThread
                 busy = false
+                if (quiet) {
+                    result.fold(onSuccess = {
+                        val keep = scroll.scrollY
+                        quietRefresh = true
+                        try { done(it); liveFailures = 0; liveLast = System.currentTimeMillis(); stampLive() }
+                        catch (_: Exception) { liveFailures++; stampLive(failed = true) }
+                        finally { quietRefresh = false }
+                        scroll.post { scroll.scrollTo(0, keep) }
+                    }, onFailure = { error ->
+                        if (error is SessionExpired || (error is CoreClient.Failure && error.status == 401)) expireSession()
+                        else { liveFailures++; stampLive(failed = true) }     // mantém a tela com a última leitura boa
+                    })
+                    controls()
+                    liveSchedule()
+                    return@runOnUiThread
+                }
                 if (stale != null) {
                     try {
                         done(stale.value as T)
                         val time = java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(java.util.Date(stale.savedAt))
                         status.text = "Sem conexão · dados de $time, podem estar desatualizados.\n${status.text}"
                     } catch (_: Exception) { status.text = "Resposta do Core inválida." }
+                    liveFailures++
                     controls()
+                    liveSchedule()
                     return@runOnUiThread
                 }
                 result.fold(onSuccess = {
-                    try { done(it) } catch (_: Exception) { status.text = "Resposta do Core inválida." }
+                    try {
+                        done(it)
+                        if (live != Live.NONE) { liveLast = System.currentTimeMillis(); stampLive() }
+                    } catch (_: Exception) { status.text = "Resposta do Core inválida." }
                 }, onFailure = { error ->
                     if (onFailure != null) onFailure()
-                    else if (error is SessionExpired || (error is CoreClient.Failure && error.status == 401)) {
-                        session = null
-                        cache.clear()
-                        resetPages()
-                        content.removeAllViews()
-                        status.text = "Autenticação inválida ou expirada. Entre novamente."
-                    } else {
+                    else if (error is SessionExpired || (error is CoreClient.Failure && error.status == 401)) expireSession()
+                    else {
                         if (!keepContent) content.removeAllViews()
                         status.text = ActionLabels.failure(error)
+                        if (live != Live.NONE) liveFailures++
                     }
                 })
                 controls()
+                liveSchedule()
             }
         }
     }
 
+    // ---------- Atualização automática ("ao vivo") das telas de leitura ----------
+
+    override fun onResume() {
+        super.onResume()
+        inForeground = true
+        if (session != null && liveScreen != Live.NONE && LiveRefresh.due(liveSeconds, liveFailures, liveLast, System.currentTimeMillis())) liveRun() else liveSchedule()
+    }
+
+    override fun onPause() {
+        inForeground = false
+        liveHandler.removeCallbacks(liveTick)      // em segundo plano o app não consulta o Core
+        super.onPause()
+    }
+
+    private fun liveSchedule() {
+        liveHandler.removeCallbacks(liveTick)
+        if (!inForeground || session == null || liveScreen == Live.NONE || liveSeconds == 0) return
+        liveHandler.postDelayed(liveTick, LiveRefresh.delayMs(liveSeconds, liveFailures))
+    }
+
+    private fun liveRun() {
+        if (session == null || !inForeground || liveScreen == Live.NONE) return
+        if (busy || liveHold || openDialogs > 0) { liveSchedule(); return }     // não interrompe o operador; tenta de novo no próximo intervalo
+        when (liveScreen) {
+            Live.DASHBOARD -> loadDashboard(quiet = true)
+            Live.NETWORK -> loadNetwork(quiet = true)
+            Live.NONE -> {}
+        }
+    }
+
+    /** Segunda linha do status: quando foi a última leitura e o intervalo. */
+    private fun stampLive(failed: Boolean = false) {
+        val base = status.text.toString().lineSequence().firstOrNull().orEmpty()
+        val time = java.text.DateFormat.getTimeInstance().format(java.util.Date(liveLast))
+        val tail = when {
+            failed -> "Sem resposta do Core; última leitura às $time. Tentando de novo em ${LiveRefresh.delayMs(liveSeconds, liveFailures) / 1000} s."
+            liveSeconds == 0 -> "Atualizado às $time · atualização automática desligada"
+            else -> "Atualizado às $time · ao vivo a cada $liveSeconds s"
+        }
+        status.text = "$base\n$tail"
+    }
+
+    private fun trackDialog(dialog: android.app.Dialog) {
+        openDialogs++
+        dialog.setOnDismissListener { openDialogs = maxOf(0, openDialogs - 1) }
+    }
+
+    private fun expireSession() {
+        session = null
+        cache.clear()
+        resetPages()
+        liveScreen = Live.NONE
+        liveHandler.removeCallbacks(liveTick)
+        content.removeAllViews()
+        status.text = "Autenticação inválida ou expirada. Entre novamente."
+    }
+
     override fun onDestroy() {
+        liveHandler.removeCallbacks(liveTick)
         UpdateInstaller.unregister(this, installReceiver)
         updates.shutdownNow()
         generation++

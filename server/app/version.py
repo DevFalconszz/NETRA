@@ -1,3 +1,3 @@
 """Versão do NETRA Core e da Central de Comando (acompanha as pré-releases)."""
 
-VERSION = "0.2.4-experimental"
+VERSION = "0.2.5-experimental"

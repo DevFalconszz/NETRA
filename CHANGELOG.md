@@ -1,5 +1,5 @@
 > [!NOTE]
-> **NETRA · Navegação**  
+> **NETRA · Navegação**
 > [Visão](https://github.com/DevFalconszz/netra/blob/main/README.md) · [Documentação](https://github.com/DevFalconszz/netra/blob/main/docs/README.md) · [Arquitetura](https://github.com/DevFalconszz/netra/blob/main/docs/PROJECT.md) · [Rede local](https://github.com/DevFalconszz/netra/blob/main/docs/network-site-template/README.md) · [Roadmap](https://github.com/DevFalconszz/netra/blob/main/ROADMAP.md) · [Pitch](https://github.com/DevFalconszz/netra/blob/main/docs/PITCH.md) · [Segurança](https://github.com/DevFalconszz/netra/blob/main/SECURITY.md)
 
 # Changelog
@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `MOB-19` **atualização automática ("ao vivo")** no app: *Visão geral* e *Rede* se atualizam sozinhas a cada 20, 30 ou 60 s (botão *Ao vivo* alterna; também desliga), só com a tela aberta, sem piscar nem perder a rolagem, com a hora da última leitura, recuo exponencial se o Core não responde e pausa durante diálogos e resultado de ação. O Core guarda as leituras dos equipamentos por ~20 s, por isso 20 s é o menor intervalo. Testado na JVM; não validado em aparelho.
 - `CLI-01/02` **NETRA no terminal** ([ADR 0011](docs/adr/0011-terminal-primeiro.md)): comando `netra` com menu ASCII colorido (setas, atalhos, submenus) e comandos categorizados (`status`, `core`, `integracao`, `rede`, `modo`, `historico`, `atualizar`, `backup`, `logs`, `painel`, `configurar`) com `--json`; usa a API local da Central; o painel web abre só por `netra painel`. Só biblioteca padrão, com alternativa sem cor/ASCII. Corrige o atualizador, que dizia "versão mais recente" quando a consulta ao GitHub falhava. Testado com teclas simuladas e em pty real; outras distribuições e Windows não validados.
 - `ADP-16` **UniFi por conta local somente leitura** (para o Network self-hosted, que não oferece chave de API e cujo login pessoal exige 2FA): login por sessão só em `/api/login`, leituras `GET`, identidade fixada; Central e CLI (`--username`). Primeira leitura real no UniFi Network 10.1.89.
 - `ADP-03` **validado em pfSense real** (somente leitura): pfSense CE 2.7.2 + pfrest 2.4.3 via HTTPS, chave dedicada de leitura (5 endpoints). Nota: pfrest 2.4.3 é a última v2 com pacote para pfSense 2.7.2.

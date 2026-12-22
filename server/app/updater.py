@@ -246,13 +246,16 @@ def windows_command(installer: Path) -> list[str]:
 class Updater:
     def __init__(self, layout: Layout, *, current: str = VERSION, repo: str = REPO, api_base: str = API,
                  transport: Transport | None = None, before_apply: Callable[[], None] | None = None,
-                 request_restart: Callable[[list[str]], None] | None = None, install_dir: Path | None = None,
+                 request_restart: Callable[[list[str]], None] | None = None, after_failure: Callable[[], None] | None = None,
+                 install_dir: Path | None = None,
                  kind: str | None = None, clock: Callable[[], float] = time.time, can_install: bool | None = None):
         self.layout, self.current, self.repo, self.api_base = layout, current, repo, api_base.rstrip("/")
         loopback = urllib.parse.urlsplit(self.api_base).hostname in _LOOPBACK
         self._loopback = loopback
         self.transport = transport or Transport(allow_loopback=loopback)
         self._before_apply, self._request_restart = before_apply or (lambda: None), request_restart
+        self._stopped = False
+        self._after_failure = after_failure or (lambda: None)   # desfaz o que before_apply parou (ex.: religa o Core)
         self.kind = kind or os_kind()
         self.install_dir = install_dir or (Path(sys.executable).resolve().parent if frozen() else None)
         self._can_install = can_install
@@ -376,6 +379,7 @@ class Updater:
                 package.unlink(missing_ok=True)
                 raise UpdateError("checksum_mismatch", "A soma de verificação NÃO confere: o arquivo foi alterado ou corrompido. Nada foi instalado.")
             self._set("installing", 100)
+            self._stopped = True        # a partir daqui o Core foi parado: uma falha precisa religá-lo
             self._before_apply()
             if self.kind == "linux":
                 executable = apply_linux(package, self.install_dir)
@@ -388,7 +392,18 @@ class Updater:
                 self._request_restart(command)
         except UpdateError as error:
             package.unlink(missing_ok=True)
+            self._recover()
             self._set("error", None, error.message)
         except Exception:   # noqa: BLE001 — qualquer falha inesperada vira mensagem segura
             package.unlink(missing_ok=True)
+            self._recover()
             self._set("error", None, "Falha inesperada na atualização. Nada foi alterado.")
+
+    def _recover(self) -> None:
+        if not self._stopped:
+            return          # falhou antes de parar qualquer coisa (ex.: soma de verificação): nada a religar
+        self._stopped = False
+        try:
+            self._after_failure()
+        except Exception:   # noqa: BLE001 — a recuperação nunca mascara o erro original
+            pass

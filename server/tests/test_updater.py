@@ -367,3 +367,27 @@ def test_download_enforces_declared_size_in_the_real_transport(tmp_path):
 
 def test_path_helpers_stay_inside_expected_names():
     assert Path(updater.ASSETS["linux"]).name == LINUX and updater.SUMS == SUMS
+
+
+def test_failed_update_restarts_what_was_stopped(tmp_path):
+    up, _, events, install, _, layout = setup_flow(tmp_path, sums_hash="0" * 64)           # soma errada: falha depois do download
+    recovered = []
+    up._after_failure = lambda: recovered.append(1)
+    up.check()
+    up.install()
+    up._thread.join(15)
+    assert up.status()["phase"] == "error" and recovered == []                          # nada foi parado: não religa nada
+    up2, _, _, _, _, _ = setup_flow(tmp_path / "b")
+    broken = []
+    up2._before_apply = lambda: (_ for _ in ()).throw(RuntimeError("falha após parar o Core"))
+    up2._after_failure = lambda: broken.append(1)
+    up2.check()
+    up2.install()
+    up2._thread.join(15)
+    assert up2.status()["phase"] == "error" and "Falha inesperada" in up2.status()["message"] and broken == [1]
+    up3, _, _, _, _, _ = setup_flow(tmp_path / "c", sums_hash="0" * 64)
+    up3._after_failure = lambda: (_ for _ in ()).throw(RuntimeError("recuperação falhou"))
+    up3.check()
+    up3.install()
+    up3._thread.join(15)
+    assert up3.status()["phase"] == "error" and "NÃO confere" in up3.status()["message"]   # a recuperação não mascara o erro original

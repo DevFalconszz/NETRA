@@ -90,6 +90,7 @@ def run_central(layout: Layout, open_browser: bool = True, port: int = 0, autost
     supervisor = CoreSupervisor(layout)
     restart: dict = {}
     updater = Updater(layout, api_base=os.environ.get("NETRA_UPDATE_API", "https://api.github.com"), before_apply=supervisor.stop,
+                      after_failure=lambda: supervisor.start() if (layout.tls / "netra-core.crt").exists() else None,
                       request_restart=lambda command: (restart.update(command=command), setattr(server, "should_exit", True)))
     app = create_console_app(layout, token, supervisor, engine, updater=updater, stop=lambda: setattr(server, "should_exit", True))
     app.state.port = port

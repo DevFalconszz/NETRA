@@ -10,6 +10,8 @@ Segurança (tudo testado):
 import hmac
 import logging
 import socket
+import threading
+from collections.abc import Callable
 from datetime import datetime, timedelta, timezone
 from typing import Literal
 
@@ -96,7 +98,8 @@ def _problem(error: Exception, status: int = 400) -> JSONResponse:
     return _error("Não foi possível concluir a operação. Veja os registros do Core.", status)
 
 
-def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, engine: Engine, updater: Updater | None = None) -> FastAPI:
+def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, engine: Engine, updater: Updater | None = None,
+                       stop: Callable[[], None] | None = None) -> FastAPI:
     app = FastAPI(title="NETRA Central de Comando", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.port = 0
     updates = updater or Updater(layout)
@@ -347,6 +350,13 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
                                   "created_at": (r.created_at.isoformat() if r.created_at else None)} for r in rows]}
         except SQLAlchemyError:
             return {"data": []}
+
+    @app.post("/api/central/stop", dependencies=[Depends(authed)])
+    def stop_central():
+        if stop is None:
+            return _error("Encerramento remoto indisponível nesta execução.", 409)
+        threading.Timer(0.4, stop).start()   # responde antes de sair; o Core também é parado ao encerrar
+        return {"stopping": True}
 
     # ---------- atualização ----------
     def action_running() -> bool:

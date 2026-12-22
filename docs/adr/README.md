@@ -20,6 +20,7 @@ Registro curto das decisões que moldam o projeto. Cada ADR descreve contexto, d
 | [0008](0008-versionamento-api.md) | Versionamento e compatibilidade da API | Aceito; gate básico em pull requests |
 | [0009](0009-identidade-core-fixacao-chave.md) | Identidade do Core por fixação da chave pública | Aceito; implementação parcial |
 | [0010](0010-wireguard-acesso-remoto-operador-unico.md) | WireGuard como acesso remoto inicial de operador único | Proposto |
+| [0011](0011-terminal-primeiro.md) | NETRA terminal-primeiro (menu ASCII e comandos), painel web opcional | Aceito |
 
 ## Quando criar um ADR
 

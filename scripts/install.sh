@@ -43,7 +43,7 @@ case "$ARCH" in
 esac
 
 if [ "$UNINSTALL" -eq 1 ]; then
-  rm -rf "$PREFIX"; rm -f "$BIN/netra-central" "$APPS/netra-central.desktop"
+  rm -rf "$PREFIX"; rm -f "$BIN/netra-central" "$BIN/netra" "$APPS/netra-central.desktop"
   say "NETRA Central removido."
   say "Seus dados (banco, certificado, credenciais, backups) foram MANTIDOS em: $DATA"
   say "Para apagá-los também, só se tiver certeza: rm -rf \"$DATA\""
@@ -88,6 +88,7 @@ tar -xzf "$TMP/$ASSET" -C "$TMP/x"
 [ -x "$TMP/x/netra-central/netra-central" ] || die "pacote inválido."
 rm -rf "$PREFIX"; mkdir -p "$(dirname "$PREFIX")"; mv "$TMP/x/netra-central" "$PREFIX"
 ln -sf "$PREFIX/netra-central" "$BIN/netra-central"
+ln -sf "$PREFIX/netra-central" "$BIN/netra"      # NETRA no terminal: menu ASCII e comandos (`netra --help`)
 ICON="$PREFIX/logo.png"; [ -f "$ICON" ] || ICON="utilities-terminal"
 cat > "$APPS/netra-central.desktop" <<DESK
 [Desktop Entry]
@@ -100,7 +101,7 @@ Terminal=false
 Categories=Network;System;
 DESK
 say "Instalado em $PREFIX"
-case ":$PATH:" in *":$BIN:"*) ;; *) say "Dica: adicione $BIN ao PATH para usar o comando 'netra-central'." ;; esac
+case ":$PATH:" in *":$BIN:"*) ;; *) say "Dica: adicione $BIN ao PATH para usar os comandos 'netra' e 'netra-central'." ;; esac
 say "Dados ficarão em: $DATA"
 if [ "$LAUNCH" -eq 1 ]; then say "Abrindo a Central…"; (nohup "$PREFIX/netra-central" >/dev/null 2>&1 &) ; fi
-say "Pronto. Procure por 'NETRA Central' no menu de aplicativos ou execute: netra-central"
+say "Pronto. No terminal, execute: netra (menu ASCII; 'netra --help' lista os comandos). O painel web: 'netra painel' ou 'NETRA Central' no menu de aplicativos."

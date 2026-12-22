@@ -10,6 +10,7 @@ on:
       - "packaging/**"
       - "scripts/install.sh"
       - "scripts/test_update_e2e.py"
+      - "scripts/test_cli_e2e.py"
       - ".github/workflows/desktop.yml"
 
 permissions:
@@ -75,6 +76,9 @@ jobs:
           HOME="$RUNNER_TEMP/h" NETRA_HOME="$RUNNER_TEMP/h/dados" "$RUNNER_TEMP/h/.local/bin/netra-central" --version
           HOME="$RUNNER_TEMP/h" sh scripts/install.sh --uninstall
           rm SHA256SUMS-desktop.txt
+      - name: NETRA no terminal ponta a ponta (Linux)
+        if: runner.os == 'Linux'
+        run: python scripts/test_cli_e2e.py dist/netra-central/netra-central
       - name: Atualização automática ponta a ponta (Linux)
         if: runner.os == 'Linux'
         run: python scripts/test_update_e2e.py linux netra-central-linux-x64.tar.gz

@@ -11,7 +11,16 @@ from app.integrations.http import ReadOnlyClient, probe_fingerprint
 from app.paths import Layout, frozen
 
 LOG_LIMIT = 5 * 1024 * 1024
-CORE_PORT = 8443
+def _core_port() -> int:
+    """Porta do Core: 8443 por padrão; ``NETRA_CORE_PORT`` (1024-65535) resolve conflitos de porta."""
+    try:
+        value = int(os.environ.get("NETRA_CORE_PORT", "8443"))
+    except ValueError:
+        return 8443
+    return value if 1024 <= value <= 65535 else 8443
+
+
+CORE_PORT = _core_port()
 
 
 def self_command() -> list[str]:

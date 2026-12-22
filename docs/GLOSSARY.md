@@ -57,6 +57,7 @@ Termos usados no projeto, na documentação e no backlog. As definições são *
 |:--|:--|
 | **Core** | Serviço central em Python/FastAPI: API, inventário, autenticação e auditoria. |
 | **Gateway** | Ponto único de entrada seguro entre o app remoto e o Core; não expõe consoles administrativos. |
+| **`netra` (terminal)** | Comando principal do NETRA: menu ASCII colorido e comandos categorizados; o painel web é opcional ([ADR 0011](adr/0011-terminal-primeiro.md)). |
 | **Adapter (adaptador)** | Módulo que traduz a API de um fornecedor (pfSense, UniFi) para o modelo canônico do NETRA. |
 | **Conta local somente leitura** | Administrador do UniFi criado só no controlador (sem vínculo com a conta Ubiquiti e, por isso, sem 2FA) com o papel Somente leitura; o NETRA o usa quando não há chave de API ([INTEGRACOES](operations/INTEGRACOES.md)). |
 | **Modelo canônico** | Estrutura única de dados usada internamente, independente do fornecedor. |

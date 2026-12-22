@@ -1,6 +1,8 @@
 """Ponto de entrada único do NETRA: Central de Comando (padrão), Core, CLIs e autoteste.
 
-    netra-central                 abre a Central de Comando (navegador local)
+    netra                         NETRA no terminal: menu ASCII e comandos (`netra --help`)
+    netra-central                 em terminal abre o menu; fora dele (atalho do menu de apps) abre a Central web
+    netra-central central         abre a Central de Comando (navegador local)
     netra-central core            executa o Core em HTTPS (usado pela Central)
     netra-central integrations …  configura pfSense/UniFi no terminal
     netra-central backup …        backup e restauração
@@ -89,7 +91,7 @@ def run_central(layout: Layout, open_browser: bool = True, port: int = 0, autost
     restart: dict = {}
     updater = Updater(layout, api_base=os.environ.get("NETRA_UPDATE_API", "https://api.github.com"), before_apply=supervisor.stop,
                       request_restart=lambda command: (restart.update(command=command), setattr(server, "should_exit", True)))
-    app = create_console_app(layout, token, supervisor, engine, updater=updater)
+    app = create_console_app(layout, token, supervisor, engine, updater=updater, stop=lambda: setattr(server, "should_exit", True))
     app.state.port = port
     url = f"http://127.0.0.1:{port}/?t={token}"
     info = layout.home / "central.json"
@@ -147,8 +149,10 @@ def run_update(layout: Layout, check_only: bool, assume_yes: bool) -> int:
     updater = Updater(layout, api_base=os.environ.get("NETRA_UPDATE_API", "https://api.github.com"),
                       request_restart=lambda command: restart.update(command=command))
     status = updater.check(force=True)
-    if status["error"] and not status["latest"]:
+    if status["error"]:
         print("Não foi possível verificar agora:", {"offline": "sem conexão com o GitHub", "rate_limited": "limite de consultas do GitHub"}.get(status["error"], status["error"]))
+        if status["latest"] and status["available"]:
+            print(f"(Último resultado conhecido: versão {status['latest']['version']} disponível.)")
         return 1
     if not status["available"]:
         print(f"NETRA {status['current']} é a versão mais recente.")
@@ -250,6 +254,13 @@ def main(argv: list[str] | None = None) -> int:
     apply_environment(layout)
     _quiet_streams(layout)
     args = list(sys.argv[1:] if argv is None else argv)
+    program = os.path.basename(sys.argv[0]).lower()
+    terminal = sys.stdin is not None and sys.stdout is not None and sys.stdin.isatty() and sys.stdout.isatty()
+    if args[:1] == ["cli"] or program in ("netra", "netra.exe") or (not args and terminal):
+        # NETRA no terminal (menu ASCII e comandos categorizados); o painel web abre só quando escolhido (`netra painel`).
+        from app.tui.cli import run as cli
+
+        return cli(args[1:] if args[:1] == ["cli"] else args, layout)
     if args[:1] == ["integrations"]:
         from app.integrations.cli import main as integrations
 

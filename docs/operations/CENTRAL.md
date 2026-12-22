@@ -9,6 +9,23 @@
 
 A Central é o painel que roda **neste computador** (no navegador, em `127.0.0.1`) para instalar, configurar e supervisionar o Core, sem terminal. O celular continua falando só com o Core.
 
+## Pelo terminal (`netra`)
+
+O jeito principal de usar o NETRA é o terminal: **`netra`** abre um menu ASCII colorido (setas ou atalho de uma tecla; `Esc` volta), e cada recurso tem um comando:
+
+| Categoria | Exemplos |
+|:--|:--|
+| Visão geral | `netra status` · `netra rede` · `netra logs --linhas 100` |
+| Core | `netra core iniciar\|parar\|reiniciar\|status` |
+| Integrações | `netra integracao conectar unifi --url https://IP:8443 --usuario CONTA` · `listar` · `testar` · `relatorio pfsense` · `remover unifi` · `chave-acao pfsense` |
+| Modo | `netra modo ver` · `netra modo leitura` (kill switch) · `netra modo interacao --acao-id ID --confirmo` · `netra historico` |
+| Atualização | `netra atualizar` (estado) · `verificar` · `instalar` · `auto-ligar\|auto-desligar` |
+| Backup | `netra backup criar` · `netra backup listar` |
+| Painel web | `netra painel` (abre o visual no navegador; `--sem-abrir` só mostra o link) |
+| Primeiro uso | `netra configurar` |
+
+Todos aceitam `--json` (para scripts) e `--sem-cor`. Segredos nunca vão na linha de comando: são pedidos sem eco ou lidos de variável de ambiente (`--segredo-env`, `--senha-env`). O terminal usa a mesma API local da Central (iniciada em segundo plano quando preciso), então tem o mesmo comportamento do painel web. Decisão: [ADR 0011](../adr/0011-terminal-primeiro.md).
+
 ## O que ela faz
 
 | Área | O que oferece |

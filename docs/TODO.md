@@ -1,5 +1,5 @@
 > [!NOTE]
-> **NETRA · Navegação**  
+> **NETRA · Navegação**
 > [Visão](../README.md) · [Documentação](README.md) · [Plano mestre](PLAN.md) · [Arquitetura](PROJECT.md) · [Roadmap](../ROADMAP.md) · [Segurança](../SECURITY.md) · [Glossário](GLOSSARY.md)
 
 # ✅ NETRA · Backlog executável
@@ -337,9 +337,9 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 | `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Apenas orientação no [guia](operations/SERVICO.md); instalação não validada |
 | `OPS-13` | 🟡 | Central de Comando (PC) | P1 | `SETUP-04`, `ADP-13` | [Central local](operations/CENTRAL.md): primeiro uso, Core, celular, conexão pfSense/UniFi em 2 passos, relatório de compatibilidade, logs e backup; console só em loopback com token, `Host`/`Origin` e CSP testados (`test_console.py`); autoteste do executável passa no Linux; uso com equipamentos reais e Windows interativo pendentes |
 | `OPS-14` | 🟡 | Empacotamento e instalação de 1 clique | P1 | `OPS-13` | Executável PyInstaller, instalador Linux (`install.sh`, SHA-256, sem root) testado localmente, instalador Windows (Inno Setup) e [workflow](../.github/workflows/desktop.yml) que constrói e testa os dois no CI; [guia](operations/INSTALAR.md); pacotes não assinados, sem macOS/ARM/serviço no boot |
-| `CLI-01` | ⬜ | Menu ASCII colorido com atalhos de teclado (`netra`) | P0 | `OPS-13` | Entrada principal do NETRA no terminal; abre o painel web visual só quando escolhido; compatível com as principais distribuições Linux (sem dependências além do Python/terminal; fallback sem cor) |
-| `CLI-02` | ⬜ | Comandos completos e categorizados (`netra <categoria> <ação>`) | P0 | `CLI-01` | Mesmas funções do painel: Core, integrações, modo de interação, ações, atualização, backup, logs, relatório; saída legível e `--json` para scripts |
-| `CLI-03` | ⬜ | Compatibilidade multi-distro e testes do terminal | P1 | `CLI-01` | Teste em Debian/Ubuntu, Fedora, Arch e Alpine (contêineres) e terminais sem cor/UTF-8; critérios no ADR |
+| `CLI-01` | 🟡 | Menu ASCII colorido com atalhos de teclado (`netra`) | P0 | `OPS-13` | [Menu](../server/app/tui/menu.py) em ANSI/`termios` (só biblioteca padrão), setas e atalhos, submenus, fallback sem cor/ASCII e sem TTY; [ADR 0011](adr/0011-terminal-primeiro.md); testado com teclas simuladas e **em terminal (pty) real neste PC**; falta paridade total com o painel e teste em outras distribuições |
+| `CLI-02` | 🟡 | Comandos completos e categorizados (`netra <categoria> <ação>`) | P0 | `CLI-01` | [Comandos](../server/app/tui/commands.py): status, core, integracao, rede, modo, historico, atualizar, backup, logs, painel, configurar, com `--json`; `test_tui.py` e uso real contra pfSense/UniFi; faltam chaves de ação e relatório completo no menu |
+| `CLI-03` | 🟡 | Compatibilidade multi-distro e testes do terminal | P1 | `CLI-01` | Executável real validado em contêineres Debian estável, Ubuntu 22.04, Fedora e Arch (versão, ajuda e autoteste completo com Core); `scripts/test_cli_e2e.py` (Linux, também no CI); alternativa sem cor/ASCII/sem TTY testada. Pendentes: Alpine/musl (o executável é glibc), Windows em terminal real e terminais sem UTF-8 reais |
 | `OPS-15` | 🟡 | Atualização automática da Central (PC) | P1 | `OPS-14` | [Atualizador](../server/app/updater.py): consulta o GitHub oficial (6 h, desligável), identifica versão mais nova com pacote e soma completos, confere SHA-256 e tamanho, recusa durante ação em equipamento; Linux troca a pasta com reversão e Windows roda o instalador silencioso e reabre; cartão na Central e `netra-central update`; testes (`test_updater.py`, `test_console.py`), **ponta a ponta com o executável real no Linux** e contra o GitHub real; Windows validado só pelo CI; sem assinatura de código (`SEC-16`) |
 | `MOB-18` | 🟡 | Atualização automática do app Android | P1 | `MOB-05` | Verificador (só versão mais nova, só URLs do repositório oficial), faixa na tela inicial com resultado guardado, download com SHA-256 e instalação pelo `PackageInstaller` (confirmação do sistema, mesma assinatura); testes JVM e verificação contra o GitHub real; permissão, instalador e interface **não validados em aparelho** |
 | `SEC-16` | ⬜ | Assinatura de releases e artefatos | P1 | `OPS-15` | Assinar os pacotes (Authenticode no Windows, assinatura dos checksums) e verificar no atualizador, eliminando a dependência exclusiva do canal do GitHub |
@@ -404,6 +404,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-22 | `CLI-01/02` (🟡): comando `netra` (menu ASCII e comandos categorizados) e [ADR 0011](adr/0011-terminal-primeiro.md); `CLI-03` (outras distribuições) pendente. |
 | 2026-12-22 | `ADP-16`: UniFi clássico por conta local somente leitura (o controlador self-hosted não oferece chave de API); primeira leitura real. |
 | 2026-12-22 | `ADP-03`: primeira validação em pfSense real (somente leitura); `CLI-01..03` registradas (NETRA priorizando terminal com painel ASCII). |
 | 2026-12-23 | `OPS-15`, `MOB-18`: atualização automática (identificação e instalação guiada) na Central e no app, versão 0.2.1; `SEC-16` registrada (assinatura de pacotes). |

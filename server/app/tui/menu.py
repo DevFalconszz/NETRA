@@ -86,7 +86,7 @@ class Menu:
         self._do("modo", acao="interacao", acao_id=chosen, confirmo=True)
 
     def _sub(self, title: str, items) -> None:
-        self._loop(title, items + [("v", "Voltar", None)], root=False)
+        self._loop(title, items + [("0", "Voltar", None)], root=False)
 
     def _loop(self, title: str, items, root: bool) -> int:
         selected = 0
@@ -99,7 +99,7 @@ class Menu:
             lines += ["", *self._items(items, selected), "", self.ui.paint("↑/↓ ou letra · Enter escolhe · Esc " + ("sai" if root else "volta"), "grey")]
             self._write(lines)
             key = self.keys()
-            if key in ("q", "esc") or (not root and key == "v"):
+            if key in ("q", "esc") or (not root and key == "0"):
                 return 0
             if key == "up":
                 selected = (selected - 1) % len(items)

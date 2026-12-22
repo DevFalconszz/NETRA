@@ -142,19 +142,19 @@ def test_menu_shortcuts_arrows_and_submenus(term):
     assert "NETRA" in screen and "Core: parado" in screen and "[S] Status geral" in screen
     screen = run_menu(client, "down", "enter", "x", "esc")                    # seta + Enter abre "Rede ao vivo"
     assert "pfSense não conectado" in screen
-    screen = run_menu(client, "c", "s", "x", "v", "q")                        # submenu Core → Ver estado → voltar
+    screen = run_menu(client, "c", "s", "x", "0", "q")                        # submenu Core → Ver estado → voltar
     assert "Core" in screen and "[I] Iniciar" in screen and "parado" in screen
-    screen = run_menu(client, "m", "k", "x", "v", "q")                        # kill switch pelo menu
+    screen = run_menu(client, "m", "k", "x", "0", "q")                        # kill switch pelo menu
     assert "somente leitura" in screen
 
 
 def test_menu_shows_errors_instead_of_crashing_and_interaction_needs_typed_confirmation(term):
     cli, layout, supervisor, client, http = term
-    screen = run_menu(client, "c", "i", "x", "v", "q")                        # iniciar sem configuração inicial
+    screen = run_menu(client, "c", "i", "x", "0", "q")                        # iniciar sem configuração inicial
     assert "configuração inicial" in screen
     out = io.StringIO()
     answers = iter(["pfsense.wol.send", "nao"])
-    Menu(client, Ui(width=80), out, keys=keys_from("m", "a", "x", "v", "q"), ask=lambda prompt="": next(answers, "")).run()
+    Menu(client, Ui(width=80), out, keys=keys_from("m", "a", "x", "0", "q"), ask=lambda prompt="": next(answers, "")).run()
     assert "Nada foi alterado" in out.getvalue()
     assert client.call("GET", "/api/mode")["mode"] == "read_only"            # sem digitar ENTENDI, o modo não muda
 

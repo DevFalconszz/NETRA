@@ -103,7 +103,7 @@ flowchart LR
        └── Automação supervisionada (futura)
 ```
 
-**A primeira entrega será somente leitura e usará dados sintéticos.** A administração remota real depende de autenticação, autorização, auditoria e revisão de segurança.
+**O padrão é somente leitura.** Existe um **modo de interação** opcional e experimental, desligado por padrão e ligável só no computador do Core, para executar ações catalogadas com senha, confirmação, limites e auditoria ([guia](docs/operations/ACOES.md)); foi testado apenas contra equipamentos falsos. A administração remota real continua dependendo de revisão de segurança.
 
 O Gateway é uma camada de acesso seguro: HTTPS do Core ou proxy no uso local e proxy protegido com controles adicionais no acesso remoto. Não é necessário instalar o NETRA no firewall nem dedicar uma placa a cada dispositivo; o Master usa conectividade, rotas e VLANs autorizadas. Veja o [ADR 0007](docs/adr/0007-master-client.md).
 

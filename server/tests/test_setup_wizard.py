@@ -138,3 +138,26 @@ def test_migration_runs_in_process_against_configured_database(tmp_path, monkeyp
     migrate.upgrade(url)
     assert "asset" in inspect(create_engine(url)).get_table_names()
     migrate.upgrade(url)  # idempotente
+
+
+def test_upgrade_with_backup_migrates_an_older_database_and_keeps_a_copy(tmp_path):
+    import sqlite3
+
+    from alembic import command
+
+    from app import migrate
+
+    database = tmp_path / "dados" / "netra.db"
+    url = f"sqlite:///{database}"
+    command.upgrade(migrate._config(url), "0004")                      # instalação antiga, sem a tabela de ações
+    assert migrate.pending(url)[0] == "0004"
+    assert "action_execution" not in {r[0] for r in sqlite3.connect(database).execute("select name from sqlite_master")}
+    saved = migrate.upgrade_with_backup(url, database, tmp_path / "backups")
+    assert saved is not None and saved.name.startswith("netra-antes-0004-") and saved.stat().st_mode & 0o777 == 0o600
+    assert "action_execution" not in {r[0] for r in sqlite3.connect(saved).execute("select name from sqlite_master")}   # a cópia é a anterior
+    current, head = migrate.pending(url)
+    assert current == head
+    assert "action_execution" in {r[0] for r in sqlite3.connect(database).execute("select name from sqlite_master")}
+    assert migrate.upgrade_with_backup(url, database, tmp_path / "backups") is None     # já atualizado: nada a copiar
+    fresh = f"sqlite:///{tmp_path / 'novo' / 'netra.db'}"
+    assert migrate.upgrade_with_backup(fresh, tmp_path / "novo" / "netra.db", tmp_path / "backups") is None   # instalação nova

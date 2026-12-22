@@ -10,6 +10,7 @@ import android.text.Spanned
 import android.text.style.ForegroundColorSpan
 import android.view.Gravity
 import android.widget.HorizontalScrollView
+import android.widget.ScrollView
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -440,10 +441,11 @@ class MainActivity : Activity() {
             head.addView(label("O Core consulta os equipamentos; este app só exibe o resultado e não guarda credenciais deles.", 13f, Palette.muted)
                 .apply { setPadding(0, dp(6), 0, 0) })
             content.addView(head)
+            modeBanner(snap.actions)
             connectionsCard(snap)
             linkCard(snap)
-            snap.pfsense?.let { pfSenseCard(it) }
-            snap.unifi?.let { unifiCard(it) }
+            snap.pfsense?.let { pfSenseCard(it, snap.actions) }
+            snap.unifi?.let { unifiCard(it, snap.actions) }
             reveal()
         }
     }
@@ -478,7 +480,7 @@ class MainActivity : Activity() {
         content.addView(card)
     }
 
-    private fun pfSenseCard(view: PfSenseView) {
+    private fun pfSenseCard(view: PfSenseView, actions: ActionsStatus?) {
         sectionHeader("pfSense${view.version?.let { " · $it" } ?: ""}", null, null)
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; setPadding(0, 0, 0, dp(8)) }
         fun tile(name: String, value: String) = LinearLayout(this).apply {
@@ -502,10 +504,24 @@ class MainActivity : Activity() {
         card.addView(label("SERVIÇOS", 11f, Palette.accent).apply { setPadding(0, dp(12), 0, 0) })
         card.addView(label(if (view.services.isEmpty()) "Sem informação." else if (stopped.isEmpty()) "Nenhum serviço habilitado está parado."
             else "Parados: " + stopped.joinToString(", ") { it.name }, 14f, if (stopped.isEmpty()) Palette.muted else Palette.warn))
+        // Atalhos de controle: só aparecem se o Core permitir (modo de interação, ação habilitada e chave de ação).
+        val restart = actions?.usable("pfsense.service.restart")
+        val reboot = actions?.usable("pfsense.system.reboot")
+        if (restart != null || reboot != null) {
+            card.addView(label("ATALHOS", 11f, Palette.accent).apply { setPadding(0, dp(12), 0, 0) })
+            val row = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+            val flow = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
+            val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            if (restart != null) view.services.filter { it.name in pfSenseServices }.forEach { s ->
+                line.addView(smallAction("Reiniciar ${s.name}", false) { startAction(restart, mapOf("service" to s.name)) })
+            }
+            if (reboot != null) line.addView(smallAction("Reiniciar pfSense", true) { startAction(reboot, emptyMap()) })
+            flow.addView(line); row.addView(flow); card.addView(row)
+        }
         content.addView(card)
     }
 
-    private fun unifiCard(view: UnifiView) {
+    private fun unifiCard(view: UnifiView, actions: ActionsStatus?) {
         sectionHeader("UniFi · ${view.site}${view.version?.let { " · $it" } ?: ""}", null, null)
         val card = panel()
         card.addView(label("CLIENTES", 11f, Palette.accent))
@@ -517,6 +533,15 @@ class MainActivity : Activity() {
             val details = listOfNotNull(d.model, d.firmware?.let { "fw $it" }, if (d.updatable == true) "atualização disponível" else null,
                 d.cpu?.let { "CPU ${NetworkLabels.percent(it)}" }, d.memory?.let { "mem ${NetworkLabels.percent(it)}" })
             if (details.isNotEmpty()) card.addView(label(details.joinToString(" · "), 12f, Palette.muted))
+            val id = d.id
+            val restart = actions?.usable("unifi.device.restart")
+            val power = actions?.usable("unifi.port.powercycle")
+            if (id != null && d.state == "online" && (restart != null || power != null)) {
+                val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                if (restart != null) line.addView(smallAction("Reiniciar", true) { startAction(restart, mapOf("device_id" to id)) })
+                if (power != null) line.addView(smallAction("Ciclar PoE…", false) { askPort(power, id, d.name) })
+                card.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(line) })
+            }
         }
         if (view.devices.size > 20) card.addView(label("e mais ${view.devices.size - 20} dispositivos.", 12f, Palette.muted).apply { setPadding(0, dp(6), 0, 0) })
         card.addView(secondaryButton("Ver clientes conectados") { if (!busy) loadUnifiClients() })
@@ -544,6 +569,176 @@ class MainActivity : Activity() {
             if ((rows?.length() ?: 0) > 100) text("Mostrando os primeiros 100.")
             content.addView(secondaryButton("Voltar à rede") { loadNetwork() })
         }
+    }
+
+    // ---------- Controle (ações pelo Core; o app só pede e exibe) ----------
+
+    private val pfSenseServices = listOf("dhcpd", "unbound", "ntpd", "dpinger", "syslogd")
+
+    private fun <T> background(work: () -> T, done: (Result<T>) -> Unit) {
+        val current = generation
+        worker.execute {
+            val result = runCatching(work)
+            runOnUiThread { if (current == generation && !isFinishing && !isDestroyed) done(result) }
+        }
+    }
+
+    private fun modeBanner(actions: ActionsStatus?) {
+        val card = panel()
+        if (actions == null) {
+            card.addView(label("CONTROLE", 11f, Palette.accent))
+            card.addView(label("Estado do controle indisponível", 16f, Palette.muted, bold = true))
+        } else {
+            val usable = actions.actions.count { it.enabled && it.credentialConfigured }
+            card.addView(label("MODO DE OPERAÇÃO", 11f, Palette.accent))
+            card.addView(dot(if (actions.interactive) "Modo de interação ativo · $usable ação(ões) utilizável(is)" else "Modo somente leitura",
+                if (actions.interactive) Palette.warn else Palette.accent).apply { textSize = 16f })
+            card.addView(label(if (actions.interactive) "Cada ação pede sua senha e mostra o impacto antes de executar. Quem desliga o modo é a Central, no computador do Core."
+                else "Para controlar pfSense e UniFi, ative o modo de interação e habilite ações na Central de Comando, no computador do Core.",
+                12f, Palette.muted).apply { setPadding(0, dp(6), 0, 0) })
+            if (actions.interactive) card.addView(secondaryButton("Histórico de ações") { if (!busy) loadExecutions() })
+        }
+        content.addView(card)
+    }
+
+    private fun smallAction(text: String, danger: Boolean, action: () -> Unit) = Button(this).apply {
+        this.text = text; isAllCaps = false; textSize = 12f; minHeight = dp(44); minimumHeight = dp(44); minWidth = 0; minimumWidth = 0
+        setPadding(dp(12), 0, dp(12), 0)
+        setTextColor(if (danger) Palette.danger else Palette.text)
+        setBackgroundResource(R.drawable.netra_chip)
+        layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8); topMargin = dp(8) }
+        setOnClickListener { if (!busy) action() }
+    }
+
+    /** Passo 1: o Core resolve o alvo e descreve o impacto (nada é executado ainda). */
+    private fun startAction(info: ActionInfo, params: Map<String, Any>) {
+        val active = session ?: return
+        runRequest("Verificando o alvo…", { active.auth.read { active.client.previewAction(it, info.id, params) } }, keepContent = true) { json ->
+            status.text = "Rede · lida pelo Core"
+            showPreview(info, PreviewView.parse(json))
+        }
+    }
+
+    /** Passo 2: senha (reautenticação) e, nas ações de alto impacto, digitar o nome do alvo. */
+    private fun showPreview(info: ActionInfo, preview: PreviewView) {
+        val active = session ?: return
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), dp(4)) }
+        fun line(text: String, size: Float, color: Int, bold: Boolean = false) = box.addView(label(text, size, color, bold).apply { setPadding(0, dp(6), 0, 0) })
+        line(ActionLabels.tier(preview.tier), 11f, if (preview.tier == "T2") Palette.danger else Palette.accent, true)
+        line("Alvo: ${preview.targetLabel}", 16f, Palette.text, true)
+        line(preview.impact, 14f, Palette.muted)
+        line("Reversão: ${preview.reversal}", 13f, Palette.muted)
+        preview.unvalidated?.let { line("Atenção: ainda não confirmado no seu equipamento. $it", 13f, Palette.warn) }
+        preview.checks.forEach { (ok, text) -> line((if (ok) "✓ " else "✗ ") + text, 13f, if (ok) Palette.accent else Palette.danger) }
+        val message = label("", 13f, Palette.danger).apply { setPadding(0, dp(8), 0, 0) }
+        var password: EditText? = null
+        var typed: EditText? = null
+        if (preview.ok && preview.previewId != null) {
+            password = EditText(this).apply {
+                hint = "Sua senha de administrador"; contentDescription = "Senha de administrador para confirmar"
+                inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+                importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO; setSingleLine(true)
+                setTextColor(Palette.text); setHintTextColor(Color.rgb(168, 189, 181)); setBackgroundResource(R.drawable.netra_field); setPadding(dp(14), 0, dp(14), 0); minHeight = dp(52)
+                layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) }
+            }
+            box.addView(password)
+            if (preview.typed) {
+                typed = EditText(this).apply {
+                    hint = "Digite exatamente: ${preview.targetLabel}"; contentDescription = "Confirme digitando o nome do alvo"
+                    importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO; setSingleLine(true)
+                    setTextColor(Palette.text); setHintTextColor(Color.rgb(168, 189, 181)); setBackgroundResource(R.drawable.netra_field); setPadding(dp(14), 0, dp(14), 0); minHeight = dp(52)
+                    layoutParams = LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(10) }
+                }
+                box.addView(typed)
+            }
+        } else {
+            preview.reasons.forEach { line(it, 14f, Palette.warn) }
+        }
+        box.addView(message)
+        val builder = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(preview.title).setView(ScrollView(this).apply { addView(box) }).setNegativeButton("Cancelar", null)
+        if (preview.ok && preview.previewId != null) builder.setPositiveButton("Executar", null)
+        val dialog = builder.create()
+        dialog.show()
+        dialog.window?.setBackgroundDrawableResource(R.drawable.netra_panel)
+        val idempotencyKey = java.util.UUID.randomUUID().toString()   // reenvio após falha de rede não duplica a ação
+        dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE)?.setOnClickListener { button ->
+            val pw = password?.text?.toString().orEmpty()
+            val confirm = typed?.text?.toString()
+            password?.text?.clear()
+            if (pw.isEmpty()) { message.text = "Informe sua senha."; return@setOnClickListener }
+            if (preview.typed && confirm.isNullOrEmpty()) { message.text = "Digite o nome do alvo para confirmar."; return@setOnClickListener }
+            button.isEnabled = false
+            message.setTextColor(Palette.muted); message.text = "Executando…"
+            background({ active.auth.read { active.client.executeAction(it, preview.previewId!!, pw, confirm, idempotencyKey) } }) { result ->
+                result.onSuccess { dialog.dismiss(); watchExecution(info, ExecutionView.parse(it)) }
+                    .onFailure { error ->
+                        message.setTextColor(Palette.danger); message.text = ActionLabels.failure(error)
+                        if (error is CoreClient.Failure && error.status == 401) dialog.dismiss() else button.isEnabled = true
+                    }
+            }
+        }
+    }
+
+    /** Mostra o resultado no topo da tela e acompanha a verificação feita pelo Core. */
+    private fun watchExecution(info: ActionInfo, first: ExecutionView) {
+        val card = panel()
+        val title = label(first.title, 16f, Palette.text, true)
+        val state = label("", 14f, Palette.muted)
+        val detail = label("", 12f, Palette.muted)
+        card.addView(label("AÇÃO", 11f, Palette.accent)); card.addView(title)
+        card.addView(label(first.target, 13f, Palette.muted)); card.addView(state); card.addView(detail)
+        content.addView(card, 0)
+        content.scrollTo(0, 0)
+        var polls = 0
+        fun show(view: ExecutionView) {
+            state.text = ActionLabels.status(view.status)
+            state.setTextColor(when (view.status) { "verified" -> Palette.accent; "failed" -> Palette.danger; "unverified" -> Palette.warn; else -> Palette.muted })
+            detail.text = view.detail.orEmpty()
+        }
+        fun poll(view: ExecutionView) {
+            show(view)
+            if (view.finished(info.verified) || ++polls > 70 || !card.isAttachedToWindow) return
+            card.postDelayed({
+                val active = session ?: return@postDelayed
+                background({ active.auth.read { active.client.actionExecution(it, view.id) } }) { result ->
+                    result.onSuccess { poll(ExecutionView.parse(it)) }.onFailure { detail.text = ActionLabels.failure(it) }
+                }
+            }, 3000)
+        }
+        poll(first)
+    }
+
+    private fun loadExecutions() {
+        val active = session ?: return
+        runRequest("Carregando o histórico…", { active.auth.read { active.client.actionExecutions(it) } }) { response ->
+            content.removeAllViews()
+            selectNavigation(network)
+            status.text = "Histórico de ações · lido pelo Core"
+            sectionHeader("Histórico de ações", null, null)
+            val rows = response.optJSONArray("data")
+            if (rows == null || rows.length() == 0) text("Nenhuma ação executada ainda.")
+            else for (i in 0 until rows.length()) {
+                val e = ExecutionView.parse(rows.getJSONObject(i))
+                val color = when (e.status) { "verified" -> Palette.accent; "failed" -> Palette.danger; "unverified" -> Palette.warn; else -> Palette.unknown }
+                content.addView(listRow("${e.title} — ${e.target}", ActionLabels.status(e.status) + (e.detail?.let { " · $it" } ?: ""), color, null))
+            }
+            content.addView(secondaryButton("Voltar à rede") { loadNetwork() })
+        }
+    }
+
+    private fun askPort(info: ActionInfo, deviceId: String, deviceName: String) {
+        val input = EditText(this).apply {
+            hint = "Número da porta (1 a 128)"; inputType = android.text.InputType.TYPE_CLASS_NUMBER; setSingleLine(true)
+            setTextColor(Palette.text); setHintTextColor(Color.rgb(168, 189, 181)); setPadding(dp(16), dp(8), dp(16), dp(8))
+        }
+        val dialog = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Ciclar PoE · $deviceName").setView(input).setNegativeButton("Cancelar", null)
+            .setPositiveButton("Continuar") { _, _ ->
+                val port = input.text.toString().toIntOrNull()
+                if (port == null || port !in 1..128) status.text = "Porta inválida (1 a 128)." else startAction(info, mapOf("device_id" to deviceId, "port" to port))
+            }.create()
+        dialog.show()
     }
 
     // ---------- Listas ----------
@@ -918,7 +1113,7 @@ class MainActivity : Activity() {
                         status.text = "Autenticação inválida ou expirada. Entre novamente."
                     } else {
                         if (!keepContent) content.removeAllViews()
-                        status.text = RequestMessage.forFailure(error)
+                        status.text = ActionLabels.failure(error)
                     }
                 })
                 controls()

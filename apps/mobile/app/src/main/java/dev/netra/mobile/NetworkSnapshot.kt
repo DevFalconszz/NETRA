@@ -8,7 +8,7 @@ import java.util.Locale
 class Gateway(val name: String, val status: String, val latencyMs: Double?, val lossPercent: Double?)
 class PfInterface(val name: String, val up: Boolean)
 class PfService(val name: String, val running: Boolean?, val enabled: Boolean?)
-class UnifiDevice(val name: String, val model: String?, val state: String, val firmware: String?, val updatable: Boolean?,
+class UnifiDevice(val id: String?, val name: String, val model: String?, val state: String, val firmware: String?, val updatable: Boolean?,
                   val cpu: Double?, val memory: Double?)
 
 class PfSenseView(val version: String?, val cpu: Double?, val memory: Double?, val temperature: Double?, val uptimeSeconds: Double?,
@@ -20,7 +20,7 @@ class UnifiView(val version: String?, val site: String, val devices: List<UnifiD
 class NetworkSnapshot(
     val states: Map<String, String>,
     val linkState: String, val linkOverall: String, val gateways: List<Gateway>,
-    val pfsense: PfSenseView?, val unifi: UnifiView?,
+    val pfsense: PfSenseView?, val unifi: UnifiView?, val actions: ActionsStatus? = null,
 ) {
     companion object {
         private fun num(o: JSONObject, key: String): Double? =
@@ -55,16 +55,16 @@ class NetworkSnapshot(
             return UnifiView(
                 str(response, "version"), str(data, "site_name") ?: "Site",
                 list(data.optJSONArray("devices")) {
-                    UnifiDevice(str(it, "name") ?: "Dispositivo", str(it, "model"), it.optString("state", "unknown"), str(it, "firmware"),
+                    UnifiDevice(str(it, "id"), str(it, "name") ?: "Dispositivo", str(it, "model"), it.optString("state", "unknown"), str(it, "firmware"),
                         it.opt("firmware_updatable") as? Boolean, num(it, "cpu_percent"), num(it, "memory_percent"))
                 },
                 data.optInt("devices_total", 0), clients.optInt("total", 0), clients.optInt("wired", 0), clients.optInt("wireless", 0),
             )
         }
 
-        fun from(integrations: JSONObject, link: JSONObject, pfsense: JSONObject, unifi: JSONObject) = NetworkSnapshot(
+        fun from(integrations: JSONObject, link: JSONObject, pfsense: JSONObject, unifi: JSONObject, actions: JSONObject? = null) = NetworkSnapshot(
             states(integrations), link.optString("state", "bad_response"), link.optString("overall", "unknown"),
-            list(link.optJSONArray("gateways"), ::gateway), pfsense(pfsense), unifi(unifi),
+            list(link.optJSONArray("gateways"), ::gateway), pfsense(pfsense), unifi(unifi), ActionsStatus.parse(actions),
         )
     }
 }

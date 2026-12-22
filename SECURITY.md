@@ -49,11 +49,15 @@ O detalhamento STRIDE, ativos, fronteiras e riscos residuais está em [docs/secu
 
 ## Reportar uma vulnerabilidade
 
-- Prefira o canal privado do GitHub: **Security → Advisories → Report a vulnerability**, quando disponível.
-- Se o canal privado não estiver habilitado, abra uma issue **sem detalhes exploráveis** pedindo contato.
-- Inclua versão/commit, impacto, passos de reprodução e sugestão de correção.
-- Não publique exploits, credenciais ou dados de terceiros em issues públicas.
-- Um SLA formal de resposta ainda não existe; o projeto é mantido de forma independente.
+**Canal privado (preferido):** na aba **Security** do repositório, use **Report a vulnerability** (relato privado de vulnerabilidades do GitHub, habilitado). Não abra issue pública com detalhes exploráveis.
+
+Inclua: versão ou commit, impacto, passos para reproduzir e, se possível, uma sugestão de correção. **Não envie** senhas, chaves, tokens, topologias ou dados de redes reais: use dados sintéticos.
+
+**O que esperar (meta de melhor esforço, não é um SLA contratual):** o projeto é mantido de forma independente. A meta é confirmar o recebimento em até 7 dias e informar a avaliação inicial em até 30 dias; a correção depende da gravidade e da complexidade. A divulgação pública deve esperar a correção ou um acordo com o mantenedor. Relatos feitos de boa-fé, sem acesso a dados de terceiros e sem degradar serviços, não serão tratados como hostis.
+
+**Versões cobertas:** apenas a **pré-release mais recente**; não há versões estáveis nem suporte a versões antigas (ver [política de versões](docs/RELEASE.md)).
+
+**Fora de escopo:** ataques que exijam controle prévio do computador do Core ou do aparelho, engenharia social, negação de serviço volumétrica e achados em dependências sem caminho de exploração no NETRA (reporte-os ao projeto de origem).
 
 ## Checklist antes de publicar qualquer ambiente
 
@@ -71,7 +75,7 @@ O detalhamento STRIDE, ativos, fronteiras e riscos residuais está em [docs/secu
 | Controle | Estado |
 |:--|:--|
 | Site estático público | ✅ Publicado, sem dados sensíveis. |
-| Backend / autenticação | 🟡 Endpoints experimentais; provisionamento, auditoria e autorização pendentes. |
+| Backend / autenticação | 🟡 Endpoints experimentais; provisionamento local, auditoria e escopos por papel implementados; revisão independente pendente. |
 | Gateway / túnel | ⏳ Não implementado. |
 | Auditoria / automação | ⛔ Fora do MVP. |
 | Política formal de disclosure | ⏳ Em definição. |

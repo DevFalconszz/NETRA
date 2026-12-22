@@ -29,6 +29,12 @@ class CoreIntegrationTest {
         assertEquals("unknown", network.linkOverall)
         assertEquals(true, network.gateways.isEmpty() && network.pfsense == null && network.unifi == null)
         assertEquals("not_configured", client.unifiClients(token).getString("state"))
+        // Controle: padrão somente leitura; o Core recusa a ação e o app lê o motivo do envelope de erro.
+        val control = network.actions!!
+        assertEquals(false, control.interactive)
+        assertEquals(true, control.actions.isNotEmpty() && control.actions.none { it.enabled })
+        val denied = assertThrows(CoreClient.Failure::class.java) { client.previewAction(token, "pfsense.wol.send", mapOf("mac" to "aa:bb:cc:dd:ee:01", "interface" to "lan")) }
+        assertEquals(403, denied.status); assertEquals("actions_disabled", denied.code); assertEquals(true, denied.serverMessage!!.contains("somente leitura"))
         assertEquals(4, client.assets(token).getJSONObject("pagination").getInt("total"))
         assertEquals(1, client.assets(token, query = "SW-CORE").getJSONObject("pagination").getInt("total"))
         assertEquals(0, client.assets(token, offset = 50).getJSONArray("data").length())

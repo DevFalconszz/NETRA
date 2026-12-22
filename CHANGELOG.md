@@ -10,6 +10,10 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- Pré-release `0.2.0-experimental`: modo de interação e motor de ações, atalhos no app e atualização segura de instalações existentes.
+- `AUTO-01..09`, `ADP-15` **modo de interação e motor de ações** (experimental, desligado por padrão): catálogo T1/T2 (reiniciar dispositivo UniFi e serviço/firewall do pfSense, ciclar PoE, Wake-on-LAN pelo pfSense), modo e kill switch locais controlados só pela Central, chave de ação separada, cliente de escrita com allowlist exata e identidade fixada, pré-visualização de uso único, senha a cada execução com limite de tentativas, confirmação digitada (T2), cooldown, teto por hora, idempotência, trava por alvo, auditoria e verificação posterior; Central (modo, ações, chave de ação, histórico) e atalhos no app. Testado contra pfSense e UniFi **falsos** (inclusive app → Core real); equipamentos reais não testados.
+- Atualização segura: ao iniciar, o Core aplica migrações pendentes guardando antes uma cópia do banco.
+- `SEC-12/13/14`, `REL-08`: Dependabot, CodeQL e política de divulgação com relato privado habilitado; `OPS-01/02/06/09`, `DOC-07/08`, `REL-02..06`: política de release, FAQ, solução de problemas e runbooks.
 - Pré-release `0.1.9-experimental`: APK Android (aba Rede) e, pela primeira vez, a **NETRA Central** para Linux e Windows (instalador de 1 clique, executável, autoteste), construída e testada pelo CI.
 - `OPS-13/14` parciais: **NETRA Central de Comando** (painel local no navegador: primeiro uso, Core, celular, integrações pfSense/UniFi com relatório de compatibilidade, logs, backup), launcher portátil que reconhece Linux/Windows, executável PyInstaller, instalador Linux de 1 comando (SHA-256) e instalador Windows (Inno Setup) construídos e testados pelo CI. Pacotes não assinados; Windows validado só no CI.
 - `ADP-14` parcial: aba **Rede** no app (conexões, Link/WAN, pfSense, UniFi e clientes) alimentada só pelo Core; módulos Firewall/Switches/Wi-Fi refletem o estado real da integração. Testado na JVM e contra um Core real sem equipamentos; pré-release Android `0.1.8-experimental`.

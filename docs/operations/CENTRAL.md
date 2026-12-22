@@ -5,7 +5,7 @@
 # NETRA Central de Comando (`OPS-13`)
 
 > [!WARNING]
-> **Experimental.** Testada no Linux (autoteste do executável) e construída/testada no CI para Windows e Linux; **nunca usada com um pfSense ou UniFi reais**. O Core e o app continuam **somente leitura**: a Central não envia comandos aos equipamentos.
+> **Experimental.** Testada no Linux (autoteste do executável) e construída/testada no CI para Windows e Linux; **nunca usada com um pfSense ou UniFi reais**. O Core começa em **somente leitura**. A Central não envia comandos aos equipamentos; ela apenas decide se o **modo de interação** do Core está ligado ([controle e ações](ACOES.md)).
 
 A Central é o painel que roda **neste computador** (no navegador, em `127.0.0.1`) para instalar, configurar e supervisionar o Core, sem terminal. O celular continua falando só com o Core.
 
@@ -19,6 +19,7 @@ A Central é o painel que roda **neste computador** (no navegador, em `127.0.0.1
 | **pfSense e UniFi** | Formulário em 2 passos: **ler a identidade** do equipamento (você confere com o painel dele) e **conectar** com a chave de API. Testar, remover e ver o estado. |
 | **Rede ao vivo** | Link/WAN (gateways), pfSense e UniFi, lidos pelo Core. |
 | **Testes em produção** | **Relatório de compatibilidade**: o que cada equipamento respondeu, só com estados e *nomes* de campos (nenhum valor, endereço ou chave), para copiar e enviar ao desenvolvedor ajustar os adaptadores. |
+| **Modo de operação** | Interruptor do **modo de interação** (desligado por padrão), habilitação das ações **uma a uma**, **chave de ação** por equipamento, histórico de ações e o botão **Voltar ao modo somente leitura agora** (kill switch). Veja [Controle e ações](ACOES.md). |
 | **Logs e backup** | Registro do Core; backup cifrado (banco e identidade). |
 
 ## Como ela é protegida

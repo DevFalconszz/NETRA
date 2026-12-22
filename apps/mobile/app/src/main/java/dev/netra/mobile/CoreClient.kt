@@ -17,7 +17,8 @@ class CoreClient(baseUrl: String, private val pin: SpkiPin? = null) {
     /** Endereço normalizado e validado. */
     val baseUrl: String get() = base
 
-    class Failure(val status: Int) : Exception()
+    /** [code] e [serverMessage] vêm do envelope de erro do próprio Core (texto seguro, sem dados da rede). */
+    class Failure(val status: Int, val code: String? = null, val serverMessage: String? = null) : Exception()
 
     private fun request(method: String, path: String, token: String? = null, body: JSONObject? = null): JSONObject {
         val connection = (URL(base + path).openConnection() as HttpsURLConnection).apply {
@@ -37,7 +38,7 @@ class CoreClient(baseUrl: String, private val pin: SpkiPin? = null) {
         try {
             if (body != null) connection.outputStream.use { it.write(body.toString().toByteArray(StandardCharsets.UTF_8)) }
             val status = connection.responseCode
-            if (status !in 200..299) throw Failure(status)
+            if (status !in 200..299) throw errorOf(connection, status)
             if (status == 204) return JSONObject()
             val bytes = ByteArrayOutputStream()
             connection.inputStream.use { stream ->
@@ -53,6 +54,16 @@ class CoreClient(baseUrl: String, private val pin: SpkiPin? = null) {
         } finally {
             connection.disconnect()
         }
+    }
+
+    private fun errorOf(connection: HttpsURLConnection, status: Int): Failure {
+        val error = try {
+            connection.errorStream?.use { stream ->
+                val bytes = stream.readNBytes(4096)
+                JSONObject(String(bytes, StandardCharsets.UTF_8)).optJSONObject("error")
+            }
+        } catch (_: Exception) { null }
+        return Failure(status, error?.optString("code")?.take(60)?.ifBlank { null }, error?.optString("message")?.take(240)?.ifBlank { null })
     }
 
     private fun tokens(response: JSONObject): SessionTokens {
@@ -94,7 +105,20 @@ class CoreClient(baseUrl: String, private val pin: SpkiPin? = null) {
     // Leitura do que o Core obtém de pfSense e UniFi; o app nunca fala com os equipamentos.
     fun networkSnapshot(token: String): NetworkSnapshot = NetworkSnapshot.from(
         request("GET", "/integrations", token), request("GET", "/integrations/link", token),
-        request("GET", "/integrations/pfsense", token), request("GET", "/integrations/unifi", token))
+        request("GET", "/integrations/pfsense", token), request("GET", "/integrations/unifi", token),
+        // Estado do controle é opcional: sua falha não impede a leitura da rede.
+        try { request("GET", "/actions/status", token) } catch (_: Failure) { null })
+
+    // Ações: o app envia o id de uma ação do catálogo e parâmetros; o Core valida tudo e decide se executa.
+    fun previewAction(token: String, actionId: String, params: Map<String, Any>) =
+        request("POST", "/actions/preview", token, JSONObject().put("action_id", actionId).put("params", JSONObject(params)))
+    fun executeAction(token: String, previewId: String, password: String, confirmText: String?, idempotencyKey: String): JSONObject {
+        val body = JSONObject().put("preview_id", previewId).put("password", password).put("idempotency_key", idempotencyKey)
+        if (confirmText != null) body.put("confirm_text", confirmText)
+        return request("POST", "/actions/execute", token, body)
+    }
+    fun actionExecution(token: String, id: String) = request("GET", "/actions/executions/${UUID.fromString(id)}", token)
+    fun actionExecutions(token: String) = request("GET", "/actions/executions?limit=30", token)
     fun unifiClients(token: String) = request("GET", "/integrations/unifi/clients", token)
     fun integrationStates(token: String): Map<String, String> = NetworkSnapshot.states(request("GET", "/integrations", token))
     fun asset(token: String, id: String) = request("GET", "/assets/${UUID.fromString(id)}", token)

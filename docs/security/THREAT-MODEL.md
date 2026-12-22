@@ -1,5 +1,5 @@
 > [!NOTE]
-> **NETRA · Navegação**  
+> **NETRA · Navegação**
 > [Visão](../../README.md) · [Documentação](../README.md) · [Plano](../PLAN.md) · [Backlog](../TODO.md) · [Arquitetura](../architecture/README.md) · [Dados](DATA-CLASSIFICATION.md) · [Segurança](../../SECURITY.md) · [Glossário](../GLOSSARY.md)
 
 # 🛡️ NETRA · Threat model (STRIDE)
@@ -16,7 +16,7 @@ Modelo de ameaças do MVP e da evolução até o acesso remoto. O objetivo é de
 | App Android, Core API, banco, adaptadores, logs, backup e CI. | Provedor de nuvem, dispositivo do usuário comprometido por completo, rede de terceiros. |
 | Acesso local no MVP. | Acesso remoto até a decisão de gateway (`ARCH-05`, M4). |
 | Dados sintéticos. | Dados reais de clientes no repositório público. |
-| Leitura. | Escrita/automação até M5. |
+| Leitura. | Escrita/automação até M5 (existe um motor experimental: [ações](../operations/ACOES.md)). |
 
 ## 2. Ativos
 
@@ -181,3 +181,16 @@ Riscos altos precisam de controle **antes** de qualquer ambiente exposto. No MVP
 - Garantia contra APT.
 
 > Revisão obrigatória: antes de M3, M4 e M5, e após qualquer incidente. Mudou uma fronteira? Atualize o diagrama e as tarefas de controle.
+
+## Atualização: motor de ações (modo de interação)
+
+| Ameaça | Controle implementado | Risco residual |
+|:--|:--|:--|
+| Ação executada sem intenção do operador | Modo desligado por padrão, só ligável na Central local; ação habilitada uma a uma; pré-visualização de uso único; senha a cada execução; confirmação digitada (T2) | Operador autorizado cometendo erro; sessão e senha do administrador comprometidas |
+| Atacante com sessão roubada | Senha a cada ação, limite de tentativas, cooldown e teto por hora | Quem tem a senha e o app logado ainda age dentro dos limites |
+| Escrita fora do catálogo | Cliente de escrita separado com caminho e corpo exatos; leitura nunca escreve; chave de ação distinta da de leitura | Equipamento aceitar chamada legítima com efeito além do esperado |
+| Servidor falso recebendo a chave | Identidade fixada (chave pública) antes de enviar qualquer credencial | Chave do equipamento comprometida |
+| Repetição ou duplo toque | Idempotência, uma execução por vez por alvo | — |
+| Perda de acesso remoto por ação T2 | Digitação do alvo, cooldown longo, aviso de impacto | Reiniciar o firewall derruba o túnel do operador |
+| Negação de auditoria | Falha de auditoria impede o envio de dados nas leituras; execuções registradas antes e depois | Auditoria em SQLite local sem assinatura |
+| Mudança do modo pela API | Arquivo local alterado só pela Central (loopback com token) | Quem controla a conta do sistema altera o arquivo |

@@ -34,8 +34,13 @@ def _quiet_streams(layout: Layout) -> None:
 
 def run_core(layout: Layout, host: str, port: int) -> int:
     from app.main import app
+    from app.migrate import upgrade_with_backup
     from app.serve import build_config
 
+    # Instalação atualizada por cima: aplica migrações novas (com cópia de segurança do banco) antes de atender.
+    saved = upgrade_with_backup(layout.database_url, layout.database, layout.backups)
+    if saved is not None:
+        print(f"Banco atualizado; cópia anterior em {saved}", flush=True)
     config = build_config(layout.tls, host, port)
     import uvicorn
 

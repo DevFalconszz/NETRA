@@ -60,8 +60,8 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `DOC-04` | ⬜ | Código de conduta | P2 | — | `CODE_OF_CONDUCT.md` publicado |
 | `DOC-05` | ✅ | Templates de issue e PR | P1 | — | Templates revisados e utilizáveis |
 | `DOC-06` | ✅ | Guia de estilo da documentação | P2 | `DOC-01` | Tom, estados, links, exemplos sintéticos e limites de revisão em `docs/STYLE.md` |
-| `DOC-07` | ⬜ | Política de versionamento e releases | P1 | `DOC-03` | SemVer, tags e critérios definidos |
-| `DOC-08` | ⬜ | Checklist de release | P1 | `DOC-07` | Checklist reproduzível em `docs/RELEASE.md` |
+| `DOC-07` | ✅ | Política de versionamento e releases | P1 | `DOC-03` | [Política de versões](RELEASE.md): `MAJOR.MINOR.PATCH-experimental`, mesma versão em Core, Android e tag (CI confere), só a última coberta |
+| `DOC-08` | ✅ | Checklist de release | P1 | `DOC-07` | [Checklist de release](RELEASE.md) reproduzível, com evidência por item |
 | `DOC-09` | 🟡 | Auditoria de links e ortografia | P2 | `INFRA-04` | CI verifica links locais comuns; ortografia, links externos e âncoras Markdown dependem de revisão manual |
 | `DOC-10` | ⬜ | Revisão de ADRs e riscos por marco | P1 | — | Registro revisado a cada marco |
 | `DOC-11` | ✅ | Guia de contribuição com docs | P2 | `DOC-06` | Passos de edição, verificação e revisão em `CONTRIBUTING.md` |
@@ -114,9 +114,9 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SEC-09` | ⬜ | Privacidade e LGPD | P1 | `SEC-02` | Base legal, retenção e exclusão |
 | `SEC-10` | ⬜ | Checklist de hardening | P1 | `SEC-06` | 🟡 | TLS e headers de segurança | P1 | `GATE-02` | Core envia `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Cache-Control: no-store`, CSP restritiva (exceto na página de docs) e HSTS só quando a requisição chega por HTTPS (`test_security_headers.py`); HSTS atrás de proxy, certificado público e revisão pendentes |
 | `SEC-11` | ⬜ | Resposta a incidentes | P1 | `SEC-08` | Contatos, triagem e comunicação |
-| `SEC-12` | ⬜ | SCA e dependências | P1 | `INFRA-04` | Dependabot/SCA ativos |
-| `SEC-13` | ⬜ | SAST/DAST | P1 | `QA-06` | Pipeline e relatório |
-| `SEC-14` | ⬜ | Política de disclosure | P1 | `DOC-03` | Canal privado e SLA definidos |
+| `SEC-12` | ✅ | SCA e dependências | P1 | `INFRA-04` | [dependabot.yml](../.github/dependabot.yml) (pip, gradle, npm, actions; semanal e agrupado) e alertas de vulnerabilidade e correções de segurança do Dependabot habilitados no repositório |
+| `SEC-13` | 🟡 | SAST/DAST | P1 | `QA-06` | [CodeQL](../.github/workflows/codeql.yml) (Python, JavaScript e Actions) em push, PR e semanal; DAST não existe |
+| `SEC-14` | ✅ | Política de disclosure | P1 | `DOC-03` | Relato privado de vulnerabilidades do GitHub habilitado; política com metas de resposta (melhor esforço) e escopo em [SECURITY.md](../SECURITY.md) |
 
 ## CON — Contratos e dados
 
@@ -191,7 +191,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `ADP-12` | ✅ | Pesquisa de integração pfSense e UniFi | P1 | `ADP-06` | [Pesquisa e proposta](architecture/INTEGRACAO-PFSENSE-UNIFI.md) com APIs, autenticação, painéis, atalhos por risco, login persistente e plano de teste; nada implementado nem testado em equipamento |
 | `ADP-13` | 🟡 | Conexão de teste somente leitura (pfSense e UniFi) | P0 | `ADP-10`, `ADP-11` | `python -m app.integrations add/test` com confirmação de identidade e chave sem eco ([guia](operations/INTEGRACOES.md)); falta executar contra os equipamentos reais e registrar versões em local privado |
 | `ADP-14` | 🟡 | Painéis móveis pfSense, UniFi e Link/WAN | P1 | `ADP-03`, `ADP-04`, `ADP-07` | Aba **Rede** (conexões, Link/WAN, pfSense, UniFi, clientes só para admin) e módulos Firewall/Switches/Wi-Fi ligados ao estado real; leitura tolerante testada na JVM e contra o Core real sem integração; dados reais, normalização canônica (`ADP-07`) e validação em aparelho pendentes |
-| `ADP-15` | ⬜ | Catálogo de atalhos e ações por camada de risco | P2 | `AUTO-01`, `ADP-14` | Allowlist T0–T3, T3 bloqueado por teste; nenhuma ação habilitada sem os controles da pesquisa |
+| `ADP-15` | 🟡 | Catálogo de atalhos e ações por camada de risco | P2 | `AUTO-01`, `ADP-14` | Atalhos no app (aba Rede) para as ações do catálogo, com pré-visualização, senha e confirmação T2, testados contra Core real e equipamentos falsos; equipamentos reais pendentes |
 | `SEC-15` | 🟡 | Cofre de credenciais de integração | P0 | `SEC-03` | Cofre AES-256-GCM com chave separada `0600`, adulteração e chave ausente detectadas, nunca regenera chave; chave de ação separada e rotação automática pendentes |
 | `MOB-17` | ⬜ | Biometria e confirmação reforçada (step-up) | P1 | `MOB-05` | Desbloqueio por biometria/PIN e reautenticação antes de ações T1+; validação em aparelho |
 
@@ -283,15 +283,15 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `OPS-01` | ⬜ | Runbook de instalação | P1 | `INFRA-12` | Instalação do zero |
-| `OPS-02` | ⬜ | Runbook de upgrade | P1 | `INFRA-08` | Upgrade e rollback |
+| `OPS-01` | ✅ | Runbook de instalação | P1 | `INFRA-12` | [Instalar](operations/INSTALAR.md) e [Central](operations/CENTRAL.md): instalação do zero no Linux (testada baixando da release) e Windows (instalador testado no CI) |
+| `OPS-02` | ✅ | Runbook de upgrade | P1 | `INFRA-08` | [Atualização](RELEASE.md#atualizar-uma-instalação-existente): migrações automáticas ao iniciar com cópia anterior do banco (`netra-antes-*.db`), testadas |
 | `OPS-03` | 🟡 | Runbook de backup/restore | P1 | `INFRA-09` | [Guia](operations/BACKUP.md) com comandos, garantias e limites; ensaio em host real e evidência periódica pendentes |
 | `OPS-04` | ⬜ | Runbook de incidentes | P1 | `SEC-11` | Triagem e comunicação |
 | `OPS-05` | ⬜ | Monitoramento do NETRA | P1 | `INFRA-10` | Sinais e alertas |
-| `OPS-06` | ⬜ | FAQ e suporte | P2 | — | Perguntas recorrentes |
+| `OPS-06` | ✅ | FAQ e suporte | P2 | — | [FAQ](FAQ.md) com as perguntas recorrentes sobre segurança, dados, instalação e modo de interação |
 | `OPS-07` | ⬜ | Telemetria opt-in | P3 | `SEC-09` | Privacidade por padrão |
 | `OPS-08` | ⬜ | Plano de capacidade | P2 | `QA-07` | Limites e crescimento |
-| `OPS-09` | ⬜ | Troubleshooting | P2 | `OPS-01` | Sintomas e correções |
+| `OPS-09` | ✅ | Troubleshooting | P2 | `OPS-01` | [Solução de problemas](operations/TROUBLESHOOTING.md) por sintoma: Central, celular, integrações e ações |
 | `OPS-10` | ⬜ | SLA e escopo de suporte | P2 | `OPS-06` | Expectativa explícita |
 
 ## MOD — Expansão modular
@@ -341,15 +341,15 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
-| `AUTO-01` | 🔮 | Catálogo de ações | P2 | `SEC-10` | Allowlist e riscos |
-| `AUTO-02` | 🔮 | Modelo de aprovação | P2 | `AUTO-01` | Quem aprova e como |
-| `AUTO-03` | 🔮 | Pré-condições | P2 | `AUTO-01` | Validação antes da ação |
-| `AUTO-04` | 🔮 | Execução com limites | P2 | `AUTO-02` | Timeout e concorrência |
-| `AUTO-05` | 🔮 | Rollback | P2 | `AUTO-03` | Reversão testada |
-| `AUTO-06` | 🔮 | Auditoria e notificação | P2 | `AUTO-04` | Trilha completa |
-| `AUTO-07` | 🔮 | Dry-run | P2 | `AUTO-03` | Simulação sem efeito |
-| `AUTO-08` | 🔮 | Kill switch | P2 | `AUTO-04` | Parada imediata |
-| `AUTO-09` | 🔮 | Testes de falha | P2 | `AUTO-05` | Cenários destrutivos |
+| `AUTO-01` | ✅ | Catálogo de ações | P2 | `SEC-10` | Catálogo (allowlist) em código com 5 ações em camadas T1/T2, impacto, cooldown, limite e reversão descritos; teste impede ações destrutivas ou de comando livre; [guia](operations/ACOES.md) |
+| `AUTO-02` | 🟡 | Modelo de aprovação | P2 | `AUTO-01` | Modelo atual de um administrador: modo ligado só na Central + ação habilitada + senha a cada execução + digitação do alvo (T2); aprovação por segunda pessoa não existe |
+| `AUTO-03` | ✅ | Pré-condições | P2 | `AUTO-01` | Pré-visualização resolve o alvo e checa pré-condições (existe, online, serviço permitido, MAC/porta válidos) antes de qualquer escrita; testada com equipamentos falsos |
+| `AUTO-04` | ✅ | Execução com limites | P2 | `AUTO-02` | Timeout por chamada, uma execução por vez por alvo, cooldown, teto por hora e idempotência, todos testados; verificação posterior em segundo plano |
+| `AUTO-05` | ⬜ | Rollback | P2 | `AUTO-03` | Nenhuma das ações atuais tem reversão a testar (reiniciar/ciclar voltam sozinhas); ações com reversão (por exemplo, bloqueio de endereço) não existem |
+| `AUTO-06` | 🟡 | Auditoria e notificação | P2 | `AUTO-04` | Trilha de execuções e eventos de auditoria (sucesso, negação, erro) sem segredos, com histórico no app e na Central; notificação ao operador pendente |
+| `AUTO-07` | ✅ | Dry-run | P2 | `AUTO-03` | Pré-visualização é a simulação sem efeito (`/actions/preview`), testada: não escreve nada e não cria execução |
+| `AUTO-08` | ✅ | Kill switch | P2 | `AUTO-04` | Kill switch: modo somente leitura por padrão, arquivo adulterado ou ilegível falha fechado, `NETRA_FORCE_READ_ONLY`, botão de pânico na Central; vale na hora, inclusive entre preview e execução (testado) |
+| `AUTO-09` | 🟡 | Testes de falha | P2 | `AUTO-05` | Falhas simuladas contra equipamentos falsos: chave revogada, identidade trocada, equipamento inalcançável, preview expirado, senha errada; falhas em equipamento real e cenários destrutivos pendentes |
 | `AUTO-10` | 🔮 | Revisão de segurança | P2 | `AUTO-01..09` | Aprovação para release |
 
 ## REL — Release e comunidade
@@ -357,13 +357,13 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
 | `REL-01` | ⬜ | Licença | P1 | — | Arquivo `LICENSE` |
-| `REL-02` | ⬜ | Política de versões | P1 | `REL-01` | SemVer e suporte |
-| `REL-03` | ⬜ | Checklist de release | P1 | `REL-02` | Itens e responsáveis |
-| `REL-04` | ⬜ | Notas de release | P1 | `REL-03` | Modelo e histórico |
-| `REL-05` | ⬜ | Tag e artefatos | P1 | `REL-03` | Tag e checksums |
-| `REL-06` | ⬜ | GitHub Releases | P1 | `REL-05` | Release publicada |
+| `REL-02` | ✅ | Política de versões | P1 | `REL-01` | [Política de versões](RELEASE.md) (SemVer com pré-release, suporte só à mais recente) |
+| `REL-03` | ✅ | Checklist de release | P1 | `REL-02` | [Checklist de release](RELEASE.md) com etapas e responsável |
+| `REL-04` | ✅ | Notas de release | P1 | `REL-03` | Modelo de [notas de release](RELEASE.md) e histórico em [Releases](https://github.com/DevFalconszz/NETRA/releases) |
+| `REL-05` | ✅ | Tag e artefatos | P1 | `REL-03` | Tag `vX.Y.Z-experimental`, artefatos anexados pelo CI e `SHA256SUMS` (APK e desktop) publicados em cada pré-release |
+| `REL-06` | ✅ | GitHub Releases | P1 | `REL-05` | Pré-releases publicadas no GitHub Releases (v0.1.0 a v0.1.9); release estável depende da licença (`REL-01`) |
 | `REL-07` | ⬜ | Código de conduta | P2 | — | `CODE_OF_CONDUCT.md` |
-| `REL-08` | ⬜ | Security policy | P1 | `SEC-14` | `SECURITY.md` revisado |
+| `REL-08` | ✅ | Security policy | P1 | `SEC-14` | [SECURITY.md](../SECURITY.md) revisado: canal privado, metas de resposta, versões cobertas e fora de escopo |
 | `REL-09` | ⬜ | Templates | P1 | `DOC-05` | Issue/PR revisados |
 | `REL-10` | ⬜ | Roadmap público | P1 | `PLAN` | `ROADMAP.md` alinhado |
 | `REL-11` | ⬜ | Guia de contribuição | P1 | `DOC-06` | `CONTRIBUTING` completo |
@@ -397,6 +397,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-22 | `AUTO-01..09`, `ADP-15`: motor de ações e modo de interação (somente testados contra equipamentos falsos); `SEC-12/13/14`, `REL-08`, `OPS-01/02/06/09`, `DOC-07/08`, `REL-02..06` concluídas ou avançadas com evidência. |
 | 2026-12-22 | `OPS-13/14`: Central de Comando e empacotamento (Linux/Windows) parciais; autoteste do executável no Linux; Windows validado só pelo CI. |
 | 2026-12-21 | `ADP-03/04/13` e `SEC-15` parciais: integração somente leitura com pfSense e UniFi no Core (cofre, cliente `GET`-only com identidade fixada, rotas `/integrations`), testada com servidores falsos; equipamentos reais pendentes. |
 | 2026-12-21 | `ADP-12`: pesquisa de integração pfSense/UniFi publicada; novas tarefas `ADP-13..15`, `SEC-15` e `MOB-17`. |

@@ -1,5 +1,5 @@
 > [!NOTE]
-> **NETRA · Navegação**  
+> **NETRA · Navegação**
 > [Visão](../../README.md) · [Documentação](../README.md) · [Plano](../PLAN.md) · [Backlog](../TODO.md) · [Threat model](THREAT-MODEL.md) · [Classificação](DATA-CLASSIFICATION.md) · [ADR 0003](../adr/0003-autenticacao-sessao-opaca.md) · [Glossário](../GLOSSARY.md)
 
 # 🔐 NETRA · Design de AuthN/AuthZ
@@ -26,7 +26,7 @@ O design está **parcialmente implementado**: endpoints experimentais de login, 
 | Papel | Descrição | Pode | Não pode |
 |:--|:--|:--|:--|
 | `viewer` | Operador de leitura. | Ver dashboard, ativos, métricas, incidentes. | Auditar, configurar, alterar incidente, revogar sessão de outro. |
-| `admin` | Responsável pela instância. | Tudo do viewer + auditoria + configuração + transição de incidente + revogar sessões. | Executar comando em equipamento ou ignorar authz. |
+| `admin` | Responsável pela instância. | Tudo do viewer + auditoria + configuração + transição de incidente + revogar sessões. | Executar comando livre em equipamento ou ignorar authz. (Ações do catálogo exigem `actions:execute` e o modo de interação: [guia](../operations/ACOES.md).) |
 | `system` | Ator interno (scheduler/Sentinel). | Escrever métricas e abrir incidentes. | Login de usuário, configuração, auditoria de leitura. |
 
 **Fora do MVP:** `owner`, `support`, contas de serviço externas e SSO.
@@ -37,6 +37,7 @@ O design está **parcialmente implementado**: endpoints experimentais de login, 
 |:--|:--|:--:|:--:|
 | `assets:read` | Listar e detalhar ativos. | ✅ | ✅ |
 | `integrations:read` | Estado e visões do pfSense e UniFi lidas pelo Core (sem dados pessoais). | ✅ | ✅ |
+| `actions:execute` | Pré-visualizar e executar ações em equipamentos, ver o histórico (exige ainda modo de interação, ação habilitada, chave de ação e senha). | ❌ | ✅ |
 | `clients:read` | Lista de clientes conectados (dados pessoais; sem MAC). | ❌ | ✅ |
 | `metrics:read` | Ler métricas atuais e histórico. | ✅ | ✅ |
 | `incidents:read` | Listar e detalhar incidentes. | ✅ | ✅ |

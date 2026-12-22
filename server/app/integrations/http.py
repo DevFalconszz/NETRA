@@ -24,7 +24,7 @@ from cryptography.hazmat.primitives import serialization
 from app.integrations.errors import BadResponse, CredentialRejected, IdentityChanged, NotSupported, Unreachable
 
 MAX_BYTES = 5 * 1024 * 1024
-_PATH = re.compile(r"/[A-Za-z0-9_./-]*\Z")
+_PATH_CHARS = frozenset("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_./-")
 _HEX = re.compile(r"[0-9A-Fa-f]{64}\Z")
 
 
@@ -33,6 +33,11 @@ def fingerprint_of(der: bytes) -> str:
         serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
     digest = hashlib.sha256(spki).hexdigest().upper()
     return ":".join(digest[i:i + 2] for i in range(0, 64, 2))
+
+
+def _valid_path(value: str) -> bool:
+    """Caminho absoluto só com letras, dígitos e ``_ . / -`` (sem regex: custo linear garantido)."""
+    return value.startswith("/") and all(char in _PATH_CHARS for char in value)
 
 
 def normalize_pin(text: str) -> str:
@@ -48,7 +53,7 @@ def parse_base(url: str) -> tuple[str, int, str]:
     if parts.scheme != "https" or not parts.hostname or parts.username or parts.password or parts.query or parts.fragment:
         raise ValueError("Use uma URL HTTPS sem usuário, senha, consulta ou fragmento.")
     prefix = parts.path.rstrip("/")
-    if prefix and not _PATH.fullmatch(prefix):
+    if prefix and not _valid_path(prefix):
         raise ValueError("Caminho da URL inválido.")
     return parts.hostname, parts.port or 443, prefix
 
@@ -92,7 +97,7 @@ class PinnedHttp:
 
     def _send(self, method: str, path: str, params: dict[str, Any] | None = None, body: dict | None = None,
               ok: tuple[int, ...] = (200,)) -> Any:
-        if not _PATH.fullmatch(path) or ".." in path:
+        if not _valid_path(path) or ".." in path:
             raise ValueError("Caminho inválido.")
         target = self._prefix + path + ("?" + urlencode(params) if params else "")
         payload = json.dumps(body, separators=(",", ":")).encode() if body is not None else None

@@ -114,7 +114,7 @@ class FakeEquipment:
                 pass  # handshake interrompido pelo cliente (ex.: identidade recusada) é esperado nos testes
 
         self.server = Server(("127.0.0.1", 0), Handler)
-        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
         context.load_cert_chain(tmp_path / "equip-tls" / tls_setup.CERT_NAME, tmp_path / "equip-tls" / tls_setup.KEY_NAME)
         self.server.socket = context.wrap_socket(self.server.socket, server_side=True)
         self.url = f"https://127.0.0.1:{self.server.server_address[1]}"

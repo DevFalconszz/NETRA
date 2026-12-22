@@ -8,6 +8,7 @@ Segurança (tudo testado):
 """
 
 import hmac
+import logging
 import socket
 from datetime import datetime, timezone
 from typing import Literal
@@ -75,6 +76,18 @@ class BackupBody(BaseModel):
 
 def _error(message: str, status: int = 400) -> JSONResponse:
     return JSONResponse({"error": message}, status_code=status)
+
+
+_PUBLIC_ERRORS = (ValueError, VaultError, backup.BackupError, IntegrationError)   # mensagens escritas pelo NETRA, em português
+
+
+def _problem(error: Exception, status: int = 400) -> JSONResponse:
+    """Só exceções de validação do próprio NETRA mostram o texto; qualquer outra vira mensagem genérica (sem caminhos ou
+    detalhes internos). O tipo fica no registro do Core."""
+    if isinstance(error, _PUBLIC_ERRORS) and error.args and isinstance(error.args[0], str):
+        return _error(error.args[0][:300], status)
+    logging.getLogger("netra.console").warning("falha em operação da Central: %s", type(error).__name__)
+    return _error("Não foi possível concluir a operação. Veja os registros do Core.", status)
 
 
 def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, engine: Engine) -> FastAPI:
@@ -171,7 +184,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
             report = run_setup(tls_dir=layout.tls, names=names[:20], database=engine, migrate=lambda: migrate.upgrade(layout.database_url),
                                ask_admin=lambda: (body.username.strip(), body.password))
         except (ValueError, OSError) as error:
-            return _error(str(error))
+            return _problem(error)
         return {"fingerprint": report.fingerprint, "admin_created": report.admin_created}
 
     # ---------- Core ----------
@@ -185,7 +198,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
             try:
                 supervisor.start()
             except RuntimeError as error:
-                return _error(str(error), 409)
+                return _problem(error, 409)
             supervisor.wait_healthy(15)
         return {"running": supervisor.running, "healthy": supervisor.healthy()}
 
@@ -208,7 +221,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         try:
             return {"fingerprint": probe_fingerprint(body.url, 6.0)}
         except (IntegrationError, ValueError) as error:
-            return _error(str(error) or "Não foi possível obter a identidade do equipamento.")
+            return _problem(error)
 
     @app.post("/api/integrations/{kind}/connect", dependencies=[Depends(authed)])
     def connect_integration(kind: Literal["unifi", "pfsense"], body: ConnectBody):
@@ -217,7 +230,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         except IntegrationError as error:
             return _error(f"{STATE_TEXT.get(error.state, error.state)}. Nada foi salvo.")
         except (ValueError, VaultError, OSError) as error:
-            return _error(str(error))
+            return _problem(error)
         service._cache.clear()   # noqa: SLF001 — reflete a nova credencial na hora
         return {"version": version, "notes": notes}
 
@@ -231,7 +244,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         except IntegrationError as error:
             return _error(STATE_TEXT.get(error.state, error.state))
         except VaultError as error:
-            return _error(str(error), 500)
+            return _problem(error, 500)
         return {"version": version, "notes": notes}
 
     @app.post("/api/integrations/{kind}/report", dependencies=[Depends(authed)])
@@ -244,14 +257,14 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         except IntegrationError as error:
             return _error(STATE_TEXT.get(error.state, error.state))
         except VaultError as error:
-            return _error(str(error), 500)
+            return _problem(error, 500)
 
     @app.delete("/api/integrations/{kind}", dependencies=[Depends(authed)])
     def remove(kind: Literal["unifi", "pfsense"]):
         try:
             removed = vault.delete(kind)
         except VaultError as error:
-            return _error(str(error), 500)
+            return _problem(error, 500)
         service._cache.clear()   # noqa: SLF001
         return {"removed": removed}
 
@@ -307,7 +320,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         except IntegrationError as error:
             return _error(f"{STATE_TEXT.get(error.state, error.state)}. Nada foi salvo.")
         except (ValueError, VaultError, OSError) as error:
-            return _error(str(error))
+            return _problem(error)
         return {"version": version, "configured": True}
 
     @app.delete("/api/integrations/{kind}/action-key", dependencies=[Depends(authed)])
@@ -315,7 +328,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         try:
             return {"removed": vault.delete(f"{kind}-actions")}
         except VaultError as error:
-            return _error(str(error), 500)
+            return _problem(error, 500)
 
     @app.get("/api/actions/history", dependencies=[Depends(authed)])
     def action_history():
@@ -336,7 +349,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         try:
             info = backup.create(layout.database, out, tls_dir=layout.tls if body.include_tls else None, passphrase=body.passphrase)
         except (backup.BackupError, OSError) as error:
-            return _error(str(error))
+            return _problem(error)
         return {"file": str(out), "schema_revision": info.get("schema_revision")}
 
     @app.get("/api/backups", dependencies=[Depends(authed)])

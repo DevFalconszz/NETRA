@@ -9,6 +9,20 @@
 
 **Tudo é configurado no computador do Core.** O celular não conhece endereços, chaves nem impressões digitais dos equipamentos: ele só recebe do Core o resultado já pronto (`/api/v1/integrations/...`).
 
+## 0. Roteiro de teste em produção (use a [Central de Comando](CENTRAL.md))
+
+Tudo é **somente leitura**. Faça uma etapa por vez e pare se algo parecer estranho.
+
+1. **Identidade:** na Central, em *UniFi* ou *pfSense*, informe o endereço e toque em **1. Ler identidade**. Compare a impressão digital com a do certificado no painel web do equipamento. Se diferir, **pare**.
+2. **Conectar:** cole a chave de leitura dedicada e toque em **2. Conectar**. Se a credencial for recusada ou a versão não for suportada, **nada é salvo** e a mensagem diz o motivo.
+3. **Testar:** botão *Testar* mostra a versão e as contagens (dispositivos, clientes, gateways, serviços).
+4. **Relatório de compatibilidade:** em *Testes em produção*, gere o relatório de cada equipamento e **copie**. Ele traz só estados e **nomes de campos** (nenhum valor, endereço ou chave) e me permite ajustar os adaptadores à sua versão. Pode colar no chat com segurança; **nunca cole chaves**.
+5. **Rede ao vivo:** confira se o *Link / WAN* e os dispositivos batem com o painel do pfSense e do UniFi.
+6. **Celular:** com o Core iniciado, conecte o app e veja a aba **Rede**.
+7. **Observação:** deixe rodando por alguns dias, comparando com os painéis nativos, antes de qualquer decisão sobre ações.
+
+Em caso de dúvida ou erro, o registro do Core aparece em *Logs* e o relatório mostra qual endpoint falhou (`unsupported_version`, `credential_rejected`, `unreachable`…).
+
 ## 1. UniFi Network (API oficial)
 
 1. Use uma **conta dedicada** no UniFi com a menor função possível (idealmente somente visualização). A chave de API **herda os poderes da conta** que a cria; o NETRA só faz `GET`, mas uma chave vazada valeria tanto quanto a conta. Se o UniFi exigir administrador para criar a chave, crie-a e **guarde com o mesmo cuidado de uma senha de administrador**.

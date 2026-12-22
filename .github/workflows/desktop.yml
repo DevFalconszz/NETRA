@@ -26,8 +26,8 @@ jobs:
           - { os: ubuntu-22.04, target: linux-x64 }
           - { os: windows-latest, target: windows-x64 }
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Instalar dependências
@@ -101,7 +101,7 @@ jobs:
 
       - name: Guardar artefatos (Linux)
         if: runner.os == 'Linux'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: desktop-linux-x64
           path: |
@@ -109,7 +109,7 @@ jobs:
             scripts/install.sh
       - name: Guardar artefatos (Windows)
         if: runner.os == 'Windows'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: desktop-windows-x64
           path: |
@@ -122,7 +122,7 @@ jobs:
     if: github.event_name == 'release'
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           path: artifacts
           merge-multiple: true

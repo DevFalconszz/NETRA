@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `OPS-13/14` parciais: **NETRA Central de Comando** (painel local no navegador: primeiro uso, Core, celular, integrações pfSense/UniFi com relatório de compatibilidade, logs, backup), launcher portátil que reconhece Linux/Windows, executável PyInstaller, instalador Linux de 1 comando (SHA-256) e instalador Windows (Inno Setup) construídos e testados pelo CI. Pacotes não assinados; Windows validado só no CI.
 - `ADP-14` parcial: aba **Rede** no app (conexões, Link/WAN, pfSense, UniFi e clientes) alimentada só pelo Core; módulos Firewall/Switches/Wi-Fi refletem o estado real da integração. Testado na JVM e contra um Core real sem equipamentos; pré-release Android `0.1.8-experimental`.
 - `ADP-03/04/13`, `SEC-15` parciais: integração **somente leitura** do Core com pfSense (API pfrest) e UniFi Network (Integration API): cofre cifrado de credenciais, cliente HTTPS `GET`-only com identidade fixada antes de enviar a chave, adaptadores tolerantes, cache com cache negativo, CLI `python -m app.integrations` e rotas `/integrations` (escopos `integrations:read` e `clients:read`, auditadas, sem MAC). Testado com servidores falsos; equipamentos reais não testados.
 - `ADP-12`: pesquisa e proposta de integração com pfSense e UniFi Network (APIs, painéis móveis, atalhos por camada de risco, login persistente e plano de teste); nenhum acesso a equipamento. Índice da documentação atualizado com os guias de operação.

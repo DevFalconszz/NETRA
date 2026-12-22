@@ -98,8 +98,9 @@ def main() -> int:
     result = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
                             cwd=ROOT, check=True, stdout=subprocess.PIPE)
     names = result.stdout.decode("utf-8").split("\0")
+    # A página da Central de Comando é interface servida na raiz do console local, não documentação.
     paths = sorted({ROOT / name for name in names if name and Path(name).suffix.lower() in {".md", ".html"}
-                    and (ROOT / name).is_file()})
+                    and not name.startswith("server/app/console/static/") and (ROOT / name).is_file()})
     errors = check_files(ROOT, paths)
     for error in errors:
         print(error, file=sys.stderr)

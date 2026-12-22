@@ -1,0 +1,57 @@
+> [!NOTE]
+> **NETRA · Navegação**
+> [Visão](../../README.md) · [Documentação](../README.md) · [Instalar](INSTALAR.md) · [Integrações](INTEGRACOES.md) · [Backup](BACKUP.md) · [Provisionamento](../security/PROVISIONAMENTO.md) · [Backlog](../TODO.md)
+
+# NETRA Central de Comando (`OPS-13`)
+
+> [!WARNING]
+> **Experimental.** Testada no Linux (autoteste do executável) e construída/testada no CI para Windows e Linux; **nunca usada com um pfSense ou UniFi reais**. O Core e o app continuam **somente leitura**: a Central não envia comandos aos equipamentos.
+
+A Central é o painel que roda **neste computador** (no navegador, em `127.0.0.1`) para instalar, configurar e supervisionar o Core, sem terminal. O celular continua falando só com o Core.
+
+## O que ela faz
+
+| Área | O que oferece |
+|:--|:--|
+| **Primeiro uso** | Cria banco, certificado (identidade) do Core e o administrador, sem senha padrão, em um passo. |
+| **Core** | Iniciar, parar e reiniciar; estado de saúde (pela identidade fixada); porta, processo e pasta de dados. |
+| **Celular** | Endereços da rede local para digitar no app, **impressão digital** do Core com botão de copiar e a dica de firewall do **seu** sistema (Windows ou Linux). |
+| **pfSense e UniFi** | Formulário em 2 passos: **ler a identidade** do equipamento (você confere com o painel dele) e **conectar** com a chave de API. Testar, remover e ver o estado. |
+| **Rede ao vivo** | Link/WAN (gateways), pfSense e UniFi, lidos pelo Core. |
+| **Testes em produção** | **Relatório de compatibilidade**: o que cada equipamento respondeu, só com estados e *nomes* de campos (nenhum valor, endereço ou chave), para copiar e enviar ao desenvolvedor ajustar os adaptadores. |
+| **Logs e backup** | Registro do Core; backup cifrado (banco e identidade). |
+
+## Como ela é protegida
+
+- Escuta **somente em `127.0.0.1`**; `Host` diferente é recusado (contra *DNS rebinding*).
+- Acesso por **token aleatório por execução**, trocado por cookie `HttpOnly` e `SameSite=Strict`. O link com o token fica em um arquivo `0600` na pasta de dados; só quem já controla a sua conta do sistema o lê.
+- Escritas exigem o cabeçalho `X-Netra-Console` e a origem do próprio console; **CSP restritiva**, sem scripts em linha nem recursos externos.
+- Credenciais digitadas **nunca são registradas nem devolvidas**; a impressão digital do equipamento é conferida de novo no momento de conectar, **antes** de enviar a chave.
+- A configuração inicial **não existe na API do Core** (há teste que falha se aparecer): só nesta Central local.
+
+## Onde ficam os dados
+
+| Sistema | Pasta |
+|:--|:--|
+| Linux | `~/.local/share/netra` |
+| Windows | `%LOCALAPPDATA%\NETRA` |
+| Outro | variável `NETRA_HOME` |
+
+Contém `netra.db`, `tls/` (chave e certificado), `integrations/` (cofre cifrado), `backups/` e `logs/`. **Desinstalar o programa não apaga essa pasta.** Para ver os caminhos: `netra-central paths`.
+
+## Linha de comando (opcional)
+
+```bash
+netra-central                      # abre a Central
+netra-central core --port 8443     # só o Core (usado pela Central)
+netra-central integrations list    # CLI das integrações; também: add, test, report, remove
+netra-central backup create ARQ --tls-dir PASTA --passphrase-env VAR
+netra-central self-test            # verifica a instalação de ponta a ponta
+```
+
+## Limites e o que falta
+
+- O Core fica acessível na **rede local** enquanto estiver iniciado; o firewall do sistema não é alterado pela Central (só orientado).
+- Não é um serviço do sistema: se a Central fechar, o Core para. Iniciar no boot (serviço Windows/systemd) continua pendente (`OPS-11/12`).
+- Sem atualização automática; sem validação em um Windows interativo real (só no CI).
+- Sem ações nos equipamentos, sem histórico persistente e sem revisão de segurança independente.

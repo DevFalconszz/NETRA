@@ -119,7 +119,7 @@ def self_test(layout: Layout) -> int:
     from app.console.supervisor import CoreSupervisor
     from app.integrations.http import ReadOnlyClient, probe_fingerprint
 
-    with tempfile.TemporaryDirectory(prefix="netra-selftest-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="netra-selftest-", ignore_cleanup_errors=True) as tmp:
         temp = Layout(Path(tmp) / "home")
         temp.ensure()
         engine = create_engine(temp.database_url)
@@ -165,6 +165,7 @@ def self_test(layout: Layout) -> int:
             supervisor.stop()
             server.should_exit = True
             thread.join(10)
+            engine.dispose()   # Windows não apaga arquivos que o SQLite ainda mantém abertos
     print(f"AUTOTESTE OK · NETRA {VERSION}")
     return 0
 

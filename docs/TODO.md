@@ -334,6 +334,8 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 | `MOB-16` | 🟡 | Fluxo móvel de sessão | P0 | `CORE-11`, `MOB-13` | Login, refresh, logout e retomada de sessão testados na JVM; offline e dispositivo pendentes |
 | `OPS-11` | 🟡 | Serviço e instalação Linux | P1 | `SETUP-04` | Unit systemd e [guia](operations/SERVICO.md) experimentais; instalação, reinício e recuperação em host real pendentes |
 | `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Apenas orientação no [guia](operations/SERVICO.md); instalação não validada |
+| `OPS-13` | 🟡 | Central de Comando (PC) | P1 | `SETUP-04`, `ADP-13` | [Central local](operations/CENTRAL.md): primeiro uso, Core, celular, conexão pfSense/UniFi em 2 passos, relatório de compatibilidade, logs e backup; console só em loopback com token, `Host`/`Origin` e CSP testados (`test_console.py`); autoteste do executável passa no Linux; uso com equipamentos reais e Windows interativo pendentes |
+| `OPS-14` | 🟡 | Empacotamento e instalação de 1 clique | P1 | `OPS-13` | Executável PyInstaller, instalador Linux (`install.sh`, SHA-256, sem root) testado localmente, instalador Windows (Inno Setup) e [workflow](../.github/workflows/desktop.yml) que constrói e testa os dois no CI; [guia](operations/INSTALAR.md); pacotes não assinados, sem macOS/ARM/serviço no boot |
 
 ## AUTO — Automação supervisionada
 
@@ -395,6 +397,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-22 | `OPS-13/14`: Central de Comando e empacotamento (Linux/Windows) parciais; autoteste do executável no Linux; Windows validado só pelo CI. |
 | 2026-12-21 | `ADP-03/04/13` e `SEC-15` parciais: integração somente leitura com pfSense e UniFi no Core (cofre, cliente `GET`-only com identidade fixada, rotas `/integrations`), testada com servidores falsos; equipamentos reais pendentes. |
 | 2026-12-21 | `ADP-12`: pesquisa de integração pfSense/UniFi publicada; novas tarefas `ADP-13..15`, `SEC-15` e `MOB-17`. |
 | 2026-12-11 | `MOB-05` e `MOB-16` parciais: refresh opaco rotativo serializado em memória, sem repetição após falha ambígua; Keystore e teste em dispositivo pendentes. |

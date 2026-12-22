@@ -8,6 +8,8 @@ Especificação do que o assistente `python -m app.setup` faz e do que ele **nã
 
 ## Escopo e acesso
 
+> **Atualização (Central de Comando).** Além do terminal, o primeiro provisionamento também pode ser feito pela [Central de Comando](../operations/CENTRAL.md): uma página **local** (`127.0.0.1`, token por execução, `Host`/`Origin` verificados) que chama o mesmo assistente. A garantia continua: **não existe rota de provisionamento na API do Core** (teste automatizado). O que muda é o canal local: a senha trafega em HTTP **no loopback** do próprio computador e quem controla a conta do sistema já controla o banco (mesmo limite do terminal).
+
 - Executa **apenas no terminal do computador do Core**, por quem já tem acesso ao sistema e ao arquivo do banco. Não existe endpoint HTTP, porta ou token de provisionamento (há teste que falha se uma rota de instalação aparecer).
 - Criar o administrador exige terminal interativo (TTY). Um TTY pode ser remoto (SSH); por isso a proteção real é o acesso ao host: quem consegue executar o assistente já controla o banco.
 - Não há senha padrão. A senha tem 12–256 caracteres e é digitada duas vezes sem eco.

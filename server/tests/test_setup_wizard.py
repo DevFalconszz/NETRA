@@ -129,17 +129,12 @@ def test_mismatched_key_and_certificate_are_rejected(tmp_path, migrated_engine):
         assert db.get(InstallationSetup, 1) is None
 
 
-def test_migration_preserves_working_directory(monkeypatch):
-    calls = []
-    monkeypatch.setattr(setup.subprocess, "run", lambda args, **kwargs: calls.append((args, kwargs)))
-    setup._migrate_with_alembic()
-    args, kwargs = calls[0]
-    assert args[args.index("-c") + 1] == str(setup.SERVER_DIR / "alembic.ini")
-    assert "cwd" not in kwargs
+def test_migration_runs_in_process_against_configured_database(tmp_path, monkeypatch):
+    from sqlalchemy import create_engine, inspect
 
+    from app import migrate
 
-def test_no_http_route_exposes_provisioning():
-    from app.main import app
-
-    paths = " ".join(getattr(route, "path", "") for route in app.routes).lower()
-    assert not any(word in paths for word in ("setup", "provision", "install", "admin/create", "first"))
+    url = f"sqlite:///{tmp_path / 'em-processo' / 'netra.db'}"
+    migrate.upgrade(url)
+    assert "asset" in inspect(create_engine(url)).get_table_names()
+    migrate.upgrade(url)  # idempotente

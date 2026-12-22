@@ -40,3 +40,9 @@ node_modules/
 
 # Dossiês preenchidos (não commitar)
 docs/network-sites/
+
+# Empacotamento da Central
+/dist/
+/build/
+/dist-installer/
+*.spec.bak

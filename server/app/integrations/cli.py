@@ -3,6 +3,7 @@
     python -m app.integrations add unifi  --url https://HOST:8443
     python -m app.integrations add pfsense --url https://HOST
     python -m app.integrations test [unifi|pfsense]
+    python -m app.integrations report unifi|pfsense   (nomes de campos, sem valores)
     python -m app.integrations list | remove NAME
 
 A credencial é pedida sem eco (ou lida de uma variável de ambiente) e guardada cifrada. A identidade do
@@ -15,13 +16,12 @@ import os
 import sys
 from pathlib import Path
 
+from app.integrations.connect import check as _check
+from app.integrations.connect import compatibility_report
 from app.integrations.errors import IntegrationError
-from app.integrations.http import ReadOnlyClient, normalize_pin, parse_base, probe_fingerprint
-from app.integrations.pfsense import PfSenseAdapter
-from app.integrations.unifi import UnifiAdapter
+from app.integrations.http import normalize_pin, parse_base, probe_fingerprint
 from app.integrations.vault import KINDS, CredentialVault, Entry, VaultError
 
-HEADERS = {"unifi": "X-API-KEY", "pfsense": "X-API-Key"}
 STATE_TEXT = {
     "connected": "conectado", "not_configured": "não configurado", "credential_rejected": "credencial recusada",
     "identity_changed": "identidade do equipamento mudou", "unsupported_version": "versão não suportada",
@@ -33,22 +33,6 @@ def _vault() -> CredentialVault:
     from app.core.config import get_settings
 
     return CredentialVault(Path(get_settings().integrations_dir))
-
-
-def _check(kind: str, entry: Entry, timeout: float) -> tuple[str | None, list[str]]:
-    """Faz as leituras e devolve a versão e as **chaves** (não os valores) vistas, para ajustar os adaptadores."""
-    client = ReadOnlyClient(entry.url, header=(HEADERS[kind], entry.secret), pin=entry.pin, timeout=timeout)
-    if kind == "unifi":
-        adapter = UnifiAdapter(client, site=entry.options.get("site"), base=entry.options.get("base"))
-        version = adapter.detect()
-        overview = adapter.overview()
-        return version, [f"base da API: {adapter.base}", f"site: {overview['site']['name']}",
-                         f"dispositivos: {overview['devices_total']}", f"clientes: {overview['clients']['total']}"]
-    adapter = PfSenseAdapter(client)
-    version = adapter.detect()
-    overview = adapter.overview()
-    return version, [f"gateways: {len(overview['gateways'])}", f"interfaces: {len(overview['interfaces'])}",
-                     f"serviços: {len(overview['services'])}"]
 
 
 def add(args: argparse.Namespace, vault: CredentialVault) -> int:
@@ -112,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--site", help="UniFi: nome, referência ou id do site (padrão: default).")
     t = sub.add_parser("test")
     t.add_argument("kind", nargs="?", choices=KINDS)
+    rp = sub.add_parser("report")
+    rp.add_argument("kind", choices=KINDS)
     sub.add_parser("list")
     r = sub.add_parser("remove")
     r.add_argument("kind", choices=KINDS)
@@ -122,6 +108,15 @@ def main(argv: list[str] | None = None) -> int:
             return add(args, vault)
         if args.command == "test":
             return test(args, vault)
+        if args.command == "report":
+            import json
+
+            entry = vault.get(args.kind)
+            if entry is None:
+                print("Não configurado.", file=sys.stderr)
+                return 1
+            print(json.dumps(compatibility_report(entry, args.kind, args.timeout), indent=2, ensure_ascii=False))
+            return 0
         if args.command == "list":
             for name in vault.names():
                 entry = vault.get(name)

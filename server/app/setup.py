@@ -8,12 +8,12 @@ endpoint HTTP de provisionamento: o assistente só roda no terminal do computado
 import argparse
 import os
 import ssl
-import subprocess
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
+from alembic.util import CommandError
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session
 
@@ -76,9 +76,9 @@ def run_setup(*, tls_dir: Path, names: list[str], database: Engine, migrate: Cal
 
 
 def _migrate_with_alembic() -> None:
-    # Preserve o diretório corrente: URLs SQLite relativas e .env devem apontar ao mesmo banco.
-    subprocess.run([sys.executable, "-m", "alembic", "-c", str(SERVER_DIR / "alembic.ini"), "upgrade", "head"], check=True,
-                   stdout=subprocess.DEVNULL)
+    from app.migrate import upgrade
+
+    upgrade()
 
 
 def _ask_admin_interactively() -> tuple[str, str]:
@@ -103,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         report = run_setup(tls_dir=args.tls_dir, names=args.name, database=engine,
                            migrate=_migrate_with_alembic, ask_admin=_ask_admin_interactively)
-    except (OSError, ValueError, EOFError, KeyboardInterrupt, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, EOFError, KeyboardInterrupt, CommandError) as error:
         print(f"Configuração não concluída: {error}", file=sys.stderr)
         return 1
     print("Impressão digital da chave do Core (confira no app antes de confirmar):")

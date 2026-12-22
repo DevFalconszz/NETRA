@@ -1,0 +1,137 @@
+name: NETRA — Desktop (Central de Comando)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "server/**"
+      - "packaging/**"
+      - "scripts/install.sh"
+      - ".github/workflows/desktop.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Construir e testar (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-22.04, target: linux-x64 }
+          - { os: windows-latest, target: windows-x64 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar dependências
+        run: python -m pip install -e "server[tls]" pyinstaller
+      - name: Versão
+        id: version
+        shell: bash
+        run: |
+          VERSION=$(python -c "import sys; sys.path.insert(0,'server'); from app.version import VERSION; print(VERSION)")
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Versão do código: $VERSION"
+      - name: A tag do release deve corresponder à versão do código
+        if: github.event_name == 'release'
+        shell: bash
+        run: |
+          if [ "${{ github.event.release.tag_name }}" != "v${{ steps.version.outputs.value }}" ]; then
+            echo "::error::Tag ${{ github.event.release.tag_name }} difere da versão do código v${{ steps.version.outputs.value }}"; exit 1
+          fi
+      - name: Empacotar executável
+        run: pyinstaller packaging/netra-central.spec --noconfirm
+
+      - name: Autoteste (Linux)
+        if: runner.os == 'Linux'
+        run: NETRA_HOME="$RUNNER_TEMP/netra-home" dist/netra-central/netra-central self-test
+      - name: Autoteste (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:NETRA_HOME = Join-Path $env:RUNNER_TEMP "netra-home"
+          $p = Start-Process -FilePath "dist\netra-central\netra-central.exe" -ArgumentList "self-test" -Wait -PassThru
+          Get-ChildItem -Recurse $env:NETRA_HOME -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object { "--- $($_.FullName)"; Get-Content $_.FullName -Tail 40 }
+          if ($p.ExitCode -ne 0) { throw "Autoteste falhou (código $($p.ExitCode))" }
+          if (-not (Select-String -Path (Join-Path $env:NETRA_HOME "logs\central.log") -Pattern "AUTOTESTE OK" -Quiet)) { throw "Mensagem de sucesso ausente" }
+
+      - name: Pacote Linux
+        if: runner.os == 'Linux'
+        run: |
+          cp server/app/console/static/logo.png dist/netra-central/logo.png
+          tar -czf netra-central-linux-x64.tar.gz -C dist netra-central
+          sh -n scripts/install.sh
+          # o instalador real, com o pacote recém-construído, em um HOME descartável
+          sha256sum netra-central-linux-x64.tar.gz > SHA256SUMS-desktop.txt
+          HOME="$RUNNER_TEMP/h" sh scripts/install.sh --from-file netra-central-linux-x64.tar.gz --sums SHA256SUMS-desktop.txt --no-launch
+          HOME="$RUNNER_TEMP/h" NETRA_HOME="$RUNNER_TEMP/h/dados" "$RUNNER_TEMP/h/.local/bin/netra-central" --version
+          HOME="$RUNNER_TEMP/h" sh scripts/install.sh --uninstall
+          rm SHA256SUMS-desktop.txt
+      - name: Pacotes Windows (zip e instalador)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Copy-Item server\app\console\static\logo.png dist\netra-central\logo.png
+          Compress-Archive -Path dist\netra-central -DestinationPath netra-central-windows-x64.zip
+          choco install innosetup -y --no-progress | Out-Null
+          $v = "${{ steps.version.outputs.value }}" -replace '-.*$',''
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" packaging\windows\netra.iss
+          if ($LASTEXITCODE -ne 0) { throw "Falha ao compilar o instalador" }
+          Move-Item dist-installer\NETRA-Central-Setup.exe .
+      - name: Testar o instalador (silencioso) e o programa instalado
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "netra-instalado"
+          $i = Start-Process -FilePath ".\NETRA-Central-Setup.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/DIR=$dir" -Wait -PassThru
+          if ($i.ExitCode -ne 0) { throw "Instalador falhou ($($i.ExitCode))" }
+          if (-not (Test-Path "$dir\netra-central.exe")) { throw "Programa não foi instalado" }
+          $env:NETRA_HOME = Join-Path $env:RUNNER_TEMP "netra-home2"
+          $p = Start-Process -FilePath "$dir\netra-central.exe" -ArgumentList "self-test" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Autoteste do programa instalado falhou ($($p.ExitCode))" }
+          $u = Start-Process -FilePath "$dir\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait -PassThru
+          if ($u.ExitCode -ne 0) { throw "Desinstalador falhou ($($u.ExitCode))" }
+
+      - name: Guardar artefatos (Linux)
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-linux-x64
+          path: |
+            netra-central-linux-x64.tar.gz
+            scripts/install.sh
+      - name: Guardar artefatos (Windows)
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-windows-x64
+          path: |
+            netra-central-windows-x64.zip
+            NETRA-Central-Setup.exe
+
+  publish:
+    name: Anexar ao release
+    needs: build
+    if: github.event_name == 'release'
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Somas de verificação e envio
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          cd artifacts
+          sha256sum netra-central-linux-x64.tar.gz netra-central-windows-x64.zip NETRA-Central-Setup.exe > SHA256SUMS-desktop.txt
+          cat SHA256SUMS-desktop.txt
+          gh release upload "$TAG" netra-central-linux-x64.tar.gz netra-central-windows-x64.zip NETRA-Central-Setup.exe SHA256SUMS-desktop.txt scripts/install.sh --clobber --repo "$GITHUB_REPOSITORY"

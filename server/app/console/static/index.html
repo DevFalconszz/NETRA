@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NETRA · Central de Comando</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <img src="/static/logo.png" alt="" width="44" height="44">
+  <div><h1>NETRA</h1><small>CENTRAL DE COMANDO · EXPERIMENTAL · SOMENTE LEITURA</small></div>
+  <div class="chips"><span class="chip" id="chip-version">—</span><span class="chip" id="chip-os">—</span><span class="chip" id="chip-core">Core: —</span></div>
+</header>
+<main>
+  <section class="card wide hidden" id="setup-card" aria-labelledby="setup-title">
+    <h2>PRIMEIRO USO</h2><h3 id="setup-title">Configurar o NETRA neste computador</h3>
+    <p class="muted">Cria o banco, o certificado (identidade) do Core e o administrador. Não há senha padrão. Esta página só abre neste computador.</p>
+    <div class="row">
+      <div style="flex:1;min-width:220px"><label for="su-user">Usuário administrador</label><input id="su-user" autocomplete="off" maxlength="120"></div>
+      <div style="flex:1;min-width:220px"><label for="su-pass">Senha (mínimo 12 caracteres)</label><input id="su-pass" type="password" autocomplete="new-password" maxlength="256"></div>
+      <div style="flex:1;min-width:220px"><label for="su-pass2">Confirme a senha</label><input id="su-pass2" type="password" autocomplete="new-password" maxlength="256"></div>
+    </div>
+    <div class="row"><button class="primary" id="su-go">Configurar NETRA</button><span class="err" id="su-err" role="alert"></span></div>
+  </section>
+
+  <section class="card" aria-labelledby="core-title">
+    <h2>CORE</h2><h3 id="core-title"><span class="dot" id="core-dot"></span><span id="core-text">—</span></h3>
+    <div class="kv"><span>Porta</span><span id="core-port">—</span><span>Processo</span><span id="core-pid">—</span><span>Dados em</span><span id="core-home" class="mono" style="margin:0">—</span></div>
+    <div class="row"><button class="primary" id="core-start">Iniciar</button><button id="core-restart">Reiniciar</button><button class="danger" id="core-stop">Parar</button></div>
+    <div class="err" id="core-err" role="alert"></div>
+    <div class="notice">Ao iniciar, o Core fica acessível na <b>rede local</b> para o celular. Nunca o exponha à internet.</div>
+  </section>
+
+  <section class="card" aria-labelledby="phone-title">
+    <h2>CELULAR</h2><h3 id="phone-title">Conectar o aplicativo</h3>
+    <p class="muted">No app: informe o endereço, toque em <b>Verificar identidade do Core</b>, compare a impressão digital e entre com o administrador.</p>
+    <div id="phone-addrs"></div>
+    <label>Impressão digital do Core (SHA-256 da chave pública)</label>
+    <span class="mono" id="phone-fp">—</span>
+    <div class="row"><button id="copy-fp">Copiar impressão digital</button></div>
+    <div class="notice" id="fw-hint"></div>
+  </section>
+
+  <section class="card" id="int-pfsense" aria-labelledby="pf-title">
+    <h2>PFSENSE</h2><h3 id="pf-title"><span class="dot"></span><span class="int-state">—</span></h3>
+    <p class="muted">Leitura pela API REST do pacote pfrest (decisão sua instalar no firewall). Use uma chave dedicada, de leitura.</p>
+    <div class="int-form"></div>
+  </section>
+
+  <section class="card" id="int-unifi" aria-labelledby="un-title">
+    <h2>UNIFI NETWORK</h2><h3 id="un-title"><span class="dot"></span><span class="int-state">—</span></h3>
+    <p class="muted">Leitura pela Integration API oficial. A chave herda os poderes da conta que a criou: use conta dedicada.</p>
+    <div class="int-form"></div>
+  </section>
+
+  <section class="card wide" aria-labelledby="net-title">
+    <h2>REDE AO VIVO</h2><h3 id="net-title">Link / WAN, pfSense e UniFi</h3>
+    <div class="row"><button id="net-refresh">Atualizar</button><span class="muted" id="net-when"></span></div>
+    <div id="net-body" class="muted">Conecte uma integração para ver os dados.</div>
+  </section>
+
+  <section class="card wide" aria-labelledby="rep-title">
+    <h2>TESTES EM PRODUÇÃO</h2><h3 id="rep-title">Relatório de compatibilidade</h3>
+    <p class="muted">Mostra o que cada equipamento respondeu (estados e <b>nomes</b> de campos, nenhum valor, endereço ou chave). Pode ser copiado e enviado ao desenvolvedor para ajustar os adaptadores.</p>
+    <div class="row"><button id="rep-pfsense">Gerar para pfSense</button><button id="rep-unifi">Gerar para UniFi</button><button id="rep-copy" disabled>Copiar</button></div>
+    <pre class="log" id="rep-out" aria-live="polite">Nenhum relatório gerado.</pre>
+  </section>
+
+  <section class="card wide" aria-labelledby="log-title">
+    <h2>LOGS</h2><h3 id="log-title">Registro do Core</h3>
+    <div class="row"><button id="log-refresh">Atualizar</button><label style="margin:0"><input type="checkbox" id="log-auto" style="width:auto;min-height:0"> atualizar sozinho</label></div>
+    <pre class="log" id="log-out" tabindex="0">—</pre>
+  </section>
+
+  <section class="card wide" aria-labelledby="bk-title">
+    <h2>BACKUP</h2><h3 id="bk-title">Cópia de segurança cifrada</h3>
+    <p class="muted">Inclui o banco e a identidade do Core. A senha <b>não é recuperável</b>. O cofre de credenciais dos equipamentos não entra no backup.</p>
+    <div class="row"><div style="flex:1;min-width:240px"><label for="bk-pass">Senha do backup (mínimo 12)</label><input id="bk-pass" type="password" autocomplete="new-password"></div><button id="bk-go">Criar backup</button></div>
+    <div class="err" id="bk-err" role="alert"></div><div class="muted" id="bk-list"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

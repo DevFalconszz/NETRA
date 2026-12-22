@@ -12,6 +12,7 @@ from sqlalchemy.engine import Engine
 from app.api.models import Health, Readiness
 from app.core.config import get_settings
 from app.db import get_engine
+from app.paths import resource_dir
 
 router = APIRouter(tags=["Health"])
 
@@ -40,7 +41,8 @@ def _database_and_migrations(engine: Engine) -> tuple[str, str]:
     try:
         with engine.connect() as connection:
             versions = set(connection.execute(text("SELECT version_num FROM alembic_version")).scalars())
-        config = Config(str(Path(__file__).resolve().parents[2] / "alembic.ini"))
+        config = Config()
+        config.set_main_option("script_location", str(resource_dir() / "migrations"))
         heads = set(ScriptDirectory.from_config(config).get_heads())
     except Exception:
         return "error", "pending"

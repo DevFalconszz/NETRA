@@ -33,7 +33,7 @@ function renderState(s) {
   $("core-start").disabled = s.core.running || !s.setup.initialized; $("core-stop").disabled = !s.core.running; $("core-restart").disabled = !s.setup.initialized;
   const box = $("phone-addrs"); box.replaceChildren();
   if (!s.phone.addresses.length) box.append(el("p", { class: "muted", text: "Nenhum endereço de rede local encontrado. Conecte este computador à rede." }));
-  s.phone.addresses.forEach((a) => { const b = el("button", { text: "Copiar" }); b.onclick = () => copy(a, b); box.append(el("div", { class: "row" }, [el("span", { class: "mono", style: "flex:1;margin:0", text: a }), b])); });
+  s.phone.addresses.forEach((a) => { const b = el("button", { text: "Copiar" }); b.onclick = () => copy(a, b); box.append(el("div", { class: "row" }, [el("span", { class: "mono grow", text: a }), b])); });
   $("phone-fp").textContent = s.phone.fingerprint || "Disponível após a configuração inicial.";
   $("copy-fp").disabled = !s.phone.fingerprint;
   const port = s.core.port;
@@ -73,7 +73,7 @@ function buildForm(kind) {
   const site = kind === "unifi" ? el("input", { id: "unifi-site", placeholder: "default (opcional)", autocomplete: "off" }) : null;
   const secret = el("input", { id: `${kind}-secret`, type: "password", autocomplete: "off", placeholder: "chave de API (somente leitura)" });
   const fp = el("span", { class: "mono hidden", id: `${kind}-fp` });
-  const confirm = el("input", { type: "checkbox", id: `${kind}-ok`, style: "width:auto;min-height:0" });
+  const confirm = el("input", { type: "checkbox", id: `${kind}-ok` });
   const confirmRow = el("label", { class: "hidden", id: `${kind}-okrow` }, [confirm, document.createTextNode(" Conferi esta impressão digital com a do painel do equipamento")]);
   const err = el("div", { class: "err", role: "alert", id: `${kind}-err` });
   const out = el("pre", { class: "log hidden", id: `${kind}-out` });
@@ -184,9 +184,9 @@ async function loadMode() {
   $("mode-panic").disabled = !on;
   const box = $("mode-actions"); box.replaceChildren();
   m.actions.forEach((a) => {
-    const check = el("input", { type: "checkbox", id: "act-" + a.id, style: "width:auto;min-height:0" }); check.checked = a.enabled;
+    const check = el("input", { type: "checkbox", id: "act-" + a.id }); check.checked = a.enabled;
     const hasKey = m.credentials[a.integration];
-    const label = el("label", { for: "act-" + a.id, style: "margin:10px 0 0;color:#effaf4" }, [check, document.createTextNode(" " + a.title + " ")]);
+    const label = el("label", { for: "act-" + a.id }, [check, document.createTextNode(" " + a.title + " ")]);
     box.append(label, el("div", { class: "muted" }, [document.createTextNode(`${tierLabel[a.tier]} · ${a.impact} ${a.unvalidated ? "⚠ NÃO VALIDADA: " + a.unvalidated : ""} ${hasKey ? "" : "· sem chave de ação"}`)]));
   });
   loadHistory();

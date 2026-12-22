@@ -22,7 +22,7 @@
       <button class="primary hidden" id="update-install">Atualizar agora</button>
       <a class="hidden" id="update-link" target="_blank" rel="noopener noreferrer">Ver a versão no GitHub</a>
       <button id="update-check">Verificar agora</button>
-      <label style="margin:0"><input type="checkbox" id="update-auto" style="width:auto;min-height:0"> procurar atualizações automaticamente</label>
+      <label class="check"><input type="checkbox" id="update-auto"> procurar atualizações automaticamente</label>
     </div>
     <div class="err" id="update-err" role="alert"></div>
     <div class="notice" id="update-hint">A Central consulta só o GitHub oficial do NETRA, confere a soma de verificação (SHA-256) e instala <b>somente quando você pedir</b>. Os pacotes ainda não têm assinatura digital. A consulta revela ao GitHub apenas o seu endereço de rede.</div>
@@ -30,17 +30,17 @@
   <section class="card wide hidden" id="setup-card" aria-labelledby="setup-title">
     <h2>PRIMEIRO USO</h2><h3 id="setup-title">Configurar o NETRA neste computador</h3>
     <p class="muted">Cria o banco, o certificado (identidade) do Core e o administrador. Não há senha padrão. Esta página só abre neste computador.</p>
-    <div class="row">
-      <div style="flex:1;min-width:220px"><label for="su-user">Usuário administrador</label><input id="su-user" autocomplete="off" maxlength="120"></div>
-      <div style="flex:1;min-width:220px"><label for="su-pass">Senha (mínimo 12 caracteres)</label><input id="su-pass" type="password" autocomplete="new-password" maxlength="256"></div>
-      <div style="flex:1;min-width:220px"><label for="su-pass2">Confirme a senha</label><input id="su-pass2" type="password" autocomplete="new-password" maxlength="256"></div>
+    <div class="row fields">
+      <div><label for="su-user">Usuário administrador</label><input id="su-user" autocomplete="off" maxlength="120"></div>
+      <div><label for="su-pass">Senha (mínimo 12 caracteres)</label><input id="su-pass" type="password" autocomplete="new-password" maxlength="256"></div>
+      <div><label for="su-pass2">Confirme a senha</label><input id="su-pass2" type="password" autocomplete="new-password" maxlength="256"></div>
     </div>
     <div class="row"><button class="primary" id="su-go">Configurar NETRA</button><span class="err" id="su-err" role="alert"></span></div>
   </section>
 
   <section class="card" aria-labelledby="core-title">
     <h2>CORE</h2><h3 id="core-title"><span class="dot" id="core-dot"></span><span id="core-text">—</span></h3>
-    <div class="kv"><span>Porta</span><span id="core-port">—</span><span>Processo</span><span id="core-pid">—</span><span>Dados em</span><span id="core-home" class="mono" style="margin:0">—</span></div>
+    <div class="kv"><span>Porta</span><span id="core-port">—</span><span>Processo</span><span id="core-pid">—</span><span>Dados em</span><span id="core-home" class="mono">—</span></div>
     <div class="row"><button class="primary" id="core-start">Iniciar</button><button id="core-restart">Reiniciar</button><button class="danger" id="core-stop">Parar</button></div>
     <div class="err" id="core-err" role="alert"></div>
     <div class="notice">Ao iniciar, o Core fica acessível na <b>rede local</b> para o celular. Nunca o exponha à internet.</div>
@@ -63,7 +63,7 @@
     <div id="mode-actions"></div>
     <div class="row"><button class="primary" id="mode-save">Ativar modo de interação com as ações marcadas</button></div>
     <div class="notice">Ações de camada <b>T2</b> podem derrubar a rede e exigem digitar o nome do alvo. Ações marcadas como <b>não validadas</b> ainda não foram confirmadas no seu equipamento: teste primeiro em horário seguro. É preciso uma <b>chave de ação</b> (nos cartões de pfSense e UniFi); a chave de leitura nunca é usada para escrever.</div>
-    <h3 style="font-size:16px;margin-top:14px">Histórico de ações</h3>
+    <h3 class="sub">Histórico de ações</h3>
     <pre class="log" id="mode-history">—</pre>
   </section>
 
@@ -94,14 +94,14 @@
 
   <section class="card wide" aria-labelledby="log-title">
     <h2>LOGS</h2><h3 id="log-title">Registro do Core</h3>
-    <div class="row"><button id="log-refresh">Atualizar</button><label style="margin:0"><input type="checkbox" id="log-auto" style="width:auto;min-height:0"> atualizar sozinho</label></div>
+    <div class="row"><button id="log-refresh">Atualizar</button><label class="check"><input type="checkbox" id="log-auto"> atualizar sozinho</label></div>
     <pre class="log" id="log-out" tabindex="0">—</pre>
   </section>
 
   <section class="card wide" aria-labelledby="bk-title">
     <h2>BACKUP</h2><h3 id="bk-title">Cópia de segurança cifrada</h3>
     <p class="muted">Inclui o banco e a identidade do Core. A senha <b>não é recuperável</b>. O cofre de credenciais dos equipamentos não entra no backup.</p>
-    <div class="row"><div style="flex:1;min-width:240px"><label for="bk-pass">Senha do backup (mínimo 12)</label><input id="bk-pass" type="password" autocomplete="new-password"></div><button id="bk-go">Criar backup</button></div>
+    <div class="row fields"><div><label for="bk-pass">Senha do backup (mínimo 12)</label><input id="bk-pass" type="password" autocomplete="new-password"></div><button id="bk-go">Criar backup</button></div>
     <div class="err" id="bk-err" role="alert"></div><div class="muted" id="bk-list"></div>
   </section>
 </main>

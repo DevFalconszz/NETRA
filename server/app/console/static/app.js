@@ -71,7 +71,8 @@ function buildForm(kind) {
   const root = document.querySelector(`#int-${kind} .int-form`);
   const url = el("input", { id: `${kind}-url`, placeholder: kind === "unifi" ? "https://IP-OU-NOME:8443" : "https://IP-DO-PFSENSE", autocomplete: "off" });
   const site = kind === "unifi" ? el("input", { id: "unifi-site", placeholder: "default (opcional)", autocomplete: "off" }) : null;
-  const secret = el("input", { id: `${kind}-secret`, type: "password", autocomplete: "off", placeholder: "chave de API (somente leitura)" });
+  const user = kind === "unifi" ? el("input", { id: "unifi-user", placeholder: "usuário da conta local somente leitura (deixe vazio para usar chave de API)", autocomplete: "off" }) : null;
+  const secret = el("input", { id: `${kind}-secret`, type: "password", autocomplete: "off", placeholder: kind === "unifi" ? "chave de API ou senha da conta local" : "chave de API (somente leitura)" });
   const fp = el("span", { class: "mono hidden", id: `${kind}-fp` });
   const confirm = el("input", { type: "checkbox", id: `${kind}-ok` });
   const confirmRow = el("label", { class: "hidden", id: `${kind}-okrow` }, [confirm, document.createTextNode(" Conferi esta impressão digital com a do painel do equipamento")]);
@@ -89,7 +90,7 @@ function buildForm(kind) {
   secret.oninput = () => (go.disabled = !(confirm.checked && secret.value));
   go.onclick = async () => {
     err.textContent = ""; go.disabled = true;
-    const r = await api("POST", `/api/integrations/${kind}/connect`, { url: url.value, fingerprint: fp.textContent, secret: secret.value, site: site && site.value ? site.value : null });
+    const r = await api("POST", `/api/integrations/${kind}/connect`, { url: url.value, fingerprint: fp.textContent, secret: secret.value, site: site && site.value ? site.value : null, username: user && user.value ? user.value : null });
     secret.value = ""; confirm.checked = false;
     if (!r.ok) { err.textContent = r.data.error || "Falha."; return; }
     out.classList.remove("hidden"); out.textContent = "Conectado. Versão: " + (r.data.version || "não informada") + "\n" + r.data.notes.join("\n");
@@ -110,6 +111,7 @@ function buildForm(kind) {
   akeyDel.onclick = async () => { await api("DELETE", `/api/integrations/${kind}/action-key`); await loadMode(); };
   const actionBox = el("div", { class: "notice" }, [document.createTextNode("Para executar ações, use uma chave de ação separada da de leitura, com os poderes mínimos necessários."), el("br"), akey, el("div", { class: "row" }, [akeyGo, akeyDel])]);
   root.replaceChildren(el("label", { for: `${kind}-url`, text: "Endereço (HTTPS)" }), url, ...(site ? [el("label", { for: "unifi-site", text: "Site" }), site] : []),
+    ...(user ? [el("label", { for: "unifi-user", text: "Usuário (conta local somente leitura; vazio = chave de API)" }), user] : []),
     el("label", { for: `${kind}-secret`, text: "Chave de API (não aparece nem é registrada)" }), secret,
     el("div", { class: "row" }, [probe]), fp, confirmRow, el("div", { class: "row" }, [go, test, del]), err, out, actionBox);
 }

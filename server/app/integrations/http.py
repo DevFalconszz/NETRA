@@ -95,6 +95,8 @@ class PinnedHttp:
         self._header = (name, value)
         self._pin = normalize_pin(pin) if pin else None
         self._timeout = timeout
+        self._extra: dict[str, str] = {}          # cabeçalhos adicionais (ex.: cookie de sessão do UniFi clássico)
+        self._set_cookies: list[str] = []         # Set-Cookie da última resposta
 
     def _send(self, method: str, path: str, params: dict[str, Any] | None = None, body: dict | None = None,
               ok: tuple[int, ...] = (200,)) -> Any:
@@ -111,12 +113,13 @@ class PinnedHttp:
             if self._pin is not None and not hmac.compare_digest(
                     fingerprint_of(connection.sock.getpeercert(binary_form=True)), self._pin):
                 raise IdentityChanged("A identidade do servidor mudou; a credencial não foi enviada.")
-            headers = {self._header[0]: self._header[1], "Accept": "application/json", "User-Agent": "NETRA-Core"}
+            headers = {self._header[0]: self._header[1], "Accept": "application/json", "User-Agent": "NETRA-Core", **self._extra}
             if payload is not None:
                 headers["Content-Type"] = "application/json"
             connection.request(method, target, body=payload, headers=headers)
             response = connection.getresponse()
             data = response.read(MAX_BYTES + 1)
+            self._set_cookies = response.msg.get_all("Set-Cookie") or []
         except (socket.timeout, TimeoutError):
             raise Unreachable("Tempo esgotado ao consultar o equipamento.") from None
         except (OSError, http.client.HTTPException):

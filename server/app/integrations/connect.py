@@ -3,7 +3,7 @@
 from app.integrations.errors import IntegrationError
 from app.integrations.http import ReadOnlyClient, normalize_pin, parse_base, probe_fingerprint
 from app.integrations.pfsense import PfSenseAdapter
-from app.integrations.unifi import UnifiAdapter
+from app.integrations.unifi_classic import make_client, make_unifi
 from app.integrations.vault import KINDS, CredentialVault, Entry
 
 HEADERS = {"unifi": "X-API-KEY", "pfsense": "X-API-Key"}
@@ -11,12 +11,12 @@ HEADERS = {"unifi": "X-API-KEY", "pfsense": "X-API-Key"}
 
 def check(kind: str, entry: Entry, timeout: float) -> tuple[str | None, list[str]]:
     """Faz as leituras e devolve a versão e notas de contagem (sem valores sensíveis)."""
-    client = ReadOnlyClient(entry.url, header=(HEADERS[kind], entry.secret), pin=entry.pin, timeout=timeout)
+    client = make_client(entry, timeout)
     if kind == "unifi":
-        adapter = UnifiAdapter(client, site=entry.options.get("site"), base=entry.options.get("base"))
+        adapter = make_unifi(client, entry)
         version = adapter.detect()
         overview = adapter.overview()
-        return version, [f"base da API: {adapter.base}", f"site: {overview['site']['name']}",
+        return version, [f"acesso: {'conta local somente leitura' if adapter.base == 'classic' else 'chave de API'}", f"base da API: {adapter.base}", f"site: {overview['site']['name']}",
                          f"dispositivos: {overview['devices_total']}", f"clientes: {overview['clients']['total']}"]
     adapter = PfSenseAdapter(client)
     version = adapter.detect()
@@ -26,7 +26,7 @@ def check(kind: str, entry: Entry, timeout: float) -> tuple[str | None, list[str
 
 
 def connect(vault: CredentialVault, kind: str, url: str, secret: str, *, confirmed_pin: str, site: str | None = None,
-            timeout: float = 6.0, name: str | None = None) -> tuple[str | None, list[str]]:
+            timeout: float = 6.0, name: str | None = None, username: str | None = None) -> tuple[str | None, list[str]]:
     """Confere a identidade agora, testa a credencial e só então guarda.
 
     ``confirmed_pin`` é a impressão digital que o operador conferiu com o equipamento: se o servidor apresentar outra
@@ -38,7 +38,12 @@ def connect(vault: CredentialVault, kind: str, url: str, secret: str, *, confirm
     pin = normalize_pin(confirmed_pin)
     if probe_fingerprint(url, timeout) != pin:
         raise ValueError("A impressão digital apresentada pelo equipamento não confere com a confirmada.")
-    entry = Entry(kind, url.rstrip("/"), pin, secret, {"site": site} if site else {})
+    options: dict = {"site": site} if site else {}
+    if username:
+        if kind != "unifi":
+            raise ValueError("Conta local só se aplica ao UniFi.")
+        options.update(auth="classic", username=username)
+    entry = Entry(kind, url.rstrip("/"), pin, secret, options)
     version, notes = check(kind, entry, timeout)   # IntegrationError se a credencial/versão falhar: nada é salvo
     vault.put(name or kind, entry)
     return version, notes
@@ -78,9 +83,16 @@ def _probe(client: ReadOnlyClient, path: str, unwrap: bool = False) -> dict:
 
 def compatibility_report(entry: Entry, kind: str, timeout: float = 6.0) -> dict:
     """Para colar na conversa com o desenvolvedor: mostra o que o equipamento respondeu, sem nenhum valor."""
-    client = ReadOnlyClient(entry.url, header=(HEADERS[kind], entry.secret), pin=entry.pin, timeout=timeout)
+    client = make_client(entry, timeout)
     rows: list[dict] = []
-    if kind == "unifi":
+    if kind == "unifi" and entry.options.get("auth") == "classic":
+        sites = client.get_json("/api/self/sites")
+        rows.append(_probe(client, "/api/self/sites"))
+        short = next((s.get("name") for s in sites.get("data", []) if isinstance(s, dict) and isinstance(s.get("name"), str)), None)
+        if short and short.replace("-", "").replace("_", "").isalnum():
+            for leaf in ("stat/sysinfo", "stat/device", "stat/sta", "stat/health"):
+                rows.append(_probe(client, f"/api/s/{short}/{leaf}"))
+    elif kind == "unifi":
         base = None
         for candidate in ("/proxy/network/integration", "/integration"):
             row = _probe(client, candidate + "/v1/info")

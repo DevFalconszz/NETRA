@@ -53,6 +53,11 @@ def add(args: argparse.Namespace, vault: CredentialVault) -> int:
         print("Erro: chave de API vazia.", file=sys.stderr)
         return 1
     options = {"site": args.site} if args.site else {}
+    if getattr(args, "username", None):
+        if args.kind != "unifi":
+            print("Erro: --username só se aplica ao UniFi.", file=sys.stderr)
+            return 1
+        options.update(auth="classic", username=args.username)
     entry = Entry(args.kind, args.url.rstrip("/"), shown, secret, options)
     try:
         version, notes = _check(args.kind, entry, args.timeout)
@@ -92,6 +97,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("kind", choices=KINDS)
     p.add_argument("--url", required=True, help="URL HTTPS base do equipamento (sem usuário, senha ou consulta).")
     p.add_argument("--pin", help="Impressão digital esperada (dispensa a confirmação interativa).")
+    p.add_argument("--username", help="UniFi sem chave de API: usuário de uma conta LOCAL somente leitura (a senha vem como segredo).")
     p.add_argument("--secret-env", help="Lê a chave de API desta variável de ambiente em vez de pedir no terminal.")
     p.add_argument("--site", help="UniFi: nome, referência ou id do site (padrão: default).")
     t = sub.add_parser("test")

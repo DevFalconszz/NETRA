@@ -58,6 +58,7 @@ class ConnectBody(BaseModel):
     fingerprint: str = Field(min_length=64, max_length=95)
     secret: str = Field(min_length=1, max_length=512)
     site: str | None = Field(default=None, max_length=120)
+    username: str | None = Field(default=None, max_length=120)   # UniFi: conta local somente leitura (sem chave de API)
 
 
 class ModeBody(BaseModel):
@@ -232,7 +233,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
     @app.post("/api/integrations/{kind}/connect", dependencies=[Depends(authed)])
     def connect_integration(kind: Literal["unifi", "pfsense"], body: ConnectBody):
         try:
-            version, notes = connect(vault, kind, body.url, body.secret, confirmed_pin=body.fingerprint, site=body.site)
+            version, notes = connect(vault, kind, body.url, body.secret, confirmed_pin=body.fingerprint, site=body.site, username=body.username)
         except IntegrationError as error:
             return _error(f"{STATE_TEXT.get(error.state, error.state)}. Nada foi salvo.")
         except (ValueError, VaultError, OSError) as error:

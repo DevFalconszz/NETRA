@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from app.integrations.errors import IntegrationError
 from app.integrations.http import ReadOnlyClient
 from app.integrations.pfsense import PfSenseAdapter
-from app.integrations.unifi import UnifiAdapter
+from app.integrations.unifi_classic import make_client, make_unifi
 from app.integrations.vault import KINDS, CredentialVault, Entry, VaultError
 
 NEGATIVE_SECONDS = {"credential_rejected": 60.0, "identity_changed": 60.0}
@@ -31,9 +31,8 @@ class IntegrationService:
         self._cache: dict[str, tuple[float, dict]] = {}
         self._locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
 
-    def _client(self, entry: Entry) -> ReadOnlyClient:
-        header = "X-API-KEY" if entry.kind == "unifi" else "X-API-Key"
-        return ReadOnlyClient(entry.url, header=(header, entry.secret), pin=entry.pin, timeout=self._timeout)
+    def _client(self, entry: Entry):
+        return make_client(entry, self._timeout)
 
     def _result(self, name: str, state: str, version: str | None = None, data: dict | list | None = None) -> dict:
         return {"name": name, "state": state, "version": version, "retrieved_at": _now(), "data": data}
@@ -65,7 +64,7 @@ class IntegrationService:
     def overview(self, name: str) -> dict:
         def produce(entry: Entry, client: ReadOnlyClient):
             if entry.kind == "unifi":
-                adapter = UnifiAdapter(client, site=entry.options.get("site"), base=entry.options.get("base"))
+                adapter = make_unifi(client, entry)
                 version = adapter.detect()
                 return version, adapter.overview()
             adapter = PfSenseAdapter(client)
@@ -78,7 +77,7 @@ class IntegrationService:
 
     def clients(self) -> dict:
         def produce(entry: Entry, client: ReadOnlyClient):
-            adapter = UnifiAdapter(client, site=entry.options.get("site"), base=entry.options.get("base"))
+            adapter = make_unifi(client, entry)
             version = adapter.detect()
             return version, adapter.clients()
 

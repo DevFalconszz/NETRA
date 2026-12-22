@@ -25,6 +25,8 @@ Em caso de dúvida ou erro, o registro do Core aparece em *Logs* e o relatório 
 
 ## 1. UniFi Network (API oficial)
 
+> **UniFi Network instalado por conta própria (porta 8443, sem UniFi OS)** não tem tela de chave de API: a rota `/integration/v1` existe, mas recusa qualquer chave. A alternativa persistente e **sem 2FA** é uma **conta local com o papel Somente leitura** (*Settings → Admins & Users → Create New*, acesso só local, sem vínculo com a conta Ubiquiti). Na Central, preencha o campo **Usuário** e use a senha dessa conta como segredo; pela linha de comando, `--username NOME`. O NETRA faz login só em `/api/login` e depois apenas `GET` (`stat/*`); atalhos de ação em dispositivos continuam exigindo a Integration API. Contas ligadas à conta Ubiquiti (com 2FA) são recusadas.
+
 1. Use uma **conta dedicada** no UniFi com a menor função possível (idealmente somente visualização). A chave de API **herda os poderes da conta** que a cria; o NETRA só faz `GET`, mas uma chave vazada valeria tanto quanto a conta. Se o UniFi exigir administrador para criar a chave, crie-a e **guarde com o mesmo cuidado de uma senha de administrador**.
 2. No UniFi Network: **Integrations** (ou *Settings → Control Plane → Integrations*) → *Create API Key*. A chave aparece **uma vez**.
 3. Anote a URL base (servidor próprio costuma ser `https://HOST:8443`; consoles UniFi OS usam `https://HOST`). O Core testa os dois prefixos de API (`/proxy/network/integration` e `/integration`).

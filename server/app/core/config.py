@@ -30,6 +30,8 @@ class Settings(BaseSettings):
     integrations_dir: str = "./data/integrations"
     integrations_timeout_seconds: float = Field(default=6.0, ge=1, le=30)
     integrations_cache_seconds: float = Field(default=20.0, ge=0, le=300)
+    # Modo de interação e ações habilitadas: arquivo local alterado só pela Central de Comando (padrão: somente leitura).
+    mode_file: str = "./data/mode.json"
 
 
 @lru_cache

@@ -36,6 +36,8 @@ tags:
     description: Incidentes e linha do tempo.
   - name: Audit
     description: Auditoria de leitura e acesso.
+  - name: Actions
+    description: Ações controladas em pfSense e UniFi (modo de interação; desligado por padrão, definido no computador do Core).
   - name: Integrations
     description: Leitura de pfSense e UniFi feita pelo Core; o app não acessa os equipamentos nem recebe suas credenciais.
 security:
@@ -587,6 +589,143 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /actions/status:
+    get:
+      tags: [Actions]
+      operationId: getActionsStatus
+      summary: Modo e catálogo de ações
+      description: Modo atual (`read_only` por padrão ou `interactive`), definido **no computador do Core**, e o catálogo de ações com o que está habilitado e se há chave de ação configurada. Esta API não altera o modo.
+      responses:
+        '200':
+          description: Estado do controle.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionsStatus'
+              example: {mode: read_only, changed_at: null, actions: []}
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /actions/preview:
+    post:
+      tags: [Actions]
+      operationId: previewAction
+      summary: Pré-visualizar uma ação
+      description: Exclusivo para `admin`. Resolve o alvo (somente leitura), checa pré-condições e devolve o impacto e um `preview_id` de uso único e curta duração, vinculado ao usuário e ao alvo. Exige modo de interação e a ação habilitada no computador do Core.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionPreviewRequest'
+      responses:
+        '200':
+          description: Pré-visualização (`ok=false` explica por que não pode executar).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionPreview'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+  /actions/execute:
+    post:
+      tags: [Actions]
+      operationId: executeAction
+      summary: Executar uma ação pré-visualizada
+      description: Exclusivo para `admin`. Exige a **senha** do usuário (reautenticação), confirmação digitada do nome do alvo nas ações `T2`, chave de idempotência, e respeita cooldown e limite por hora. Repetir a mesma chave devolve o resultado anterior sem executar de novo.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActionExecuteRequest'
+      responses:
+        '200':
+          description: Execução registrada (`executing`, `sent`, `verified`, `unverified` ou `failed`).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionExecution'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+        '502':
+          $ref: '#/components/responses/BadGateway'
+  /actions/executions:
+    get:
+      tags: [Actions]
+      operationId: listActionExecutions
+      summary: Histórico de ações
+      description: Exclusivo para `admin`. Execuções mais recentes, sem senha, chave ou corpo.
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100, default: 30}
+      responses:
+        '200':
+          description: Lista.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionExecutionList'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
+  /actions/executions/{execution_id}:
+    get:
+      tags: [Actions]
+      operationId: getActionExecution
+      summary: Estado de uma execução
+      description: Exclusivo para `admin`. Útil para acompanhar a verificação posterior (`sent` → `verified` ou `unverified`).
+      parameters:
+        - name: execution_id
+          in: path
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: Execução.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionExecution'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableEntity'
 components:
   securitySchemes:
     bearerAuth:
@@ -696,6 +835,18 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorEnvelope'
+    BadGateway:
+      description: O equipamento não respondeu ou recusou a consulta.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+          example:
+            error:
+              code: unreachable
+              message: Não foi possível consultar o equipamento agora.
+              details: {}
+              trace_id: 4f1c2b7e8a9d
     TooManyRequests:
       description: Limite de requisições excedido.
       content:
@@ -1302,3 +1453,96 @@ components:
           type: array
           nullable: true
           items: {$ref: '#/components/schemas/UnifiClient'}
+    ActionInfo:
+      type: object
+      required: [id, integration, title, tier, impact, params, cooldown_seconds, hourly_limit, reversal, verified, unvalidated, enabled, credential_configured]
+      properties:
+        id: {type: string}
+        integration: {type: string, enum: [unifi, pfsense]}
+        title: {type: string}
+        tier: {type: string, enum: [T1, T2]}
+        impact: {type: string}
+        params:
+          type: array
+          items: {type: string}
+        cooldown_seconds: {type: integer}
+        hourly_limit: {type: integer}
+        reversal: {type: string}
+        verified: {type: boolean}
+        unvalidated: {type: string, nullable: true}
+        enabled: {type: boolean}
+        credential_configured: {type: boolean}
+    ActionsStatus:
+      type: object
+      required: [mode, changed_at, actions]
+      properties:
+        mode: {type: string, enum: [read_only, interactive]}
+        changed_at: {type: string, nullable: true}
+        actions:
+          type: array
+          items: {$ref: '#/components/schemas/ActionInfo'}
+    ActionPreviewRequest:
+      type: object
+      required: [action_id]
+      properties:
+        action_id: {type: string, maxLength: 64}
+        params:
+          type: object
+          maxProperties: 6
+          additionalProperties:
+            oneOf:
+              - {type: string}
+              - {type: integer}
+    ActionPreview:
+      type: object
+      required: [ok, action_id, title, tier, target_label, impact, reversal, requires_typed_confirmation, unvalidated, checks, reasons, preview_id, expires_in]
+      properties:
+        ok: {type: boolean}
+        action_id: {type: string}
+        title: {type: string}
+        tier: {type: string, enum: [T1, T2]}
+        target_label: {type: string}
+        impact: {type: string}
+        reversal: {type: string}
+        requires_typed_confirmation: {type: boolean}
+        unvalidated: {type: string, nullable: true}
+        checks:
+          type: array
+          items:
+            type: object
+            required: [ok, text]
+            properties:
+              ok: {type: boolean}
+              text: {type: string}
+        reasons:
+          type: array
+          items: {type: string}
+        preview_id: {type: string, nullable: true}
+        expires_in: {type: integer}
+    ActionExecuteRequest:
+      type: object
+      required: [preview_id, password, idempotency_key]
+      properties:
+        preview_id: {type: string, minLength: 8, maxLength: 64}
+        password: {type: string, minLength: 1, maxLength: 256}
+        confirm_text: {type: string, nullable: true, maxLength: 160}
+        idempotency_key: {type: string, minLength: 16, maxLength: 64}
+    ActionExecution:
+      type: object
+      required: [id, action_id, title, target_label, status, detail, created_at, finished_at]
+      properties:
+        id: {type: string}
+        action_id: {type: string}
+        title: {type: string}
+        target_label: {type: string}
+        status: {type: string, enum: [executing, sent, verified, unverified, failed]}
+        detail: {type: string, nullable: true}
+        created_at: {type: string, format: date-time}
+        finished_at: {type: string, format: date-time, nullable: true}
+    ActionExecutionList:
+      type: object
+      required: [data]
+      properties:
+        data:
+          type: array
+          items: {$ref: '#/components/schemas/ActionExecution'}

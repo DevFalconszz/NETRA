@@ -170,3 +170,46 @@ def test_compatibility_report_has_only_field_names_and_states(console, tmp_path)
         assert gateways["result"] == "ok" and "delay" in gateways["shape"]["item_keys"] and "code" in gateways["envelope_keys"]
     direct = compatibility_report(Entry("pfsense", "https://127.0.0.1:9", None, KEY), "pfsense", timeout=1)
     assert {r["result"] for r in direct["endpoints"]} == {"unreachable"}
+
+
+# ---------- modo de interação ----------
+def test_mode_defaults_read_only_requires_acknowledgement_and_panic_works(console):
+    client, layout, _ = console
+    state = client.get("/api/mode").json()
+    assert state["mode"] == "read_only" and state["enabled"] == [] and all(not a["enabled"] for a in state["actions"])
+    assert client.post("/api/mode", json={"mode": "interactive", "enabled": ["pfsense.wol.send"]}).status_code == 400      # sem confirmação
+    assert client.post("/api/mode", json={"mode": "interactive", "enabled": ["formatar.tudo"], "acknowledge": True}).status_code == 400
+    on = client.post("/api/mode", json={"mode": "interactive", "enabled": ["pfsense.wol.send"], "acknowledge": True}).json()
+    assert on["mode"] == "interactive" and on["enabled"] == ["pfsense.wol.send"]
+    from app.actions.mode import ModeStore
+
+    assert ModeStore(layout.mode_file).read().allows("pfsense.wol.send")           # o Core lê o mesmo arquivo
+    assert client.post("/api/mode/read-only").json()["mode"] == "read_only"
+    assert not ModeStore(layout.mode_file).read().interactive
+    assert client.post("/api/mode", json={"mode": "read_only", "enabled": ["pfsense.wol.send"]}).json()["enabled"] == []
+
+
+def test_mode_cannot_be_changed_without_console_token_or_via_core_api(console):
+    client, _, _ = console
+    anonymous = TestClient(client.app, base_url=f"http://127.0.0.1:{PORT}")
+    anonymous.headers.update({"X-Netra-Console": "1"})
+    assert anonymous.post("/api/mode/read-only").status_code == 401
+    assert anonymous.post("/api/mode", json={"mode": "interactive", "enabled": [], "acknowledge": True}).status_code == 401
+    paths = [getattr(r, "path", "") for r in core_app.routes]
+    assert not any("mode" in p for p in " ".join(paths).split())     # a API do Core não expõe rota de troca de modo
+
+
+def test_action_key_is_separate_pinned_and_never_returned(console, tmp_path):
+    client, layout, _ = console
+    with FakeEquipment(tmp_path / "p", pfsense_routes(), header="X-API-Key") as pf:
+        assert client.post("/api/integrations/pfsense/action-key", json={"secret": KEY}).status_code == 409   # leitura primeiro
+        client.post("/api/integrations/pfsense/connect", json={"url": pf.url, "fingerprint": pf.fingerprint, "secret": KEY})
+        bad = client.post("/api/integrations/pfsense/action-key", json={"secret": "ERRADA"})
+        assert bad.status_code == 400 and "recusada" in bad.json()["error"]
+        ok = client.post("/api/integrations/pfsense/action-key", json={"secret": KEY})
+        assert ok.status_code == 200 and KEY not in ok.text
+        vault = CredentialVault(layout.integrations)
+        assert vault.names() == ["pfsense", "pfsense-actions"] and vault.get("pfsense-actions").pin == pf.fingerprint
+        assert client.get("/api/mode").json()["credentials"] == {"unifi": False, "pfsense": True}
+        assert client.delete("/api/integrations/pfsense/action-key").json() == {"removed": True}
+        assert vault.names() == ["pfsense"]

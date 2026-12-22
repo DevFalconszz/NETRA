@@ -78,7 +78,8 @@ class CoreSupervisor:
                 [*self._command, "core", "--port", str(self.port), "--host", "0.0.0.0"],
                 stdout=log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, creationflags=flags,
                 env={**os.environ, "NETRA_HOME": str(self.layout.home), "NETRA_DATABASE_URL": self.layout.database_url,
-                     "NETRA_INTEGRATIONS_DIR": str(self.layout.integrations)})
+                     "NETRA_INTEGRATIONS_DIR": str(self.layout.integrations),
+                     "NETRA_MODE_FILE": str(self.layout.mode_file)})
         finally:
             log.close()
 

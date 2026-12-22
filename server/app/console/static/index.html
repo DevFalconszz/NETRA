@@ -42,6 +42,17 @@
     <div class="notice" id="fw-hint"></div>
   </section>
 
+  <section class="card wide" id="mode-card" aria-labelledby="mode-title">
+    <h2>MODO DE OPERAÇÃO</h2><h3 id="mode-title"><span class="dot" id="mode-dot"></span><span id="mode-text">—</span></h3>
+    <p class="muted">Por padrão o NETRA <b>só lê</b>. No <b>modo de interação</b> o administrador pode executar, pelo app, <b>somente as ações que você habilitar aqui</b>, cada uma com senha, confirmação, limites e registro. Só esta Central (neste computador) liga ou desliga esse modo.</p>
+    <div class="row"><button class="danger" id="mode-panic">Voltar ao modo somente leitura agora</button><span class="err" id="mode-err" role="alert"></span></div>
+    <div id="mode-actions"></div>
+    <div class="row"><button class="primary" id="mode-save">Ativar modo de interação com as ações marcadas</button></div>
+    <div class="notice">Ações de camada <b>T2</b> podem derrubar a rede e exigem digitar o nome do alvo. Ações marcadas como <b>não validadas</b> ainda não foram confirmadas no seu equipamento: teste primeiro em horário seguro. É preciso uma <b>chave de ação</b> (nos cartões de pfSense e UniFi); a chave de leitura nunca é usada para escrever.</div>
+    <h3 style="font-size:16px;margin-top:14px">Histórico de ações</h3>
+    <pre class="log" id="mode-history">—</pre>
+  </section>
+
   <section class="card" id="int-pfsense" aria-labelledby="pf-title">
     <h2>PFSENSE</h2><h3 id="pf-title"><span class="dot"></span><span class="int-state">—</span></h3>
     <p class="muted">Leitura pela API REST do pacote pfrest (decisão sua instalar no firewall). Use uma chave dedicada, de leitura.</p>

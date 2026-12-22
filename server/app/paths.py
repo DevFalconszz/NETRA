@@ -48,6 +48,7 @@ class Layout:
         self.integrations = home / "integrations"
         self.backups = home / "backups"
         self.logs = home / "logs"
+        self.mode_file = home / "mode.json"
 
     @property
     def database_url(self) -> str:
@@ -68,3 +69,4 @@ def apply_environment(layout: Layout) -> None:
     os.environ.setdefault("NETRA_DATABASE_URL", layout.database_url)
     os.environ.setdefault("NETRA_INTEGRATIONS_DIR", str(layout.integrations))
     os.environ.setdefault("NETRA_LOG_LEVEL", "INFO")
+    os.environ.setdefault("NETRA_MODE_FILE", str(layout.mode_file))

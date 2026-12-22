@@ -80,6 +80,10 @@ def test_unexpected_exception_is_sanitized(monkeypatch, caplog):
     def fail(*, timeout_seconds):
         raise RuntimeError("segredo-sintetico")
     monkeypatch.setattr(adapter, "list_assets", fail)
+    # O Alembic (fileConfig, via migrated_engine em outros testes) desativa loggers já existentes: reativa os do NETRA.
+    for name, existing in list(logging.root.manager.loggerDict.items()):
+        if name.startswith("netra") and isinstance(existing, logging.Logger):
+            monkeypatch.setattr(existing, "disabled", False)
     runner = AdapterRunner(adapter)
     try:
         with caplog.at_level(logging.INFO, logger="netra.adapters"):

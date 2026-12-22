@@ -26,7 +26,7 @@ def check(kind: str, entry: Entry, timeout: float) -> tuple[str | None, list[str
 
 
 def connect(vault: CredentialVault, kind: str, url: str, secret: str, *, confirmed_pin: str, site: str | None = None,
-            timeout: float = 6.0) -> tuple[str | None, list[str]]:
+            timeout: float = 6.0, name: str | None = None) -> tuple[str | None, list[str]]:
     """Confere a identidade agora, testa a credencial e só então guarda.
 
     ``confirmed_pin`` é a impressão digital que o operador conferiu com o equipamento: se o servidor apresentar outra
@@ -40,7 +40,7 @@ def connect(vault: CredentialVault, kind: str, url: str, secret: str, *, confirm
         raise ValueError("A impressão digital apresentada pelo equipamento não confere com a confirmada.")
     entry = Entry(kind, url.rstrip("/"), pin, secret, {"site": site} if site else {})
     version, notes = check(kind, entry, timeout)   # IntegrationError se a credencial/versão falhar: nada é salvo
-    vault.put(kind, entry)
+    vault.put(name or kind, entry)
     return version, notes
 
 

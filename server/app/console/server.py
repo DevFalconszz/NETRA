@@ -15,19 +15,22 @@ from typing import Literal
 from fastapi import Body, Depends, FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, RedirectResponse
 from pydantic import BaseModel, Field
+from sqlalchemy import select
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app import backup, migrate, tls_setup
+from app.actions.catalog import CATALOG
+from app.actions.mode import INTERACTIVE, READ_ONLY, ModeStore
 from app.console.supervisor import CoreSupervisor, lan_addresses
 from app.integrations.cli import STATE_TEXT
 from app.integrations.connect import check, compatibility_report, connect
 from app.integrations.errors import IntegrationError
 from app.integrations.http import probe_fingerprint
 from app.integrations.service import IntegrationService
-from app.integrations.vault import CredentialVault, VaultError
-from app.models import InstallationSetup
+from app.integrations.vault import KINDS, CredentialVault, VaultError
+from app.models import ActionExecution, InstallationSetup
 from app.paths import Layout, os_label, resource_dir
 from app.setup import run_setup
 from app.version import VERSION
@@ -53,6 +56,16 @@ class ConnectBody(BaseModel):
     fingerprint: str = Field(min_length=64, max_length=95)
     secret: str = Field(min_length=1, max_length=512)
     site: str | None = Field(default=None, max_length=120)
+
+
+class ModeBody(BaseModel):
+    mode: Literal["read_only", "interactive"]
+    enabled: list[str] = Field(default_factory=list, max_length=20)
+    acknowledge: bool = False
+
+
+class ActionKeyBody(BaseModel):
+    secret: str = Field(min_length=1, max_length=512)
 
 
 class BackupBody(BaseModel):
@@ -248,6 +261,72 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         pf, un = service.overview("pfsense"), service.overview("unifi")
         return {"link": link, "pfsense": {"state": pf["state"], "version": pf["version"], "data": pf["data"]},
                 "unifi": {"state": un["state"], "version": un["version"], "data": un["data"]}}
+
+    # ---------- modo de interação e ações ----------
+    modes = ModeStore(layout.mode_file)
+
+    def mode_view() -> dict:
+        mode = modes.read()
+        try:
+            names = set(vault.names())
+        except VaultError:
+            names = set()
+        return {"mode": mode.mode, "changed_at": mode.changed_at, "enabled": sorted(mode.enabled),
+                "credentials": {k: f"{k}-actions" in names for k in KINDS},
+                "actions": [{"id": a.id, "integration": a.integration, "title": a.title, "tier": a.tier, "impact": a.impact,
+                             "reversal": a.reversal, "unvalidated": a.unvalidated, "enabled": a.id in mode.enabled} for a in CATALOG.values()]}
+
+    @app.get("/api/mode", dependencies=[Depends(authed)])
+    def get_mode():
+        return mode_view()
+
+    @app.post("/api/mode", dependencies=[Depends(authed)])
+    def set_mode(body: ModeBody):
+        unknown = [a for a in body.enabled if a not in CATALOG]
+        if unknown:
+            return _error("Ação desconhecida: " + ", ".join(unknown))
+        if body.mode == INTERACTIVE and not body.acknowledge:
+            return _error("Confirme que entende que o modo de interação permite alterar equipamentos.", 400)
+        modes.write(body.mode, body.enabled if body.mode == INTERACTIVE else [])
+        return mode_view()
+
+    @app.post("/api/mode/read-only", dependencies=[Depends(authed)])
+    def panic():
+        """Kill switch: vale na hora, sem reiniciar o Core."""
+        modes.write(READ_ONLY, [])
+        return mode_view()
+
+    @app.post("/api/integrations/{kind}/action-key", dependencies=[Depends(authed)])
+    def set_action_key(kind: Literal["unifi", "pfsense"], body: ActionKeyBody):
+        try:
+            base = vault.get(kind)
+            if base is None:
+                return _error("Conecte a leitura deste equipamento primeiro (mesmo endereço e identidade).", 409)
+            version, notes = connect(vault, kind, base.url, body.secret, confirmed_pin=base.pin or "", site=base.options.get("site"),
+                                     name=f"{kind}-actions")
+        except IntegrationError as error:
+            return _error(f"{STATE_TEXT.get(error.state, error.state)}. Nada foi salvo.")
+        except (ValueError, VaultError, OSError) as error:
+            return _error(str(error))
+        return {"version": version, "configured": True}
+
+    @app.delete("/api/integrations/{kind}/action-key", dependencies=[Depends(authed)])
+    def delete_action_key(kind: Literal["unifi", "pfsense"]):
+        try:
+            return {"removed": vault.delete(f"{kind}-actions")}
+        except VaultError as error:
+            return _error(str(error), 500)
+
+    @app.get("/api/actions/history", dependencies=[Depends(authed)])
+    def action_history():
+        try:
+            with Session(engine) as db:
+                rows = db.execute(select(ActionExecution).order_by(ActionExecution.created_at.desc()).limit(30)).scalars().all()
+                return {"data": [{"id": r.id, "action_id": r.action_id, "title": CATALOG[r.action_id].title if r.action_id in CATALOG else r.action_id,
+                                  "target_label": r.target_label, "status": r.status, "detail": r.detail,
+                                  "created_at": (r.created_at.isoformat() if r.created_at else None)} for r in rows]}
+        except SQLAlchemyError:
+            return {"data": []}
 
     # ---------- backup ----------
     @app.post("/api/backup", dependencies=[Depends(authed)])

@@ -101,9 +101,17 @@ function buildForm(kind) {
     await loadIntegrations();
   };
   del.onclick = async () => { if (!confirmDialog(`Remover a credencial guardada de ${kind}?`)) return; await api("DELETE", `/api/integrations/${kind}`); out.classList.add("hidden"); await loadIntegrations(); };
+  const akey = el("input", { id: `${kind}-akey`, type: "password", autocomplete: "off", placeholder: "chave de AÇÃO (opcional; permite escrever)" });
+  const akeyGo = el("button", { text: "Guardar chave de ação" }), akeyDel = el("button", { class: "danger", text: "Remover chave de ação" });
+  akeyGo.onclick = async () => {
+    err.textContent = ""; const r = await api("POST", `/api/integrations/${kind}/action-key`, { secret: akey.value }); akey.value = "";
+    out.classList.remove("hidden"); out.textContent = r.ok ? "Chave de ação guardada (cifrada). Ela só é usada pelas ações habilitadas." : (r.data.error || "Falha."); await loadMode();
+  };
+  akeyDel.onclick = async () => { await api("DELETE", `/api/integrations/${kind}/action-key`); await loadMode(); };
+  const actionBox = el("div", { class: "notice" }, [document.createTextNode("Para executar ações, use uma chave de ação separada da de leitura, com os poderes mínimos necessários."), el("br"), akey, el("div", { class: "row" }, [akeyGo, akeyDel])]);
   root.replaceChildren(el("label", { for: `${kind}-url`, text: "Endereço (HTTPS)" }), url, ...(site ? [el("label", { for: "unifi-site", text: "Site" }), site] : []),
     el("label", { for: `${kind}-secret`, text: "Chave de API (não aparece nem é registrada)" }), secret,
-    el("div", { class: "row" }, [probe]), fp, confirmRow, el("div", { class: "row" }, [go, test, del]), err, out);
+    el("div", { class: "row" }, [probe]), fp, confirmRow, el("div", { class: "row" }, [go, test, del]), err, out, actionBox);
 }
 const confirmDialog = (message) => window.confirm(message);
 async function loadIntegrations() {
@@ -164,3 +172,37 @@ $("bk-go").onclick = async () => {
 buildForm("pfsense"); buildForm("unifi");
 refresh().then(() => { loadIntegrations(); loadLogs(); loadBackups(); loadNetwork(); });
 setInterval(refresh, 5000);
+
+
+// ---- modo de interação ----
+const tierLabel = { T1: "T1 · efeito pequeno", T2: "T2 · ALTO IMPACTO (digitar o alvo)" };
+async function loadMode() {
+  const r = await api("GET", "/api/mode"); if (!r.ok) return; const m = r.data;
+  const on = m.mode === "interactive";
+  setDot($("mode-dot"), on ? "warn" : "ok");
+  $("mode-text").textContent = on ? "MODO DE INTERAÇÃO ATIVO · " + m.enabled.length + " ação(ões) habilitada(s)" : "Modo somente leitura";
+  $("mode-panic").disabled = !on;
+  const box = $("mode-actions"); box.replaceChildren();
+  m.actions.forEach((a) => {
+    const check = el("input", { type: "checkbox", id: "act-" + a.id, style: "width:auto;min-height:0" }); check.checked = a.enabled;
+    const hasKey = m.credentials[a.integration];
+    const label = el("label", { for: "act-" + a.id, style: "margin:10px 0 0;color:#effaf4" }, [check, document.createTextNode(" " + a.title + " ")]);
+    box.append(label, el("div", { class: "muted" }, [document.createTextNode(`${tierLabel[a.tier]} · ${a.impact} ${a.unvalidated ? "⚠ NÃO VALIDADA: " + a.unvalidated : ""} ${hasKey ? "" : "· sem chave de ação"}`)]));
+  });
+  loadHistory();
+}
+async function loadHistory() {
+  const r = await api("GET", "/api/actions/history"); if (!r.ok) return;
+  $("mode-history").textContent = r.data.data.length ? r.data.data.map((h) => `${h.created_at || ""}  ${h.status.padEnd(10)} ${h.title} — ${h.target_label}${h.detail ? " (" + h.detail + ")" : ""}`).join("\n") : "Nenhuma ação executada.";
+}
+$("mode-panic").onclick = async () => { await api("POST", "/api/mode/read-only"); await loadMode(); };
+$("mode-save").onclick = async () => {
+  $("mode-err").textContent = "";
+  const enabled = [...document.querySelectorAll("#mode-actions input[type=checkbox]")].filter((c) => c.checked).map((c) => c.id.slice(4));
+  if (!enabled.length) { $("mode-err").textContent = "Marque ao menos uma ação (ou permaneça em somente leitura)."; return; }
+  if (!window.confirm("Ativar o modo de interação?\n\nO administrador poderá executar pelo app as ações marcadas, alterando equipamentos reais. Você pode voltar ao modo somente leitura a qualquer momento.")) return;
+  const r = await api("POST", "/api/mode", { mode: "interactive", enabled, acknowledge: true });
+  if (!r.ok) $("mode-err").textContent = r.data.error || "Falha."; await loadMode();
+};
+loadMode();
+setInterval(loadHistory, 10000);

@@ -75,7 +75,12 @@ def probe_fingerprint(url: str, timeout: float = 6.0) -> str:
         connection.close()
 
 
-class ReadOnlyClient:
+class PinnedHttp:
+    """Conexão HTTPS com identidade fixada: base comum de ``ReadOnlyClient`` e ``ActionClient``.
+
+    Não é usada diretamente; cada subclasse expõe **somente** os métodos que pode ter.
+    """
+
     def __init__(self, base_url: str, *, header: tuple[str, str], pin: str | None, timeout: float = 6.0):
         self._host, self._port, self._prefix = parse_base(base_url)
         name, value = header
@@ -85,10 +90,12 @@ class ReadOnlyClient:
         self._pin = normalize_pin(pin) if pin else None
         self._timeout = timeout
 
-    def get_json(self, path: str, params: dict[str, Any] | None = None) -> Any:
+    def _send(self, method: str, path: str, params: dict[str, Any] | None = None, body: dict | None = None,
+              ok: tuple[int, ...] = (200,)) -> Any:
         if not _PATH.fullmatch(path) or ".." in path:
             raise ValueError("Caminho inválido.")
         target = self._prefix + path + ("?" + urlencode(params) if params else "")
+        payload = json.dumps(body, separators=(",", ":")).encode() if body is not None else None
         connection = http.client.HTTPSConnection(self._host, self._port, timeout=self._timeout, context=_context(self._pin is not None))
         try:
             try:
@@ -98,10 +105,12 @@ class ReadOnlyClient:
             if self._pin is not None and not hmac.compare_digest(
                     fingerprint_of(connection.sock.getpeercert(binary_form=True)), self._pin):
                 raise IdentityChanged("A identidade do servidor mudou; a credencial não foi enviada.")
-            connection.request("GET", target, headers={self._header[0]: self._header[1], "Accept": "application/json",
-                                                       "User-Agent": "NETRA-Core"})
+            headers = {self._header[0]: self._header[1], "Accept": "application/json", "User-Agent": "NETRA-Core"}
+            if payload is not None:
+                headers["Content-Type"] = "application/json"
+            connection.request(method, target, body=payload, headers=headers)
             response = connection.getresponse()
-            body = response.read(MAX_BYTES + 1)
+            data = response.read(MAX_BYTES + 1)
         except (socket.timeout, TimeoutError):
             raise Unreachable("Tempo esgotado ao consultar o equipamento.") from None
         except (OSError, http.client.HTTPException):
@@ -112,11 +121,38 @@ class ReadOnlyClient:
             raise CredentialRejected("Credencial recusada pelo equipamento.")
         if response.status == 404:
             raise NotSupported("Recurso não suportado por esta versão.")
-        if response.status != 200:
+        if response.status not in ok:
             raise BadResponse(f"Resposta inesperada do equipamento (HTTP {response.status}).")
-        if len(body) > MAX_BYTES:
+        if len(data) > MAX_BYTES:
             raise BadResponse("Resposta grande demais.")
+        if not data.strip():
+            return {}
         try:
-            return json.loads(body)
+            return json.loads(data)
         except ValueError:
             raise BadResponse("Resposta não é JSON válido.") from None
+
+
+class ReadOnlyClient(PinnedHttp):
+    """Só lê: não existe método de escrita nesta classe."""
+
+    def get_json(self, path: str, params: dict[str, Any] | None = None) -> Any:
+        return self._send("GET", path, params)
+
+
+class ActionNotAllowed(ValueError):
+    """Pedido de escrita fora da allowlist (caminho ou corpo): nunca chega à rede."""
+
+
+class ActionClient(PinnedHttp):
+    """Escreve **apenas** o que a allowlist autoriza: cada regra fixa o caminho (regex completa) e o corpo exato."""
+
+    def __init__(self, base_url: str, *, header: tuple[str, str], pin: str | None, timeout: float,
+                 allowed: tuple[tuple[re.Pattern, dict], ...]):
+        super().__init__(base_url, header=header, pin=pin, timeout=timeout)
+        self._allowed = allowed
+
+    def post_json(self, path: str, body: dict) -> Any:
+        if not any(pattern.fullmatch(path) and body == expected for pattern, expected in self._allowed):
+            raise ActionNotAllowed("Ação fora da lista permitida.")
+        return self._send("POST", path, body=body, ok=(200, 201, 202, 204))

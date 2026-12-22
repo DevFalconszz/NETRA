@@ -98,6 +98,20 @@ class UnifiAdapter:
             return {}
         return stats if isinstance(stats, dict) else {}
 
+    def find_device(self, site_id: str, device_id: str) -> dict | None:
+        """Dispositivo pelo id (ou ``None``), com estado e uptime atuais."""
+        if not _UUID.fullmatch(device_id):
+            return None
+        try:
+            row = self._get(f"/v1/sites/{site_id}/devices/{device_id}")
+        except NotSupported:
+            return None
+        if not isinstance(row, dict):
+            raise BadResponse("Dispositivo em formato inesperado.")
+        stats = self._stats(site_id, device_id)
+        return {"id": device_id, "name": _text(row.get("name")) or _text(row.get("model")) or "Dispositivo",
+                "state": device_state(row.get("state")), "uptime_seconds": _number(stats.get("uptimeSec"))}
+
     def overview(self) -> dict:
         site = self.site()
         raw_devices = self._paged(f"/v1/sites/{site['id']}/devices")

@@ -327,3 +327,24 @@ class AuditEvent(Base):
     __table_args__ = (
         Index("ix_audit_event_actor_time", "actor_id", "created_at"),
     )
+
+
+class ActionExecution(Base):
+    """Trilha de cada ação executada (ou negada/falha) em equipamentos; nunca guarda senha, chave ou corpo."""
+
+    __tablename__ = "action_execution"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    actor_id: Mapped[str | None] = mapped_column(ForeignKey("user.id"))
+    action_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    target_id: Mapped[str | None] = mapped_column(String(64))
+    target_label: Mapped[str] = mapped_column(String(160), nullable=False)
+    # executing → sent → verified | unverified; ou failed
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    detail: Mapped[str | None] = mapped_column(String(240))
+    idempotency_key: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    trace_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    __table_args__ = (Index("ix_action_execution_target_time", "action_id", "target_id", "created_at"),)

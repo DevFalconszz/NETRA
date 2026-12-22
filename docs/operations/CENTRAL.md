@@ -20,6 +20,7 @@ A Central é o painel que roda **neste computador** (no navegador, em `127.0.0.1
 | **Rede ao vivo** | Link/WAN (gateways), pfSense e UniFi, lidos pelo Core. |
 | **Testes em produção** | **Relatório de compatibilidade**: o que cada equipamento respondeu, só com estados e *nomes* de campos (nenhum valor, endereço ou chave), para copiar e enviar ao desenvolvedor ajustar os adaptadores. |
 | **Modo de operação** | Interruptor do **modo de interação** (desligado por padrão), habilitação das ações **uma a uma**, **chave de ação** por equipamento, histórico de ações e o botão **Voltar ao modo somente leitura agora** (kill switch). Veja [Controle e ações](ACOES.md). |
+| **Atualizações** | Procura sozinha, ao abrir e a cada poucas horas, uma versão nova no GitHub oficial e a **identifica na tela** (com as notas). *Atualizar agora* baixa o pacote do seu sistema, confere o SHA-256, para o Core, instala e reabre a Central; só acontece **quando você pedir**. Dá para desligar a verificação automática e há *Verificar agora*. Sem internet, mantém o último resultado e tenta de novo depois. |
 | **Logs e backup** | Registro do Core; backup cifrado (banco e identidade). |
 
 ## Como ela é protegida
@@ -47,6 +48,7 @@ netra-central                      # abre a Central
 netra-central core --port 8443     # só o Core (usado pela Central)
 netra-central integrations list    # CLI das integrações; também: add, test, report, remove
 netra-central backup create ARQ --tls-dir PASTA --passphrase-env VAR
+netra-central update [--check] [--yes]   # procura (e instala) versão nova
 netra-central self-test            # verifica a instalação de ponta a ponta
 ```
 

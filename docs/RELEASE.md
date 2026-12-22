@@ -24,7 +24,8 @@ Responsável: o mantenedor. Cada item exige evidência (saída de comando ou lin
 6. **Segurança**: nenhum segredo no diff (`git diff`), `SECURITY.md` e avisos "experimental" coerentes; alertas do Dependabot/CodeQL avaliados.
 7. **Publicar** o release como **pré-release** com a tag; o workflow *Desktop* anexa o instalador do Windows, o `.zip`, o pacote Linux, `install.sh` e `SHA256SUMS-desktop.txt`. Anexar o APK e `SHA256SUMS.txt`.
 8. **Conferir**: os 7 arquivos presentes; `install.sh` baixando do release e verificando o SHA-256 (o CI e este roteiro o fazem); `NETRA-Central-Setup.exe` com o SHA-256 publicado.
-9. **Notas** seguindo o modelo abaixo, com **o que foi e o que não foi validado**.
+9. **Atualização automática**: a release nova deve ser identificada pela versão anterior (o autoteste do CI cobre a troca de arquivos no Linux e no Windows com um feed local).
+10. **Notas** seguindo o modelo abaixo, com **o que foi e o que não foi validado**.
 
 ## Modelo de notas
 
@@ -42,4 +43,5 @@ SHA-256 do APK: ...
 
 - **Windows:** execute o novo `NETRA-Central-Setup.exe` por cima. **Linux:** rode `install.sh` de novo. **Android:** instale o APK novo (a assinatura de debug é a mesma entre versões; trocar de chave exige desinstalar e apaga os dados locais).
 - Ao iniciar, o Core **aplica as migrações pendentes** e, se o banco já existia, guarda antes uma cópia `netra-antes-<revisão>-<data>.db` na pasta `backups/`. Para voltar atrás, restaure essa cópia com a versão anterior (migrações não têm rebaixamento).
+- **Automático (0.2.1+):** a Central e o app identificam a versão nova e oferecem instalá-la ([como funciona](operations/INSTALAR.md#atualizações-automáticas-a-partir-da-021)). Só aparece quando a release está **completa** (pacotes do desktop e `SHA256SUMS-desktop.txt`, ou o APK e `SHA256SUMS.txt`); por isso o workflow *Desktop* anexa os arquivos depois da publicação e a Central só oferece a versão quando eles existem. Só versões **mais novas** são oferecidas; o nome do APK deve começar com `NETRA-` e terminar em `.apk`.
 - Faça um [backup cifrado](operations/BACKUP.md) antes de atualizar, principalmente se o modo de interação estiver em uso. O cofre de credenciais e o modo (`mode.json`) são preservados.

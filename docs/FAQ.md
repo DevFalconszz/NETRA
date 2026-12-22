@@ -24,6 +24,10 @@
 
 **O Windows avisou que o app não é reconhecido.** O instalador **não é assinado** (SmartScreen). Confira o SHA-256 publicado na release e use *Mais informações → Executar assim mesmo* se confiar.
 
+**Como atualizo o NETRA?** A Central e o app (a partir da 0.2.1) procuram sozinhos uma versão nova no GitHub oficial e a identificam na tela; você decide quando instalar (*Atualizar agora*). Nada é instalado sem o seu pedido, e o pacote só é aceito se o SHA-256 bater com o da release. Quem está na 0.2.0 ou antes instala a 0.2.1 manualmente uma vez. Detalhes: [Instalar](operations/INSTALAR.md).
+
+**A verificação de atualização envia dados?** Só uma consulta ao GitHub, que vê o seu endereço de rede (nenhuma informação do NETRA ou da sua rede interna). Dá para desligar nas duas telas.
+
 **Onde ficam meus dados?** Linux: `~/.local/share/netra`; Windows: `%LOCALAPPDATA%\NETRA`. Desinstalar não os apaga. `netra-central paths` mostra os caminhos.
 
 **Posso usar em Mac ou Raspberry Pi?** Ainda não há pacote para macOS nem ARM.

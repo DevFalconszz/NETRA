@@ -194,3 +194,15 @@ Riscos altos precisam de controle **antes** de qualquer ambiente exposto. No MVP
 | Perda de acesso remoto por ação T2 | Digitação do alvo, cooldown longo, aviso de impacto | Reiniciar o firewall derruba o túnel do operador |
 | Negação de auditoria | Falha de auditoria impede o envio de dados nas leituras; execuções registradas antes e depois | Auditoria em SQLite local sem assinatura |
 | Mudança do modo pela API | Arquivo local alterado só pela Central (loopback com token) | Quem controla a conta do sistema altera o arquivo |
+
+## Atualização: canal de atualização automática
+
+| Ameaça | Controle implementado | Risco residual |
+|:--|:--|:--|
+| Servidor falso entregando um pacote malicioso | Somente HTTPS para `api.github.com`, `github.com` e `*.githubusercontent.com`, também nos redirecionamentos; URLs dos pacotes devem estar sob `github.com/<repositório oficial>/releases/download/<tag>/` | Comprometimento do GitHub ou da conta do mantenedor |
+| Arquivo adulterado ou corrompido | SHA-256 do `SHA256SUMS` da **mesma** release e tamanho exato informado pela API; pacote suspeito é apagado e nada é instalado | A soma vem do mesmo canal do pacote: **não há assinatura de código** (`SEC-16`) |
+| Rebaixar para versão vulnerável | Só versões estritamente mais novas são oferecidas | — |
+| Instalação sem o operador querer | Instalação só por pedido explícito (um clique/confirmação); no Android, o sistema sempre pede confirmação e exige a mesma assinatura | Operador induzido a aceitar |
+| Pacote com caminhos maliciosos (Linux) | Extração só de arquivos e pastas sob `netra-central/`, sem `..`, absolutos, links ou dispositivos; troca atômica com reversão | — |
+| Atualizar no meio de uma ação em equipamento | A Central recusa enquanto há ação em execução | Ação iniciada logo depois |
+| Vazamento de metadados | A consulta revela só o endereço de rede ao GitHub; pode ser desligada | — |

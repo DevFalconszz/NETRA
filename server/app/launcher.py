@@ -9,6 +9,7 @@
 
 import argparse
 import json
+import os
 import secrets
 import socket
 import sys
@@ -19,7 +20,7 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-from app.paths import Layout, apply_environment, data_home
+from app.paths import Layout, apply_environment, data_home, os_kind
 from app.version import VERSION
 
 
@@ -80,11 +81,15 @@ def run_central(layout: Layout, open_browser: bool = True, port: int = 0, autost
     from app.console.server import create_console_app
     from app.console.supervisor import CoreSupervisor
     from app.db import engine
+    from app.updater import Updater
 
     token = secrets.token_urlsafe(24)
     port = port or _free_port()
     supervisor = CoreSupervisor(layout)
-    app = create_console_app(layout, token, supervisor, engine)
+    restart: dict = {}
+    updater = Updater(layout, api_base=os.environ.get("NETRA_UPDATE_API", "https://api.github.com"), before_apply=supervisor.stop,
+                      request_restart=lambda command: (restart.update(command=command), setattr(server, "should_exit", True)))
+    app = create_console_app(layout, token, supervisor, engine, updater=updater)
     app.state.port = port
     url = f"http://127.0.0.1:{port}/?t={token}"
     info = layout.home / "central.json"
@@ -104,12 +109,77 @@ def run_central(layout: Layout, open_browser: bool = True, port: int = 0, autost
         if open_browser:
             webbrowser.open(url)
 
+    def watch_updates() -> None:
+        """Procura versão nova ao abrir e depois a cada 15 min (a consulta ao GitHub respeita o intervalo de 6 h e a opção do operador)."""
+        time.sleep(8)
+        while not server.should_exit:
+            try:
+                if updater.enabled:
+                    updater.check()
+            except Exception:   # noqa: BLE001 — nunca derruba a Central
+                pass
+            for _ in range(90):
+                if server.should_exit:
+                    return
+                time.sleep(10)
+
     threading.Thread(target=after_start, daemon=True).start()
+    threading.Thread(target=watch_updates, daemon=True).start()
     try:
         server.run()
     finally:
         supervisor.stop()
         info.unlink(missing_ok=True)
+    command = restart.get("command")
+    if command:   # atualização pronta: abre o novo programa (Linux) ou o instalador silencioso (Windows) depois de a Central sair
+        import subprocess
+
+        flags = (0x00000008 | 0x00000200) if os.name == "nt" else 0           # DETACHED_PROCESS | CREATE_NEW_PROCESS_GROUP
+        subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         creationflags=flags, start_new_session=(os.name != "nt"), close_fds=True)
+    return 0
+
+
+def run_update(layout: Layout, check_only: bool, assume_yes: bool) -> int:
+    from app.updater import UpdateError, Updater
+
+    restart: dict = {}
+    updater = Updater(layout, api_base=os.environ.get("NETRA_UPDATE_API", "https://api.github.com"),
+                      request_restart=lambda command: restart.update(command=command))
+    status = updater.check(force=True)
+    if status["error"] and not status["latest"]:
+        print("Não foi possível verificar agora:", {"offline": "sem conexão com o GitHub", "rate_limited": "limite de consultas do GitHub"}.get(status["error"], status["error"]))
+        return 1
+    if not status["available"]:
+        print(f"NETRA {status['current']} é a versão mais recente.")
+        return 0
+    latest = status["latest"]
+    print(f"Versão nova disponível: {latest['version']} (instalada: {status['current']}).")
+    if check_only:
+        return 0
+    if not status["can_install"]:
+        print(status["install_hint"])
+        return 2
+    if not assume_yes and input("Instalar agora? [s/N] ").strip().lower() not in ("s", "sim", "y", "yes"):
+        print("Cancelado.")
+        return 0
+    try:
+        updater.install()
+    except UpdateError as error:
+        print("Erro:", error.message)
+        return 1
+    while updater._thread is not None and updater._thread.is_alive():
+        time.sleep(0.5)
+    final = updater.status()
+    if final["phase"] != "restarting":
+        print("Erro:", final["message"])
+        return 1
+    print(final["message"].replace("A Central vai reiniciar.", "Concluído."))
+    command = restart.get("command")
+    if command and os_kind() == "windows":
+        import subprocess
+
+        subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x00000008 | 0x00000200)
     return 0
 
 
@@ -198,6 +268,9 @@ def main(argv: list[str] | None = None) -> int:
     central.add_argument("--no-browser", action="store_true")
     central.add_argument("--port", type=int, default=0)
     central.add_argument("--no-autostart", action="store_true")
+    update = sub.add_parser("update", help="Procura (e opcionalmente instala) uma versão nova no GitHub.")
+    update.add_argument("--yes", action="store_true", help="Instala sem perguntar.")
+    update.add_argument("--check", action="store_true", help="Só verifica; não instala.")
     sub.add_parser("self-test", help="Verifica a instalação.")
     sub.add_parser("paths", help="Mostra onde ficam os dados.")
     parsed = parser.parse_args(args)
@@ -205,6 +278,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_core(layout, parsed.host, parsed.port)
     if parsed.command == "self-test":
         return self_test(layout)
+    if parsed.command == "update":
+        return run_update(layout, check_only=parsed.check, assume_yes=parsed.yes)
     if parsed.command == "paths":
         print(json.dumps({"home": str(layout.home), "database": str(layout.database), "tls": str(layout.tls),
                           "integrations": str(layout.integrations), "backups": str(layout.backups), "logs": str(layout.logs)}, indent=2))

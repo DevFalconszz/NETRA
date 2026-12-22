@@ -20,6 +20,8 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 UninstallDisplayIcon={app}\netra-central.exe
 WizardStyle=modern
+CloseApplications=yes
+RestartApplications=no
 
 [Languages]
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
@@ -36,6 +38,14 @@ Name: "{autodesktop}\NETRA Central"; Filename: "{app}\netra-central.exe"; Tasks:
 
 [Run]
 Filename: "{app}\netra-central.exe"; Description: "Abrir o NETRA Central agora"; Flags: nowait postinstall skipifsilent
+; Atualização automática (feita pela própria Central, em modo silencioso): reabre a Central depois de instalar.
+Filename: "{app}\netra-central.exe"; Flags: nowait; Check: RelaunchRequested
 
 [Messages]
 FinishedLabel=O NETRA Central foi instalado. Seus dados (banco, certificado, credenciais e backups) ficam em %LOCALAPPDATA%\NETRA e NÃO são apagados ao desinstalar.
+
+[Code]
+function RelaunchRequested: Boolean;
+begin
+  Result := ExpandConstant('{param:RELAUNCH|0}') = '1';
+end;

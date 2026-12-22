@@ -10,7 +10,7 @@ Segurança (tudo testado):
 import hmac
 import logging
 import socket
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import Body, Depends, FastAPI, Request
@@ -34,6 +34,7 @@ from app.integrations.vault import KINDS, CredentialVault, VaultError
 from app.models import ActionExecution, InstallationSetup
 from app.paths import Layout, os_label, resource_dir
 from app.setup import run_setup
+from app.updater import UpdateError, Updater
 from app.version import VERSION
 
 COOKIE = "netra_console"
@@ -69,6 +70,10 @@ class ActionKeyBody(BaseModel):
     secret: str = Field(min_length=1, max_length=512)
 
 
+class UpdateSettingsBody(BaseModel):
+    enabled: bool
+
+
 class BackupBody(BaseModel):
     passphrase: str = Field(min_length=12, max_length=256)
     include_tls: bool = True
@@ -90,9 +95,10 @@ def _problem(error: Exception, status: int = 400) -> JSONResponse:
     return _error("Não foi possível concluir a operação. Veja os registros do Core.", status)
 
 
-def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, engine: Engine) -> FastAPI:
+def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, engine: Engine, updater: Updater | None = None) -> FastAPI:
     app = FastAPI(title="NETRA Central de Comando", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.port = 0
+    updates = updater or Updater(layout)
     vault = CredentialVault(layout.integrations)
     service = IntegrationService(vault, timeout=6.0, cache_seconds=5.0)
 
@@ -340,6 +346,36 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
                                   "created_at": (r.created_at.isoformat() if r.created_at else None)} for r in rows]}
         except SQLAlchemyError:
             return {"data": []}
+
+    # ---------- atualização ----------
+    def action_running() -> bool:
+        try:
+            with Session(engine) as db:
+                since = datetime.now(timezone.utc) - timedelta(minutes=15)
+                return db.execute(select(ActionExecution.id).where(ActionExecution.status == "executing", ActionExecution.created_at >= since)
+                                  .limit(1)).first() is not None
+        except SQLAlchemyError:
+            return False
+
+    @app.get("/api/update", dependencies=[Depends(authed)])
+    def update_status():
+        return updates.status()
+
+    @app.post("/api/update/check", dependencies=[Depends(authed)])
+    def update_check():
+        return updates.check(force=True)
+
+    @app.post("/api/update/install", dependencies=[Depends(authed)])
+    def update_install():
+        try:
+            return updates.install(busy=action_running)
+        except UpdateError as error:
+            return _error(error.message, 409)
+
+    @app.post("/api/update/settings", dependencies=[Depends(authed)])
+    def update_settings(body: UpdateSettingsBody):
+        updates.set_enabled(body.enabled)
+        return updates.status()
 
     # ---------- backup ----------
     @app.post("/api/backup", dependencies=[Depends(authed)])

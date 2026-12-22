@@ -213,3 +213,65 @@ def test_action_key_is_separate_pinned_and_never_returned(console, tmp_path):
         assert client.get("/api/mode").json()["credentials"] == {"unifi": False, "pfsense": True}
         assert client.delete("/api/integrations/pfsense/action-key").json() == {"removed": True}
         assert vault.names() == ["pfsense"]
+
+
+# ---------- atualização ----------
+def make_update_console(tmp_path):
+    from tests.test_updater import setup_flow
+
+    up, transport, events, install, clock, layout = setup_flow(tmp_path)
+    engine = create_engine(layout.database_url)
+    app = create_console_app(layout, TOKEN, FakeSupervisor(), engine, updater=up)
+    app.state.port = PORT
+    client = TestClient(app, base_url=f"http://127.0.0.1:{PORT}")
+    client.cookies.set("netra_console", TOKEN)
+    client.headers.update({"X-Netra-Console": "1"})
+    return client, up, events, install, layout, engine
+
+
+def test_update_endpoints_require_console_token_and_header(tmp_path):
+    client, *_ = make_update_console(tmp_path)
+    anonymous = TestClient(client.app, base_url=f"http://127.0.0.1:{PORT}")
+    anonymous.headers.update({"X-Netra-Console": "1"})
+    assert anonymous.get("/api/update").status_code == 401
+    assert anonymous.post("/api/update/install").status_code == 401
+    assert anonymous.post("/api/update/settings", json={"enabled": False}).status_code == 401
+    bare = TestClient(client.app, base_url=f"http://127.0.0.1:{PORT}")
+    bare.cookies.set("netra_console", TOKEN)
+    assert bare.post("/api/update/install").status_code == 403           # sem o cabeçalho customizado: recusado
+
+
+def test_update_flow_check_settings_and_install(tmp_path):
+    client, up, events, install, layout, engine = make_update_console(tmp_path)
+    before = client.get("/api/update").json()
+    assert before["available"] is False and before["current"] == "0.2.0-experimental" and before["phase"] == "idle"
+    checked = client.post("/api/update/check").json()
+    assert checked["available"] and checked["latest"]["version"] == "0.2.1-experimental" and checked["can_install"] is True
+    assert client.post("/api/update/settings", json={"enabled": False}).json()["enabled"] is False
+    assert client.post("/api/update/settings", json={"enabled": True}).json()["enabled"] is True
+    started = client.post("/api/update/install")
+    assert started.status_code == 200 and started.json()["phase"] in ("downloading", "verifying", "installing", "restarting")
+    up._thread.join(15)
+    final = client.get("/api/update").json()
+    assert final["phase"] == "restarting" and events["restart"] == [str(install / "netra-central"), "central"]
+    assert client.post("/api/update/install").status_code == 409         # não instala duas vezes
+
+
+def test_update_is_refused_while_an_equipment_action_is_running(tmp_path):
+    from datetime import datetime, timezone
+
+    from sqlalchemy.orm import Session
+
+    from app.migrate import upgrade
+    from app.models import ActionExecution
+
+    client, up, events, install, layout, engine = make_update_console(tmp_path)
+    upgrade(layout.database_url)
+    client.post("/api/update/check")
+    with Session(engine) as db:
+        db.add(ActionExecution(action_id="pfsense.wol.send", target_id="x", target_label="x", status="executing",
+                               idempotency_key="chave-de-idempotencia-xyz", trace_id="t", created_at=datetime.now(timezone.utc)))
+        db.commit()
+    refused = client.post("/api/update/install")
+    assert refused.status_code == 409 and "ação em andamento" in refused.json()["error"]
+    assert events["before"] == 0 and (install / "netra-central").read_bytes() == b"antigo"

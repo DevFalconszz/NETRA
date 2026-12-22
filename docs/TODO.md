@@ -336,6 +336,9 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 | `OPS-12` | ⬜ | Serviço e instalação Windows | P1 | `SETUP-04` | Apenas orientação no [guia](operations/SERVICO.md); instalação não validada |
 | `OPS-13` | 🟡 | Central de Comando (PC) | P1 | `SETUP-04`, `ADP-13` | [Central local](operations/CENTRAL.md): primeiro uso, Core, celular, conexão pfSense/UniFi em 2 passos, relatório de compatibilidade, logs e backup; console só em loopback com token, `Host`/`Origin` e CSP testados (`test_console.py`); autoteste do executável passa no Linux; uso com equipamentos reais e Windows interativo pendentes |
 | `OPS-14` | 🟡 | Empacotamento e instalação de 1 clique | P1 | `OPS-13` | Executável PyInstaller, instalador Linux (`install.sh`, SHA-256, sem root) testado localmente, instalador Windows (Inno Setup) e [workflow](../.github/workflows/desktop.yml) que constrói e testa os dois no CI; [guia](operations/INSTALAR.md); pacotes não assinados, sem macOS/ARM/serviço no boot |
+| `OPS-15` | 🟡 | Atualização automática da Central (PC) | P1 | `OPS-14` | [Atualizador](../server/app/updater.py): consulta o GitHub oficial (6 h, desligável), identifica versão mais nova com pacote e soma completos, confere SHA-256 e tamanho, recusa durante ação em equipamento; Linux troca a pasta com reversão e Windows roda o instalador silencioso e reabre; cartão na Central e `netra-central update`; testes (`test_updater.py`, `test_console.py`), **ponta a ponta com o executável real no Linux** e contra o GitHub real; Windows validado só pelo CI; sem assinatura de código (`SEC-16`) |
+| `MOB-18` | 🟡 | Atualização automática do app Android | P1 | `MOB-05` | Verificador (só versão mais nova, só URLs do repositório oficial), faixa na tela inicial com resultado guardado, download com SHA-256 e instalação pelo `PackageInstaller` (confirmação do sistema, mesma assinatura); testes JVM e verificação contra o GitHub real; permissão, instalador e interface **não validados em aparelho** |
+| `SEC-16` | ⬜ | Assinatura de releases e artefatos | P1 | `OPS-15` | Assinar os pacotes (Authenticode no Windows, assinatura dos checksums) e verificar no atualizador, eliminando a dependência exclusiva do canal do GitHub |
 
 ## AUTO — Automação supervisionada
 
@@ -397,6 +400,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-23 | `OPS-15`, `MOB-18`: atualização automática (identificação e instalação guiada) na Central e no app, versão 0.2.1; `SEC-16` registrada (assinatura de pacotes). |
 | 2026-12-22 | `AUTO-01..09`, `ADP-15`: motor de ações e modo de interação (somente testados contra equipamentos falsos); `SEC-12/13/14`, `REL-08`, `OPS-01/02/06/09`, `DOC-07/08`, `REL-02..06` concluídas ou avançadas com evidência. |
 | 2026-12-22 | `OPS-13/14`: Central de Comando e empacotamento (Linux/Windows) parciais; autoteste do executável no Linux; Windows validado só pelo CI. |
 | 2026-12-21 | `ADP-03/04/13` e `SEC-15` parciais: integração somente leitura com pfSense e UniFi no Core (cofre, cliente `GET`-only com identidade fixada, rotas `/integrations`), testada com servidores falsos; equipamentos reais pendentes. |

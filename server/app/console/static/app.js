@@ -206,3 +206,40 @@ $("mode-save").onclick = async () => {
 };
 loadMode();
 setInterval(loadHistory, 10000);
+
+
+// ---- atualização ----
+const phaseText = { checking: "Verificando…", downloading: "Baixando a atualização…", verifying: "Conferindo a soma de verificação (SHA-256)…", installing: "Instalando…", restarting: "Atualização instalada. A Central vai reiniciar e abrir uma nova aba." };
+const errorText = { offline: "Sem conexão com o GitHub agora (tentaremos de novo).", rate_limited: "O GitHub limitou as consultas; tente mais tarde.", invalid_response: "Resposta inesperada do GitHub.", http_error: "O GitHub respondeu com erro." };
+let updateTimer = null;
+function renderUpdate(u) {
+  const working = ["downloading", "verifying", "installing", "restarting"].includes(u.phase);
+  $("update-card").classList.toggle("available", u.available);
+  setDot($("update-dot"), u.phase === "error" ? "bad" : u.available || working ? "warn" : "ok");
+  $("update-auto").checked = u.enabled;
+  let text;
+  if (working || u.phase === "checking") text = phaseText[u.phase];
+  else if (u.phase === "error") text = "Falha na atualização";
+  else if (u.available) text = `Versão ${u.latest.version} disponível (instalada: ${u.current})`;
+  else text = `NETRA ${u.current}: você está na versão mais recente`;
+  $("update-text").textContent = text;
+  $("update-sub").textContent = u.phase === "error" ? (u.message || "") : u.last_check ? "Última verificação: " + new Date(u.last_check).toLocaleString("pt-BR") + (u.error ? " · " + (errorText[u.error] || u.error) : "") : (u.error ? errorText[u.error] || u.error : "Ainda não verificado.");
+  const notes = $("update-notes"); notes.classList.toggle("hidden", !(u.available && u.latest && u.latest.notes)); if (u.latest) notes.textContent = u.latest.notes || "";
+  const bar = $("update-progress"); bar.classList.toggle("hidden", !working); $("update-bar").style.width = (u.progress || 0) + "%"; bar.setAttribute("aria-valuenow", u.progress || 0);
+  $("update-install").classList.toggle("hidden", !(u.available && u.can_install && !working));
+  const link = $("update-link"), valid = u.available && u.latest && typeof u.latest.url === "string" && u.latest.url.startsWith("https://github.com/");
+  link.classList.toggle("hidden", !(valid && !u.can_install)); if (valid) link.href = u.latest.url;
+  $("update-hint").textContent = u.available && !u.can_install && u.install_hint ? u.install_hint : "A Central consulta só o GitHub oficial do NETRA, confere a soma de verificação (SHA-256) e instala somente quando você pedir. Os pacotes ainda não têm assinatura digital. A consulta revela ao GitHub apenas o seu endereço de rede.";
+  $("chip-version").textContent = "v" + u.current + (u.available ? " · atualização disponível" : "");
+  $("update-check").disabled = working; $("update-install").disabled = working;
+  clearTimeout(updateTimer); updateTimer = setTimeout(loadUpdate, working ? 1000 : 30000);
+}
+async function loadUpdate() { const r = await api("GET", "/api/update"); if (r.ok) renderUpdate(r.data); else updateTimer = setTimeout(loadUpdate, 5000); }
+$("update-check").onclick = async () => { $("update-err").textContent = ""; $("update-check").disabled = true; const r = await api("POST", "/api/update/check"); if (r.ok) renderUpdate(r.data); else $("update-err").textContent = r.data.error || "Falha."; };
+$("update-install").onclick = async () => {
+  $("update-err").textContent = "";
+  if (!window.confirm("Instalar a atualização agora?\n\nA Central vai baixar o pacote oficial, conferir o SHA-256, parar o Core, instalar e reiniciar. Seus dados são preservados.")) return;
+  const r = await api("POST", "/api/update/install"); if (r.ok) renderUpdate(r.data); else $("update-err").textContent = r.data.error || "Falha.";
+};
+$("update-auto").onchange = async (e) => { const r = await api("POST", "/api/update/settings", { enabled: e.target.checked }); if (r.ok) renderUpdate(r.data); };
+loadUpdate();

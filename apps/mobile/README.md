@@ -1,5 +1,5 @@
 > [!NOTE]
-> **NETRA · Navegação**  
+> **NETRA · Navegação**
 > [Visão](../../README.md) · [Documentação](../../docs/README.md) · [Plano](../../docs/PLAN.md) · [Backlog](../../docs/TODO.md) · [Contratos](../../contracts/README.md) · [Segurança](../../SECURITY.md)
 
 # NETRA Mobile · cliente experimental
@@ -7,6 +7,8 @@
 Protótipo Android Kotlin com XML Views para testes sintéticos. Seleciona um Core por URL HTTPS, autentica, mostra uma visão geral e lista ativos ou incidentes em páginas de 50, com busca por nome de ativo, detalhes, métricas atuais e eventos. A visão geral consulta o total de ativos e incidentes abertos; contagens por estado e severidade abrangem somente os primeiros 200 itens de cada lista, com tamanho da amostra explícito. A resposta de saúde do processo não comprova saúde da rede; saúde geral e última coleta não são inferidas. Não escreve em equipamentos. O Core Master continua sendo o servidor; o Android nunca se conecta diretamente a equipamentos.
 
 A interface usa a logo fornecida pelo mantenedor e uma linguagem escura com destaques verdes inspirada na referência visual. A navegação inferior dá acesso a início, ativos, incidentes e saída; o dashboard também oferece atalhos para as duas listas. A interface exibe somente dados e módulos realmente disponíveis: saúde geral e última coleta permanecem desconhecidas. O layout ainda precisa de revisão visual, testes de acessibilidade e validação em dispositivo.
+
+**Atualização automática.** Com internet, o app consulta o GitHub oficial (ao abrir e a cada 6 h; dá para desligar na tela de login ou usar *Procurar atualização agora*) e mostra uma faixa **Atualização disponível** com as notas. *Baixar e instalar* baixa o APK, confere o tamanho e o **SHA-256** publicado na mesma release e entrega ao instalador do Android, que **sempre pede a sua confirmação** e só aceita um APK com a **mesma assinatura** da versão instalada. Só versões mais novas e só URLs do repositório oficial. A consulta, o download e a conferência foram testados na JVM e **contra o GitHub real**; **a permissão de instalar, o instalador do Android e a faixa não foram validados em aparelho**. Quem tem a 0.2.0 ou anterior instala a 0.2.1 manualmente uma vez.
 
 **Controle (modo de interação).** Quando o computador do Core liga o modo de interação e habilita ações, a aba Rede mostra o modo e **atalhos**: reiniciar serviço ou o próprio pfSense, reiniciar dispositivo UniFi e ciclar PoE de uma porta. Cada atalho mostra o **alvo e o impacto**, pede a **senha** de administrador (e, em ações de alto impacto, **digitar o nome do alvo**) e acompanha o resultado verificado pelo Core; *Histórico de ações* lista as execuções. O app não ativa o modo, não conhece as chaves dos equipamentos e envia apenas o id da ação e parâmetros. **Testado contra um Core real com pfSense e UniFi falsos; nenhum equipamento real e nenhum aparelho.** Veja [Controle e ações](../../docs/operations/ACOES.md).
 

@@ -54,6 +54,9 @@ class MainActivity : Activity() {
     private lateinit var incidents: Button
     private lateinit var logout: Button
     private lateinit var loginPanel: View
+    private lateinit var updateBanner: Button
+    private lateinit var updateAuto: android.widget.Switch
+    private lateinit var checkUpdate: Button
     private lateinit var bell: View
     private lateinit var bellDot: View
     private lateinit var navigationPanel: View
@@ -76,6 +79,14 @@ class MainActivity : Activity() {
         logout = findViewById(R.id.logout)
         loginPanel = findViewById(R.id.loginPanel)
         bell = findViewById(R.id.bell)
+        updateBanner = findViewById(R.id.updateBanner)
+        updateAuto = findViewById(R.id.updateAuto)
+        checkUpdate = findViewById(R.id.checkUpdate)
+        findViewById<TextView>(R.id.versionLabel).text = "EXPERIMENTAL · v${installedVersion()}"
+        updateAuto.isChecked = updatePrefs.getBoolean("enabled", true)
+        updateAuto.setOnCheckedChangeListener { _, on -> updatePrefs.edit().putBoolean("enabled", on).apply(); if (on) checkForUpdate(false) }
+        checkUpdate.setOnClickListener { checkForUpdate(true) }
+        updateBanner.setOnClickListener { availableUpdate?.let { showUpdateDialog(it) } }
         bellDot = findViewById(R.id.bellDot)
         bell.setOnClickListener { if (!busy) loadList(true) }
         navigationPanel = findViewById(R.id.navigationPanel)
@@ -93,6 +104,8 @@ class MainActivity : Activity() {
         restoreSession()
         if (session == null) restoreProfile()
         controls()
+        showUpdateBanner(storedRelease())     // resultado anterior: aparece mesmo sem internet
+        checkForUpdate(false)                  // e revalida em segundo plano (a cada 6 h, se permitido)
     }
 
     /** Sem sessão salva: reaproveita o Core já conhecido (endereço e identidade confirmada), nunca credenciais. */
@@ -192,6 +205,111 @@ class MainActivity : Activity() {
             rememberProfile(client.baseUrl, pin)
             content.removeAllViews()
             loadDashboard()
+        }
+    }
+
+    // ---------- Atualização do aplicativo (GitHub oficial) ----------
+
+    private val updates = Executors.newSingleThreadExecutor()
+    private var availableUpdate: AppRelease? = null
+    private var installReceiver: android.content.BroadcastReceiver? = null
+    private var downloading = false
+    private val updatePrefs get() = getSharedPreferences("netra_update", MODE_PRIVATE)
+
+    private fun installedVersion(): String =
+        runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull().orEmpty().ifBlank { "desconhecida" }
+
+    private fun saveRelease(release: AppRelease?) {
+        val json = release?.let {
+            JSONObject().put("version", it.version).put("tag", it.tag).put("notes", it.notes).put("page", it.pageUrl)
+                .put("apkName", it.apkName).put("apkUrl", it.apkUrl).put("apkSize", it.apkSize).put("sums", it.sumsUrl).toString()
+        }
+        updatePrefs.edit().putString("latest", json).putLong("lastCheck", System.currentTimeMillis()).apply()
+    }
+
+    /** Lê o último resultado guardado; revalida a política (só versão mais nova, só URLs do GitHub oficial). */
+    private fun storedRelease(): AppRelease? = runCatching {
+        val json = JSONObject(updatePrefs.getString("latest", null) ?: return null)
+        val tag = json.getString("tag")
+        val prefix = "https://github.com/${UpdatePolicy.REPO}/releases/download/$tag/"
+        AppRelease(json.getString("version"), tag, json.optString("notes"), json.optString("page"), json.getString("apkName"),
+            json.getString("apkUrl"), json.getLong("apkSize"), json.getString("sums"))
+            .takeIf { Versions.isNewer(it.tag, installedVersion()) && it.apkUrl.startsWith(prefix) && it.sumsUrl.startsWith(prefix) &&
+                UpdatePolicy.allowedUrl(it.apkUrl) && UpdatePolicy.allowedUrl(it.sumsUrl) }
+    }.getOrNull()
+
+    private fun showUpdateBanner(release: AppRelease?) {
+        availableUpdate = release
+        updateBanner.visibility = if (release != null && updatePrefs.getString("dismissed", null) != release.tag) View.VISIBLE else View.GONE
+        if (release != null) {
+            updateBanner.text = "Atualização disponível: ${release.version}  ›"
+            updateBanner.contentDescription = "Atualização disponível, versão ${release.version}. Toque para ver e instalar."
+        }
+    }
+
+    /** Procura no GitHub (em segundo plano). [manual] mostra o resultado mesmo sem novidade ou sem internet. */
+    private fun checkForUpdate(manual: Boolean) {
+        if (!manual && (!updatePrefs.getBoolean("enabled", true) ||
+                System.currentTimeMillis() - updatePrefs.getLong("lastCheck", 0) < UpdatePolicy.CHECK_INTERVAL_MS)) return
+        if (manual) status.text = "Procurando atualização…"
+        updates.execute {
+            val result = runCatching { UpdateChecker(GithubHttp::get).latest(installedVersion()) }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                result.onSuccess { release ->
+                    saveRelease(release)
+                    if (manual) updatePrefs.edit().remove("dismissed").apply()
+                    showUpdateBanner(release)
+                    if (manual) {
+                        if (release == null) status.text = "O NETRA ${installedVersion()} é a versão mais recente."
+                        else { status.text = "Atualização disponível: ${release.version}"; showUpdateDialog(release) }
+                    }
+                }.onFailure { error -> if (manual) status.text = (error as? UpdateException)?.message ?: "Não foi possível procurar atualização agora." }
+            }
+        }
+    }
+
+    private fun showUpdateDialog(release: AppRelease) {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), dp(4)) }
+        box.addView(label("Instalada: ${installedVersion()}  →  Nova: ${release.version}", 15f, Palette.text, true))
+        if (release.notes.isNotBlank()) box.addView(label(release.notes.take(700), 13f, Palette.muted).apply { setPadding(0, dp(10), 0, 0) })
+        box.addView(label("O pacote é baixado do GitHub oficial do NETRA e conferido por SHA-256 antes de instalar. O Android vai pedir sua confirmação. " +
+            "Os pacotes ainda não têm assinatura digital própria: só instale se confiar na origem.", 12f, Palette.warn).apply { setPadding(0, dp(10), 0, 0) })
+        val dialog = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("Atualização disponível").setView(ScrollView(this).apply { addView(box) })
+            .setPositiveButton("Baixar e instalar") { _, _ -> startUpdate(release) }
+            .setNeutralButton("Ver no GitHub") { _, _ ->
+                if (release.pageUrl.startsWith("https://github.com/")) runCatching { startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(release.pageUrl))) }
+            }
+            .setNegativeButton("Agora não") { _, _ -> updatePrefs.edit().putString("dismissed", release.tag).apply(); updateBanner.visibility = View.GONE }.create()
+        dialog.show()
+        dialog.window?.setBackgroundDrawableResource(R.drawable.netra_panel)
+    }
+
+    private fun startUpdate(release: AppRelease) {
+        if (downloading) return
+        if (!UpdateInstaller.canInstall(this)) {
+            android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle("Permitir instalar atualizações")
+                .setMessage("Para instalar a atualização, permita que o NETRA instale aplicativos (somente atualizações dele mesmo). Depois volte e toque de novo em Atualizar.")
+                .setPositiveButton("Abrir configuração") { _, _ -> runCatching { startActivity(UpdateInstaller.permissionIntent(this)) } }
+                .setNegativeButton("Cancelar", null).show()
+            return
+        }
+        downloading = true
+        status.text = "Baixando atualização… 0%"
+        updates.execute {
+            val result = runCatching { UpdateDownloader.fetch(release, java.io.File(cacheDir, "updates")) { percent ->
+                runOnUiThread { if (!isFinishing && !isDestroyed) status.text = "Baixando atualização… $percent%" }
+            } }
+            runOnUiThread {
+                downloading = false
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                result.onSuccess { apk ->
+                    status.text = "Download conferido. Confirme a instalação na tela do Android."
+                    if (installReceiver == null) installReceiver = UpdateInstaller.register(this) { message -> runOnUiThread { status.text = message } }
+                    runCatching { UpdateInstaller.install(this, apk) }.onFailure { status.text = "Não foi possível iniciar a instalação." }
+                }.onFailure { error -> status.text = (error as? UpdateException)?.message ?: "Falha ao baixar a atualização." }
+            }
         }
     }
 
@@ -1122,6 +1240,8 @@ class MainActivity : Activity() {
     }
 
     override fun onDestroy() {
+        UpdateInstaller.unregister(this, installReceiver)
+        updates.shutdownNow()
         generation++
         session = null
         password.text.clear()

@@ -9,6 +9,7 @@ on:
       - "server/**"
       - "packaging/**"
       - "scripts/install.sh"
+      - "scripts/test_update_e2e.py"
       - ".github/workflows/desktop.yml"
 
 permissions:
@@ -74,6 +75,9 @@ jobs:
           HOME="$RUNNER_TEMP/h" NETRA_HOME="$RUNNER_TEMP/h/dados" "$RUNNER_TEMP/h/.local/bin/netra-central" --version
           HOME="$RUNNER_TEMP/h" sh scripts/install.sh --uninstall
           rm SHA256SUMS-desktop.txt
+      - name: Atualização automática ponta a ponta (Linux)
+        if: runner.os == 'Linux'
+        run: python scripts/test_update_e2e.py linux netra-central-linux-x64.tar.gz
       - name: Pacotes Windows (zip e instalador)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -96,6 +100,10 @@ jobs:
           $env:NETRA_HOME = Join-Path $env:RUNNER_TEMP "netra-home2"
           $p = Start-Process -FilePath "$dir\netra-central.exe" -ArgumentList "self-test" -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Autoteste do programa instalado falhou ($($p.ExitCode))" }
+          python scripts/test_update_e2e.py windows .\NETRA-Central-Setup.exe $dir
+          if ($LASTEXITCODE -ne 0) { throw "Atualização automática no Windows falhou" }
+          Get-Process netra-central -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep -Seconds 3
           $u = Start-Process -FilePath "$dir\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait -PassThru
           if ($u.ExitCode -ne 0) { throw "Desinstalador falhou ($($u.ExitCode))" }
 

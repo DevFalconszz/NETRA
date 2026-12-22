@@ -51,6 +51,19 @@ Comece pela **Central → Logs** e pelo **relatório de compatibilidade**. Nunca
 | Status `unverified` | O pedido foi aceito, mas não foi possível confirmar o resultado: confira o equipamento |
 | Status `failed` | Veja o detalhe; nada foi alterado quando a causa é chave recusada ou identidade trocada |
 
+## Atualizações
+
+| Mensagem | O que fazer |
+|:--|:--|
+| "Sem conexão com o GitHub" | Normal sem internet; a Central e o app tentam de novo sozinhos. *Verificar agora* força |
+| "O GitHub limitou as consultas" | Aguarde (limite por endereço de rede); tente mais tarde |
+| A versão nova não aparece | A release só é oferecida quando o pacote do seu sistema e as somas já foram anexados (alguns minutos após a publicação) |
+| "A soma de verificação NÃO confere" | O arquivo foi alterado ou corrompido: **nada foi instalado**. Tente de novo; se persistir, baixe manualmente e confira o SHA-256 da página de releases |
+| "A atualização automática só funciona no programa instalado" | Execução a partir do código-fonte; instale pelo instalador ou `install.sh` |
+| "Há uma ação em andamento em um equipamento" | A Central recusa atualizar durante uma ação; aguarde terminar |
+| Android: "assinado com outra chave" | O APK novo tem assinatura diferente da instalada: desinstale e instale de novo (apaga os dados locais do app) |
+| Android pede permissão para instalar | Permita *instalar apps desta fonte* para o NETRA (só serve para atualizar o próprio app) |
+
 ## Coletar informações para pedir ajuda
 
 `netra-central self-test`, `netra-central paths`, as últimas linhas dos **Logs** (sem segredos) e o **relatório de compatibilidade**.

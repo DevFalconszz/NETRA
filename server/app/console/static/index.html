@@ -13,6 +13,20 @@
   <div class="chips"><span class="chip" id="chip-version">—</span><span class="chip" id="chip-os">—</span><span class="chip" id="chip-core">Core: —</span></div>
 </header>
 <main>
+  <section class="card wide" id="update-card" aria-labelledby="update-title">
+    <h2>ATUALIZAÇÕES</h2><h3 id="update-title"><span class="dot" id="update-dot"></span><span id="update-text">Verificando…</span></h3>
+    <p class="muted" id="update-sub"></p>
+    <pre class="log hidden" id="update-notes" tabindex="0"></pre>
+    <div class="progress hidden" id="update-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="update-bar"></div></div>
+    <div class="row">
+      <button class="primary hidden" id="update-install">Atualizar agora</button>
+      <a class="hidden" id="update-link" target="_blank" rel="noopener noreferrer">Ver a versão no GitHub</a>
+      <button id="update-check">Verificar agora</button>
+      <label style="margin:0"><input type="checkbox" id="update-auto" style="width:auto;min-height:0"> procurar atualizações automaticamente</label>
+    </div>
+    <div class="err" id="update-err" role="alert"></div>
+    <div class="notice" id="update-hint">A Central consulta só o GitHub oficial do NETRA, confere a soma de verificação (SHA-256) e instala <b>somente quando você pedir</b>. Os pacotes ainda não têm assinatura digital. A consulta revela ao GitHub apenas o seu endereço de rede.</div>
+  </section>
   <section class="card wide hidden" id="setup-card" aria-labelledby="setup-title">
     <h2>PRIMEIRO USO</h2><h3 id="setup-title">Configurar o NETRA neste computador</h3>
     <p class="muted">Cria o banco, o certificado (identidade) do Core e o administrador. Não há senha padrão. Esta página só abre neste computador.</p>

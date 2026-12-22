@@ -60,6 +60,7 @@ def parse_base(url: str) -> tuple[str, int, str]:
 
 def _context(pinned: bool) -> ssl.SSLContext:
     context = ssl.create_default_context()
+    context.minimum_version = ssl.TLSVersion.TLSv1_2   # nunca negociar versões antigas, nem com identidade fixada
     if pinned:
         # A confiança vem da chave pública fixada, conferida logo após o handshake e antes de qualquer pedido.
         context.check_hostname = False

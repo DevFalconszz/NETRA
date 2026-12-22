@@ -115,6 +115,7 @@ class FakeEquipment:
 
         self.server = Server(("127.0.0.1", 0), Handler)
         context = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
         context.load_cert_chain(tmp_path / "equip-tls" / tls_setup.CERT_NAME, tmp_path / "equip-tls" / tls_setup.KEY_NAME)
         self.server.socket = context.wrap_socket(self.server.socket, server_side=True)
         self.url = f"https://127.0.0.1:{self.server.server_address[1]}"

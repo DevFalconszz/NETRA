@@ -5,7 +5,7 @@
 # Configurar pfSense e UniFi no Core (`ADP-13`, `SEC-15`)
 
 > [!WARNING]
-> **Implementado e testado só contra servidores falsos com dados sintéticos. Nunca foi executado contra o seu pfSense ou UniFi reais.** Os nomes de campos das APIs vêm da documentação pública e podem diferir na sua versão (ajustes previstos após a primeira conexão). O Core **só lê**: não existe código que escreva nos equipamentos, e o cliente HTTP só tem `GET`. Ações (reiniciar, ligar) **não** estão disponíveis.
+> **Experimental, com validação real parcial.** Leitura confirmada em um pfSense CE 2.7.2 (pfrest 2.4.3) e em um UniFi Network 10.1.89 com conta local; o adaptador da **API oficial** do UniFi só foi testado contra servidor falso, e campos de outras versões podem diferir. Este guia cobre **somente leitura**: a credencial de leitura nunca escreve. Ações ficam em [Controle e ações](ACOES.md), com chave separada, desligadas por padrão e **nunca executadas em equipamento real**.
 
 **Tudo é configurado no computador do Core.** O celular não conhece endereços, chaves nem impressões digitais dos equipamentos: ele só recebe do Core o resultado já pronto (`/api/v1/integrations/...`).
 
@@ -84,4 +84,4 @@ Toda leitura é **auditada** (`integration`). Respostas têm modelos explícitos
 - Cache curto (20 s) e cache negativo (60 s para credencial recusada ou identidade alterada) para não martelar o equipamento nem bloquear a conta.
 - Uma integração com falha **não afeta** a outra nem o restante do Core.
 - **Limites do cofre:** protege contra cópia do arquivo, backup e leitura por outros usuários; **não** protege contra quem já controla a conta do sistema que roda o Core. O cofre **não entra** no `app.backup` (credenciais são revogáveis: recadastre-as após restaurar).
-- Fora do escopo: ações, Wake-on-LAN, histórico persistente das leituras, SNMP, várias instâncias por tipo, revisão de segurança independente.
+- Fora do escopo deste guia: ações e Wake-on-LAN (ver [Controle e ações](ACOES.md)), histórico persistente das leituras, SNMP, várias instâncias por tipo, revisão de segurança independente.

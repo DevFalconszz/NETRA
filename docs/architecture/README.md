@@ -4,7 +4,7 @@
 
 # 🏗️ NETRA · Arquitetura (C4)
 
-Visão **NETRA Master–Client** do MVP e dos limites planejados. Cada instalação terá um Core Master single-node em computador Linux ou Windows; o Android será cliente. O Core deverá manter processamento, dados e coleta independentemente do app. Os diagramas são alvo arquitetural, não evidência de implementação completa; existe apenas um esqueleto local do Core.
+Visão **NETRA Master–Client** do MVP e dos limites planejados. Cada instalação terá um Core Master single-node em computador Linux ou Windows; o Android será cliente. O Core deverá manter processamento, dados e coleta independentemente do app. Os diagramas são alvo arquitetural, não evidência de implementação completa; o estado de cada componente está na tabela abaixo e no [status](../STATUS.md).
 
 > [!IMPORTANT]
 > Regra de ouro: o app **nunca** fala diretamente com pfSense, UniFi ou qualquer console administrativo. Todo acesso passa pelo Core e, em acesso remoto, pelo gateway.
@@ -97,12 +97,12 @@ flowchart TB
 
 | Container | Responsabilidade | Não faz | Estado |
 |:--|:--|:--|:--|
-| **App Android** | Dashboard, ativos, incidentes, estados offline. | Falar com equipamento, executar ação. | Protótipo de leitura e autenticação volátil; dashboard, offline e testes em dispositivo pendentes |
+| **App Android** | Dashboard, ativos, incidentes, estados offline. | Falar com equipamento, executar ação. | Protótipo com leitura, aba Rede e sessão cifrada (JVM); testes em dispositivo e offline pendentes |
 | **Gateway** | Camada TLS e acesso protegido: Core HTTPS ou proxy local; proxy remoto conforme ADR 0006. | Lógica de inventário. | Planejado |
 | **Core API** | Contratos, authz, inventário, consulta, auditoria. | Coletar direto do equipamento. | Esqueleto local; auth e APIs de leitura experimentais |
 | **Scheduler** | Disparar coleta periódica com lock. | Decidir regra de alerta. | Scheduler mock opt-in; sem persistência ou coordenação entre processos |
 | **Sentinel** | Normalizar métricas, avaliar regras, abrir incidentes. | Persistir segredo de fornecedor. | Validação e regras em memória; abertura de incidentes e integração pendentes |
-| **Adaptadores** | Traduzir fornecedor para modelo canônico. | Escrever configuração. | Mock sintético implementado; fornecedores reais planejados |
+| **Adaptadores** | Traduzir fornecedor para modelo canônico. | Escrever configuração. | Mock sintético; pfSense e UniFi somente leitura (validação real parcial). Escritas só pelo motor de ações experimental, desligado por padrão |
 | **Banco** | Persistir estado, histórico e auditoria. | Ser fonte de verdade externa. | Schema e migrações locais; auditoria experimental |
 | **Auditoria** | Registrar leitura sensível e ação. | Guardar payload sensível. | Eventos e consulta administrativa experimentais; revisão de segurança pendente |
 

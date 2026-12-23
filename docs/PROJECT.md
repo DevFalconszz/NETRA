@@ -52,12 +52,12 @@ Centralizar a observação de infraestruturas de rede autorizadas e, em fases fu
 
 | Componente | Responsabilidade | Estado |
 |:--|:--|:--|
-| **Mobile** | Dashboard, incidentes, estado da conexão. | Protótipo Android com sessão volátil, visão geral parcial e leitura; armazenamento seguro e teste em dispositivo pendentes |
-| **Core** | API, identidade, autorização, inventário, auditoria. | Esqueleto local com autenticação, autorização por papel e APIs de leitura experimentais; identidade da instalação e segurança de produção pendentes |
-| **Sentinel** | Coleta periódica, métricas, histórico e alertas. | Planejado |
-| **Modules** | Adaptadores por fornecedor, testáveis com fixtures. | Interface e mock sintético implementados no Core; integrações reais planejadas |
+| **Mobile** | Dashboard, incidentes, estado da conexão. | Protótipo Android: leitura, aba Rede, atalhos de ação e sessão cifrada (testada na JVM); validação em aparelho pendente |
+| **Core** | API, identidade, autorização, inventário, auditoria. | Experimental: autenticação, escopos por papel, leituras e auditoria; autorização por recurso e revisão de segurança pendentes |
+| **Sentinel** | Coleta periódica, métricas, histórico e alertas. | Parcial: política de polling, scheduler de mock e regras em memória; sem integração ao Core |
+| **Modules** | Adaptadores por fornecedor, testáveis com fixtures. | Mock sintético; pfSense e UniFi somente leitura, com validação real parcial ([guia](operations/INTEGRACOES.md)) |
 | **Gateway** | Acesso remoto seguro, sem expor consoles. | Planejado |
-| **Automation** | Ações limitadas, aprovadas e reversíveis. | Futuro |
+| **Automation** | Ações limitadas, aprovadas e reversíveis. | Experimental e desligada por padrão; testada só com equipamentos falsos; sem rollback |
 | **Hardware / Console** | Extensões opcionais. | Futuro |
 
 ## 4. Fluxo de dados (MVP)
@@ -70,7 +70,7 @@ Centralizar a observação de infraestruturas de rede autorizadas e, em fases fu
 
 **Nenhuma escrita em equipamento ocorre no MVP.**
 
-O fluxo acima é planejado, não implementado ponta a ponta. O app não acessa consoles nem recebe credenciais dos equipamentos. O Master usa conectividade e rotas autorizadas; não exige instalação no firewall ou uma placa por dispositivo. No uso local o Gateway pode ser HTTPS no Core ou proxy; remotamente aplica-se o [ADR 0006](adr/0006-gateway-acesso-remoto.md). Ver [ADR 0007](adr/0007-master-client.md).
+O fluxo acima é o do MVP com dados sintéticos: o trecho app → Core foi exercitado na JVM, mas não em aparelho, e o Sentinel ainda não participa. A leitura de equipamentos reais e as ações seguem rotas separadas (`/integrations` e `/actions`, ver [exemplos da API](API.md)). O app não acessa consoles nem recebe credenciais dos equipamentos. O Master usa conectividade e rotas autorizadas; não exige instalação no firewall ou uma placa por dispositivo. No uso local o Gateway pode ser HTTPS no Core ou proxy; remotamente aplica-se o [ADR 0006](adr/0006-gateway-acesso-remoto.md). Ver [ADR 0007](adr/0007-master-client.md).
 
 ## 5. Escopo do MVP
 
@@ -85,7 +85,7 @@ O fluxo acima é planejado, não implementado ponta a ponta. O app não acessa c
 ### Fora
 
 - Execução remota arbitrária ou shell.
-- Controle físico, reinício de equipamentos ou mudança de configuração.
+- Controle físico, reinício de equipamentos ou mudança de configuração (o modo de interação experimental está [fora do MVP](operations/ACOES.md)).
 - Acesso WAN direto a pfSense ou UniFi.
 - Multiusuário com SSO, faturamento ou SLA.
 - Coleta de redes sem autorização.
@@ -115,10 +115,10 @@ Detalhes e limites em [SECURITY.md](../SECURITY.md).
 
 | Decisão | Por que importa |
 |:--|:--|
-| Mecanismo de autenticação | Define sessão, revogação e experiência móvel. |
-| Persistência de produção | SQLite resolve o protótipo; produção pode exigir PostgreSQL. |
-| Gateway ou túnel | Muda o threat model e a operação. |
-| Compatibilidade de equipamentos | Define o primeiro adaptador real. |
+| Proxy confiável e autorização por recurso | Condiciona qualquer exposição além da rede local. |
+| Persistência de produção | SQLite resolve o protótipo ([ADR 0004](adr/0004-persistencia-sqlite.md)); produção pode exigir PostgreSQL. |
+| Gateway ou túnel | O [ADR 0006](adr/0006-gateway-acesso-remoto.md) e o [ADR 0010](adr/0010-wireguard-acesso-remoto-operador-unico.md) (proposto) ainda não foram validados. |
+| Compatibilidade de equipamentos | Falta a matriz de versões suportadas (`ADP-11`). |
 | Licença | Define uso e redistribuição. |
 | Nome de pacote Android | Impacta publicação e identidade. |
 

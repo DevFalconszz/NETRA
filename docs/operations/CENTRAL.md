@@ -73,5 +73,5 @@ netra-central self-test            # verifica a instalação de ponta a ponta
 
 - O Core fica acessível na **rede local** enquanto estiver iniciado; o firewall do sistema não é alterado pela Central (só orientado).
 - Não é um serviço do sistema: se a Central fechar, o Core para. Iniciar no boot (serviço Windows/systemd) continua pendente (`OPS-11/12`).
-- Sem atualização automática; sem validação em um Windows interativo real (só no CI).
-- Sem ações nos equipamentos, sem histórico persistente e sem revisão de segurança independente.
+- A [atualização](INSTALAR.md) é identificada sozinha e instalada a pedido; não há validação em um Windows interativo real (só no CI).
+- [Ações](ACOES.md) são experimentais, desligadas por padrão e não testadas em equipamento real; não há histórico persistente das leituras nem revisão de segurança independente.

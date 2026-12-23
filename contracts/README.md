@@ -7,7 +7,7 @@
 Contrato **v0** da API do Core. Ele é a fronteira entre app, Core, adaptadores e testes.
 
 > [!IMPORTANT]
-> Estado: **proposto e parcialmente implementado**: saúde, readiness, autenticação experimental, inventário, métricas, incidentes e auditoria somente leitura existem no Core. `PATCH /incidents/{id}` está no contrato, mas **não** foi implementado no MVP. Compatibilidade e testes continuam em evolução; ver [server/](../server/README.md) e [exemplos da API](../docs/API.md).
+> Estado: **parcialmente implementado**: saúde, readiness, autenticação experimental, inventário, métricas, incidentes, auditoria, integrações somente leitura e ações (experimentais, desligadas por padrão) existem no Core. `PATCH /incidents/{id}` está no contrato, mas **não** foi implementado no MVP. Compatibilidade e testes continuam em evolução; ver [server/](../server/README.md) e [exemplos da API](../docs/API.md).
 
 O contrato é servido por cada Core Master e consumido por cliente Android após seleção de instalação, validação de identidade e TLS. Cada Core mantém contas e sessões próprias. Provisionamento inicial, identidade de instalação, consulta/revogação administrativa de sessões e descoberta/QR ainda não têm contrato nem implementação; serão definidos sem pressupor que descoberta ou QR provem identidade (`SETUP-01..04`, `MOB-13..16`). Não adicionar rotas hipotéticas ao OpenAPI como se estivessem prontas.
 
@@ -68,6 +68,11 @@ Authorization: Bearer <access_token>
 | `GET` | `/incidents/{incident_id}` | Detalhe e linha do tempo | `FR-07` |
 | `PATCH` | `/incidents/{incident_id}` | Transição de estado (admin) — **não implementada** | `FR-07` |
 | `GET` | `/audit` | Auditoria (admin) | `FR-11` |
+| `GET` | `/integrations`, `/integrations/link`, `/integrations/pfsense`, `/integrations/unifi` | Leitura de pfSense/UniFi | `ADP-13` |
+| `GET` | `/integrations/unifi/clients` | Clientes do UniFi (admin) | `ADP-13` |
+| `GET` | `/actions/status` | Modo e catálogo | `AUTO-01` |
+| `POST` | `/actions/preview`, `/actions/execute` | Pré-visualizar e executar (admin) | `AUTO-07`, `AUTO-04` |
+| `GET` | `/actions/executions`, `/actions/executions/{execution_id}` | Histórico (admin) | `AUTO-06` |
 
 ## Paginação, filtros e ordenação
 

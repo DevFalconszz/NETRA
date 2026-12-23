@@ -30,7 +30,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | 3 | `SENT-05` | Regras de alerta | Definir comportamento seguro para regras sintéticas. |
 | 4 | `DOC-09` | Auditoria de links | Adicionar verificação reproduzível antes de `INFRA-06`. |
 | 5 | `QA-05` | Integração mobile/backend | Validar fluxo crítico quando cliente e API existirem. |
-| 6 | `SEC-12` | SCA e dependências | Dependabot e verificação de dependências no CI. |
+| 6 | `ADP-07` | Normalização por fornecedor | As primeiras leituras reais já chegaram. |
 | 7 | `QA-10` | Resiliência | Ampliar testes de falha antes de conexões reais. |
 | 8 | `MOB-07` | Ativos | Validar busca e paginação no cliente Android. |
 | 9 | `CORE-12` | Autorização | Aplicar escopos e negar por padrão. |
@@ -66,6 +66,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `DOC-10` | ⬜ | Revisão de ADRs e riscos por marco | P1 | — | Registro revisado a cada marco |
 | `DOC-11` | ✅ | Guia de contribuição com docs | P2 | `DOC-06` | Passos de edição, verificação e revisão em `CONTRIBUTING.md` |
 | `DOC-12` | ✅ | Página de status do projeto | P2 | `PROD-04` | `docs/STATUS.md` distingue estado por componente, evidências e validações pendentes |
+| `DOC-13` | 🟡 | Alinhar a documentação ao código | P1 | `DOC-06` | Estados de integrações, ações, marcos, segurança, versões e exemplos da API revisados contra o código; aguarda revisão do mantenedor |
 
 ## PROD — Produto e requisitos
 
@@ -112,7 +113,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `SEC-07` | 🟡 | Rate limit e brute force | P1 | `GATE-03` | Contadores integrados ao login/refresh; proxy confiável e proteção completa pendentes |
 | `SEC-08` | ✅ | Auditoria e logs sem PII | P1 | `CORE-13` | Eventos consultáveis e sem senha/token/payload; logs JSON sem query, header, mensagem de exceção ou stack trace |
 | `SEC-09` | ⬜ | Privacidade e LGPD | P1 | `SEC-02` | Base legal, retenção e exclusão |
-| `SEC-10` | ⬜ | Checklist de hardening | P1 | `SEC-06` | 🟡 | TLS e headers de segurança | P1 | `GATE-02` | Core envia `nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Cache-Control: no-store`, CSP restritiva (exceto na página de docs) e HSTS só quando a requisição chega por HTTPS (`test_security_headers.py`); HSTS atrás de proxy, certificado público e revisão pendentes |
+| `SEC-10` | ⬜ | Checklist de hardening | P1 | `SEC-06` | Host, container e app revisados |
 | `SEC-11` | ⬜ | Resposta a incidentes | P1 | `SEC-08` | Contatos, triagem e comunicação |
 | `SEC-12` | ✅ | SCA e dependências | P1 | `INFRA-04` | [dependabot.yml](../.github/dependabot.yml) (pip, gradle, npm, actions; semanal e agrupado) e alertas de vulnerabilidade e correções de segurança do Dependabot habilitados no repositório |
 | `SEC-13` | 🟡 | SAST/DAST | P1 | `QA-06` | [CodeQL](../.github/workflows/codeql.yml) (Python, JavaScript e Actions) em push, PR e semanal; DAST não existe |
@@ -212,10 +213,10 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `MOB-08` | 🟡 | Incidentes | P0 | `MOB-04` | Lista paginada e detalhe somente leitura; seleção confirmada após resposta válida; testes de UI em dispositivo pendentes |
 | `MOB-09` | 🟡 | Offline, erro e loading | P1 | `MOB-04` | Mensagens por tipo de falha, navegação protegida durante requisição e última leitura boa reexibida só em memória (6 h, com horário e aviso) apenas em perda de rede, nunca em erro de identidade/autenticação, testadas na JVM; comportamento em aparelho sem rede pendente |
 | `MOB-10` | 🟡 | Acessibilidade | P1 | `MOB-03` | Contraste WCAG AA (4,5:1) dos pares de cor usados verificado em teste JVM; rótulos persistentes, títulos para TalkBack e alvos de toque ≥ 52 dp implementados; TalkBack e toque em aparelho pendentes |
-| `MOB-11` | ⬜ | Performance, RAM e bateria | P1 | `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Radar tocável com filtro por estado, rosca por estado, atalhos, módulos planejados rotulados, incidentes abertos e barras por severidade; histórico real por métrica (1 h/24 h/7 dias) no detalhe do ativo com leitura por toque. Lógica testada na JVM (`ChartLogicTest`, `MetricSeriesRequestTest`); desenho, desempenho e TalkBack em aparelho pendentes |
+| `MOB-11` | ⬜ | Performance, RAM e bateria | P1 | `MOB-06` | Orçamento medido |
 | `MOB-12` | 🟡 | Testes unitários/UI | P0 | `QA-01` | URL, HTTPS mock e integração JVM/Core testados; testes Android de UI pendentes |
-| `MOB-13` | 🟡 | Build de release/assinatura | P1 | `MOB-01` | Gradle assina o release com chave fornecida por variáveis de ambiente; verificado com `apksigner` usando chave descartável e sem assinatura quando as variáveis faltam ([guia](operations/ASSINATURA-ANDROID.md)); chave de produção, AAB e pipeline pendentes |
-| `MOB-14` | 🟡 | Documentação de instalação | P1 | `MOB-13` | Roteiro de teste em README do app, RUNBOOK e guia de assinatura; instalação do release assinado em aparelho não validada |
+| `MOB-21` | 🟡 | Build de release/assinatura | P1 | `MOB-01` | Gradle assina o release com chave fornecida por variáveis de ambiente; verificado com `apksigner` usando chave descartável e sem assinatura quando as variáveis faltam ([guia](operations/ASSINATURA-ANDROID.md)); chave de produção, AAB e pipeline pendentes |
+| `MOB-22` | 🟡 | Documentação de instalação | P1 | `MOB-21` | Roteiro de teste em README do app, RUNBOOK e guia de assinatura; instalação do release assinado em aparelho não validada |
 
 ## GATE — Gateway e acesso remoto
 
@@ -257,7 +258,7 @@ Este é o **to-do list completo** do projeto, do estado atual até uma versão o
 | `QA-02` | 🟡 | Testes unitários backend | P0 | `CORE-17` | Cobertura de linhas/ramos medida e CI com mínimo provisório de 85%; meta definitiva depende de acordo |
 | `QA-03` | ✅ | Integração com mocks | P0 | `ADP-02` | Fluxo Core→mock→banco→API autenticada testado sem rede; rollback e preservação de dados |
 | `QA-04` | ✅ | Contract tests | P0 | `CON-09` | OpenAPI, exemplos, fixtures e paridade validados por `check_contracts.py` no CI |
-| `QA-05` | 🟡 | E2E mobile/backend | P0 | `MOB-06` | 🟡 | Dashboard | P0 | `MOB-04` | Radar tocável com filtro por estado, rosca por estado, atalhos, módulos planejados rotulados, incidentes abertos e barras por severidade; histórico real por métrica (1 h/24 h/7 dias) no detalhe do ativo com leitura por toque. Lógica testada na JVM (`ChartLogicTest`, `MetricSeriesRequestTest`); desenho, desempenho e TalkBack em aparelho pendentes |
+| `QA-05` | 🟡 | E2E mobile/backend | P0 | `MOB-06` | Cliente Kotlin JVM → Core TLS sintético testado; fluxo em dispositivo Android e dashboard pendentes |
 | `QA-06` | ⬜ | Testes de segurança | P1 | `SEC-13` | SAST/DAST e revisão |
 | `QA-07` | 🟡 | Performance e carga | P2 | `CORE-09` | Baseline de 200 ativos sintéticos e p95 sequencial registrado; concorrência, rede e carga ampla pendentes |
 | `QA-08` | ⬜ | Acessibilidade | P1 | `MOB-10` | Checklist WCAG |
@@ -322,7 +323,7 @@ O catálogo interno é apenas metadado estático; nenhuma das funcionalidades ab
 
 As tarefas abaixo ainda não estão concluídas; registrar evidências por sistema e não presumir confiança de QR ou descoberta.
 
-> Os IDs `MOB-13` e `MOB-14` já aparecem também na seção Android com outros significados. Essa duplicação histórica ainda exige migração explícita de referências; use o nome da tarefa junto com o ID até ser resolvida.
+> Os IDs `MOB-13` e `MOB-14` valem para as tarefas desta seção. As tarefas da seção Android que usavam os mesmos IDs passaram a ser `MOB-21` (build de release) e `MOB-22` (documentação de instalação).
 
 | ID | St | Tarefa | Pri | Dep | Pronto quando |
 |:--|:--|:--|:--|:--|:--|
@@ -395,8 +396,8 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Dependência | Usada em | Risco | Plano |
 |:--|:--|:--|:--|
-| API pfSense | `ADP-03` | 🟡 | pfSense read-only | P0 | `ADP-01`, `SEC-03` | Adaptador (API REST pfrest) somente leitura com cliente `GET`-only, identidade fixada e leitura tolerante, testado contra servidor falso sintético; **primeira validação real (2026-12-22):** pfSense CE 2.7.2 com pfrest 2.4.3 via HTTPS, chave de leitura com privilégios mínimos (5 endpoints `GET`), identidade conferida no equipamento; Link/WAN, sistema, interfaces e serviços lidos. Ações (escrita), horários de pico e demais campos seguem não validados |
-| API UniFi | `ADP-04` | 🟡 | UniFi read-only | P0 | `ADP-01`, `SEC-03` | Adaptador da Integration API oficial (detecção de prefixo, paginação, dispositivos, estatísticas, clientes sem MAC) testado contra servidor falso; **não** testado no UniFi real |
+| API pfSense | `ADP-03` | Mudança de versão | Fixtures e matriz de compatibilidade |
+| API UniFi | `ADP-04` | Mudança de versão | Fixtures e feature flag |
 | Android SDK | `MOB` | Requisitos de build | Versões fixadas no CI |
 | GitHub Actions | `INFRA` | Limites e mudanças | Workflows versionados |
 | GitHub Pages | `WEB` | Publicação | Deploy validado |
@@ -406,6 +407,7 @@ As tarefas abaixo ainda não estão concluídas; registrar evidências por siste
 
 | Data | Mudança |
 |:--|:--|
+| 2026-12-23 | `DOC-13`: documentação alinhada ao código; linhas corrompidas em `SEC-10`, `MOB-11`, `QA-05` e nas dependências externas restauradas; IDs duplicados viraram `MOB-21` e `MOB-22`. |
 | 2026-12-22 | Governança do GitHub: PRs do Dependabot #5 (Actions) e #6 (Python) mesclados após teste; #7 (Android) encerrado e `MOB-20` registrada; issues #1 e #2 concluídos, #3 e #4 atualizados; branch `develop` removida. |
 | 2026-12-22 | `MOB-19`: atualização automática das telas de leitura no app (base para operações reais acompanhadas em tempo real). |
 | 2026-12-22 | `CLI-01/02` (🟡): comando `netra` (menu ASCII e comandos categorizados) e [ADR 0011](adr/0011-terminal-primeiro.md); `CLI-03` (outras distribuições) pendente. |

@@ -4,7 +4,7 @@
 
 # NETRA Modules
 
-Adaptadores versionados para equipamentos autorizados, inicialmente com mocks; futuras integrações pfSense e UniFi sujeitas a validação.
+Adaptadores versionados para equipamentos autorizados. O mock sintético descrito abaixo vive em `server/app/adapters/`; a leitura de pfSense e UniFi vive em `server/app/integrations/` ([guia](../docs/operations/INTEGRACOES.md)), com validação real parcial.
 
 A política de polling (`SENT-01`) e o scheduler sintético experimental (`SENT-02`) ficam em [`server/app/sentinel/`](../server/app/sentinel/). Para executar a demonstração opt-in, a partir de `server/`, use `../.venv/bin/python -m app.sentinel.demo` e interrompa com Ctrl+C. Ela lê apenas `list_assets` do mock, não persiste resultados nem inicia com a API. O lock é por UUID e apenas no processo; processos ou IDs diferentes não são coordenados. O timeout não cancela uma thread bloqueada. Veja a [estratégia de telemetria](../docs/architecture/TELEMETRY.md).
 
@@ -28,4 +28,4 @@ Cada instância do executor deve pertencer a **uma fonte** e ser reutilizada par
 
 `health=ok` indica somente que o snapshot local foi carregado; não afirma disponibilidade de equipamentos. A construção rejeita arquivos inválidos com `AdapterDataError` sem expor seu conteúdo ou caminho; o carregamento de arquivos na construção não passa pelo executor. Os dados têm timestamps fixos e não representam telemetria atual. O comando local `app.mock_inventory` usa o executor para importar ativos para o banco do Core, consultáveis pela API após autenticação (`QA-03`); não há coleta automática nem scheduler.
 
-Validação: `cd server && ../.venv/bin/pytest tests/test_adapter_contracts.py tests/test_mock_adapter.py tests/test_adapter_runner.py tests/test_mock_integration.py`. Normalização por fornecedor `ADP-07` e integrações reais ainda não foram implementadas.
+Validação: `cd server && ../.venv/bin/pytest tests/test_adapter_contracts.py tests/test_mock_adapter.py tests/test_adapter_runner.py tests/test_mock_integration.py`. Normalização por fornecedor (`ADP-07`) ainda não foi implementada.

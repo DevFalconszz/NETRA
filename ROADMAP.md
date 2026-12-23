@@ -14,11 +14,11 @@ Este roadmap é a **visão resumida** do caminho. A estratégia completa, o cami
 | Marco | Fase | Foco | Estado | Critério de saída |
 |:--|:--|:--|:--|:--|
 | **M0** | Fundação | Documentação, marca, site e publicação | ✅ Concluído | Docs navegáveis, site no ar, metadados configurados. |
-| **M1** | Definição | Requisitos, arquitetura, contratos v0 e threat model | ⬜ A fazer | Requisitos aprovados, ADRs, OpenAPI v0, ameaças mapeadas. |
-| **M2** | MVP read-only | Core + mock + Android com dados sintéticos | ⬜ A fazer | Demo local reproduzível, CI verde, testes essenciais. |
-| **M3** | Integrações reais | pfSense/UniFi read-only, Sentinel, histórico e alertas | ⬜ A fazer | Laboratório monitorado, alertas reproduzíveis, auditoria. |
+| **M1** | Definição | Requisitos, arquitetura, contratos v0 e threat model | 🟡 Em andamento | Requisitos aprovados, ADRs, OpenAPI v0, ameaças mapeadas. |
+| **M2** | MVP read-only | Core + mock + Android com dados sintéticos | 🟡 Em andamento | Demo local reproduzível, CI verde, testes essenciais. |
+| **M3** | Integrações reais | pfSense/UniFi read-only, Sentinel, histórico e alertas | 🟡 Parcial | Laboratório monitorado, alertas reproduzíveis, auditoria. |
 | **M4** | Acesso remoto | Gateway, TLS, autenticação, autorização e rate limit | ⬜ A fazer | Acesso remoto sem console exposto + revisão de segurança. |
-| **M5** | Operações supervisionadas | Ações allowlist com aprovação, dry-run e rollback | ⬜ A fazer | Uma ação completa testada com falha e reversão. |
+| **M5** | Operações supervisionadas | Ações allowlist com aprovação, dry-run e rollback | 🟡 Parcial | Uma ação completa testada com falha e reversão. |
 | **M6** | Release 1.0 | Licença, runbooks, backup, upgrade e suporte | ⬜ A fazer | Versão tagueada, runbooks testados, suporte definido. |
 
 **Sequência:** `M0 ✅ → M1 → M2 → M3 → M4 → M5 → M6`
@@ -38,6 +38,9 @@ O modelo [Master–Client](docs/adr/0007-master-client.md) acrescenta provisiona
 
 Esta comparação é orientação inicial, não aconselhamento jurídico nem escolha de licença. O mantenedor deverá definir distribuição, modificações e contribuições, registrar a decisão, publicar `LICENSE` e atualizar metadados e documentação (`REL-01`, `DOC-03`).
 
+> [!NOTE]
+> Há trabalho em M3 e M5 antes de os critérios de saída de M1 e M2 estarem demonstrados. Isso diverge da regra abaixo; manter a regra ou registrar a exceção é decisão do mantenedor.
+
 **Regra de bloqueio:** um marco não começa se o critério de saída do anterior não estiver demonstrado. Exceção: spikes técnicos curtos, registrados como tarefa e limitados a um timebox.
 
 ## M0 — Fundação ✅
@@ -53,37 +56,41 @@ Esta comparação é orientação inicial, não aconselhamento jurídico nem esc
 - [x] Plano mestre e backlog executável.
 - [x] Glossário de termos.
 - [ ] Definir licença.
-- [ ] Configurar CI de qualidade (lint, testes, links).
+- [x] Configurar CI de qualidade (lint, testes, links).
 
-**Critérios de saída:** documentação navegável, site no ar, plano e backlog publicados. A licença e o CI ficam como pendências explícitas para M1/M6.
+**Critérios de saída:** documentação navegável, site no ar, plano e backlog publicados. A licença fica como pendência explícita para M6.
 
 ## M1 — Definição
 
 **Objetivo:** decidir o que será construído antes de escrever código de produção.
 
-- [ ] Personas, jobs-to-be-done e escopo.
-- [ ] Requisitos funcionais e não funcionais do MVP.
-- [ ] C4 nível 1 e 2.
-- [ ] ADRs de autenticação, persistência e adaptadores.
-- [ ] OpenAPI v0 e schemas base.
-- [ ] Threat model STRIDE.
-- [ ] Estratégia de testes.
+- [x] Personas, jobs-to-be-done e escopo.
+- [x] Requisitos funcionais e não funcionais do MVP.
+- [x] C4 nível 1 e 2.
+- [x] ADRs de autenticação, persistência e adaptadores.
+- [x] OpenAPI v0 e schemas base.
+- [x] Threat model STRIDE.
+- [x] Estratégia de testes.
 
 **Critérios de saída:** requisitos aprovados, decisões registradas, contrato v0 e ameaças mapeadas.
+
+**Estado:** as entregas estão publicadas; falta registrar a aprovação dos requisitos e a revisão de arquitetura (`ARCH-12`).
 
 ## M2 — MVP read-only
 
 **Objetivo:** provar o fluxo ponta a ponta com dados simulados, sem tocar em equipamentos reais.
 
-- [ ] Serviço FastAPI com health check e OpenAPI.
-- [ ] Banco, migrações e seed sintético.
-- [ ] API de inventário, métricas e incidentes.
-- [ ] Mock adapter e fixtures reproduzíveis.
+- [x] Serviço FastAPI com health check e OpenAPI.
+- [x] Banco, migrações e seed sintético.
+- [x] API de inventário, métricas e incidentes.
+- [x] Mock adapter e fixtures reproduzíveis.
 - [ ] Dashboard Android Kotlin consumindo a API.
-- [ ] Testes automatizados, lint e ambiente reprodutível.
-- [ ] Documentação de execução local.
+- [x] Testes automatizados, lint e ambiente reprodutível.
+- [x] Documentação de execução local.
 
 **Critérios de saída:** subir backend e app localmente, visualizar dados sintéticos e reproduzir os testes em uma máquina limpa.
+
+**Estado:** o app consome a API (testado na JVM), mas o dashboard não foi validado em aparelho (`MOB-06`).
 
 ## M3 — Integrações reais
 
@@ -96,6 +103,8 @@ Esta comparação é orientação inicial, não aconselhamento jurídico nem esc
 - [ ] Matriz de compatibilidade e fixtures por versão.
 
 **Critérios de saída:** laboratório monitorado por tempo prolongado, com alertas reproduzíveis e nenhuma credencial exposta.
+
+**Estado:** leitura de pfSense e UniFi implementada, com primeiras leituras reais (`ADP-03`, `ADP-16`). Coleta periódica persistida, histórico e alertas não existem.
 
 ## M4 — Acesso remoto seguro
 
@@ -120,6 +129,8 @@ Esta comparação é orientação inicial, não aconselhamento jurídico nem esc
 - [ ] Simulações de falha em ambiente controlado.
 
 **Critérios de saída:** uma ação completa executada com sucesso, uma falha simulada e rollback comprovado.
+
+**Estado:** catálogo, confirmação, limites, dry-run, kill switch e auditoria testados com equipamentos falsos ([guia](docs/operations/ACOES.md)). Rollback e janela de manutenção não existem.
 
 ## M6 — Release 1.0
 

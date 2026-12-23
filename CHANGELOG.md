@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `DOC-13`: documentação alinhada ao código (integrações, ações, marcos, segurança, versões e exemplos de `/integrations` e `/actions`); nenhum código alterado.
 - Governança do GitHub (`MOB-20`): dependências Python (15) e GitHub Actions (10) atualizadas e testadas; migração major da cadeia de build do Android adiada e ignorada no Dependabot até haver um PR próprio; branch `develop` (sem commits exclusivos) removida.
 - Atualização que falha depois de parar o Core agora **religa o Core** (antes ele ficava parado); falhas antes disso (ex.: soma de verificação) não mexem em nada. Testado.
 - `MOB-19` **atualização automática ("ao vivo")** no app: *Visão geral* e *Rede* se atualizam sozinhas a cada 20, 30 ou 60 s (botão *Ao vivo* alterna; também desliga), só com a tela aberta, sem piscar nem perder a rolagem, com a hora da última leitura, recuo exponencial se o Core não responde e pausa durante diálogos e resultado de ação. O Core guarda as leituras dos equipamentos por ~20 s, por isso 20 s é o menor intervalo. Testado na JVM; não validado em aparelho.
@@ -29,7 +30,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 - `ADP-12`: pesquisa e proposta de integração com pfSense e UniFi Network (APIs, painéis móveis, atalhos por camada de risco, login persistente e plano de teste); nenhum acesso a equipamento. Índice da documentação atualizado com os guias de operação.
 - `MOB-13` parcial: perfil do Core (endereço e identidade confirmada, sem credenciais) guardado cifrado e separado da sessão; botão para esquecê-lo. Testado na JVM; Keystore em aparelho não validado.
 - `GATE-10` parcial: guia de acesso remoto por WireGuard e ADR 0010 (proposto). Não validado em rede real; Core nunca exposto à internet.
-- `MOB-13` parcial: build de release assinável por variáveis de ambiente (chave fora do repositório) e guia; comprovado com chave descartável. Não há chave de produção; as pré-releases seguem debug.
+- `MOB-13` (hoje `MOB-21`) parcial: build de release assinável por variáveis de ambiente (chave fora do repositório) e guia; comprovado com chave descartável. Não há chave de produção; as pré-releases seguem debug.
 - `INFRA-09`/`OPS-03` parciais: `python -m app.backup` (create/verify/restore) com cifra AES-GCM/scrypt, manifesto SHA-256, recusa de sobrescrita e restauração com movimentação do conteúdo anterior; ensaio local sintético e guia. Sem ensaio em host real.
 - `SEC-06` parcial: cabeçalhos de segurança em todas as respostas do Core; HSTS apenas sobre HTTPS.
 - `MOB-02` parcial: segunda rodada visual do Android (cabeçalho, banner, cartão de status, indicadores e módulos com ícones, lista de incidentes com horário, barra inferior flutuante). Título de status limitado à amostra; testes JVM adicionados; visual em aparelho não validado.

@@ -7,11 +7,11 @@
 Exemplos de requisição e resposta por endpoint do Core. Eles refletem o contrato [`contracts/openapi.yaml`](../contracts/openapi.yaml) e o **seed sintético** descrito nas [fixtures](../contracts/fixtures/README.md). O contrato é a fonte de verdade; se um exemplo divergir, o contrato e os testes vencem.
 
 > [!IMPORTANT]
-> Estado real: as rotas de leitura, a autenticação e a auditoria são **experimentais**. Não há coleta de equipamentos reais, TLS configurado por padrão, proxy confiável ou provisionamento completo. Existe protótipo Android não validado em dispositivo. Os exemplos abaixo **não** comprovam operação em produção.
+> Estado real: as rotas de leitura, a autenticação e a auditoria são **experimentais**. A leitura de pfSense e UniFi tem validação real parcial e as ações só foram testadas com equipamentos falsos. Não há proxy confiável nem provisionamento completo, e o protótipo Android não foi validado em dispositivo. Os exemplos abaixo **não** comprovam operação em produção.
 >
-> Implementado: `GET /health`, `GET /health/ready`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `GET /assets`, `GET /assets/{id}`, `GET /assets/{id}/metrics/latest`, `GET /assets/{id}/metrics`, `GET /incidents`, `GET /incidents/{id}` e `GET /audit`.
+> Implementado: `GET /health`, `GET /health/ready`, `POST /auth/login`, `POST /auth/refresh`, `POST /auth/logout`, `GET /assets`, `GET /assets/{id}`, `GET /assets/{id}/metrics/latest`, `GET /assets/{id}/metrics`, `GET /incidents`, `GET /incidents/{id}`, `GET /audit`, as rotas [`/integrations`](#integrações) e [`/actions`](#ações).
 >
-> Planejado e **não implementado**: `PATCH /incidents/{id}`. O MVP é somente leitura e nenhuma transição de estado é executada por app ou IA.
+> Planejado e **não implementado**: `PATCH /incidents/{id}`. O MVP é somente leitura e nenhuma transição de estado de incidente é executada por app ou IA.
 
 ## Base e convenções
 
@@ -170,7 +170,7 @@ Parâmetros: `limit`, `offset`, `site_id`, `status`, `type` e `q` (busca por nom
 }
 ```
 
-`status` usa `healthy`, `degraded`, `down` ou `unknown`. `unknown` significa ausência de dado, não saúde inferida. `source` é `mock`, `pfsense` ou `unifi`; no estado atual, apenas `mock` existe. Filtro inválido retorna `422`, não lista vazia silenciosa.
+`status` usa `healthy`, `degraded`, `down` ou `unknown`. `unknown` significa ausência de dado, não saúde inferida. `source` é `mock`, `pfsense` ou `unifi`; no inventário, apenas `mock` é gravado hoje. As leituras de pfSense e UniFi saem pelas rotas [`/integrations`](#integrações) e não entram no inventário. Filtro inválido retorna `422`, não lista vazia silenciosa.
 
 ### `GET /assets/{asset_id}`
 
@@ -395,6 +395,73 @@ Exclusivo de `admin` (`audit:read`). Parâmetros: `limit`, `offset`, `actor_id`,
 
 Senhas, tokens, IP, query e payload não aparecem nos eventos. A retenção é manual, padrão de 90 dias, via `python -m app.audit_retention` (veja o [runbook do Core](../server/README.md)).
 
+## Integrações
+
+Leitura de pfSense e UniFi feita pelo Core ([guia](operations/INTEGRACOES.md)). Todas exigem `integrations:read` (`viewer` e `admin`), exceto a lista de clientes, que exige `clients:read` (só `admin`). Cada leitura é auditada. Nenhuma resposta traz credencial, URL interna, impressão digital ou MAC.
+
+Equipamento não conectado **não é erro HTTP**: a resposta é `200` com `state` igual a `not_configured`, `credential_rejected`, `identity_changed`, `unsupported_version`, `unreachable`, `bad_response` ou `vault_error`; com tudo certo, `connected`.
+
+| Rota | Conteúdo |
+|:--|:--|
+| `GET /integrations` | Estado, versão e horário de cada integração. |
+| `GET /integrations/link` | Gateways de saída e situação geral (`ok`, `degraded`, `down`, `unknown`). |
+| `GET /integrations/pfsense` | `data` com sistema, gateways, interfaces e serviços. |
+| `GET /integrations/unifi` | `data` com site, dispositivos e totais de clientes. |
+| `GET /integrations/unifi/clients` | `data` com nome, tipo, IP, horário de conexão e dispositivo de acesso. |
+
+```http
+GET /api/v1/integrations/link
+Authorization: Bearer <access_token>
+```
+
+```json
+{
+  "state": "connected",
+  "overall": "ok",
+  "gateways": [
+    { "name": "WAN_EXEMPLO", "status": "online", "latency_ms": 16.2, "loss_percent": 0, "jitter_ms": 0.4 }
+  ],
+  "retrieved_at": "2026-12-21T12:00:00Z"
+}
+```
+
+Sem integração, `data` é `null`:
+
+```json
+{ "state": "not_configured", "version": null, "retrieved_at": "2026-12-21T12:00:00Z", "data": null }
+```
+
+## Ações
+
+Modo de interação **experimental**, desligado por padrão, ligado só no computador do Core e testado apenas com equipamentos falsos ([guia](operations/ACOES.md)). `GET /actions/status` exige `integrations:read`; as demais rotas exigem `actions:execute` (só `admin`). O app envia o id de uma ação do catálogo e parâmetros validados, nunca comando ou endpoint.
+
+| Rota | Uso |
+|:--|:--|
+| `GET /actions/status` | Modo (`read_only` ou `interactive`) e catálogo com o que está habilitado. |
+| `POST /actions/preview` | Resolve o alvo sem escrever e devolve impacto e `preview_id` de uso único (2 minutos). |
+| `POST /actions/execute` | Executa a pré-visualização, com senha e chave de idempotência; ações `T2` exigem digitar o nome do alvo. |
+| `GET /actions/executions` | Histórico (`limit` de 1 a 100, padrão 30). |
+| `GET /actions/executions/{execution_id}` | Acompanha uma execução (`executing`, `sent`, `verified`, `unverified` ou `failed`). |
+
+Ids do catálogo: `unifi.device.restart`, `unifi.port.powercycle`, `pfsense.service.restart`, `pfsense.wol.send` e `pfsense.system.reboot`.
+
+```json
+{ "mode": "read_only", "changed_at": null, "actions": [] }
+```
+
+Corpo de `POST /actions/execute` (valores sintéticos):
+
+```json
+{
+  "preview_id": "preview-sintetico-0001",
+  "password": "senha-sintetica",
+  "confirm_text": "AP-LOBBY-01",
+  "idempotency_key": "chave-sintetica-000001"
+}
+```
+
+Recusas usam o envelope de erro: `403` (modo somente leitura, ação não habilitada ou senha incorreta), `404` (ação, alvo ou pré-visualização inexistente), `409` (pré-condição, chave de ação ausente ou alvo ocupado), `429` (cooldown, teto por hora ou tentativas demais) e `502` (equipamento indisponível). Os schemas completos estão no [OpenAPI](../contracts/openapi.yaml).
+
 ## Erros
 
 Formato único:
@@ -457,7 +524,7 @@ O header `X-Trace-Id` acompanha toda resposta e correlaciona o erro com o log JS
 - Não há TLS configurado por padrão, proxy confiável, CORS, versionamento de instalação nem descoberta de Core nesta camada; o exemplo local usa HTTP em `127.0.0.1`. TLS temporário com Uvicorn é usado apenas nos testes sintéticos documentados.
 - Rate limit usa o endereço direto da conexão, sem confiar em cabeçalhos de proxy.
 - A autorização ainda não é granular por recurso; os escopos atuais são por papel.
-- Não há coleta, agregação, retenção automática de métricas nem adaptadores reais (UniFi, pfSense).
+- Não há coleta periódica persistida, agregação nem retenção automática de métricas. A leitura de UniFi e pfSense é sob demanda, com cache curto, e não alimenta o inventário.
 - `GET /audit` não exporta eventos e a retenção não é agendada.
 - O protótipo Android ainda não foi validado em dispositivo; o cliente Kotlin foi exercitado contra Core TLS sintético na JVM.
 

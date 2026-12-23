@@ -17,7 +17,7 @@ Metas de qualidade do MVP. Os números são **metas iniciais**, não garantias: 
 | `NFR-02` | Tempo de abertura do app | < 3 s em aparelho de referência | `QA-09` |
 | `NFR-03` | Memória do app | < 200 MB em uso típico | `MOB-11` |
 | `NFR-04` | Bateria | < 3% em 8 h de uso passivo | `MOB-11` |
-| `NFR-05` | Tamanho do APK | < 25 MB (debug/release) | `MOB-13` |
+| `NFR-05` | Tamanho do APK | < 25 MB (debug/release) | `MOB-21` |
 | `NFR-06` | Segurança | Auth em toda rota de dados; TLS em trânsito | `QA-06` |
 | `NFR-07` | Privacidade | Nenhum dado real no repo; logs sem PII | `SEC-08`, `SEC-09` |
 | `NFR-08` | Acessibilidade | WCAG 2.1 AA nas telas críticas | `QA-08` |

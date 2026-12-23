@@ -198,7 +198,7 @@ O seed completo contém usuários com hashes inválidos e exige banco vazio; nã
 ../.venv/bin/python -m app.mock_inventory
 ```
 
-Esse comando aceita apenas `NETRA_ENV=development` e SQLite; carrega quatro ativos, interfaces e serviços do adaptador mock, sem métricas ou incidentes. Ele exige inventário vazio e não remove nem altera usuários, sessões ou auditoria. Caso já haja dados de inventário, recusa a operação; falhas revertem a importação. Use exclusivamente banco de desenvolvimento descartável. Os testes `QA-03` cobrem provisionamento, importação mock e consulta autenticada sem rede. Ainda não há scheduler nem integração com equipamentos reais.
+Esse comando aceita apenas `NETRA_ENV=development` e SQLite; carrega quatro ativos, interfaces e serviços do adaptador mock, sem métricas ou incidentes. Ele exige inventário vazio e não remove nem altera usuários, sessões ou auditoria. Caso já haja dados de inventário, recusa a operação; falhas revertem a importação. Use exclusivamente banco de desenvolvimento descartável. Os testes `QA-03` cobrem provisionamento, importação mock e consulta autenticada sem rede. Este comando não usa equipamentos reais; para isso há as [integrações somente leitura](../docs/operations/INTEGRACOES.md). O scheduler não inicia com a API.
 
 ### Métricas experimentais (`CORE-09`)
 

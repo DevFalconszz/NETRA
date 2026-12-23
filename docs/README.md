@@ -7,7 +7,7 @@
 ![Arquitetura conceitual NETRA](../assets/netra-architecture.svg)
 
 > [!IMPORTANT]
-> O NETRA está em fase de **fundação documental**. O projeto não possui aplicativo funcional ou integrações reais verificadas. O site está publicado, mas descreve um conceito.
+> O NETRA é **experimental**. Existem Core, Central de Comando e app Android em pré-release, com integrações somente leitura de pfSense e UniFi validadas em parte. O app não foi validado em aparelho e nada está pronto para produção. Detalhes no [status](STATUS.md).
 
 ## Comece por aqui
 
@@ -53,8 +53,8 @@
 | [Classificação de dados](security/DATA-CLASSIFICATION.md) | O que pode ser armazenado, logado e compartilhado. |
 | [Master–Client](adr/0007-master-client.md) | Core Master, cliente Android e vínculo por instalação. |
 | [Política de segredos](security/SECRETS.md) | Armazenamento, rotação e resposta a vazamento planejados. |
-| [Integração pfSense e UniFi](architecture/INTEGRACAO-PFSENSE-UNIFI.md) | Pesquisa e proposta: APIs, painéis, atalhos por camada de risco, login persistente e plano de teste (não implementado). |
-| [Configurar pfSense e UniFi](operations/INTEGRACOES.md) | Passo a passo no computador do Core (cofre, identidade fixada, somente leitura); só testado com servidores falsos. |
+| [Integração pfSense e UniFi](architecture/INTEGRACAO-PFSENSE-UNIFI.md) | Pesquisa e proposta original: APIs, painéis, atalhos por camada de risco e plano de teste (implementada em parte). |
+| [Configurar pfSense e UniFi](operations/INTEGRACOES.md) | Passo a passo no computador do Core (cofre, identidade fixada, somente leitura); validação real parcial. |
 | [Integrações futuras](architecture/INTEGRACOES-FUTURAS.md) | Pesquisa preliminar de fontes (pfSense, UniFi, computadores). |
 | [Controle e ações](operations/ACOES.md) | Modo de interação, ações em pfSense e UniFi e as camadas de defesa (testado só com equipamentos falsos). |
 | [Política de versões e release](RELEASE.md) | Versões, checklist de release, notas e atualização. |
@@ -73,7 +73,7 @@
 | [Exemplos da API](API.md) | Request/response por endpoint, erros e limites conhecidos. |
 | [Estratégia de testes](QUALITY.md) | Pirâmide, ferramentas, comandos e cobertura real por área. |
 | [Fixtures sintéticas](../contracts/fixtures/README.md) | Dataset reproduzível com quatro cenários e validador. |
-| [NETRA Core](../server/README.md) | Esqueleto executável do backend: saúde, OpenAPI, configuração e schema SQLite versionado. |
+| [NETRA Core](../server/README.md) | Backend experimental: API, autenticação, integrações, configuração e schema SQLite versionado. |
 
 ### 🌐 Website e metadados
 

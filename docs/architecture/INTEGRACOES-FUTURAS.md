@@ -1,6 +1,6 @@
 # Pesquisa preliminar — conexões futuras do NETRA
 
-**Pesquisa em 11 de dezembro de 2026.** Plano genérico, sem topologia real, credenciais ou acesso à rede. A disponibilidade de recursos depende de edição, versão, implantação e permissões efetivas; não há adaptadores reais validados.
+**Pesquisa em 11 de dezembro de 2026.** Plano genérico, sem topologia real, credenciais ou acesso à rede. A disponibilidade de recursos depende de edição, versão, implantação e permissões efetivas; na data desta pesquisa não havia adaptadores reais (estado atual no [guia de integrações](../operations/INTEGRACOES.md)).
 
 > [!NOTE]
 > **Atualização de 21/12/2026:** a pesquisa detalhada, com APIs, painéis, atalhos por risco e plano de teste, está em [Integração pfSense e UniFi](INTEGRACAO-PFSENSE-UNIFI.md). Ela corrige um ponto desta página: o pacote REST de terceiros do pfSense entrou em modo de manutenção e a API nativa do pfSense 26.10 ainda não está documentada publicamente; por isso o primeiro passo recomendado para o pfSense é leitura por SNMP.

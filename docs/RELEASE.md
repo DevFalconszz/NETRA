@@ -12,6 +12,15 @@
 - Todas as releases são **pré-releases** no GitHub. Só a mais recente é considerada suportada ([SECURITY.md](../SECURITY.md)). Não há licença definida; uma versão 1.0 depende de `REL-01`.
 - Contrato da API: versionado separadamente (`/api/v1`, [ADR 0008](adr/0008-versionamento-api.md)); mudanças só aditivas dentro de `v1`.
 
+### Por que há números diferentes
+
+| Número | Onde aparece | O que versiona |
+|:--|:--|:--|
+| `0.2.5-experimental` | `server/app/version.py`, app Android, tag e release | O produto distribuído (Core/Central e app). |
+| `0.1.0` | `contracts/openapi.yaml`, `GET /health` | O contrato da API. |
+| `0.1.0` | `server/pyproject.toml` | O pacote Python `netra-core`; não acompanha as releases. |
+| `0.4.0-dev` | `CHANGELOG.md` | A numeração do conceito e da documentação, anterior às pré-releases. |
+
 ## Checklist de release
 
 Responsável: o mantenedor. Cada item exige evidência (saída de comando ou link).

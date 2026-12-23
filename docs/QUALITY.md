@@ -13,7 +13,7 @@ Como o NETRA verifica o que afirma. O documento separa o que é **implementado e
 3. Falhar cedo em regressões de segurança óbvias: token vazado, PII em log, escopo ausente.
 4. Manter a suíte rápida, determinística e executável sem rede, equipamento ou Android.
 
-**Fora do escopo atual:** carga concorrente, caos, DAST, teste em aparelho Android, integração com UniFi/pfSense e validação de TLS real. Há apenas uma medição sequencial sintética de referência.
+**Fora do escopo atual:** carga concorrente, caos, DAST, teste em aparelho Android, testes automatizados contra UniFi/pfSense reais e validação de TLS real. Há apenas uma medição sequencial sintética de referência.
 
 ## Pirâmide adotada
 
@@ -91,7 +91,7 @@ O workflow [Contracts & Core tests](../.github/workflows/contracts.yml) executa 
 | Replay sintético Sentinel | `server/tests/test_synthetic_replay.py` integra adaptador mock, avaliador e simulação de deduplicação em memória; cobre transições, repetição e ausência de efeitos nos incidentes do mock. | Não simula ciclos ausentes, snooze, scheduler, envio, persistência nem fontes reais. |
 | Container | Validação manual registrada no [runbook](../server/README.md) | Sem teste automatizado em CI. |
 
-Em 10/12/2026, `make coverage` executou 215 testes e mediu **91,23% agregado de linhas e ramos** em `server/app` no Python 3.10. Esse valor é um retrato local, não uma garantia para outros ambientes. O mínimo de 85% é provisório, não uma meta acordada; sua revisão permanece em `QA-02`. O relatório aponta lacunas, por exemplo, em comandos CLI e tratamento de erros. Scripts fora de `server/app`, Android, subprocessos e equipamentos reais não integram essa medição.
+Em 22/12/2026, o CI (commit `fe265ea`, Python 3.11) executou 389 testes e mediu **85,36% agregado de linhas e ramos** em `server/app`. Esse valor é um retrato, não uma garantia para outros ambientes, e está próximo do mínimo de 85%, que é provisório e não uma meta acordada; sua revisão permanece em `QA-02`. Scripts fora de `server/app`, Android, subprocessos e equipamentos reais não integram essa medição.
 
 ### Baseline de desempenho sintético
 

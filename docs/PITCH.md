@@ -35,8 +35,8 @@ Buscar feedback técnico sobre problemas de observabilidade e documentação, va
 | Identidade SVG e página estática | Publicadas |
 | GitHub Pages no domínio público | ✅ Ativo em https://devfalconszz.github.io/NETRA/ |
 | Metadados do repositório (About/topics) | ✅ Configurados |
-| Core e Android | Protótipos experimentais; cliente Kotlin integrado ao Core na JVM com dados sintéticos, sem validação em dispositivo |
-| Adaptadores e automações | Mock sintético implementado; integrações reais e automações planejadas |
+| Core e Android | Pré-releases experimentais; cliente Kotlin integrado ao Core na JVM, sem validação em dispositivo |
+| Adaptadores e automações | Leitura de pfSense e UniFi com validação real parcial; ações experimentais testadas só com equipamentos falsos |
 | Clientes, receita, métricas e disponibilidade | Não alegados; sem dados verificados |
 
 ## Perguntas que o projeto precisa responder

@@ -11,8 +11,8 @@
 [![Website](https://img.shields.io/badge/website-online-00C896?style=flat-square&logo=githubpages&logoColor=white)](https://devfalconszz.github.io/NETRA/)
 [![Pages](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/deploy-pages.yml?label=deploy&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/deploy-pages.yml)
 [![Testes](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/contracts.yml?label=testes&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/contracts.yml)
-[![Estado](https://img.shields.io/badge/estado-conceito-F6A623?style=flat-square)](ROADMAP.md)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.4.0--dev-00A87E?style=flat-square)](CHANGELOG.md)
+[![Estado](https://img.shields.io/badge/estado-experimental-F6A623?style=flat-square)](ROADMAP.md)
+[![Pré-release](https://img.shields.io/github/v/release/DevFalconszz/netra?include_prereleases&label=pr%C3%A9-release&style=flat-square&color=00A87E)](https://github.com/DevFalconszz/netra/releases)
 [![Arquitetura](https://img.shields.io/badge/arquitetura-mobile--first-45E0A1?style=flat-square)](docs/PROJECT.md)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-a%20definir-263B35?style=flat-square)](#licença)
 
@@ -29,7 +29,7 @@ NETRA é uma proposta de plataforma **modular e auto-hospedada**, com proposta d
 Na arquitetura **NETRA Master–Client**, cada instalação terá um **Core Master** em um computador Linux ou Windows e o **NETRA Mobile** como cliente Android. O Master deverá processar e armazenar dados, autenticar usuários e comunicar-se com equipamentos autorizados, mesmo com o app desconectado. O Android oferece a interface; o operador mantém as decisões. O app não acessará consoles diretamente nem receberá credenciais dos equipamentos. Suporte aos dois sistemas operacionais e funcionamento como serviço são planejados, ainda não validados.
 
 > [!IMPORTANT]
-> **Estado real, sem marketing:** a identidade visual, a documentação, o modelo de rede e a landing page estática estão publicados. Existe um **backend experimental** com saúde, autenticação e APIs de inventário, métricas, incidentes e auditoria somente leitura; provisionamento completo, autorização por recurso e revisão de segurança ainda faltam. Há um **protótipo Android experimental** para dados sintéticos, ainda sem validação em dispositivo. Integrações com equipamentos reais e acesso remoto seguem pendentes. Não é um produto pronto.
+> **Estado real, sem marketing:** a identidade visual, a documentação, o modelo de rede e a landing page estão publicados. Há um **Core experimental** (saúde, autenticação, inventário, métricas, incidentes, auditoria e integrações **somente leitura** com pfSense e UniFi), uma **Central de Comando** e um **app Android**, distribuídos como [pré-releases](https://github.com/DevFalconszz/netra/releases). A leitura foi exercitada em um pfSense real e em um UniFi Network real com conta local; o adaptador da API oficial do UniFi e todas as ações de escrita só foram testados contra equipamentos falsos. O app **não foi validado em aparelho**, autorização por recurso, revisão de segurança independente e acesso remoto seguem pendentes. Não é um produto pronto.
 
 ### O problema
 
@@ -49,7 +49,7 @@ Redes pequenas e médias costumam acumular equipamentos de fornecedores diferent
 
 O caminho do conceito até uma versão operável está documentado em dois níveis: o **plano mestre** explica a estratégia, e o **backlog** lista o que fazer, em que ordem e com qual critério de aceitação.
 
-A expansão para os módulos de infraestrutura, observabilidade e operações está planejada em [Evolução modular](docs/architecture/MODULAR.md); os módulos e o aplicativo ainda não estão implementados.
+A expansão para os módulos de infraestrutura, observabilidade e operações está planejada em [Evolução modular](docs/architecture/MODULAR.md); os módulos ainda não estão implementados como plataforma, e o aplicativo existente é experimental.
 
 | Documento | Conteúdo |
 |:--|:--|
@@ -72,10 +72,11 @@ A expansão para os módulos de infraestrutura, observabilidade e operações es
 | Deploy contínuo (GitHub Pages) | ✅ Ativo | [workflow](.github/workflows/deploy-pages.yml) |
 | CI de contrato e testes | ✅ Ativo | [workflow](.github/workflows/contracts.yml) |
 | Modelo de documentação de redes | ✅ Disponível | [network-site-template](docs/network-site-template/README.md) |
-| NETRA Core / FastAPI | 🟡 Esqueleto em implementação | [server/](server/README.md) · saúde + OpenAPI + schema SQLite |
-| Aplicativo Android | 🟡 Protótipo experimental; sem validação em dispositivo | [apps/mobile/](apps/mobile/README.md) |
-| Adaptadores pfSense / UniFi | ⏳ Planejado | [modules/](modules/README.md) |
-| Automação supervisionada | ⛔ Fora do MVP | [ROADMAP.md](ROADMAP.md) |
+| NETRA Core / FastAPI | 🟡 Experimental | [server/](server/README.md) · leitura, autenticação, auditoria e integrações |
+| Aplicativo Android | 🟡 Experimental; sem validação em dispositivo | [apps/mobile/](apps/mobile/README.md) · [pré-releases](https://github.com/DevFalconszz/netra/releases) |
+| Adaptadores pfSense / UniFi | 🟡 Somente leitura; validação real parcial | [guia](docs/operations/INTEGRACOES.md) · [backlog](docs/TODO.md) (`ADP-03`, `ADP-04`, `ADP-16`) |
+| NETRA Central de Comando | 🟡 Experimental (Linux e Windows) | [guia](docs/operations/CENTRAL.md) |
+| Ações supervisionadas | 🟡 Experimentais, desligadas por padrão, testadas só com equipamentos falsos | [guia](docs/operations/ACOES.md) |
 
 ## Arquitetura em 30 segundos
 
@@ -162,10 +163,10 @@ Para revisar apenas a documentação, comece por [docs/README.md](docs/README.md
 | Fase | Entrega | Estado |
 |:--|:--|:--|
 | **0 — Fundação documental** | Especificações, marca, modelos e website em código. | ✅ Concluída |
-| **1 — Protótipo** | FastAPI, contratos e Android com dados simulados. | ⏳ Próxima |
-| **2 — Observabilidade** | Integrações autorizadas, histórico, alertas e auditoria. | Planejada |
+| **1 — Protótipo** | FastAPI, contratos e Android com dados simulados. | 🟡 Em andamento (falta validar o app em aparelho) |
+| **2 — Observabilidade** | Integrações autorizadas, histórico, alertas e auditoria. | 🟡 Parcial: leitura de pfSense/UniFi e auditoria; histórico e alertas pendentes |
 | **3 — Gateway seguro** | TLS, autenticação forte, autorização e rate limits. | Planejada |
-| **4 — Operações supervisionadas** | Ações aprovadas, com limites e rollback. | Futura |
+| **4 — Operações supervisionadas** | Ações aprovadas, com limites e rollback. | 🟡 Experimental, só com equipamentos falsos; sem rollback |
 
 Acompanhe as tarefas em [Issues](https://github.com/DevFalconszz/netra/issues) e os detalhes em [ROADMAP.md](ROADMAP.md).
 

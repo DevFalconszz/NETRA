@@ -5,7 +5,7 @@
 # Integração com pfSense e UniFi Network: pesquisa e proposta (`ADP-12`)
 
 > [!WARNING]
-> **Pesquisa e desenho; nada disto está implementado nem foi testado em equipamento real.** Os fatos abaixo vêm de documentação pública e de projetos da comunidade consultados em 21/12/2026 e **precisam ser confirmados na versão instalada**. Nenhuma conexão foi feita com os seus equipamentos. O MVP continua **somente leitura**; as ações listadas são um catálogo de candidatas, não uma autorização para implementá-las agora.
+> **Pesquisa e desenho de 21/12/2026.** O texto abaixo é o registro original e usa o tempo futuro para coisas que já existem em parte: a [leitura de pfSense e UniFi](../operations/INTEGRACOES.md) e o [motor de ações](../operations/ACOES.md). Para o estado atual, valem esses guias e o [backlog](../TODO.md). Há leitura real parcial (`ADP-03`, `ADP-16`); nenhuma ação foi executada em equipamento real. Os fatos sobre os fornecedores vêm de documentação pública e **precisam ser confirmados na versão instalada**.
 
 ## 1. Resumo e recomendações
 

@@ -90,7 +90,7 @@
       <dl class="facts" data-stagger>
         <div><dt>Onde roda</dt><dd>Na sua infraestrutura</dd></div>
         <div><dt>O que faz hoje</dt><dd>Somente leitura</dd></div>
-        <div><dt>Dados</dt><dd>Sintéticos</dd></div>
+        <div><dt>Dados</dt><dd>Sintéticos ou da sua rede, em leitura</dd></div>
       </dl>
       <p class="note" data-reveal><b>Estado:</b> experimental. Suporte a Linux e Windows ainda não foi validado.</p>
     </div>
@@ -103,7 +103,7 @@
       <ol class="flow" data-stagger>
         <li><span class="mono">01 · Cliente</span><h3>NETRA Mobile</h3><p>App Android que se conecta ao Core por HTTPS.</p><b>Protótipo</b></li>
         <li><span class="mono">02 · Núcleo</span><h3>Core Master</h3><p>A única fronteira com dados e credenciais.</p><b>Protótipo</b></li>
-        <li><span class="mono">03 · Fontes</span><h3>Redes autorizadas</h3><p>pfSense, UniFi e outras fontes previstas.</p><b class="plan">Planejado</b></li>
+        <li><span class="mono">03 · Fontes</span><h3>Redes autorizadas</h3><p>pfSense e UniFi em leitura; outras fontes previstas.</p><b>Experimental</b></li>
       </ol>
     </div>
   </section>
@@ -117,7 +117,7 @@
       <a class="module-card" href="https://github.com/DevFalconszz/NETRA/tree/main/apps/mobile"><span class="mono">01</span><h3>Mobile</h3><p>Visão geral, ativos e incidentes em Android, com dados sintéticos.</p><b>Experimental</b><i aria-hidden="true">↗</i></a>
       <a class="module-card" href="https://github.com/DevFalconszz/NETRA/tree/main/server"><span class="mono">02</span><h3>Core</h3><p>API, autenticação, inventário, métricas e auditoria de leitura.</p><b>Experimental</b><i aria-hidden="true">↗</i></a>
       <a class="module-card" href="https://github.com/DevFalconszz/NETRA/blob/main/docs/PROJECT.md"><span class="mono">03</span><h3>Sentinel</h3><p>Telemetria, histórico e regras de alerta em evolução.</p><b>Parcial</b><i aria-hidden="true">↗</i></a>
-      <a class="module-card" href="https://github.com/DevFalconszz/NETRA/blob/main/docs/architecture/INTEGRACOES-FUTURAS.md"><span class="mono">04</span><h3>Integrações</h3><p>Leitura de fontes autorizadas. Nenhum equipamento real foi conectado.</p><b class="plan">Planejado</b><i aria-hidden="true">↗</i></a>
+      <a class="module-card" href="https://github.com/DevFalconszz/NETRA/blob/main/docs/architecture/INTEGRACOES-FUTURAS.md"><span class="mono">04</span><h3>Integrações</h3><p>Leitura de pfSense e UniFi, com validação real parcial.</p><b>Experimental</b><i aria-hidden="true">↗</i></a>
       <a class="module-card" href="https://github.com/DevFalconszz/NETRA/blob/main/docs/adr/0006-gateway-acesso-remoto.md"><span class="mono">05</span><h3>Gateway</h3><p>Acesso remoto com TLS, autenticação e limites antes de qualquer exposição.</p><b class="plan">Planejado</b><i aria-hidden="true">↗</i></a>
       <a class="module-card" href="https://github.com/DevFalconszz/NETRA/blob/main/SECURITY.md"><span class="mono">06</span><h3>Operações</h3><p>Ações supervisionadas com aprovação, auditoria e reversão.</p><b class="future">Futuro</b><i aria-hidden="true">↗</i></a>
     </div>
@@ -145,7 +145,7 @@
         <span class="path-line" aria-hidden="true"></span>
         <li class="now"><b>Base experimental</b><span>Core e Android com dados sintéticos, testados em ambiente local.</span><em>Em andamento</em></li>
         <li><b>Validar</b><span>Dispositivo Android, identidade do Core e armazenamento seguro de sessão.</span><em>Próximo</em></li>
-        <li><b>Conectar</b><span>Leitura de pfSense e UniFi em laboratório autorizado.</span><em>Planejado</em></li>
+        <li><b>Conectar</b><span>Leitura de pfSense e UniFi; falta validar mais versões e guardar histórico.</span><em>Parcial</em></li>
         <li><b>Operar</b><span>Acesso remoto seguro e ações supervisionadas.</span><em>Futuro</em></li>
       </ol>
     </div>

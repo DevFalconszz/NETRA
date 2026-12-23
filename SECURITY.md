@@ -5,7 +5,7 @@
 # Segurança NETRA
 
 > [!WARNING]
-> Projeto experimental, **não pronto para produção**. Existe um esqueleto de backend e autenticação HTTP experimental, mas faltam provisionamento seguro, autorização, auditoria e gateway. Não use este repositório para operar redes reais.
+> Projeto experimental, **não pronto para produção**. Há autenticação, escopos por papel, auditoria e provisionamento local experimentais; faltam autorização por recurso, revisão de segurança independente e gateway. Não use este repositório para operar redes reais.
 
 ## Escopo
 
@@ -20,7 +20,7 @@ O NETRA lida com metadados de infraestrutura: ativos, portas, VLANs, serviços, 
 1. **Autorização explícita.** Administre apenas equipamentos próprios ou com permissão formal.
 2. **Privilégio mínimo.** Credenciais de leitura sempre que possível; nada de contas administrativas amplas por conveniência.
 3. **Sem exposição direta.** Consoles de pfSense, UniFi ou similares não devem ficar acessíveis pela internet.
-4. **Somente leitura primeiro.** O MVP não altera configuração de equipamentos.
+4. **Somente leitura primeiro.** O MVP não altera configuração de equipamentos. As [ações](docs/operations/ACOES.md) são experimentais, ficam fora do MVP e vêm desligadas.
 5. **Aprovação humana.** Ações sensíveis exigem confirmação, limites, timeout, auditoria e rollback.
 6. **Dados sintéticos.** Testes e demonstrações usam mocks, nunca redes de terceiros.
 
@@ -75,7 +75,9 @@ Inclua: versão ou commit, impacto, passos para reproduzir e, se possível, uma 
 | Controle | Estado |
 |:--|:--|
 | Site estático público | ✅ Publicado, sem dados sensíveis. |
-| Backend / autenticação | 🟡 Endpoints experimentais; provisionamento local, auditoria e escopos por papel implementados; revisão independente pendente. |
+| Backend / autenticação | 🟡 Endpoints experimentais, escopos por papel e provisionamento local; autorização por recurso e revisão independente pendentes. |
 | Gateway / túnel | ⏳ Não implementado. |
-| Auditoria / automação | ⛔ Fora do MVP. |
-| Política formal de disclosure | ⏳ Em definição. |
+| Auditoria | 🟡 Experimental: sessões, leituras e ações registradas; consulta administrativa e retenção manual. |
+| Integrações pfSense / UniFi | 🟡 Somente leitura por padrão; credenciais cifradas no Core; validação real parcial. |
+| Ações em equipamentos | 🟡 Experimentais, desligadas por padrão, testadas só com equipamentos falsos. |
+| Política de disclosure | ✅ Relato privado habilitado, com metas de melhor esforço (acima). |

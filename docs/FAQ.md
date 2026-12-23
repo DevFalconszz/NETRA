@@ -4,7 +4,7 @@
 
 # Perguntas frequentes (`OPS-06`)
 
-**O NETRA está pronto para produção?** Não. É experimental: testado com dados sintéticos e equipamentos falsos, sem revisão de segurança independente e sem licença definida. Use apenas com chaves dedicadas e de menor privilégio, e entenda os riscos.
+**O NETRA está pronto para produção?** Não. É experimental: testado principalmente com dados sintéticos e equipamentos falsos (a leitura real de pfSense e UniFi é parcial), sem revisão de segurança independente e sem licença definida. Use apenas com chaves dedicadas e de menor privilégio, e entenda os riscos.
 
 **O NETRA altera meus equipamentos?** Por padrão, **nunca**: só lê. O [modo de interação](operations/ACOES.md) é opcional, desligado por padrão e só pode ser ligado pela Central, no computador do Core.
 

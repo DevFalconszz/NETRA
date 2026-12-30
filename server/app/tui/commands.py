@@ -160,6 +160,12 @@ def data_diagnostico(c, a) -> dict:
     return diagnostics.summary(diagnostics.collect(c))
 
 
+def data_completar(c, a) -> dict:
+    from app.tui.completion import generate
+
+    return {"shell": a.shell, "script": generate(a.shell)}
+
+
 def data_painel(c, a) -> dict:
     url = c.panel_url()
     if not a.sem_abrir:
@@ -272,6 +278,10 @@ def text_diagnostico(ui, d):
     return lines
 
 
+def text_completar(ui, d):
+    return d["script"].rstrip("\n").split("\n")
+
+
 def text_painel(ui, d):
     return ["Painel web: " + d["url"], "(o link contém um acesso temporário; não o compartilhe)"]
 
@@ -285,13 +295,13 @@ COMMANDS: dict[str, tuple[Callable, Callable]] = {
     "status": (data_status, text_status), "core": (data_core, text_core), "configurar": (data_configurar, text_configurar),
     "integracao": (data_integracao, text_integracao), "rede": (data_rede, text_rede), "modo": (data_modo, text_modo),
     "historico": (data_historico, text_historico), "atualizar": (data_atualizar, text_atualizar), "backup": (data_backup, text_backup),
-    "logs": (data_logs, text_logs), "painel": (data_painel, text_painel), "encerrar": (data_encerrar, text_encerrar), "diagnostico": (data_diagnostico, text_diagnostico),
+    "logs": (data_logs, text_logs), "painel": (data_painel, text_painel), "encerrar": (data_encerrar, text_encerrar), "diagnostico": (data_diagnostico, text_diagnostico), "completar": (data_completar, text_completar),
 }
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="netra", description="NETRA no terminal. Sem comando, abre o menu.",
-                                epilog="Categorias: status · core · integracao · rede · modo · historico · atualizar · backup · logs · painel · diagnostico · encerrar · configurar · menu")
+                                epilog="Categorias: status · core · integracao · rede · modo · historico · atualizar · backup · logs · painel · diagnostico · completar · encerrar · configurar · menu")
     p.add_argument("--json", action="store_true", help="Saída em JSON (para scripts).")
     p.add_argument("--sem-cor", action="store_true", help="Sem cores nem molduras Unicode.")
     p.add_argument("--versao", action="version", version=f"NETRA {VERSION}")
@@ -328,6 +338,8 @@ def build_parser() -> argparse.ArgumentParser:
     lg = sub.add_parser("logs", help="Registro do Core.")
     lg.add_argument("--linhas", type=int, default=50)
     sub.add_parser("diagnostico", help="Verifica a instalação: Core, certificado, permissões, disco, backup e integrações.")
+    cp = sub.add_parser("completar", help="Gera o autocompletar para bash ou zsh (veja docs/operations/CENTRAL.md).")
+    cp.add_argument("shell", choices=["bash", "zsh"])
     sub.add_parser("encerrar", help="Encerra a Central em segundo plano (e o Core que ela mantém).")
     pn = sub.add_parser("painel", help="Abre o painel web (visual).")
     pn.add_argument("--sem-abrir", action="store_true", help="Só mostra o link.")

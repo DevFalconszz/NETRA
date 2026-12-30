@@ -10,6 +10,7 @@ Formato inspirado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 
 ### Adicionado
 
+- `CLI-05` **`netra completar bash|zsh`**: autocompletar gerado dos próprios comandos (ciente de posição, pula valores de opções); testado em bash real, zsh não testado.
 - `CLI-04` **`netra diagnostico`**: verifica a instalação (Central, Core, permissões das chaves, certificado, disco, backup, integrações, modo, atualizações) e orienta a correção; só lê; `--json`; atalho `[D]` no menu.
 - `DOC-13`: documentação alinhada ao código (integrações, ações, marcos, segurança, versões e exemplos de `/integrations` e `/actions`); nenhum código alterado.
 - **Versão 0.3.0-experimental — projeto aberto a novos sistemas** (`ADP-17`, [ADR 0012](docs/adr/0012-registro-de-integracoes.md)): **registro de integrações** (`IntegrationSpec`) que torna pfSense e UniFi apenas dois módulos do mesmo mecanismo; pacote `contrib/` com carregamento isolado de contribuições; [guia de integrações](docs/development/ADAPTERS.md), exemplo testado e **kit de contrato** que verifica identidade fixada, credencial recusada, cliente somente leitura, ausência de segredo/MAC, cache e isolamento de falhas; modelo de issue "Nova integração"; CONTRIBUTING com ambiente de desenvolvimento. Rotas tipadas do contrato OpenAPI seguem só para os sistemas embutidos; o app ainda desenha só pfSense/UniFi (`ADP-07`).

@@ -22,6 +22,7 @@ O jeito principal de usar o NETRA é o terminal: **`netra`** abre um menu ASCII 
 | Atualização | `netra atualizar` (estado) · `verificar` · `instalar` · `auto-ligar\|auto-desligar` |
 | Backup | `netra backup criar` · `netra backup listar` |
 | Diagnóstico | `netra diagnostico` (ou `[D]` no menu): verifica Central, Core, permissões das chaves, certificado (aviso 30 dias antes de vencer), disco, backup, integrações, modo e atualizações; só lê e diz o que fazer em cada caso. Sai com `--json` para scripts. |
+| Autocompletar | `netra completar bash` ou `zsh` gera o script (a partir dos próprios comandos, então nunca fica desatualizado). Bash: `mkdir -p ~/.local/share/bash-completion/completions && netra completar bash > ~/.local/share/bash-completion/completions/netra`. Zsh: `echo 'source <(netra completar zsh)' >> ~/.zshrc`. Testado em bash; zsh usa a compatibilidade `bashcompinit` e **não foi testado**. |
 | Painel web | `netra painel` (abre o visual no navegador; `--sem-abrir` só mostra o link) |
 | Primeiro uso | `netra configurar` |
 

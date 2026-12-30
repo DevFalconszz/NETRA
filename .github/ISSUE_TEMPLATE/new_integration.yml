@@ -1,0 +1,42 @@
+name: "🔌 Nova integração (sistema)"
+description: "Proponha ensinar o NETRA a ler um sistema (switch, Wi-Fi, hipervisor, no-break...)."
+title: "[integração]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Leia o [guia de integrações](https://github.com/DevFalconszz/NETRA/blob/main/docs/development/ADAPTERS.md). Uma integração nova é **somente leitura**; ações em equipamentos são um PR separado, pelo motor de ações.
+        **Não informe endereços, credenciais, MACs nem dados de uma rede real.**
+  - type: input
+    id: system
+    attributes:
+      label: Sistema e versão
+      placeholder: "Ex.: Proxmox VE 8.x"
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: API e autenticação
+      description: Qual API oficial será usada, como se autentica e como criar uma credencial **mínima de leitura** (sem 2FA interativo).
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: O que será lido
+      description: Estados e contagens úteis (sem MAC, e-mail ou nomes de pessoas).
+    validations:
+      required: true
+  - type: checkboxes
+    id: commitments
+    attributes:
+      label: Compromissos
+      options:
+        - label: Vou usar o kit de contrato (`server/tests/adapter_contract.py`) com dados sintéticos.
+          required: true
+        - label: A integração não escreve em equipamentos.
+          required: true
+        - label: Entendo que a licença do projeto ainda não foi definida pelo mantenedor.
+          required: true

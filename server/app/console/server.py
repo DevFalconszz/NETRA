@@ -27,12 +27,13 @@ from app import backup, migrate, tls_setup
 from app.actions.catalog import CATALOG
 from app.actions.mode import INTERACTIVE, READ_ONLY, ModeStore
 from app.console.supervisor import CoreSupervisor, lan_addresses
+from app.integrations import registry
 from app.integrations.cli import STATE_TEXT
 from app.integrations.connect import check, compatibility_report, connect
 from app.integrations.errors import IntegrationError
 from app.integrations.http import probe_fingerprint
 from app.integrations.service import IntegrationService
-from app.integrations.vault import KINDS, CredentialVault, VaultError
+from app.integrations.vault import CredentialVault, VaultError
 from app.models import ActionExecution, InstallationSetup
 from app.paths import Layout, os_label, resource_dir
 from app.setup import run_setup
@@ -80,6 +81,15 @@ class UpdateSettingsBody(BaseModel):
 class BackupBody(BaseModel):
     passphrase: str = Field(min_length=12, max_length=256)
     include_tls: bool = True
+
+
+def _unknown_kind(kind: str, needs_actions: bool = False) -> JSONResponse | None:
+    spec = registry.get(kind)
+    if spec is None:
+        return _error("Tipo de integração desconhecido.", 404)
+    if needs_actions and not spec.actions:
+        return _error(f"{spec.label} não tem ações no catálogo.", 409)
+    return None
 
 
 def _error(message: str, status: int = 400) -> JSONResponse:
@@ -234,7 +244,9 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
             return _problem(error)
 
     @app.post("/api/integrations/{kind}/connect", dependencies=[Depends(authed)])
-    def connect_integration(kind: Literal["unifi", "pfsense"], body: ConnectBody):
+    def connect_integration(kind: str, body: ConnectBody):
+        if (bad := _unknown_kind(kind)) is not None:
+            return bad
         try:
             version, notes = connect(vault, kind, body.url, body.secret, confirmed_pin=body.fingerprint, site=body.site, username=body.username)
         except IntegrationError as error:
@@ -245,7 +257,9 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         return {"version": version, "notes": notes}
 
     @app.post("/api/integrations/{kind}/test", dependencies=[Depends(authed)])
-    def test_integration(kind: Literal["unifi", "pfsense"]):
+    def test_integration(kind: str):
+        if (bad := _unknown_kind(kind)) is not None:
+            return bad
         try:
             entry = vault.get(kind)
             if entry is None:
@@ -258,7 +272,9 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         return {"version": version, "notes": notes}
 
     @app.post("/api/integrations/{kind}/report", dependencies=[Depends(authed)])
-    def report(kind: Literal["unifi", "pfsense"]):
+    def report(kind: str):
+        if (bad := _unknown_kind(kind)) is not None:
+            return bad
         try:
             entry = vault.get(kind)
             if entry is None:
@@ -270,7 +286,9 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
             return _problem(error, 500)
 
     @app.delete("/api/integrations/{kind}", dependencies=[Depends(authed)])
-    def remove(kind: Literal["unifi", "pfsense"]):
+    def remove(kind: str):
+        if (bad := _unknown_kind(kind)) is not None:
+            return bad
         try:
             removed = vault.delete(kind)
         except VaultError as error:
@@ -295,7 +313,7 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         except VaultError:
             names = set()
         return {"mode": mode.mode, "changed_at": mode.changed_at, "enabled": sorted(mode.enabled),
-                "credentials": {k: f"{k}-actions" in names for k in KINDS},
+                "credentials": {k: f"{k}-actions" in names for k in registry.kinds() if registry.require(k).actions},
                 "actions": [{"id": a.id, "integration": a.integration, "title": a.title, "tier": a.tier, "impact": a.impact,
                              "reversal": a.reversal, "unvalidated": a.unvalidated, "enabled": a.id in mode.enabled} for a in CATALOG.values()]}
 
@@ -320,7 +338,9 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         return mode_view()
 
     @app.post("/api/integrations/{kind}/action-key", dependencies=[Depends(authed)])
-    def set_action_key(kind: Literal["unifi", "pfsense"], body: ActionKeyBody):
+    def set_action_key(kind: str, body: ActionKeyBody):
+        if (bad := _unknown_kind(kind, True)) is not None:
+            return bad
         try:
             base = vault.get(kind)
             if base is None:
@@ -334,7 +354,9 @@ def create_console_app(layout: Layout, token: str, supervisor: CoreSupervisor, e
         return {"version": version, "configured": True}
 
     @app.delete("/api/integrations/{kind}/action-key", dependencies=[Depends(authed)])
-    def delete_action_key(kind: Literal["unifi", "pfsense"]):
+    def delete_action_key(kind: str):
+        if (bad := _unknown_kind(kind, True)) is not None:
+            return bad
         try:
             return {"removed": vault.delete(f"{kind}-actions")}
         except VaultError as error:

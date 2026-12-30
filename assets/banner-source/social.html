@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>NETRA — banner</title>
+<style>
+@font-face{font-family:"Space Grotesk";src:url("../../docs/assets/fonts/space-grotesk-latin-wght-normal.woff2");font-weight:300 700}
+@font-face{font-family:"JetBrains Mono";src:url("../../docs/assets/fonts/jetbrains-mono-latin-400-normal.woff2");font-weight:400}
+@font-face{font-family:"JetBrains Mono";src:url("../../docs/assets/fonts/jetbrains-mono-latin-500-normal.woff2");font-weight:500}
+:root{--bg:#080F0D;--emerald:#00C896;--term:#45E0A1;--text:#E8F4EF;--muted:#9DB5AC;--line:#263B35;--alert:#F6A623}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:640px;overflow:hidden;background:#080F0D;font-family:"Space Grotesk",system-ui,sans-serif;color:var(--text)}
+.stage{position:absolute;left:0;top:37px;width:1640px;height:724px;overflow:hidden;transform:scale(.7805);transform-origin:0 0;
+  background:
+   radial-gradient(900px 520px at 12% 20%,rgba(0,200,150,.28),transparent 70%),
+   radial-gradient(800px 560px at 88% 10%,rgba(69,224,161,.16),transparent 70%),
+   radial-gradient(900px 500px at 70% 110%,rgba(0,168,126,.22),transparent 70%),
+   var(--bg)}
+.grid{position:absolute;inset:0;background:
+   linear-gradient(rgba(69,224,161,.06) 1px,transparent 1px) 0 0/54px 54px,
+   linear-gradient(90deg,rgba(69,224,161,.06) 1px,transparent 1px) 0 0/54px 54px;
+   -webkit-mask-image:radial-gradient(75% 90% at 40% 45%,#000,transparent 85%);mask-image:radial-gradient(75% 90% at 40% 45%,#000,transparent 85%)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px);mix-blend-mode:screen}
+.frame{position:absolute;inset:26px;border:1px solid rgba(69,224,161,.22);border-radius:22px}
+.corner{position:absolute;width:46px;height:46px;border-color:var(--term);border-style:solid;opacity:.9}
+.c1{left:26px;top:26px;border-width:3px 0 0 3px;border-radius:22px 0 0 0}.c2{right:26px;top:26px;border-width:3px 3px 0 0;border-radius:0 22px 0 0}
+.c3{left:26px;bottom:26px;border-width:0 0 3px 3px;border-radius:0 0 0 22px}.c4{right:26px;bottom:26px;border-width:0 3px 3px 0;border-radius:0 0 22px 0}
+
+.brand{position:absolute;left:92px;top:78px;width:890px}
+.lock{display:flex;align-items:center;gap:34px}
+.lock img{width:150px;height:150px;filter:drop-shadow(0 0 34px rgba(0,200,150,.55))}
+.word{font-size:172px;line-height:.9;font-weight:700;letter-spacing:.03em;background:linear-gradient(180deg,#F4FFFA 0%,#BFF5E2 45%,#45E0A1 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-top:30px;font:500 20px/1 "JetBrains Mono",monospace;letter-spacing:.13em;white-space:nowrap;color:var(--term)}
+.promise{margin-top:24px;font-size:38px;line-height:1.2;font-weight:500;color:var(--text);max-width:880px}
+.promise b{font-weight:700;background:linear-gradient(90deg,#00C896,#45E0A1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.chip{font:500 19px/1 "JetBrains Mono",monospace;color:var(--text);padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.chip i{font-style:normal;color:var(--term);margin-right:9px}
+
+.glass{position:absolute;border-radius:26px;background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);
+  box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(18px)}
+.term{left:1010px;top:78px;width:650px;height:520px;padding:0;overflow:hidden}
+.bar{height:50px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25)}
+.bar span{width:14px;height:14px;border-radius:50%}.bar .r{background:#ff6b86}.bar .y{background:#F6A623}.bar .g{background:#45E0A1}
+.bar em{margin-left:14px;font:500 19px "JetBrains Mono",monospace;font-style:normal;color:var(--muted)}
+pre{font:500 18px/1.42 "JetBrains Mono",monospace;color:#cfeee2;padding:20px 24px;white-space:pre}
+.lg{color:#45E0A1}.lg2{color:#7be8c5}.lg3{color:#8ad7ff}.lg4{color:#b9a7ff}.dim{color:#7f9a91}.sel{color:#fff;font-weight:700}.ok{color:#45E0A1}.wr{color:#F6A623}
+.phone{left:1700px;top:56px;width:320px;height:560px;border-radius:44px;padding:14px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05))}
+.screen{width:100%;height:100%;border-radius:32px;background:linear-gradient(180deg,#0c1814,#060c0a);padding:26px 20px;overflow:hidden;position:relative}
+.screen:before{content:"";position:absolute;left:50%;top:10px;width:90px;height:10px;border-radius:9px;background:#000;transform:translateX(-50%)}
+.pl{font:500 15px "JetBrains Mono",monospace;color:var(--term);letter-spacing:.16em;margin-top:18px}
+.pt{font-size:27px;font-weight:700;margin:6px 0 14px}
+.card{border-radius:16px;padding:11px 14px;margin-bottom:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.card h4{font:500 14px "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.12em;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;font-size:17px;padding:3px 0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px;background:var(--term);box-shadow:0 0 12px var(--term)}
+.mut{color:var(--muted)}
+.live{font:500 13px "JetBrains Mono",monospace;color:var(--muted);margin-top:6px}
+.live b{color:var(--term)}
+
+.foot{position:absolute;left:92px;right:92px;bottom:52px;display:flex;justify-content:space-between;align-items:center;
+  font:500 17px "JetBrains Mono",monospace;letter-spacing:.12em;color:var(--muted)}
+.foot .sys{display:flex;gap:26px}.foot .sys span{color:var(--text)}
+.foot .sys .plus{color:var(--term)}
+.phone{display:none}.term{left:940px}</style></head><body><div class="stage">
+<div class="grid"></div><div class="scan"></div><div class="frame"></div>
+<div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+
+<div class="brand">
+  <div class="lock"><img src="mark.svg" alt=""><div class="word">NETRA</div></div>
+  <div class="tag">NETWORK ENGINEERING, TELEMETRY, RECOVERY &amp; AUTOMATION</div>
+  <div class="promise">Sua infraestrutura sob <b>um único ponto de controle</b>: no terminal, no celular e no Core.</div>
+  <div class="chips">
+    <div class="chip"><i>●</i>somente leitura por padrão</div>
+    <div class="chip"><i>●</i>ações com senha e auditoria</div>
+    <div class="chip"><i>●</i>adaptadores abertos</div>
+  </div>
+</div>
+
+<div class="glass term">
+  <div class="bar"><span class="r"></span><span class="y"></span><span class="g"></span><em>netra — Central de Comando</em></div>
+<pre><span class="lg"> _   _ _____ _____ ____      _    </span>
+<span class="lg2">| \ | | ____|_   _|  _ \    / \   </span>
+<span class="lg3">|  \| |  _|   | | | |_) |  / _ \  </span>
+<span class="lg4">| |\  | |___  | | |  _ &lt;  / ___ \ </span>
+<span class="lg4">|_| \_|_____| |_| |_| \_\/_/   \_\</span>
+<span class="dim">Central de Comando no terminal</span>
+
+<span class="ok">●</span> Core ligado  <span class="ok">●</span> unifi  <span class="ok">●</span> pfsense  <span class="ok">●</span> somente leitura
+
+ <span class="ok">›</span> <span class="sel">[S] Status geral</span>
+   [R] Rede ao vivo
+   [C] Core  ▸
+   [I] Integrações  ▸
+   [M] Modo de operação  ▸
+   [Q] Sair</pre>
+</div>
+
+<div class="glass phone"><div class="screen">
+  <div class="pl">REDE · AO VIVO</div><div class="pt">pfSense e UniFi</div>
+  <div class="card"><h4>LINK / WAN</h4>
+    <div class="row"><span><i class="dot"></i>WAN_PRINCIPAL</span><span class="mut">14 ms</span></div>
+    <div class="row"><span><i class="dot"></i>WAN_BACKUP</span><span class="mut">18 ms</span></div></div>
+  <div class="card"><h4>FIREWALL</h4>
+    <div class="row"><span class="mut">CPU</span><span>18%</span></div>
+    <div class="row"><span class="mut">Memória</span><span>24%</span></div></div>
+  <div class="card"><h4>WI-FI</h4>
+    <div class="row"><span><i class="dot"></i>4 APs</span><span class="mut">online</span></div>
+    <div class="row"><span class="mut">Clientes</span><span>38</span></div></div>
+  <div class="live"><b>ao vivo</b> · atualizado 14:03:22</div>
+</div></div>
+
+<div class="foot">
+  <div>PLATAFORMA MODULAR · AUTO-HOSPEDADA</div>
+  <div class="sys"><span>pfSense</span><span>UniFi</span><span class="plus">+ seu sistema</span><span class="mut">LINUX · WINDOWS · ANDROID</span></div>
+</div>
+</div></body></html>

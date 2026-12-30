@@ -13,7 +13,7 @@ Este documento registra a **personalização aplicada** ao repositório no GitHu
 | **Description** | `NETRA — Mobile-first, self-hosted network observability, documentation and secure operations platform. Concept in progress.` |
 | **Website** | https://devfalconszz.github.io/NETRA/ |
 | **Topics** | 16 tópicos (lista abaixo) |
-| **Social preview** | Ainda manual — use `docs/assets/cover.png` |
+| **Social preview** | Ainda manual (só pela interface web) — envie `assets/netra-social.png` (1280×640) |
 
 ### Topics reais
 

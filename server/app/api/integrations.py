@@ -166,7 +166,7 @@ def _audit(db: Session, user: User, resource_id: str) -> None:
 @router.get("", response_model=IntegrationStatusList, responses=_UNAUTH)
 def list_integrations(user: User = Depends(require_scope("integrations:read")), db: Session = Depends(get_db),
                       service: IntegrationService = Depends(get_integration_service)) -> IntegrationStatusList:
-    rows = service.states()
+    rows = service.states(core_api_only=True)
     _audit(db, user, "all")
     return IntegrationStatusList(data=[IntegrationStatus(name=r["name"], state=r["state"], version=r["version"],
                                                          checked_at=r["checked_at"]) for r in rows])

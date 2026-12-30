@@ -27,11 +27,34 @@ Consulte o [mapa do monorepo](docs/MONOREPO.md) para localizar o código, identi
 
 | Área | Exemplos |
 |:--|:--|
+| **Novos sistemas (integrações)** | Ensinar o Core a **ler** um sistema (switch, Wi-Fi, hipervisor, no-break…) com o [guia de integrações](docs/development/ADAPTERS.md). O Core aplica cofre, identidade fixada, somente leitura e testes de contrato; você escreve um módulo e o teste. |
+| **Terminal e Central** | Novos comandos do `netra`, acessibilidade do menu ASCII, compatibilidade com outras distribuições e terminais. |
 | **Documentação** | Corrigir links, clarear arquitetura, ampliar o modelo de rede. |
 | **Site** | Acessibilidade, responsividade, metadados, performance. |
 | **Contratos** | Schemas, exemplos e critérios de aceitação. |
 | **Testes** | Fixtures sintéticas e cenários de falha. |
 | **Segurança** | Threat model, revisão de exposição e boas práticas. |
+
+## Ambiente de desenvolvimento
+
+```bash
+git clone https://github.com/DevFalconszz/NETRA.git && cd NETRA
+python3 -m venv .venv && .venv/bin/pip install -e './server[dev]'
+.venv/bin/ruff check server scripts                         # lint
+.venv/bin/python -m pytest server/tests -q                  # testes do Core, da Central e do terminal (cobertura mínima de 85%)
+.venv/bin/python scripts/check_contracts.py                 # contrato OpenAPI × implementação
+.venv/bin/python scripts/check_docs.py                      # links e estrutura da documentação
+python -m app.launcher cli --help                           # o terminal (`netra`), a partir do código-fonte (dentro de server/)
+```
+
+Android: `cd apps/mobile && ./gradlew :app:assembleDebug :app:testDebugUnitTest` (JDK 21 e Android SDK; veja o [README do app](apps/mobile/README.md)).
+
+## Contribuir com um sistema novo (integração)
+
+1. Abra uma issue **"Nova integração"** com o sistema, a versão e a API que pretende usar.
+2. Siga o [guia de integrações](docs/development/ADAPTERS.md): copie o [exemplo testado](docs/development/examples/demo_adapter.py) para `server/app/integrations/contrib/`, implemente cliente, adaptador, resumo e relatório e registre.
+3. O PR precisa passar no **kit de contrato** (`server/tests/adapter_contract.py`) com um servidor HTTPS falso e **dados sintéticos**.
+4. Regras que não se negociam: **somente leitura**, credencial mínima documentada, nenhum segredo/MAC/endereço real na saída ou nos testes, e escrita (ações) só pelo [motor de ações](docs/operations/ACOES.md) em PR separado.
 
 ## Fluxo de contribuição
 
@@ -77,7 +100,8 @@ Formato sugerido: `tipo(escopo): descrição curta`.
 - [ ] Estados “planejado / implementado / validado” estão corretos.
 - [ ] Nenhum segredo, IP real, MAC real ou topologia de cliente foi incluído.
 - [ ] A documentação afetada foi atualizada.
-- [ ] Testes executados foram descritos no PR.
+- [ ] Testes executados foram descritos no PR (`ruff`, `pytest`, `check_contracts`, `check_docs`).
+- [ ] Integração nova: passou no kit de contrato e a tarefa `ADP-xx` está no backlog.
 
 ## Dados e privacidade
 

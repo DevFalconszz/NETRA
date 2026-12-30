@@ -20,7 +20,6 @@ KEY_FILE = "vault.key"
 DATA_FILE = "vault.enc"
 MAGIC = b"NIV1"
 AAD = b"netra.integrations.v1"
-KINDS = ("unifi", "pfsense")
 _NAME = re.compile(r"[a-z][a-z0-9_-]{0,31}\Z")
 
 
@@ -109,7 +108,9 @@ class CredentialVault:
     def put(self, name: str, entry: Entry) -> None:
         if not _NAME.fullmatch(name):
             raise VaultError("Nome inválido (use letras minúsculas, números, '-' ou '_').")
-        if entry.kind not in KINDS:
+        from app.integrations import registry  # import tardio: o registro importa os adaptadores
+
+        if entry.kind not in registry.kinds():
             raise VaultError("Tipo de integração desconhecido.")
         if not entry.secret or len(entry.secret) > 512 or any(c in entry.secret for c in "\r\n"):
             raise VaultError("Credencial vazia, longa demais ou com quebra de linha.")

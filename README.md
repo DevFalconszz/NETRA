@@ -11,8 +11,8 @@
 [![Website](https://img.shields.io/badge/website-online-00C896?style=flat-square&logo=githubpages&logoColor=white)](https://devfalconszz.github.io/NETRA/)
 [![Pages](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/deploy-pages.yml?label=deploy&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/deploy-pages.yml)
 [![Testes](https://img.shields.io/github/actions/workflow/status/DevFalconszz/netra/contracts.yml?label=testes&style=flat-square)](https://github.com/DevFalconszz/netra/actions/workflows/contracts.yml)
-[![Estado](https://img.shields.io/badge/estado-experimental-F6A623?style=flat-square)](ROADMAP.md)
-[![Pré-release](https://img.shields.io/github/v/release/DevFalconszz/netra?include_prereleases&label=pr%C3%A9-release&style=flat-square&color=00A87E)](https://github.com/DevFalconszz/netra/releases)
+[![Estado](https://img.shields.io/badge/estado-experimental%20funcional-F6A623?style=flat-square)](docs/STATUS.md)
+[![Versão](https://img.shields.io/github/v/release/DevFalconszz/NETRA?include_prereleases&label=vers%C3%A3o&style=flat-square&color=00A87E)](https://github.com/DevFalconszz/NETRA/releases)
 [![Arquitetura](https://img.shields.io/badge/arquitetura-mobile--first-45E0A1?style=flat-square)](docs/PROJECT.md)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-a%20definir-263B35?style=flat-square)](#licença)
 
@@ -24,12 +24,12 @@
 
 ## O que é o NETRA?
 
-NETRA é uma proposta de plataforma **modular e auto-hospedada**, com proposta de licenciamento open source, para observabilidade, documentação, diagnóstico e administração supervisionada de redes autorizadas. O repositório é público, mas **a licença ainda não foi escolhida**; não é software já licenciado como open source.
+NETRA é uma plataforma **modular e auto-hospedada**, experimental e em evolução, com intenção open source, para observabilidade, documentação, diagnóstico e administração supervisionada de redes autorizadas. O repositório é público, mas **a licença ainda não foi escolhida**; não é software já licenciado como open source.
 
 Na arquitetura **NETRA Master–Client**, cada instalação terá um **Core Master** em um computador Linux ou Windows e o **NETRA Mobile** como cliente Android. O Master deverá processar e armazenar dados, autenticar usuários e comunicar-se com equipamentos autorizados, mesmo com o app desconectado. O Android oferece a interface; o operador mantém as decisões. O app não acessará consoles diretamente nem receberá credenciais dos equipamentos. Suporte aos dois sistemas operacionais e funcionamento como serviço são planejados, ainda não validados.
 
 > [!IMPORTANT]
-> **Estado real, sem marketing:** a identidade visual, a documentação, o modelo de rede e a landing page estão publicados. Há um **Core experimental** (saúde, autenticação, inventário, métricas, incidentes, auditoria e integrações **somente leitura** com pfSense e UniFi), uma **Central de Comando** e um **app Android**, distribuídos como [pré-releases](https://github.com/DevFalconszz/netra/releases). A leitura foi exercitada em um pfSense real e em um UniFi Network real com conta local; o adaptador da API oficial do UniFi e todas as ações de escrita só foram testados contra equipamentos falsos. O app **não foi validado em aparelho**, autorização por recurso, revisão de segurança independente e acesso remoto seguem pendentes. Não é um produto pronto.
+> **Estado real, sem marketing (0.3.x experimental):** o **Core** roda em um PC Linux ou Windows (instalador, atualização automática e Central), o **app Android** lê os dados ao vivo e o comando **`netra`** controla tudo pelo terminal. A leitura de **pfSense** e **UniFi** foi validada em equipamentos reais do mantenedor, e o **modo de interação** (ações com senha, confirmação, limites, auditoria e kill switch) é opcional, vem **desligado** e só foi testado contra equipamentos falsos. **Ainda não** há: acesso remoto validado, assinatura de código dos pacotes, teste do app em vários aparelhos, nem licença definida. Não use em produção sem revisar a [segurança](SECURITY.md).
 
 ### O problema
 
@@ -67,16 +67,20 @@ A expansão para os módulos de infraestrutura, observabilidade e operações es
 | Componente | Estado | Evidência |
 |:--|:--|:--|
 | Documentação e identidade | ✅ Publicadas | [docs/](docs/README.md) · [assets/](assets/README.md) |
-| Plano e backlog | ✅ Publicados | [PLAN](docs/PLAN.md) · [TODO](docs/TODO.md) |
-| Landing page estática | ✅ Publicada | [devfalconszz.github.io/NETRA](https://devfalconszz.github.io/NETRA/) |
-| Deploy contínuo (GitHub Pages) | ✅ Ativo | [workflow](.github/workflows/deploy-pages.yml) |
-| CI de contrato e testes | ✅ Ativo | [workflow](.github/workflows/contracts.yml) |
+| Landing page e deploy contínuo | ✅ No ar | [devfalconszz.github.io/NETRA](https://devfalconszz.github.io/NETRA/) · [workflow](.github/workflows/deploy-pages.yml) |
+| CI (testes, contratos, Android, desktop, CodeQL) | ✅ Ativo | [workflows](.github/workflows/) |
 | Modelo de documentação de redes | ✅ Disponível | [network-site-template](docs/network-site-template/README.md) |
-| NETRA Core / FastAPI | 🟡 Experimental | [server/](server/README.md) · leitura, autenticação, auditoria e integrações |
-| Aplicativo Android | 🟡 Experimental; sem validação em dispositivo | [apps/mobile/](apps/mobile/README.md) · [pré-releases](https://github.com/DevFalconszz/netra/releases) |
-| Adaptadores pfSense / UniFi | 🟡 Somente leitura; validação real parcial | [guia](docs/operations/INTEGRACOES.md) · [backlog](docs/TODO.md) (`ADP-03`, `ADP-04`, `ADP-16`) |
-| NETRA Central de Comando | 🟡 Experimental (Linux e Windows) | [guia](docs/operations/CENTRAL.md) |
-| Ações supervisionadas | 🟡 Experimentais, desligadas por padrão, testadas só com equipamentos falsos | [guia](docs/operations/ACOES.md) |
+| NETRA Core (FastAPI, SQLite, TLS, sessões) | ✅ Funcional e testado (CI, cobertura ≥ 85%) | [server/](server/README.md) |
+| Central e terminal `netra` (menu ASCII, comandos, `--json`) | ✅ Linux validado (Debian, Ubuntu, Fedora, Arch); 🟡 Windows só no CI | [Central](docs/operations/CENTRAL.md) · [ADR 0011](docs/adr/0011-terminal-primeiro.md) |
+| pfSense e UniFi (somente leitura) | ✅ Lidos em equipamentos reais | [Integrações](docs/operations/INTEGRACOES.md) |
+| Registro de integrações para novos sistemas | ✅ Implementado e testado; nenhum terceiro ainda | [Guia](docs/development/ADAPTERS.md) · [ADR 0012](docs/adr/0012-registro-de-integracoes.md) |
+| Aplicativo Android (dados ao vivo, atualização) | 🟡 Funciona no aparelho do mantenedor; sem medição de recursos nem auditoria de acessibilidade | [apps/mobile/](apps/mobile/README.md) |
+| Modo de interação e ações | 🟡 Implementado e testado só com equipamentos falsos | [Ações](docs/operations/ACOES.md) |
+| Instalação e atualização automática | ✅ Linux · 🟡 Windows (CI) · sem assinatura de código | [Instalar](docs/operations/INSTALAR.md) |
+| Acesso remoto (WireGuard / gateway reverso) | 📄 Documentado, **não validado** | [Acesso remoto](docs/operations/ACESSO-REMOTO.md) |
+| Licença | ⛔ **Não definida** (decisão do mantenedor) | [LICENÇA](#licença) |
+
+Detalhes e datas em [docs/STATUS.md](docs/STATUS.md) e no [backlog](docs/TODO.md).
 
 ## Arquitetura em 30 segundos
 
@@ -145,7 +149,24 @@ O [mapa do monorepo](docs/MONOREPO.md) distingue pastas documentais de código i
 | **Conhecer identidade, segurança e decisões** | [Identidade](docs/branding/IDENTITY.md) · [Segurança](SECURITY.md) · [Changelog](CHANGELOG.md) |
 | **Entender a publicação do site** | [PAGES.md](docs/PAGES.md) · [REPOSITORY.md](docs/REPOSITORY.md) |
 
-## Comece em 2 minutos
+## Comece a usar
+
+```bash
+# Linux (sem root): baixa a release oficial, confere o SHA-256 e instala
+curl -fsSL https://raw.githubusercontent.com/DevFalconszz/NETRA/main/scripts/install.sh | sh   # escolhe a release mais nova (todas são pré-lançamentos)
+netra                  # menu ASCII; `netra --help` lista os comandos
+netra configurar       # primeiro uso: cria o certificado e o administrador
+netra integracao conectar unifi --url https://IP:8443 --usuario CONTA_LOCAL_SOMENTE_LEITURA
+netra rede             # Link/WAN, pfSense e UniFi ao vivo
+```
+
+Windows: instalador `NETRA-Central-Setup.exe` nas [releases](https://github.com/DevFalconszz/NETRA/releases). Android: APK da mesma release (o app se atualiza sozinho depois). Guias: [Instalar](docs/operations/INSTALAR.md) · [Central](docs/operations/CENTRAL.md) · [pfSense e UniFi](docs/operations/INTEGRACOES.md).
+
+## Quero contribuir com um sistema novo
+
+O Core foi feito para ser estendido: um sistema novo é **um módulo + um teste**, e o Core aplica cofre cifrado, identidade fixada, somente leitura e isolamento de falhas. Comece pelo [guia de integrações](docs/development/ADAPTERS.md) e pelo [exemplo testado](docs/development/examples/demo_adapter.py).
+
+## Ver o site localmente
 
 O site não tem etapa de build: é HTML, CSS e JavaScript estáticos.
 
@@ -162,11 +183,12 @@ Para revisar apenas a documentação, comece por [docs/README.md](docs/README.md
 
 | Fase | Entrega | Estado |
 |:--|:--|:--|
-| **0 — Fundação documental** | Especificações, marca, modelos e website em código. | ✅ Concluída |
-| **1 — Protótipo** | FastAPI, contratos e Android com dados simulados. | 🟡 Em andamento (falta validar o app em aparelho) |
-| **2 — Observabilidade** | Integrações autorizadas, histórico, alertas e auditoria. | 🟡 Parcial: leitura de pfSense/UniFi e auditoria; histórico e alertas pendentes |
-| **3 — Gateway seguro** | TLS, autenticação forte, autorização e rate limits. | Planejada |
-| **4 — Operações supervisionadas** | Ações aprovadas, com limites e rollback. | 🟡 Experimental, só com equipamentos falsos; sem rollback |
+| **0 — Fundação** | Especificações, marca, modelos e website. | ✅ Concluída |
+| **1 — Definição e MVP somente leitura** | Core, contratos, Android e terminal. | ✅ Concluída (experimental) |
+| **2 — Integrações reais** | pfSense e UniFi lidos em equipamentos reais; registro para novos sistemas. | 🟡 Em andamento (2 sistemas; histórico e alertas parciais) |
+| **3 — Acesso remoto seguro** | WireGuard/gateway, TLS, rate limit e auditoria. | 📄 Documentado, não validado |
+| **4 — Operações supervisionadas** | Ações com aprovação, limites e reversão em equipamentos reais. | 🟡 Motor pronto e testado com falsos |
+| **5 — Release 1.0** | Licença, assinatura de pacotes, runbooks e suporte. | ⬜ Pendente |
 
 Acompanhe as tarefas em [Issues](https://github.com/DevFalconszz/netra/issues) e os detalhes em [ROADMAP.md](ROADMAP.md).
 
@@ -174,7 +196,7 @@ Acompanhe as tarefas em [Issues](https://github.com/DevFalconszz/netra/issues) e
 
 Este repositório é **público**. O modelo `docs/network-site-template/` contém apenas valores `DEFAULT` e exemplos reservados para documentação. Inventários, topologias e configurações reais devem ficar em armazenamento **privado com acesso restrito**. Não publique credenciais, IPs de produção ou dados pessoais.
 
-Contribuições são bem-vindas: leia [CONTRIBUTING.md](CONTRIBUTING.md) e [AGENTS.md](AGENTS.md) antes de abrir um pull request. Para falhas de segurança, siga [SECURITY.md](SECURITY.md).
+Contribuições são bem-vindas (integrações para novos sistemas, terminal, testes, documentação): leia [CONTRIBUTING.md](CONTRIBUTING.md) e [AGENTS.md](AGENTS.md) antes de abrir um pull request. **A licença ainda não foi definida pelo mantenedor**; sem ela, contribuições externas aguardam essa decisão. Para falhas de segurança, siga [SECURITY.md](SECURITY.md).
 
 ## Licença
 

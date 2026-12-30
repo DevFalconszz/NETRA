@@ -8,6 +8,7 @@ import time
 import webbrowser
 from collections.abc import Callable
 
+from app.integrations import registry
 from app.integrations.http import normalize_pin
 from app.tui.ansi import Ui
 from app.tui.client import CentralClient, CliError
@@ -17,7 +18,6 @@ STATE_TEXT = {"connected": "conectado", "not_configured": "não configurado", "c
               "identity_changed": "identidade mudou", "unsupported_version": "versão não suportada", "unreachable": "inalcançável",
               "bad_response": "resposta inesperada", "vault_error": "cofre indisponível"}
 LEVEL = {"connected": "ok", "not_configured": "grey"}
-KINDS = ("pfsense", "unifi")
 
 
 def _level(state: str) -> str:
@@ -63,7 +63,7 @@ def data_configurar(c, a) -> dict:
 
 
 def data_integracao(c, a) -> dict:
-    kinds = [a.tipo] if getattr(a, "tipo", None) else list(KINDS)
+    kinds = [a.tipo] if getattr(a, "tipo", None) else list(registry.kinds())
     if a.acao == "listar":
         return c.call("GET", "/api/integrations")
     if a.acao == "testar":
@@ -288,7 +288,7 @@ def build_parser() -> argparse.ArgumentParser:
     cf.add_argument("--senha-env", help="Lê a senha desta variável de ambiente.")
     i = sub.add_parser("integracao", help="pfSense e UniFi: listar, conectar, testar, relatório, remover.")
     i.add_argument("acao", choices=["listar", "conectar", "testar", "relatorio", "remover", "chave-acao"])
-    i.add_argument("tipo", nargs="?", choices=list(KINDS))
+    i.add_argument("tipo", nargs="?", choices=list(registry.kinds()))
     i.add_argument("--url")
     i.add_argument("--usuario", help="UniFi sem chave de API: conta LOCAL somente leitura.")
     i.add_argument("--pin", help="Impressão digital conferida no equipamento (evita a pergunta).")

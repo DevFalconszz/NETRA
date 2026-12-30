@@ -10,11 +10,9 @@ from collections import defaultdict
 from collections.abc import Callable
 from datetime import datetime, timezone
 
+from app.integrations import registry
 from app.integrations.errors import IntegrationError
-from app.integrations.http import ReadOnlyClient
-from app.integrations.pfsense import PfSenseAdapter
-from app.integrations.unifi_classic import make_client, make_unifi
-from app.integrations.vault import KINDS, CredentialVault, Entry, VaultError
+from app.integrations.vault import CredentialVault, Entry, VaultError
 
 NEGATIVE_SECONDS = {"credential_rejected": 60.0, "identity_changed": 60.0}
 DEFAULT_NEGATIVE = 10.0
@@ -32,12 +30,12 @@ class IntegrationService:
         self._locks: dict[str, threading.Lock] = defaultdict(threading.Lock)
 
     def _client(self, entry: Entry):
-        return make_client(entry, self._timeout)
+        return registry.require(entry.kind).make_client(entry, self._timeout)
 
     def _result(self, name: str, state: str, version: str | None = None, data: dict | list | None = None) -> dict:
         return {"name": name, "state": state, "version": version, "retrieved_at": _now(), "data": data}
 
-    def _run(self, name: str, key: str, produce: Callable[[Entry, ReadOnlyClient], tuple[str | None, dict | list]]) -> dict:
+    def _run(self, name: str, key: str, produce: Callable[[Entry, object], tuple[str | None, dict | list]]) -> dict:
         with self._locks[key]:
             cached = self._cache.get(key)
             if cached and self._clock() < cached[0]:
@@ -61,31 +59,27 @@ class IntegrationService:
             return result
 
     # ---- consultas ----
+    @staticmethod
+    def _read(entry: Entry, client, method: str = "overview"):
+        spec = registry.require(entry.kind)
+        adapter = spec.make_adapter(client, entry)
+        version = adapter.detect()
+        return version, getattr(adapter, method)()
+
     def overview(self, name: str) -> dict:
-        def produce(entry: Entry, client: ReadOnlyClient):
-            if entry.kind == "unifi":
-                adapter = make_unifi(client, entry)
-                version = adapter.detect()
-                return version, adapter.overview()
-            adapter = PfSenseAdapter(client)
-            version = adapter.detect()
-            return version, adapter.overview()
-
-        if name not in KINDS:
+        if registry.get(name) is None:
             raise KeyError(name)
-        return self._run(name, f"overview:{name}", produce)
+        return self._run(name, f"overview:{name}", lambda entry, client: self._read(entry, client))
 
-    def clients(self) -> dict:
-        def produce(entry: Entry, client: ReadOnlyClient):
-            adapter = make_unifi(client, entry)
-            version = adapter.detect()
-            return version, adapter.clients()
+    def clients(self, name: str = "unifi") -> dict:
+        spec = registry.get(name)
+        if spec is None or not spec.clients:
+            raise KeyError(name)
+        return self._run(name, f"clients:{name}", lambda entry, client: self._read(entry, client, "clients"))
 
-        return self._run("unifi", "clients:unifi", produce)
-
-    def states(self) -> list[dict]:
+    def states(self, core_api_only: bool = False) -> list[dict]:
         rows = []
-        for name in KINDS:
+        for name in registry.kinds(core_api_only):
             result = self.overview(name)
             rows.append({"name": name, "state": result["state"], "version": result["version"], "checked_at": result["retrieved_at"]})
         return rows

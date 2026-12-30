@@ -16,11 +16,12 @@ import os
 import sys
 from pathlib import Path
 
+from app.integrations import registry
 from app.integrations.connect import check as _check
 from app.integrations.connect import compatibility_report
 from app.integrations.errors import IntegrationError
 from app.integrations.http import normalize_pin, parse_base, probe_fingerprint
-from app.integrations.vault import KINDS, CredentialVault, Entry, VaultError
+from app.integrations.vault import CredentialVault, Entry, VaultError
 
 STATE_TEXT = {
     "connected": "conectado", "not_configured": "não configurado", "credential_rejected": "credencial recusada",
@@ -54,8 +55,8 @@ def add(args: argparse.Namespace, vault: CredentialVault) -> int:
         return 1
     options = {"site": args.site} if args.site else {}
     if getattr(args, "username", None):
-        if args.kind != "unifi":
-            print("Erro: --username só se aplica ao UniFi.", file=sys.stderr)
+        if not registry.require(args.kind).local_account:
+            print("Erro: --username só se aplica a sistemas com conta local (ex.: UniFi).", file=sys.stderr)
             return 1
         options.update(auth="classic", username=args.username)
     entry = Entry(args.kind, args.url.rstrip("/"), shown, secret, options)
@@ -73,7 +74,7 @@ def add(args: argparse.Namespace, vault: CredentialVault) -> int:
 
 def test(args: argparse.Namespace, vault: CredentialVault) -> int:
     code = 0
-    for kind in ([args.kind] if args.kind else list(KINDS)):
+    for kind in ([args.kind] if args.kind else list(registry.kinds())):
         entry = vault.get(kind)
         if entry is None:
             print(f"{kind}: não configurado")
@@ -94,19 +95,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--timeout", type=float, default=6.0)
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("add")
-    p.add_argument("kind", choices=KINDS)
+    p.add_argument("kind", choices=registry.kinds())
     p.add_argument("--url", required=True, help="URL HTTPS base do equipamento (sem usuário, senha ou consulta).")
     p.add_argument("--pin", help="Impressão digital esperada (dispensa a confirmação interativa).")
     p.add_argument("--username", help="UniFi sem chave de API: usuário de uma conta LOCAL somente leitura (a senha vem como segredo).")
     p.add_argument("--secret-env", help="Lê a chave de API desta variável de ambiente em vez de pedir no terminal.")
     p.add_argument("--site", help="UniFi: nome, referência ou id do site (padrão: default).")
     t = sub.add_parser("test")
-    t.add_argument("kind", nargs="?", choices=KINDS)
+    t.add_argument("kind", nargs="?", choices=registry.kinds())
     rp = sub.add_parser("report")
-    rp.add_argument("kind", choices=KINDS)
+    rp.add_argument("kind", choices=registry.kinds())
     sub.add_parser("list")
     r = sub.add_parser("remove")
-    r.add_argument("kind", choices=KINDS)
+    r.add_argument("kind", choices=registry.kinds())
     args = parser.parse_args(argv)
     try:
         vault = _vault()

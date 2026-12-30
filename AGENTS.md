@@ -26,3 +26,4 @@ Antes de alterar o projeto, leia README.md, docs/PROJECT.md, ROADMAP.md e SECURI
 - Decisão relevante? Registre um ADR em [docs/adr](docs/adr/README.md).
 - Não marque tarefas como concluídas por documentação parcial: documentação e implementação são entregas distintas.
 - Termo novo? Adicione ao [glossário](docs/GLOSSARY.md) na mesma mudança.
+- Novo sistema? Use o registro de integrações ([guia](docs/development/ADAPTERS.md)): somente leitura, kit de contrato (`server/tests/adapter_contract.py`) e dados sintéticos; ações só pelo motor de ações.

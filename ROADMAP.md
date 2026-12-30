@@ -14,14 +14,14 @@ Este roadmap é a **visão resumida** do caminho. A estratégia completa, o cami
 | Marco | Fase | Foco | Estado | Critério de saída |
 |:--|:--|:--|:--|:--|
 | **M0** | Fundação | Documentação, marca, site e publicação | ✅ Concluído | Docs navegáveis, site no ar, metadados configurados. |
-| **M1** | Definição | Requisitos, arquitetura, contratos v0 e threat model | 🟡 Em andamento | Requisitos aprovados, ADRs, OpenAPI v0, ameaças mapeadas. |
-| **M2** | MVP read-only | Core + mock + Android com dados sintéticos | 🟡 Em andamento | Demo local reproduzível, CI verde, testes essenciais. |
-| **M3** | Integrações reais | pfSense/UniFi read-only, Sentinel, histórico e alertas | 🟡 Parcial | Laboratório monitorado, alertas reproduzíveis, auditoria. |
-| **M4** | Acesso remoto | Gateway, TLS, autenticação, autorização e rate limit | ⬜ A fazer | Acesso remoto sem console exposto + revisão de segurança. |
-| **M5** | Operações supervisionadas | Ações allowlist com aprovação, dry-run e rollback | 🟡 Parcial | Uma ação completa testada com falha e reversão. |
-| **M6** | Release 1.0 | Licença, runbooks, backup, upgrade e suporte | ⬜ A fazer | Versão tagueada, runbooks testados, suporte definido. |
+| **M1** | Definição | Requisitos, arquitetura, contratos v0 e threat model | 🟡 Quase | ADRs 0001–0012, OpenAPI e threat model publicados; requisitos ainda sem validação com participantes reais (`PROD-08`). |
+| **M2** | MVP read-only | Core + Android + terminal | ✅ Concluído (experimental) | Demo local reproduzível, CI verde, app funcionando no aparelho do mantenedor. |
+| **M3** | Integrações reais | pfSense/UniFi read-only, registro para novos sistemas, histórico e alertas | 🟡 Em andamento | pfSense e UniFi lidos em equipamentos reais ✅; histórico/alertas e novos sistemas pendentes. |
+| **M4** | Acesso remoto | Gateway, TLS, autenticação, autorização e rate limit | 📄 Documentado | Guia WireGuard escrito; **nada validado** em rede real. |
+| **M5** | Operações supervisionadas | Ações allowlist com aprovação, dry-run e rollback | 🟡 Motor pronto | Testado com equipamentos falsos; falta uma ação completa em equipamento real. |
+| **M6** | Release 1.0 | Licença, runbooks, backup, upgrade e suporte | ⬜ A fazer | Licença definida, assinatura de pacotes, runbooks testados. |
 
-**Sequência:** `M0 ✅ → M1 → M2 → M3 → M4 → M5 → M6`
+**Sequência:** `M0 ✅ → M1 ✅ → M2 ✅ → M3 🟡 → M4 → M5 → M6`
 
 A expansão para os 11 módulos e Intelligence está detalhada em [Evolução modular](docs/architecture/MODULAR.md) e nas tarefas `MOD` do [backlog](docs/TODO.md). Eles permanecem planejados; operações administrativas ficam condicionadas aos controles de M5.
 

@@ -21,6 +21,7 @@ O jeito principal de usar o NETRA é o terminal: **`netra`** abre um menu ASCII 
 | Modo | `netra modo ver` · `netra modo leitura` (kill switch) · `netra modo interacao --acao-id ID --confirmo` · `netra historico` |
 | Atualização | `netra atualizar` (estado) · `verificar` · `instalar` · `auto-ligar\|auto-desligar` |
 | Backup | `netra backup criar` · `netra backup listar` |
+| Diagnóstico | `netra diagnostico` (ou `[D]` no menu): verifica Central, Core, permissões das chaves, certificado (aviso 30 dias antes de vencer), disco, backup, integrações, modo e atualizações; só lê e diz o que fazer em cada caso. Sai com `--json` para scripts. |
 | Painel web | `netra painel` (abre o visual no navegador; `--sem-abrir` só mostra o link) |
 | Primeiro uso | `netra configurar` |
 

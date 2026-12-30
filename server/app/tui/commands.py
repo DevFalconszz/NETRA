@@ -10,6 +10,7 @@ from collections.abc import Callable
 
 from app.integrations import registry
 from app.integrations.http import normalize_pin
+from app.tui import diagnostics
 from app.tui.ansi import Ui
 from app.tui.client import CentralClient, CliError
 from app.version import VERSION
@@ -155,6 +156,10 @@ def data_encerrar(c, a) -> dict:
     return c.call("POST", "/api/central/stop")
 
 
+def data_diagnostico(c, a) -> dict:
+    return diagnostics.summary(diagnostics.collect(c))
+
+
 def data_painel(c, a) -> dict:
     url = c.panel_url()
     if not a.sem_abrir:
@@ -255,6 +260,18 @@ def text_encerrar(ui, d):
     return [f"{ui.dot('warn')} Central e Core encerrados."] if d.get("stopping") else ["Nada a encerrar."]
 
 
+def text_diagnostico(ui, d):
+    lines = []
+    for row in d["checks"]:
+        lines.append(f"{ui.dot(row['level'])} {row['name']:<24} {row['detail']}")
+        if row.get("hint"):
+            lines.append(ui.paint("    → " + row["hint"], "grey"))
+    verdict = "Tudo certo." if d["healthy"] and not d["warnings"] else ("Funcionando, com avisos." if d["healthy"] else "Há problemas a resolver.")
+    lines.append("")
+    lines.append(f"{verdict} {d['ok']} ok · {d['warnings']} aviso(s) · {d['problems']} problema(s)")
+    return lines
+
+
 def text_painel(ui, d):
     return ["Painel web: " + d["url"], "(o link contém um acesso temporário; não o compartilhe)"]
 
@@ -268,13 +285,13 @@ COMMANDS: dict[str, tuple[Callable, Callable]] = {
     "status": (data_status, text_status), "core": (data_core, text_core), "configurar": (data_configurar, text_configurar),
     "integracao": (data_integracao, text_integracao), "rede": (data_rede, text_rede), "modo": (data_modo, text_modo),
     "historico": (data_historico, text_historico), "atualizar": (data_atualizar, text_atualizar), "backup": (data_backup, text_backup),
-    "logs": (data_logs, text_logs), "painel": (data_painel, text_painel), "encerrar": (data_encerrar, text_encerrar),
+    "logs": (data_logs, text_logs), "painel": (data_painel, text_painel), "encerrar": (data_encerrar, text_encerrar), "diagnostico": (data_diagnostico, text_diagnostico),
 }
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="netra", description="NETRA no terminal. Sem comando, abre o menu.",
-                                epilog="Categorias: status · core · integracao · rede · modo · historico · atualizar · backup · logs · painel · encerrar · configurar · menu")
+                                epilog="Categorias: status · core · integracao · rede · modo · historico · atualizar · backup · logs · painel · diagnostico · encerrar · configurar · menu")
     p.add_argument("--json", action="store_true", help="Saída em JSON (para scripts).")
     p.add_argument("--sem-cor", action="store_true", help="Sem cores nem molduras Unicode.")
     p.add_argument("--versao", action="version", version=f"NETRA {VERSION}")
@@ -310,6 +327,7 @@ def build_parser() -> argparse.ArgumentParser:
     b.add_argument("--sem-tls", action="store_true", help="Não inclui a identidade (certificado) do Core.")
     lg = sub.add_parser("logs", help="Registro do Core.")
     lg.add_argument("--linhas", type=int, default=50)
+    sub.add_parser("diagnostico", help="Verifica a instalação: Core, certificado, permissões, disco, backup e integrações.")
     sub.add_parser("encerrar", help="Encerra a Central em segundo plano (e o Core que ela mantém).")
     pn = sub.add_parser("painel", help="Abre o painel web (visual).")
     pn.add_argument("--sem-abrir", action="store_true", help="Só mostra o link.")

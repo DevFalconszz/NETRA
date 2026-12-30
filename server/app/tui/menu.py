@@ -139,7 +139,7 @@ class Menu:
                 ("c", "Core  ▸", lambda: self._sub("Core", core)), ("i", "Integrações  ▸", lambda: self._sub("Integrações", integ)),
                 ("m", "Modo de operação  ▸", lambda: self._sub("Modo de operação", mode)),
                 ("a", "Atualizações  ▸", lambda: self._sub("Atualizações", update)), ("b", "Backup  ▸", lambda: self._sub("Backup", backup)),
-                ("l", "Logs do Core", lambda: d("logs", linhas=40)), ("p", "Abrir painel web (visual)", lambda: d("painel", sem_abrir=False)),
+                ("d", "Diagnóstico da instalação", lambda: d("diagnostico")), ("l", "Logs do Core", lambda: d("logs", linhas=40)), ("p", "Abrir painel web (visual)", lambda: d("painel", sem_abrir=False)),
                 ("q", "Sair", "quit")]
         return self._loop("NETRA", root, root=True)
 
